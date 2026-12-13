@@ -1,0 +1,19 @@
+{
+  "$schema": "https://pi.dev/schemas/models.schema.json",
+  "providers": {
+    "splash-inkling": {
+      "baseUrl": "http://127.0.0.1:8090/v1",
+      "api": "openai-completions",
+      "apiKey": "splash",
+      "models": [
+        {
+          "id": "inkling-pi",
+          "name": "Inkling pi-adapted NanoPlus",
+          "reasoning": true,
+          "contextWindow": 65521,
+          "maxTokens": 16384
+        }
+      ]
+    }
+  }
+}
