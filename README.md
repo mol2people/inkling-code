@@ -91,37 +91,19 @@ Start with the [artifact and launcher checks](IMPLEMENTATION_PLAN.md#1-validate-
 Then verify the endpoint and complete a [Pi coding task](IMPLEMENTATION_PLAN.md#3-prove-the-pi-tool-loop)
 in a disposable repository. Test the [session controls](IMPLEMENTATION_PLAN.md#4-manage-one-coding-session)
 with a stub before [acceptance on the M5](IMPLEMENTATION_PLAN.md#5-accept-the-stack-on-the-m5).
-Keep the model comparison separate from deployment.
 
-## Choosing the model
+## Optional manual model comparison
 
-Use [Coding-20](../GemmaChat/coding-20/questions.md) to screen standalone
-function generation. Keep the results separate from the Pi evaluation. Neither
-a base-model score nor a published adapter result on another engine establishes
-which configuration solves repository tasks here.
+Deploy Pi-adapted APEX NanoPlus once it passes the M5 checks. The user can
+compare alternatives manually afterward using the same Pi tasks. Results from
+[Coding-20](../GemmaChat/coding-20/questions.md) cover standalone function
+generation and should be interpreted separately from Pi tool use.
 
 | Pi candidate | Budget | Purpose |
 |---|---:|---|
 | Original APEX NanoPlus | 13 GiB | Baseline for the adapted build |
-| Pi-adapted APEX NanoPlus | 13 GiB | Initial deployment candidate |
+| Pi-adapted APEX NanoPlus | 13 GiB | Default for deployment |
 | `unsloth/Inkling-2-Mini-GGUF:UD-IQ3_XXS` + official Pi LoRA | 14 GiB | Alternative if the adapter loads and fits via `--lora DIR` |
-
-Run paired tasks from clean copies of identical commits. Include a failing test,
-a multi-file change, a numerical bug, a behaviour-preserving refactor and recovery
-after a failed edit. Keep hidden tests, solutions and earlier outputs outside
-Pi's workspace. Match tools, reasoning effort, sampling, time and token limits.
-Alternate candidate order and record cold starts separately from warm turns.
-
-- **Primary outcome** — tasks passing all hidden checks within budget. Report
-  paired wins, losses and ties. Count timeouts and broken tool calls that prevent
-  completion as failures.
-- **Cost and reliability** — record elapsed time, generated tokens, tool calls
-  and invalid calls, time to first token, repeated-prefix reuse, draft acceptance
-  where available, peak footprint, memory pressure and change in swap usage.
-- **Decision** — exclude unstable configurations. Prefer more tasks solved,
-  then lower elapsed time on jointly solved tasks and lower memory use. Repeat
-  discordant cases before switching on a small difference. Keep adapted NanoPlus
-  if results remain inconclusive and it passes the integration checks.
 
 This compares deployable configurations. The quantization, adapter application
 and memory budget differ across the two adapted candidates, so a score difference

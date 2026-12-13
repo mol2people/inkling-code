@@ -17,12 +17,12 @@ provider snippet. The commands below describe the intended interface.
 | 3 | Pi integration | Pi fixes a failing test in a disposable repository |
 | 4 | Session controls | Lifecycle tests pass against a stub server, then Splash |
 | 5 | Daily-use acceptance | Idle recovery, compaction, crash recovery and clean shutdown on this Mac |
-| 6 | Model comparison | Paired task outcomes and costs for eligible candidates |
 
 Steps 1–3 establish a working foreground setup. Develop and test the session
-controls with a stub while the model downloads. Defer the comparison until the
-same workflow is reliable for every candidate. Keep each step independently
-reviewable in Git. Keep the session export, weights, logs and user settings local.
+controls with a stub while the model downloads. Delivery ends when Pi-adapted
+APEX NanoPlus passes step 5. The user can [compare models manually](README.md#optional-manual-model-comparison)
+afterward. Keep each step independently reviewable in Git. Keep the session
+export, weights, logs and user settings local.
 
 ## 1. Validate the build and launch Splash
 
@@ -180,21 +180,10 @@ recipe, failure logs and measurements for each check.
 | Stop, then check the next normal login | Workers exit, the port is free and the service stays unloaded. Verify at the next login without forcing logout. |
 
 Measure time to first token, repeated-prefix reuse, decode rate, peak footprint,
-memory pressure and swap delta during a long tool session. Compare with the
-[unadapted baseline](README.md#starting-configuration). Report cold reloads
-separately. Record any untested case as pending.
+memory pressure and swap delta during a long tool session with Pi-adapted
+APEX NanoPlus. Report cold reloads separately. Record any untested case as pending.
 
 **Rollback** — Stop the managed job, verify its workers are gone and restore
 only the prior Pi provider entry from the backup. Remove the command link only
 if this installation created it. Keep model files and unrelated settings intact.
 If only session management fails, the verified foreground launcher remains usable.
-
-## 6. Select the deployment model
-
-Apply the [paired comparison](README.md#choosing-the-model) after step 5.
-Keep Coding-20 as a separate screen. For each Pi task, save the starting commit,
-candidate and adapter hashes, settings, budget, outcome, elapsed time, generated
-tokens, tool errors and memory measurements. Grade with independent hidden tests.
-Report paired wins, losses and ties before comparing speed on joint successes.
-Repeat discordant tasks with the same budget. Leave the initial candidate in
-place if evidence is inconclusive and it passed the daily-use checks.
