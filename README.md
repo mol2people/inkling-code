@@ -2,10 +2,10 @@
 
 Run Pi against Inkling 2 Mini on the 24 GB M5. Give Pi a stable local endpoint
 throughout a coding session, independent of GemmaChat and individual terminals.
-Only one of the two applications may load a heavy local model at a time.
+Switch between heavy local models manually. GemmaChat requires no changes.
 
 **Implementation plan · 14 December 2026.** The scripts, plist and Pi snippet are
-prototypes. The session controls and shared lock below still need implementation.
+prototypes. The session controls below still need implementation.
 Verify the adapted GGUF before starting Splash.
 
 ## Starting configuration
@@ -40,9 +40,9 @@ terminal leaves the endpoint available to other clients. No server starts at log
 
 | Proposed control | Behaviour |
 |---|---|
-| `inkling start` | Validate the selected files, acquire exclusive use before loading, then start Splash. Wait up to 120 s for readiness. Reuse an existing healthy session with the same configuration. Reject a different configuration or an unrelated listener on 8090. |
-| `inkling status` | Report the owner, job state, loaded model, effective context, weight residency and last error without generating tokens or warming the model. |
-| `inkling stop` | Refuse a busy stop. Once idle, prevent new work, remove the job, wait for the workers and listener to exit, then release ownership. Stopping an absent job succeeds. |
+| `inkling start` | Reuse a healthy coding session with the same configuration. Reject a different configuration or an unrelated listener on 8090. Otherwise validate the files, start Splash and wait up to 120 s for readiness. |
+| `inkling status` | Report job state, loaded model, effective context, weight residency and last error without generating tokens or warming the model. |
+| `inkling stop` | Refuse a busy stop. Once idle, prevent new work, remove the coding job and wait for its workers and listener to exit. Stopping an absent job succeeds. |
 
 Use the [LaunchAgent](ml.bulat.splash-inkling.plist) only for the session.
 Keep the plist outside login autoload directories. Bootstrap it in `gui/$UID`
@@ -51,10 +51,10 @@ Set `RunAtLoad=true` and remove `KeepAlive`. The current unconditional
 `KeepAlive` implies `RunAtLoad` and would also restart a failed preflight.
 Serialize start and stop so simultaneous commands cannot race.
 
-Have launchd start one session supervisor on bootstrap. The supervisor owns the
-lock and runs Splash in the foreground. Restart Splash only after an unexpected
+Have launchd start one session supervisor on bootstrap. It runs Splash
+in the foreground. Restart Splash only after an unexpected
 exit, with at most two retries in five minutes. Reap old workers before each
-retry. Invalid files, ownership conflicts and intentional stops end the attempt
+retry. Invalid files, port conflicts and intentional stops end the attempt
 immediately. On timeout or exhausted retries, report the error and clean up
 the failed session. Never replay an interrupted tool call automatically.
 
@@ -64,30 +64,17 @@ that timeout to exit. If the supervisor dies, end the session and verify its
 workers are gone before starting another. Test Splash 1.8.1's parent watchdog
 (`SPLASH_APP_PID` set to the supervisor PID) for this case.
 
-### Sharing memory with GemmaChat
+### Switching between Pi and GemmaChat
 
-`--max-memory` budgets Metal allocations for one Splash instance. Two independent
-launchers can each request 13 GiB. Both must participate in the same protocol.
+The two applications manage their own servers, ports and configurations.
+`--max-memory` budgets Metal allocations per Splash instance. Neither application
+prevents the other from loading a model, so concurrent loads can exhaust RAM.
 
-- Use the same nonblocking, exclusive `flock(2)` in both programs, e.g. on
-  `~/Library/Application Support/Inkling/local-model.lock`. Keep the file in
-  place. The open descriptor holds the lock. A PID or port check alone races.
-- Acquire before loading a model. In GemmaChat, cover the model-server and
-  Ollama paths in [OllamaService.swift](../GemmaChat/Sources/OllamaService.swift).
-  Leave the UI and Apple backend available. If busy, identify the owner and
-  preserve the pending prompt. Never terminate the other application's model.
-- Keep ownership during requests, between turns and through Splash restarts.
-  GemmaChat releases only after its worker exits or Ollama confirms unload.
-  Check for surviving workers and resident Ollama models after abnormal exits
-  before admitting another load. Fail safely if ownership cannot be resolved.
-- After 10 idle minutes Splash can free weights and the in-memory prefix cache.
-  **Keep the lock while the endpoint can reload automatically.** The next Pi
-  request pays reload and prefill costs. Use `inkling stop` to hand the Mac back
-  to GemmaChat for heavy inference.
-
-Until both launchers cooperate, test with GemmaChat's local models unloaded and
-keep them off during the session. Independent third-party runners remain outside
-the lock. Check for these before memory tests.
+- **Before coding**, unload GemmaChat's heavy local model and wait for it to
+  exit before running `inkling start`. GemmaChat can stay open on the Apple backend.
+- **Before using a heavy model in GemmaChat**, run `inkling stop` and wait for
+  it to succeed. After 10 idle minutes Splash can release weights and the
+  in-memory prefix cache, but the next Pi request can reload them automatically.
 
 ## Implementation order and acceptance checks
 
@@ -115,12 +102,12 @@ the lock. Check for these before memory tests.
    idle release. Cross the [compaction threshold](https://docs.pi.dev/latest/compaction)
    and verify task continuity. With default settings Pi compacts above 49,137
    context tokens and targets 20,000 recent tokens for retention.
-5. **Integrate session control and GemmaChat.** Test simultaneous starts in both
-   orders, repeated start/stop, a busy stop, a foreign listener, worker and
-   supervisor crashes, repeated boot failures, idle reload, logout and handoff
-   in both directions. Require at most one heavy engine, no orphaned worker,
-   no restart after stop and no job at next login. Confirm launchd can read the
-   model and scripts and write logs under the user's account.
+5. **Test independent session control.** Test concurrent `inkling start` calls,
+   repeated start/stop, a busy stop, a foreign listener, worker and supervisor
+   crashes, repeated boot failures, idle reload and logout. Confirm only one
+   coding server starts, unrelated processes stay untouched, no workers remain
+   after stop and no job runs at next login. Confirm launchd can read the model
+   and scripts and write logs under the user's account.
 
 ## Choosing the model
 
