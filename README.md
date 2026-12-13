@@ -4,9 +4,9 @@ Run Pi against Inkling 2 Mini on the 24 GB M5. Give Pi a stable local endpoint
 throughout a coding session, independent of GemmaChat and individual terminals.
 Switch between heavy local models manually. GemmaChat requires no changes.
 
-**Implementation plan · 14 December 2026.** The scripts, plist and Pi snippet are
-prototypes. The session controls below still need implementation.
-Verify the adapted GGUF before starting Splash.
+**[Implementation plan](IMPLEMENTATION_PLAN.md) · 14 December 2026.** The
+scripts, plist and Pi snippet are prototypes. Follow the plan for file changes,
+acceptance tests and rollback. The session controls below still need implementation.
 
 ## Original discussion
 
@@ -23,7 +23,7 @@ history, including tool calls and results, is saved locally at
 |---|---|
 | Client | Pi, provider `splash-inkling`, model ID `inkling-pi`, OpenAI chat completions |
 | Server | Splash 1.8.1 on `http://127.0.0.1:8090/v1`, one active request |
-| Target | `IsValorum/Inkling-2-Mini-pi-adapted-APEX-I-NanoPlus-V2.1` in `~/models/Inkling-pi-adapted-NanoPlus/` |
+| Target | `IsValorum/Inkling-2-Mini-pi-adapted-APEX-I-NanoPlus-V2.1-GGUF` in `~/models/Inkling-pi-adapted-NanoPlus/` |
 | Draft | Local `incoai/Inkling-2-Mini-DFlash2` snapshot pinned in [serve.sh](serve.sh) |
 | Memory | `--max-memory 13G`, automatic MoE expert streaming, `--idle-release 10m` |
 | Tokens | `--max-context 65521`, Pi `contextWindow: 65521`, `maxTokens: 16384` |
@@ -87,36 +87,11 @@ prevents the other from loading a model, so concurrent loads can exhaust RAM.
 
 ## Implementation order and acceptance checks
 
-1. **Verify artifacts.** Compare the completed GGUF's SHA-256 with the
-   publisher's digest. Record the model and draft revisions, file hashes and
-   Splash version. A partial GGUF can already pass `test -f`.
-2. **Prove the foreground recipe.** In [serve.sh](serve.sh), pass the repository
-   ID to `--model` and the exact GGUF to `--model-dir` independently of the
-   drafter. Set `--served-model-name inkling-pi --announce-served-name`.
-   Fix the malformed zsh drafter test. Require the pinned draft for reproducible
-   runs. Omitting `--draft-model` selects the family default, so it cannot serve
-   as a no-draft control. See [Splash models](https://github.com/incoai/splash/blob/main/docs/models.md)
-   and [server options](https://github.com/incoai/splash/blob/main/docs/server.md).
-3. **Test [verify.sh](verify.sh) against success and failure.** Poll `/ready`
-   within the startup deadline. Use `/health` for liveness only. Check the
-   real model in `/status`, the alias and context length in `/v1/models`,
-   and an exact short completion through the alias. Return
-   nonzero on any failed assertion. Distinguish readiness from the generation
-   test so status checks never reload weights. Read logs for this launch only.
-4. **Install Pi and record its version.** Merge the provider from
-   [pi/models.json](pi/models.json) into [Pi's configuration](https://docs.pi.dev/latest/configuration),
-   normally `~/.pi/agent/models.json`. Preserve existing providers. In a disposable repo,
-   have Pi read a file, edit it and run a test. Verify streamed tool arguments,
-   results on the next turn, reasoning settings and the final diff. Repeat after
-   idle release. Cross the [compaction threshold](https://docs.pi.dev/latest/compaction)
-   and verify task continuity. With default settings Pi compacts above 49,137
-   context tokens and targets 20,000 recent tokens for retention.
-5. **Test independent session control.** Test concurrent `inkling start` calls,
-   repeated start/stop, a busy stop, a foreign listener, worker and supervisor
-   crashes, repeated boot failures, idle reload and logout. Confirm only one
-   coding server starts, unrelated processes stay untouched, no workers remain
-   after stop and no job runs at next login. Confirm launchd can read the model
-   and scripts and write logs under the user's account.
+Start with the [artifact and launcher checks](IMPLEMENTATION_PLAN.md#1-validate-the-build-and-launch-splash).
+Then verify the endpoint and complete a [Pi coding task](IMPLEMENTATION_PLAN.md#3-prove-the-pi-tool-loop)
+in a disposable repository. Test the [session controls](IMPLEMENTATION_PLAN.md#4-manage-one-coding-session)
+with a stub before [acceptance on the M5](IMPLEMENTATION_PLAN.md#5-accept-the-stack-on-the-m5).
+Keep the model comparison separate from deployment.
 
 ## Choosing the model
 
