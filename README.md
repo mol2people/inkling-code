@@ -8,6 +8,15 @@ Switch between heavy local models manually. GemmaChat requires no changes.
 prototypes. The session controls below still need implementation.
 Verify the adapted GGUF before starting Splash.
 
+## Original discussion
+
+The design for inkling-code began in OpenCode session
+`ses_d8fa86a8dffeW50VvhHAZ3Tndz` on 14 December 2026. The full message
+history, including tool calls and results, is saved locally at
+[`~/Documents/inkling-code/session-2026-12-14.json`](session-2026-12-14.json)
+(4.5 MiB). The export used OpenCode's experimental endpoint
+`/api/experimental/session/{id}/export`.
+
 ## Starting configuration
 
 | Setting | Initial choice |
