@@ -1,0 +1,1 @@
+derivs <- function(x,k){o<-matrix(NA_real_,length(x),2);for(j in 1:2){a<-k[j];c<-k[3];d<-k[4]; den<-(d-k[1])^2; z<-x-a; o[,j]<-(3*pmax(z,0)^2-3*(d-a)/(d-c)*pmax(x-c,0)^2+3*(c-a)/(d-c)*pmax(x-d,0)^2)/den; o[x>=d,j]<-3*((d-a)^2-(d-a)^2+(c-a)*(d-c))/(d-c)/den};o}

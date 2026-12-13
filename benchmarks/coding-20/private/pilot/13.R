@@ -1,0 +1,1 @@
+derivs <- function(x,k){o<-matrix(NA_real_,length(x),2);for(j in 1:2){a<-k[j];c<-k[3];d<-k[4];z<-pmin(x,d);h<-function(q)ifelse(q>0,q^2,0);o[,j]<-(3*h(z-a)-(d-a)/(d-c)*3*h(z-c)+(c-a)/(d-c)*3*h(z-d))/(d-k[1])^2};o}

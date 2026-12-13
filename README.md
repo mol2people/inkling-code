@@ -96,7 +96,7 @@ with a stub before [acceptance on the M5](IMPLEMENTATION_PLAN.md#5-accept-the-st
 
 Deploy Pi-adapted APEX NanoPlus once it passes the M5 checks. The user can
 compare alternatives manually afterward using the same Pi tasks. Results from
-[Coding-20](../GemmaChat/coding-20/questions.md) cover standalone function
+the [50 coding questions](benchmarks/README.md) cover standalone function
 generation and should be interpreted separately from Pi tool use.
 
 | Pi candidate | Budget | Purpose |

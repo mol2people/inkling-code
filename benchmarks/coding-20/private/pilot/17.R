@@ -1,0 +1,1 @@
+draws <- function(id,band,sex,other,B){n<-length(id);ix<-match(id,other);kb<-match(band,unique(band));ks<-match(sex,unique(sex));ob<-match(band[match(other,id)],unique(band));os<-match(sex[match(other,id)],unique(sex));a<-b<-matrix(NA_integer_,B,n);for(r in 1:B)for(i in 1:n){z<-which(kb==kb[i]&ks==ks[i]);a[r,i]<-i;b[r,i]<-ix[sample.int(length(z),1)]};list(a=a,b=b)}

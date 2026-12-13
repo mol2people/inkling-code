@@ -1,0 +1,1 @@
+draws <- function(id,band,sex,other,B){n<-length(id);ix<-split(seq_len(n),interaction(band,sex,drop=TRUE,lex.order=TRUE,exclude=NULL));a<-b<-matrix(0,B,n);for(i in seq_len(n)){z<-ix[[as.character(interaction(band[i],sex[i],drop=TRUE,lex.order=TRUE,exclude=NULL))]];a[,i]<-sample(z,B,TRUE);b[,i]<-match(id[a[,i]],other)};list(a=a,b=b)}

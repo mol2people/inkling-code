@@ -1,0 +1,32 @@
+test <- function(i,expr) {
+  source(sprintf("pilot/%02d.R",i))
+  tryCatch({force(expr);cat(i,"PASS\n")},error=function(e)cat(i,"FAIL",conditionMessage(e),"\n"))
+}
+test(2,{
+  stopifnot(rate(c(2,7,Inf,NA,10),c(1,2,1,2,0))==16/5,is.nan(rate(1,-2)))
+})
+test(8,{
+  a<-matrix(c(1,3,7,9,NA,Inf,NA,NA),4)
+  b<-matrix(c(1,2,3,6,0,0,0,0),4)
+  z<-limits(a,b)
+  stopifnot(identical(dim(z),c(2L,2L)),all(is.na(z[,2])),max(abs(z[,1]-c(.075,3.925)))<1e-10,
+            identical(dim(limits(matrix(1),matrix(0))),c(2L,1L)))
+})
+test(13,{
+  k<-c(25,42,52,65)
+  x<-c(0,40,65,1e150,NA)
+  ans<-cbind(c(0,675/1600,2.025,2.025,NA),c(0,0,.43125,.43125,NA))
+  stopifnot(isTRUE(all.equal(unname(derivs(x,k)),ans,check.attributes=FALSE)),
+            identical(dim(derivs(40,k)),c(1L,2L)),identical(dim(derivs(numeric(),k)),c(0L,2L)))
+})
+test(17,{
+  id<-letters[1:7];other<-rev(id)
+  band<-c("a.b","a",NA,"NA","","","")
+  sex<-c("c","b.c","a","a",NA,"","")
+  set.seed(42)
+  z<-draws(id,band,sex,other,200)
+  stopifnot(is.integer(z$a),is.integer(z$b),identical(dim(z$a),c(200L,7L)),identical(dim(z$a),dim(z$b)),
+    identical(id[z$a],other[z$b]),all(z$a[,1:5]==rep(1:5,each=200)),all(z$a[,6:7] %in% 6:7),
+    all(colMeans(z$a[,6:7])>6.25),all(colMeans(z$a[,6:7])<6.75),
+    identical(dim(draws("a",NA_character_,"x","a",1)$a),c(1L,1L)))
+})
