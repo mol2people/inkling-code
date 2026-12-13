@@ -87,24 +87,36 @@ prevents the other from loading a model, so concurrent loads can exhaust RAM.
 
 ## Implementation order and acceptance checks
 
-Start with the [artifact and launcher checks](IMPLEMENTATION_PLAN.md#1-validate-the-build-and-launch-splash).
+Start with the [artifact and launcher checks](IMPLEMENTATION_PLAN.md#1-validate-artifacts-and-launch-the-server).
 Then verify the endpoint and complete a [Pi coding task](IMPLEMENTATION_PLAN.md#3-prove-the-pi-tool-loop)
 in a disposable repository. Test the [session controls](IMPLEMENTATION_PLAN.md#4-manage-one-coding-session)
 with a stub before [acceptance on the M5](IMPLEMENTATION_PLAN.md#5-accept-the-stack-on-the-m5).
 
 ## Optional manual model comparison
 
-Deploy Pi-adapted APEX NanoPlus once it passes the M5 checks. The user can
-compare alternatives manually afterward using the same Pi tasks. Results from
-the [50 coding questions](benchmarks/README.md) cover standalone function
-generation and should be interpreted separately from Pi tool use.
+Pi-adapted APEX NanoPlus remains the managed default. For the
+[Pi LoRA experiment](IMPLEMENTATION_PLAN.md#ud-and-the-pi-lora), run bare UD
+and UD with the adapter under the same llama.cpp build. Splash 1.8.1 excludes
+Inkling 2 layers from runtime LoRA updates. The proposed foreground profiles
+share the Pi endpoint and run one at a time.
 
-| Pi candidate | Budget | Purpose |
-|---|---:|---|
-| Original APEX NanoPlus | 13 GiB | Baseline for the adapted build |
-| Pi-adapted APEX NanoPlus | 13 GiB | Default for deployment |
-| `unsloth/Inkling-2-Mini-GGUF:UD-IQ3_XXS` + official Pi LoRA | 14 GiB | Alternative if the adapter loads and fits via `--lora DIR` |
+| Proposed invocation | Engine | Purpose |
+|---|---|---|
+| `./serve.sh --profile apex-pi` | Splash | Pre-adapted NanoPlus at 13 GiB Metal budget |
+| `./serve.sh --profile ud` | llama-server | UD-IQ3_XXS control |
+| `./serve.sh --profile ud-pi` | llama-server | Same UD file with the official F16 GGUF LoRA |
 
-This compares deployable configurations. The quantization, adapter application
-and memory budget differ across the two adapted candidates, so a score difference
-cannot isolate the effect of the 2-bit experts.
+Stop the managed session first. For each profile, use `./verify.sh --profile NAME`
+before sending tasks. Stop the foreground process before switching profiles.
+To revert to the managed default, free port 8090 and run `inkling start`.
+
+For a quick manual screen, choose the same two or three [coding questions](benchmarks/README.md)
+and one Pi edit-and-test task. Keep prompts, tools, sampling, reasoning effort
+(`high`), context and time limits fixed. Record correctness, elapsed time,
+output tokens, tool calls, peak memory and swap growth. Inspect standalone
+answers separately from tool use.
+
+Repeat discordant tasks before promoting a profile. A small screen can expose
+compatibility problems. It cannot establish a general quality gain or attribute
+a regression to quantization noise. APEX versus UD also changes the engine.
+The original unadapted APEX build remains a separate baseline for NanoPlus.

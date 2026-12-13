@@ -12,19 +12,20 @@ provider snippet. The commands below describe the intended interface.
 
 | Step | Deliverable | Evidence required before proceeding |
 |---|---|---|
-| 1 | Validated model and foreground launcher | Correct arguments in a dry test, then a verified GGUF before any load |
-| 2 | HTTP verification | A real completion through the alias and negative tests that fail correctly |
+| 1 | Foreground recipes for Splash and llama.cpp | Dry tests for all three profiles, then verified GGUFs before loading each profile |
+| 2 | HTTP verification | Confirm the selected base, adapter state, context and completion through the alias |
 | 3 | Pi integration | Pi fixes a failing test in a disposable repository |
 | 4 | Session controls | Lifecycle tests pass against a stub server, then Splash |
 | 5 | Daily-use acceptance | Idle recovery, compaction, crash recovery and clean shutdown on this Mac |
 
-Steps 1–3 establish a working foreground setup. Develop and test the session
-controls with a stub while the model downloads. Delivery ends when Pi-adapted
-APEX NanoPlus passes step 5. The user can [compare models manually](README.md#optional-manual-model-comparison)
-afterward. Keep each step independently reviewable in Git. Keep the session
-export, weights, logs and user settings local.
+Steps 1–3 establish the foreground setup. Steps 4–5 cover managed Splash
+sessions with Pi-adapted APEX NanoPlus. The two UD profiles are for
+[manual comparison](README.md#optional-manual-model-comparison). Implement
+and test their launch and verification paths, but keep the choice of daily
+model independent of the comparison. Track live compatibility separately
+for each profile. Keep the session export, weights, logs and user settings local.
 
-## 1. Validate the build and launch Splash
+## 1. Validate artifacts and launch the server
 
 **Files** — [serve.sh](serve.sh), proposed `inkling.py`, `tests/test_recipe.py`.
 
@@ -33,6 +34,25 @@ later session controls. Retain the two existing shell entry points as thin
 wrappers. Resolve files relative to the script directory, including when invoked
 from another repository. Use an absolute interpreter path in launchd. On this
 Mac check `/opt/homebrew/bin/python3` first and record its version.
+
+### Select a foreground profile
+
+Give `./serve.sh` and `./verify.sh` the same `--profile` option. Resolve each
+profile to one recipe. Default to `apex-pi` and reject unknown names.
+
+| Profile | Engine | Base GGUF | Runtime adapter |
+|---|---|---|---|
+| `apex-pi` | Splash | Pi-adapted NanoPlus | None, adaptation already included |
+| `ud` | llama-server | Unsloth UD-IQ3_XXS | None |
+| `ud-pi` | llama-server | Same UD-IQ3_XXS file | harness-hub Pi F16 GGUF at scale 1 |
+
+[Splash 1.8.1](https://raw.githubusercontent.com/incoai/splash/2589261feaeb32d6b50e64ae95ca90ea1c9f4e4d/docs/models.md)
+accepts a PEFT directory via `--lora` but excludes Inkling 2 layers from
+LoRA updates. Use llama.cpp for both UD profiles to hold the engine fixed.
+Never apply a second adapter to APEX. Only resolve artifacts for the requested
+profile, so a missing LoRA cannot block `apex-pi` or `ud`.
+
+### Splash artifacts
 
 The [original discussion](README.md#original-discussion) contains the following
 Hugging Face file metadata. These are expected values from the export. Verify
@@ -64,6 +84,43 @@ partial file, wrong digest, missing draft and a changed file after verification.
 No failure case may execute Splash. Before the live run, unload other heavy
 models. Start `./serve.sh` in the foreground and retain this launch's log.
 
+### UD and the Pi LoRA
+
+The cached [Unsloth base](https://huggingface.co/unsloth/Inkling-2-Mini-GGUF)
+is `Inkling-2-Mini-UD-IQ3_XXS.gguf` at revision
+`8078d149286eec7193795413b9e0643da6d11fa1`. Its GGUF header declares
+`inkling2_loop`. Check the 11,663,310,784-byte file against the publisher's
+digest before use. Record the resolved file path and digest for both runs.
+
+For `ud-pi`, obtain only [the separate GGUF adapter](https://huggingface.co/harness-hub/Inkling-2-Mini-pi-adapted-GGUF)
+from `harness-hub/Inkling-2-Mini-pi-adapted-GGUF`. Pin its revision and
+verify the SHA-256 of `Inkling-2-Mini-pi-adapted-lora-F16.gguf` (about 27 MB).
+The [53.5 MB PEFT weights](https://huggingface.co/harness-hub/Inkling-2-Mini-pi-adapted/tree/main)
+use a different format. Skip the merged Q8_0 model. Acquire artifacts separately
+from offline startup. Do not modify the base file.
+
+With `UD_GGUF` and `PI_LORA_GGUF` resolved to verified local files, the
+proposed `ud-pi` command for llama-server 1.1.1 (build 12977) is
+
+```sh
+/opt/homebrew/bin/llama-server -m "$UD_GGUF" \
+  --lora "$PI_LORA_GGUF" \
+  --host 127.0.0.1 --port 8090 --alias inkling-pi \
+  --ctx-size 65521 --parallel 1 --jinja --reasoning-effort high \
+  --offline --no-webui
+```
+
+For `ud`, omit exactly the `--lora` argument and its value. Start a fresh
+process for each profile. Stop the preceding server and verify port 8090 is
+free first. Keep Splash's DFlash2, memory budget and idle-release settings
+out of both llama.cpp commands. Measure memory pressure and swap during load
+and long prompts. The adapter file size does not predict total memory use.
+
+**Check** — Compare captured argument lists. Reject missing or corrupt adapters
+and unexpected combinations. Treat unsupported architecture, tensor mismatch,
+load failure or insufficient context as a failed profile. Preserve the error
+and stop the process. Never silently retry with bare UD or a smaller window.
+
 ## 2. Separate readiness from generation
 
 **Files** — [verify.sh](verify.sh), `inkling.py`, `tests/test_http.py`.
@@ -72,6 +129,8 @@ Share one read-only probe between start, status and verification. Status takes
 one snapshot. Start polls for up to 120 s after preflight, bounding each call
 by the remaining deadline. A verification completion has a separate timeout.
 
+For `apex-pi`, check the following Splash endpoints.
+
 | Probe | Pass condition |
 |---|---|
 | `GET /health` | HTTP 200 establishes liveness only |
@@ -79,6 +138,17 @@ by the remaining deadline. A verification completion has a separate timeout.
 | `GET /status` | Fresh response, expected `instance.model`, loopback endpoint and `capabilities.max_context_tokens == 65521` |
 | `GET /v1/models` | Alias `inkling-pi` present with the same context length |
 | `POST /v1/chat/completions` | Explicit verification only. Request the alias, require a completed reply with trimmed content `ok` and report usage |
+
+For both UD profiles, use the [llama-server API](https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md)
+instead of Splash's `/ready` and `/status`. Wait for HTTP 200 on `/health`.
+Confirm the base path via `/props`, alias via `/v1/models` and one slot with
+at least 65,521 tokens via `/slots`. Run the same completion check.
+
+- `GET /lora-adapters` must return an empty list for `ud`. For `ud-pi`, require
+  exactly the verified adapter path at scale 1. Check that Pi sends no
+  request-level `lora` override. Record the engine version and both file hashes.
+- Test incorrect path, zero scale, missing adapter and unexpected adapter on
+  the control. A matching alias alone cannot establish which weights ran.
 
 Retry temporary connection failures and startup 503s within the deadline.
 Reject wrong identity immediately. Return nonzero on any failed assertion.
@@ -109,17 +179,25 @@ explicitly and use a disposable Git repository with no credentials or private da
 - Require the intended file change, unchanged tests, a passing independent run
   and no calls to another provider. If the HTTP test passed but tools failed,
   inspect the streamed request and response before changing compatibility flags.
-- After the isolated run succeeds, merge only `providers.splash-inkling` into
+- Use a backend-neutral display name for the shared alias. After the isolated
+  run succeeds, merge only `providers.splash-inkling` into
   the active [Pi configuration](https://docs.pi.dev/latest/configuration).
   Default path is `~/.pi/agent/models.json`. Back up existing settings and
   preserve all other providers. Repeat with the merged config on a fresh copy.
   Stop the foreground server and confirm port 8090 is free before managed startup.
+
+For UD compatibility, repeat the isolated smoke task on a fresh checkout for
+each profile at `high` reasoning effort. Record load, adapter verification and
+tool execution separately from task correctness. A successful load does not
+establish a quality improvement. Leave comparative scoring to the user.
 
 ## 4. Manage one coding session
 
 **Files** — `inkling.py`, [LaunchAgent](ml.bulat.splash-inkling.plist),
 `tests/test_session.py`, `tests/fake_splash.py`.
 
+Manage only `apex-pi` in this phase. Treat a foreground llama-server on 8090
+as an unrelated listener even if its alias matches. Never stop it via launchd.
 Expose the executable as `inkling` on the user's PATH. Use one controller with
 a private supervisor entry point. Keep runtime state under
 `~/Library/Application Support/inkling-code/` and per-launch logs under
