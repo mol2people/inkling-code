@@ -1,0 +1,5 @@
+model,budget,resident_cold,resident_after,experts_total,resident_frac_after,tok_s_median,tok_s_all,gen_tokens,memory_gb,load_s,error
+apex-pi,14G,,,,,101.85,"[101.85, 100.5, 102.54]",384,11.31,11.1,
+ud-pi,14G,1544,2527,3072,0.823,86.14,"[88.53, 86.14, 84.96]",384,11.57,8.0,
+ud-pi,13.25G,1544,2297,3072,0.748,76.63,"[77.01, 76.62, 76.63]",384,10.81,8.1,
+apex-pi,13.25G,1418,2565,3072,0.835,85.55,"[86.35, 85.55, 85.02]",384,10.81,8.0,

@@ -1,0 +1,40 @@
+16:15:36 Loading · metazero/Inkling-2-Mini-pi-adapted-GGUF
+16:15:37 Weights loaded in 0.72 s.
+16:15:37 Warming up · 0 of 11 steps
+16:15:37 Decode cycles verify the rows their cost line's floor passes (--verify-rows auto): greedy and seeded outputs can differ from run to run.
+16:15:37 SSD cache: up to 32.0 GiB of temporary files in /var/folders/gf/1qm7gngn6hnc4q747m0q1phm0000gn/T/ (its automatic quota, while its volume has room beyond the 10.0 GiB it keeps free); KV pages of 3168 KiB and states of 4 MiB, a state's write staging through 4 MiB of the memory plan, held while the cache takes writes; --max-cache-disk 0 turns it off.
+16:15:37 Routed experts stream from their files: 2112 slots for 3072 experts (68%) in 6998 MiB, a store of 8856 MiB in 8 chunks, all that --expert-memory auto leaves it beside the floors and the KV kept resident; it starts at its floor and grows toward its cap as memory allows; while memory is short it gives chunks back down to its floor, 7460 MiB, 85% of its slots.
+16:15:38 Chat template · renders later system messages in place, declares later tools in place, generation prompt 0 tokens
+16:15:40 Warming up · 1 of 11 steps
+16:15:40 Warming up · 2 of 11 steps
+16:15:40 Warming up · 3 of 11 steps
+16:15:40 Warming up · 4 of 11 steps
+16:15:40 Warming up · 5 of 11 steps
+16:15:40 Warming up · 6 of 11 steps
+16:15:40 Warming up · 7 of 11 steps
+16:15:41 Warming up · 8 of 11 steps
+16:15:41 Warming up · 9 of 11 steps
+16:15:41 Warming up · 10 of 11 steps
+16:15:41 Warming up · 11 of 11 steps
+16:15:41 Runtime precision on GPU family 10 with 10 cores: weights original, as their files store them (--weights), KV cache int8 (--kv-format), cached states none (--cached-states), activations bf16 (--activations).
+16:15:41 Expert store took back a chunk of 515 MiB, its slots empty; 6 of 8 chunks hold 2273 slots.
+16:15:41 Memory: experts grew 515.8 MiB
+16:15:41 Expert store took back a chunk of 566 MiB, its slots empty; 7 of 8 chunks hold 2434 slots.
+16:15:41 Memory: experts grew 566.8 MiB
+16:15:41 Expert store took back a chunk of 312 MiB, its slots empty; 8 of 8 chunks hold 2527 slots.
+16:15:41 Memory: experts grew 312.7 MiB
+16:15:41 Ready · metazero/Inkling-2-Mini-pi-adapted-GGUF · context 65,521 · text only · http://127.0.0.1:8092
+16:15:42 Started · request 1 · input 58 · cached 0 · reuse ended: nothing matched · effort absent
+16:15:42 TTFT of request 1: 639.354 ms: own prefill 636.071, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 3.28317
+16:15:43 Done · request 1 · input 58 · cached 0 · output 64 · TTFT 0.6s · 56.6 tok/s · 4.6 tok/cycle · thinking open at length
+16:15:43 Started · request 2 · input 58 · cached 32 · reuse ended: prompt parts from the cache at 32 · effort absent
+16:15:43 TTFT of request 2: 140.097 ms: own prefill 139.975, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.122625
+16:15:48 Done · request 2 · input 58 · cached 32 · output 384 · TTFT 0.1s · 79.5 tok/s · 5.7 tok/cycle · thinking open at length
+16:15:48 Started · request 3 · input 92 · cached 0 · reuse ended: nothing matched · effort absent
+16:15:49 TTFT of request 3: 445.87 ms: own prefill 445.641, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.229708
+16:15:54 Done · request 3 · input 92 · cached 0 · output 320 · TTFT 0.4s · 57.4 tok/s · 4.0 tok/cycle · thinking open at length
+16:15:54 Started · request 4 · input 92 · cached 64 · reuse ended: prompt parts from the cache at 64 · effort absent
+16:15:54 TTFT of request 4: 177.161 ms: own prefill 177.068, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.092291
+16:16:00 Done · request 4 · input 92 · cached 64 · output 320 · TTFT 0.2s · 57.3 tok/s · 4.1 tok/cycle · thinking open at length
+16:16:00 Stopping · running requests get up to 5 s to finish; a second stop signal ends them now
+16:16:00 Stopping · releasing engine resources

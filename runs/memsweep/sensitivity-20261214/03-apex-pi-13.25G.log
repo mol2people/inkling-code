@@ -1,0 +1,40 @@
+16:09:42 Loading · IsValorum/Inkling-2-Mini-pi-adapted-APEX-I-NanoPlus-V2.1-GGUF
+16:09:42 Weights loaded in 0.59 s.
+16:09:42 Decode cycles verify the rows their cost line's floor passes (--verify-rows auto): greedy and seeded outputs can differ from run to run.
+16:09:42 SSD cache: up to 32.0 GiB of temporary files in /var/folders/gf/1qm7gngn6hnc4q747m0q1phm0000gn/T/ (its automatic quota, while its volume has room beyond the 10.0 GiB it keeps free); KV pages of 3168 KiB and states of 4 MiB, a state's write staging through 4 MiB of the memory plan, held while the cache takes writes; --max-cache-disk 0 turns it off.
+16:09:42 Routed experts stream from their files: 2112 slots for 3072 experts (68%) in 6350 MiB, a store of 8225 MiB in 6 chunks, all that --expert-memory auto leaves it beside the floors and the KV kept resident; it starts at its floor and grows toward its cap as memory allows; while memory is short it gives chunks back down to its floor, 6832 MiB, 85% of its slots.
+16:09:42 Warming up · 0 of 11 steps
+16:09:43 Chat template · renders later system messages in place, declares later tools in place, generation prompt 0 tokens
+16:09:45 Warming up · 1 of 11 steps
+16:09:45 Warming up · 2 of 11 steps
+16:09:46 Warming up · 3 of 11 steps
+16:09:46 Warming up · 4 of 11 steps
+16:09:46 Warming up · 5 of 11 steps
+16:09:46 Warming up · 6 of 11 steps
+16:09:46 Warming up · 7 of 11 steps
+16:09:46 Warming up · 8 of 11 steps
+16:09:46 Warming up · 9 of 11 steps
+16:09:46 Warming up · 10 of 11 steps
+16:09:47 Warming up · 11 of 11 steps
+16:09:47 Runtime precision on GPU family 10 with 10 cores: weights original, as their files store them (--weights), KV cache int8 (--kv-format), cached states none (--cached-states), activations bf16 (--activations).
+16:09:47 Expert store took back a chunk of 393 MiB, its slots empty; 4 of 6 chunks hold 2219 slots.
+16:09:47 Memory: experts grew 393.6 MiB
+16:09:47 Expert store took back a chunk of 526 MiB, its slots empty; 5 of 6 chunks hold 2392 slots.
+16:09:47 Memory: experts grew 526.9 MiB
+16:09:47 Expert store took back a chunk of 472 MiB, its slots empty; 6 of 6 chunks hold 2565 slots.
+16:09:47 Memory: experts grew 472.1 MiB
+16:09:47 Ready · IsValorum/Inkling-2-Mini-pi-adapted-APEX-I-NanoPlus-V2.1-GGUF · context 65,521 · text only · http://127.0.0.1:8092
+16:09:47 Started · request 1 · input 58 · cached 0 · reuse ended: nothing matched · effort absent
+16:09:48 TTFT of request 1: 698.266 ms: own prefill 697.486, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.780249
+16:09:49 Done · request 1 · input 58 · cached 0 · output 64 · TTFT 0.7s · 56.6 tok/s · 4.0 tok/cycle · thinking open at length
+16:09:49 Started · request 2 · input 58 · cached 32 · reuse ended: prompt parts from the cache at 32 · effort absent
+16:09:49 TTFT of request 2: 140.252 ms: own prefill 140.126, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.126333
+16:09:54 Done · request 2 · input 58 · cached 32 · output 384 · TTFT 0.1s · 84.6 tok/s · 6.1 tok/cycle · thinking open at length
+16:09:54 Started · request 3 · input 92 · cached 0 · reuse ended: nothing matched · effort absent
+16:09:54 TTFT of request 3: 417.726 ms: own prefill 417.514, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.211792
+16:10:00 Done · request 3 · input 92 · cached 0 · output 320 · TTFT 0.4s · 49.9 tok/s · 3.4 tok/cycle · thinking open at length
+16:10:00 Started · request 4 · input 92 · cached 64 · reuse ended: prompt parts from the cache at 64 · effort absent
+16:10:00 TTFT of request 4: 167.456 ms: own prefill 167.371, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.085625
+16:10:06 Done · request 4 · input 92 · cached 64 · output 320 · TTFT 0.2s · 57.5 tok/s · 3.9 tok/cycle · thinking open at length
+16:10:06 Stopping · running requests get up to 5 s to finish; a second stop signal ends them now
+16:10:06 Stopping · releasing engine resources

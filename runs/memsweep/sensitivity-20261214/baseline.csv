@@ -1,0 +1,5 @@
+model,arm,n,wall_s,tokens,rounds,decode_s,log_stamp
+apex-pi,ck,21,3588.0,181281,110,3487.953,20261214-141108
+ud-pi,ck,21,2655.6,137926,107,2575.036,20261214-151109
+apex-pi,blind,21,3943.0,205796,123,,
+ud-pi,blind,11,1734.8,84460,48,,
