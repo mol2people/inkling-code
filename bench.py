@@ -252,11 +252,10 @@ def run_question_agentic(base: str, model: str, qid: int, question: str,
                         f"calling submit with your complete verified "
                         f"solution.")
             else:
-                text = (f"Budget check: ~{left} remain — about one more "
-                        f"round. Make submit happen this round: call submit "
-                        f"with your complete current solution (a quick final "
-                        f"check first is fine, but the round must end in a "
-                        f"submit call).")
+                text = (f"Budget check: ~{left} remain. Make submit happen "
+                        f"this round: call submit with your complete current "
+                        f"solution (a quick final check first is fine, but "
+                        f"the round must end in a submit call).")
             log(f"--- nudge ({stage})\n{text}")
             messages.append({"role": "user", "content": text})
 
