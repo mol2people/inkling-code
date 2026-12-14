@@ -1,0 +1,216 @@
+{
+ "coding-20/01": {
+  "D": "apex-14g",
+  "G": "apex-14g-ck",
+  "H": "ud-14g",
+  "I": "ud-14g-ck",
+  "F": "qwen38-27b-ck",
+  "A": "glm53-flash-ck",
+  "C": "dsv41-flash-ck",
+  "E": "sonnet55_low",
+  "B": "opus55-medium"
+ },
+ "coding-20/05": {
+  "B": "apex-14g",
+  "C": "apex-14g-ck",
+  "D": "ud-14g",
+  "G": "ud-14g-ck",
+  "H": "qwen38-27b-ck",
+  "I": "glm53-flash-ck",
+  "F": "dsv41-flash-ck",
+  "A": "sonnet55_low",
+  "E": "opus55-medium"
+ },
+ "coding-20/09": {
+  "E": "apex-14g",
+  "C": "apex-14g-ck",
+  "D": "ud-14g",
+  "F": "ud-14g-ck",
+  "H": "qwen38-27b-ck",
+  "A": "glm53-flash-ck",
+  "B": "dsv41-flash-ck",
+  "G": "sonnet55_low",
+  "I": "opus55-medium"
+ },
+ "coding-20/12": {
+  "D": "apex-14g",
+  "C": "apex-14g-ck",
+  "E": "ud-14g",
+  "H": "ud-14g-ck",
+  "F": "qwen38-27b-ck",
+  "B": "glm53-flash-ck",
+  "G": "dsv41-flash-ck",
+  "A": "sonnet55_low",
+  "I": "opus55-medium"
+ },
+ "coding-20/15": {
+  "I": "apex-14g",
+  "E": "apex-14g-ck",
+  "B": "ud-14g",
+  "A": "ud-14g-ck",
+  "H": "qwen38-27b-ck",
+  "F": "glm53-flash-ck",
+  "G": "dsv41-flash-ck",
+  "C": "sonnet55_low",
+  "D": "opus55-medium"
+ },
+ "coding-20/19": {
+  "A": "apex-14g",
+  "I": "apex-14g-ck",
+  "C": "ud-14g",
+  "G": "ud-14g-ck",
+  "H": "qwen38-27b-ck",
+  "B": "glm53-flash-ck",
+  "E": "dsv41-flash-ck",
+  "F": "sonnet55_low",
+  "D": "opus55-medium"
+ },
+ "testset2/01": {
+  "G": "apex-14g",
+  "A": "apex-14g-ck",
+  "D": "ud-14g",
+  "H": "ud-14g-ck",
+  "C": "qwen38-27b-ck",
+  "I": "glm53-flash-ck",
+  "F": "dsv41-flash-ck",
+  "E": "sonnet55_low",
+  "B": "opus55-medium"
+ },
+ "testset2/02": {
+  "H": "apex-14g",
+  "I": "apex-14g-ck",
+  "E": "ud-14g",
+  "G": "ud-14g-ck",
+  "A": "qwen38-27b-ck",
+  "C": "glm53-flash-ck",
+  "B": "dsv41-flash-ck",
+  "F": "sonnet55_low",
+  "D": "opus55-medium"
+ },
+ "testset2/03": {
+  "G": "apex-14g",
+  "B": "apex-14g-ck",
+  "A": "ud-14g",
+  "D": "ud-14g-ck",
+  "C": "qwen38-27b-ck",
+  "I": "glm53-flash-ck",
+  "H": "dsv41-flash-ck",
+  "E": "sonnet55_low",
+  "F": "opus55-medium"
+ },
+ "testset2/04": {
+  "A": "apex-14g",
+  "I": "apex-14g-ck",
+  "H": "ud-14g",
+  "G": "ud-14g-ck",
+  "E": "qwen38-27b-ck",
+  "F": "glm53-flash-ck",
+  "C": "dsv41-flash-ck",
+  "B": "sonnet55_low",
+  "D": "opus55-medium"
+ },
+ "testset2/05": {
+  "E": "apex-14g",
+  "C": "apex-14g-ck",
+  "H": "ud-14g",
+  "A": "ud-14g-ck",
+  "D": "qwen38-27b-ck",
+  "B": "glm53-flash-ck",
+  "F": "dsv41-flash-ck",
+  "I": "sonnet55_low",
+  "G": "opus55-medium"
+ },
+ "testset2/06": {
+  "F": "apex-14g",
+  "E": "apex-14g-ck",
+  "H": "ud-14g-ck",
+  "B": "qwen38-27b-ck",
+  "I": "glm53-flash-ck",
+  "G": "dsv41-flash-ck",
+  "C": "sonnet55_low",
+  "A": "opus55-medium"
+ },
+ "testset2/07": {
+  "A": "apex-14g",
+  "B": "apex-14g-ck",
+  "I": "ud-14g-ck",
+  "C": "qwen38-27b-ck",
+  "F": "glm53-flash-ck",
+  "E": "dsv41-flash-ck",
+  "D": "sonnet55_low",
+  "G": "opus55-medium"
+ },
+ "testset2/08": {
+  "G": "apex-14g",
+  "C": "apex-14g-ck",
+  "B": "ud-14g-ck",
+  "A": "qwen38-27b-ck",
+  "H": "glm53-flash-ck",
+  "D": "dsv41-flash-ck",
+  "I": "sonnet55_low",
+  "F": "opus55-medium"
+ },
+ "testset2/09": {
+  "D": "apex-14g",
+  "C": "apex-14g-ck",
+  "A": "ud-14g-ck",
+  "F": "qwen38-27b-ck",
+  "H": "glm53-flash-ck",
+  "I": "dsv41-flash-ck",
+  "B": "sonnet55_low"
+ },
+ "testset2/10": {
+  "I": "apex-14g",
+  "A": "apex-14g-ck",
+  "H": "ud-14g-ck",
+  "G": "qwen38-27b-ck",
+  "E": "glm53-flash-ck",
+  "F": "dsv41-flash-ck",
+  "B": "sonnet55_low"
+ },
+ "testset2/11": {
+  "A": "apex-14g",
+  "E": "apex-14g-ck",
+  "G": "ud-14g-ck",
+  "C": "qwen38-27b-ck",
+  "F": "glm53-flash-ck",
+  "H": "dsv41-flash-ck",
+  "B": "sonnet55_low"
+ },
+ "testset2/12": {
+  "B": "apex-14g",
+  "F": "apex-14g-ck",
+  "C": "ud-14g-ck",
+  "I": "qwen38-27b-ck",
+  "G": "glm53-flash-ck",
+  "A": "dsv41-flash-ck",
+  "E": "sonnet55_low"
+ },
+ "testset2/13": {
+  "H": "apex-14g",
+  "I": "apex-14g-ck",
+  "C": "ud-14g-ck",
+  "D": "qwen38-27b-ck",
+  "F": "glm53-flash-ck",
+  "A": "dsv41-flash-ck",
+  "E": "sonnet55_low"
+ },
+ "testset2/14": {
+  "B": "apex-14g",
+  "D": "apex-14g-ck",
+  "A": "ud-14g-ck",
+  "E": "qwen38-27b-ck",
+  "I": "glm53-flash-ck",
+  "G": "dsv41-flash-ck",
+  "H": "sonnet55_low"
+ },
+ "testset2/15": {
+  "B": "apex-14g",
+  "F": "apex-14g-ck",
+  "A": "ud-14g-ck",
+  "E": "qwen38-27b-ck",
+  "D": "glm53-flash-ck",
+  "G": "dsv41-flash-ck",
+  "C": "sonnet55_low"
+ }
+}

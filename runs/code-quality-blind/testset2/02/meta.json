@@ -1,0 +1,74 @@
+{
+ "H": {
+  "wall": 382.4,
+  "tokens": 19907,
+  "rounds": 8,
+  "execs": 7,
+  "timing_provenance": "harness-recorded",
+  "serving_ram": "11.0-11.3 GB local (measured, GGUF 10.98 GB)"
+ },
+ "I": {
+  "wall": 143.9,
+  "tokens": 8206,
+  "rounds": 7,
+  "execs": 6,
+  "timing_provenance": "harness-recorded",
+  "serving_ram": "11.0-11.3 GB local (measured, GGUF 10.98 GB)"
+ },
+ "E": {
+  "wall": 304.7,
+  "tokens": 15379,
+  "rounds": 9,
+  "execs": 8,
+  "timing_provenance": "harness-recorded",
+  "serving_ram": "11.5-12.5 GB local (measured, GGUF 11.71 GB)"
+ },
+ "G": {
+  "wall": 303.0,
+  "tokens": 14868,
+  "rounds": 9,
+  "execs": 8,
+  "timing_provenance": "harness-recorded",
+  "serving_ram": "11.5-12.5 GB local (measured, GGUF 11.71 GB)"
+ },
+ "A": {
+  "wall": 480.0,
+  "tokens": 3000,
+  "rounds": 2,
+  "execs": 4,
+  "timing_provenance": "self-reported",
+  "serving_ram": "remote API (no local model RAM)"
+ },
+ "C": {
+  "wall": 720.0,
+  "tokens": 800,
+  "rounds": 3,
+  "execs": 6,
+  "timing_provenance": "self-reported",
+  "serving_ram": "remote API (no local model RAM)"
+ },
+ "B": {
+  "wall": 240.0,
+  "tokens": 330,
+  "rounds": 2,
+  "execs": 2,
+  "timing_provenance": "self-reported",
+  "serving_ram": "remote API (no local model RAM)"
+ },
+ "F": {
+  "wall": 60.0,
+  "tokens": 1800,
+  "rounds": 2,
+  "execs": 4,
+  "timing_provenance": "self-reported",
+  "serving_ram": "remote API (no local model RAM)"
+ },
+ "D": {
+  "wall": 52.0,
+  "tokens": 3500,
+  "rounds": 4,
+  "execs": 2,
+  "timing_provenance": "self-reported",
+  "serving_ram": "remote API (no local model RAM)"
+ }
+}
