@@ -1,4 +1,4 @@
-#!/opt/homebrew/bin/python3
+#!/Users/bulat/Documents/inkling-code/.micromamba/env/bin/python
 """Run benchmark questions against a local OpenAI-compatible endpoint.
 
 One isolated request per question: no shared history, no tools, fixed
@@ -16,7 +16,6 @@ from __future__ import annotations
 import argparse
 import json
 import re
-import shutil
 import subprocess
 import sys
 import tempfile
@@ -187,8 +186,7 @@ def q_language(question: str) -> str:
     return question.split("·", 1)[0].strip().lower()
 
 
-REPL_LANGS = {"python": [shutil.which("python3") or sys.executable,
-                         str(ROOT / "repl_worker.py")],
+REPL_LANGS = {"python": [sys.executable, str(ROOT / "repl_worker.py")],
               "r": ["Rscript", str(ROOT / "repl_worker.R")]}
 REPL_TOOL = {"type": "function", "function": {
     "name": "repl",

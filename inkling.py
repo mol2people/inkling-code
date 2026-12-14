@@ -42,12 +42,28 @@ import urllib.request
 from dataclasses import dataclass, field
 from pathlib import Path
 
-# --- recipe (apex-pi profile only) -------------------------------------------
+# --- recipe -------------------------------------------------------------------
 
-MODEL_ID = "IsValorum/Inkling-2-Mini-pi-adapted-APEX-I-NanoPlus-V2.1-GGUF"
-MODEL_PATH = Path.home() / "models/Inkling-pi-adapted-NanoPlus/Inkling-2-Mini-pi-adapted-APEX-I-NanoPlus-V2.1.gguf"
-MODEL_SIZE = 10_981_551_616
-MODEL_SHA256 = "e77592c42e15c682d1a738cb2c50a1a2ff629fa8c7b1ff2e34db1d6f9918fe2b"
+MODELS: dict[str, dict] = {
+    "apex-pi": {
+        "id": "IsValorum/Inkling-2-Mini-pi-adapted-APEX-I-NanoPlus-V2.1-GGUF",
+        "path": Path.home() / "models/Inkling-pi-adapted-NanoPlus/"
+                           "Inkling-2-Mini-pi-adapted-APEX-I-NanoPlus-V2.1.gguf",
+        "size": 10_981_551_616,
+        "sha256": "e77592c42e15c682d1a738cb2c50a1a2ff629fa8c7b1ff2e34db1d6f9918fe2b",
+        "max_memory": "14G",
+    },
+    "ud-pi": {
+        "id": "metazero/Inkling-2-Mini-pi-adapted-GGUF",
+        "path": Path.home() / "models/Inkling-pi-adapted-UD/"
+                           "Inkling-2-Mini-pi-adapted-UD-IQ3_XXS.gguf",
+        "size": 11_707_400_128,
+        "sha256": "b33d0c024ed26eade781435136b4c7883286c395b472e4f2b89f268f60575264",
+        "max_memory": "14G",
+    },
+}
+DEFAULT_MODEL = "apex-pi"
+
 DRAFT_DIR = Path.home() / ".cache/huggingface/hub/models--incoai--Inkling-2-Mini-DFlash2/snapshots/4f9088ea66c21f2b99ed657d1941c306b03e84d2"
 SPLASH_BIN = Path("/opt/homebrew/bin/splash")
 CONTEXT_TOKENS = 65_521
@@ -83,6 +99,8 @@ class Config:
     retry_window_s: float = RETRY_WINDOW_S
     max_retries: int = MAX_RETRIES
     stub_command: list[str] | None = None  # test override for the child command
+    model: str = DEFAULT_MODEL             # recipe profile key (MODELS)
+    model_explicit: bool = False           # --model given on the command line
 
     @property
     def base_url(self) -> str:
@@ -111,69 +129,82 @@ def config_from_env() -> Config:
         drain_s=float(env.get("INKLING_DRAIN_S", DRAIN_S)),
         retry_window_s=float(env.get("INKLING_RETRY_WINDOW_S", RETRY_WINDOW_S)),
         stub_command=json.loads(env["INKLING_STUB_COMMAND"]) if "INKLING_STUB_COMMAND" in env else None,
+        model=env.get("INKLING_MODEL", DEFAULT_MODEL),
     )
+
+
+def model_key_of(cfg: Config, state: dict | None = None) -> str:
+    """Resolve the recipe profile: state record wins, then config."""
+    if state and state.get("model") in MODELS:
+        return state["model"]
+    return cfg.model if cfg.model in MODELS else DEFAULT_MODEL
 
 
 # --- recipe -------------------------------------------------------------------
 
-def splash_command() -> list[str]:
-    """The resolved apex-pi recipe. Printed before exec by the supervisor."""
+def splash_command(model_key: str = DEFAULT_MODEL) -> list[str]:
+    """The resolved recipe for the selected profile."""
+    m = MODELS[model_key]
     return [
         str(SPLASH_BIN), "serve",
-        "--model", MODEL_ID,
-        "--model-dir", str(MODEL_PATH),
+        "--model", m["id"],
+        "--model-dir", str(m["path"]),
         "--draft-model", str(DRAFT_DIR),
         "--served-model-name", ALIAS, "--announce-served-name",
         "--language-only", "--offline", "--no-webui",
         "--host", "127.0.0.1", "--port", "8090",
-        "--max-memory", "13G", "--max-context", str(CONTEXT_TOKENS),
+        "--max-memory", m["max_memory"], "--max-context", str(CONTEXT_TOKENS),
         "--idle-release", "10m", "--max-concurrent-requests", "1",
         "--max-cache-disk", "0",
     ]
 
 
-def validate_recipe() -> dict:
+def validate_recipe(model_key: str = DEFAULT_MODEL) -> dict:
     """Check artifacts exist and the GGUF matches the pinned size and digest.
 
-    The digest is streamed once and cached; the cache is skipped whenever
-    path, inode, size or mtime changes.
+    The digest is streamed once and cached per profile; the cache is skipped
+    whenever path, inode, size or mtime changes.
     """
     import hashlib
 
+    m = MODELS[model_key]
+    model_path: Path = m["path"]
     if not SPLASH_BIN.exists():
         raise InklingError(f"missing engine: {SPLASH_BIN}")
     for p in (DRAFT_DIR / "config.json", DRAFT_DIR / "model.safetensors"):
         if not (p.is_file() and os.access(p, os.R_OK)):
             raise InklingError(f"missing or unreadable draft file: {p}")
-    st = MODEL_PATH.stat()
-    if st.st_size != MODEL_SIZE:
-        raise InklingError(f"unexpected size for {MODEL_PATH}: {st.st_size} != {MODEL_SIZE}")
-    cache = _state_dir() / "gguf-digest.json"
+    if not model_path.is_file():
+        raise InklingError(f"missing model: {model_path}")
+    st = model_path.stat()
+    if st.st_size != m["size"]:
+        raise InklingError(f"unexpected size for {model_path}: {st.st_size} != {m['size']}")
+    cache = _state_dir() / f"gguf-digest-{model_key}.json"
     stat_key = f"{st.st_dev}:{st.st_ino}:{st.st_size}:{st.st_mtime_ns}"
     if cache.is_file():
         with contextlib.suppress(Exception):
             if json.loads(cache.read_text())["stat"] == stat_key:
-                return {"model_id": MODEL_ID, "model_path": str(MODEL_PATH),
+                return {"model_id": m["id"], "model_path": str(model_path),
                         "size": st.st_size, "stat": stat_key,
                         "sha256": json.loads(cache.read_text())["sha256"]}
     h = hashlib.sha256()
-    with MODEL_PATH.open("rb") as f:
+    with model_path.open("rb") as f:
         for chunk in iter(lambda: f.read(1 << 24), b""):
             h.update(chunk)
-            st2 = MODEL_PATH.stat()
+            st2 = model_path.stat()
             if (st2.st_dev, st2.st_ino, st2.st_size) != (st.st_dev, st.st_ino, st.st_size):
                 raise InklingError("model file changed during hashing")
     digest = h.hexdigest()
-    if digest != MODEL_SHA256:
-        raise InklingError(f"digest mismatch: {digest} != {MODEL_SHA256}")
+    if digest != m["sha256"]:
+        raise InklingError(f"digest mismatch: {digest} != {m['sha256']}")
     cache.write_text(json.dumps({"stat": stat_key, "sha256": digest}))
-    return {"model_id": MODEL_ID, "model_path": str(MODEL_PATH),
+    return {"model_id": m["id"], "model_path": str(model_path),
             "size": st.st_size, "stat": stat_key, "sha256": digest}
 
 
-def recipe_hash() -> str:
+def recipe_hash(model_key: str = DEFAULT_MODEL) -> str:
     import hashlib
-    return hashlib.sha256(json.dumps(splash_command()).encode()).hexdigest()[:16]
+    return hashlib.sha256(json.dumps(splash_command(model_key)).encode()).hexdigest()[:16]
 
 
 # --- state --------------------------------------------------------------------
@@ -307,12 +338,12 @@ def owned_and_healthy(cfg: Config, state: dict, status: dict) -> str | None:
         return f"instance.pid={inst.get('pid')} != recorded {state['splash_pid']}"
     if state.get("instance_id") and inst.get("id") != state["instance_id"] and state.get("phase") == "ready":
         return "instance.id changed since readiness"
-    if inst.get("model") != MODEL_ID:
+    if inst.get("model") != MODELS[model_key_of(cfg, state)]["id"]:
         return f"instance.model={inst.get('model')!r}"
     caps = status.get("capabilities", {})
     if caps.get("max_context_tokens") != CONTEXT_TOKENS:
         return f"max_context_tokens={caps.get('max_context_tokens')} != {CONTEXT_TOKENS}"
-    if state.get("recipe_hash") != recipe_hash():
+    if state.get("recipe_hash") != recipe_hash(model_key_of(cfg, state)):
         return "recipe changed since launch"
     return None
 
@@ -384,6 +415,10 @@ def cmd_start(cfg: Config) -> int:
                 print(f"REJECT: port {cfg.port} is held by a listener that is not a "
                       f"healthy matching managed session: {reason}", file=sys.stderr)
                 return 2
+            if cfg.model_explicit and state.get("model") != cfg.model:
+                print(f"REJECT: managed session is running model {state.get('model')!r}; "
+                      f"--model {cfg.model} requires `inkling stop` first.", file=sys.stderr)
+                return 2
             if busy_reason(status):
                 print(f"REUSE-DENIED: managed session is busy: {busy_reason(status)}", file=sys.stderr)
                 return 2
@@ -405,10 +440,13 @@ def cmd_start(cfg: Config) -> int:
 
             if cfg.stub_command is None:  # stub mode skips the real artifact check
                 try:
-                    validate_recipe()
+                    validate_recipe(cfg.model)
                 except InklingError as e:
                     print(f"PREFLIGHT FAILED: {e}", file=sys.stderr)
                     return 1
+            # Record the selected profile before bootstrap: the supervisor runs
+            # under launchd and cannot inherit this process's environment.
+            write_state(cfg, model=cfg.model)
 
             if cfg.use_launchd:
                 if job_bootstrapped(cfg):
@@ -592,11 +630,12 @@ def cmd_stop(cfg: Config) -> int:
 
 
 def _workers_present(cfg: Config) -> bool:
-    """Any process still referencing the managed model path or stub marker."""
+    """Any process still referencing a managed model path or the stub marker."""
     if shutil.which("pgrep") is None:
         return False
-    for pattern in (str(MODEL_PATH), "stub_splash"):
-        r = subprocess.run(["/usr/bin/pgrep", "-f", pattern], capture_output=True, text=True)
+    patterns = [m["path"] for m in MODELS.values()] + ["stub_splash"]
+    for pattern in patterns:
+        r = subprocess.run(["/usr/bin/pgrep", "-f", str(pattern)], capture_output=True, text=True)
         for pid in r.stdout.split():
             if pid.isdigit() and int(pid) != os.getpid():
                 return True
@@ -621,10 +660,14 @@ def supervise(cfg: Config) -> int:
     cfg.app_support.mkdir(parents=True, exist_ok=True)
     cfg.logs_dir.mkdir(parents=True, exist_ok=True)
 
+    # Profile selection: recorded by cmd_start before bootstrap (launchd
+    # cannot pass environment); fall back to this process's config.
+    model_key = model_key_of(cfg, read_state(cfg))
+
     # Preflight: failures end the session immediately, no retries.
     if cfg.stub_command is None:
         try:
-            validate_recipe()
+            validate_recipe(model_key)
         except InklingError as e:
             write_state(cfg, phase="failed", last_error=f"preflight: {e}")
             print(f"supervisor preflight failed: {e}", file=sys.stderr)
@@ -635,16 +678,16 @@ def supervise(cfg: Config) -> int:
         return 1
 
     write_state(cfg, phase="starting", supervisor_pid=os.getpid(),
-                recipe_hash=recipe_hash(), stop_requested=False,
-                retries=[], last_error=None)
-    print(f"supervisor {os.getpid()} preflight ok", flush=True)
+                model=model_key, recipe_hash=recipe_hash(model_key),
+                stop_requested=False, retries=[], last_error=None)
+    print(f"supervisor {os.getpid()} preflight ok (model={model_key})", flush=True)
 
     retries: list[float] = []
     while True:
         if stop_requested:
             write_state(cfg, phase="stopped")
             return 0
-        cmd = cfg.stub_command or splash_command()
+        cmd = cfg.stub_command or splash_command(model_key)
         if cfg.stub_command is None and str(cfg.port) not in cmd:
             raise InklingError("recipe port does not match configured port")
         attempt = len(retries) + 1
@@ -667,7 +710,7 @@ def supervise(cfg: Config) -> int:
             status = probe_status(cfg)
             if status is not None and status.get("ready"):
                 inst = status.get("instance", {})
-                if inst.get("pid") == child.pid and inst.get("model") == MODEL_ID \
+                if inst.get("pid") == child.pid and inst.get("model") == MODELS[model_key]["id"] \
                         and status.get("capabilities", {}).get("max_context_tokens") == CONTEXT_TOKENS:
                     write_state(cfg, phase=phase_of(status), instance_id=inst.get("id"),
                                 instance_started_at=inst.get("started_at"))
@@ -735,17 +778,28 @@ def _drain(cfg: Config, child: subprocess.Popen) -> None:
 
 def main(argv: list[str]) -> int:
     cfg = config_from_env()
-    if len(argv) != 2 or argv[1] not in ("start", "status", "stop", "supervise"):
-        print("usage: inkling.py start|status|stop   (supervise is internal)",
-              file=sys.stderr)
-        return 2
-    if argv[1] == "start":
-        return cmd_start(cfg)
-    if argv[1] == "status":
-        return cmd_status(cfg)
-    if argv[1] == "stop":
-        return cmd_stop(cfg)
-    return supervise(cfg)
+    # usage: inkling.py start [--model KEY] | status | stop | supervise
+    if len(argv) >= 2 and argv[1] == "start":
+        rest = argv[2:]
+        if len(rest) == 2 and rest[0] == "--model":
+            if rest[1] not in MODELS:
+                print(f"unknown model {rest[1]!r}; known: {', '.join(MODELS)}",
+                      file=sys.stderr)
+                return 2
+            cfg.model = rest[1]
+            cfg.model_explicit = True
+            return cmd_start(cfg)
+        if not rest:
+            return cmd_start(cfg)
+    if len(argv) == 2 and argv[1] in ("status", "stop", "supervise"):
+        if argv[1] == "status":
+            return cmd_status(cfg)
+        if argv[1] == "stop":
+            return cmd_stop(cfg)
+        return supervise(cfg)
+    print("usage: inkling.py start [--model apex-pi|ud-pi] | status | stop "
+          "  (supervise is internal)", file=sys.stderr)
+    return 2
 
 
 if __name__ == "__main__":
