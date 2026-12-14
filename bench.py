@@ -220,7 +220,9 @@ def main(argv: list[str]) -> int:
     p.add_argument("--suite", required=True,
                    help="suite directory under benchmarks/, e.g. coding-20")
     p.add_argument("--profile", default=DEFAULT_MODEL,
-                   help="label and model id for runs/ (default: inkling-pi)")
+                   help="label for runs/ (default: inkling-pi)")
+    p.add_argument("--model", default=DEFAULT_MODEL,
+                   help="model id sent to the endpoint (default: inkling-pi)")
     p.add_argument("--base-url", default=DEFAULT_BASE)
     p.add_argument("--ids", help="comma-separated question ids; default all")
     p.add_argument("--limit", type=int, help="only the first N questions")
@@ -261,12 +263,12 @@ def main(argv: list[str]) -> int:
             continue
         print(f"[{qid:02d}] running ({len(question)} chars)...")
         if args.agentic:
-            ok, note = run_question_agentic(args.base_url, args.profile, qid,
+            ok, note = run_question_agentic(args.base_url, args.model, qid,
                                             question, out_dir, args.max_tokens,
                                             args.temperature, args.agentic,
                                             args.tool_timeout)
         else:
-            ok, note = run_question(args.base_url, args.profile, qid, question,
+            ok, note = run_question(args.base_url, args.model, qid, question,
                                     out_dir, args.max_tokens, args.temperature)
         print(f"[{qid:02d}] {'ok' if ok else 'FAILED'}  {note}")
         results.append((qid, ok, note))
