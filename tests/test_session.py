@@ -430,6 +430,39 @@ class TestConcurrency(SessionTestCase):
         self.assertTrue(self._alive(state["splash_pid"]))
 
 
+class TestModelSelection(SessionTestCase):
+    """--model profile selection: state recording and cross-model rejection."""
+
+    def test_start_records_model_profile_in_state(self):
+        self.assertStarted(self.run_inkling("start"))
+        self.assertEqual(self.read_state().get("model"), "apex-pi")
+
+    def test_start_rejects_explicit_model_mismatch(self):
+        self.assertStarted(self.run_inkling("start"))
+        result = subprocess.run(
+            [sys.executable, str(INKLING), "start", "--model", "ud-pi"],
+            capture_output=True, text=True, timeout=90, env=self.env())
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("--model ud-pi", result.stderr)
+        self.assertIn("inkling stop", result.stderr)
+
+    def test_start_rejects_unknown_model(self):
+        result = subprocess.run(
+            [sys.executable, str(INKLING), "start", "--model", "nope"],
+            capture_output=True, text=True, timeout=90, env=self.env())
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("unknown model", result.stderr)
+
+    def test_model_selection_survives_stub_mode(self):
+        """Stub children announce the apex id; state model must still be set."""
+        state = self.assertStarted(self.run_inkling("start"))
+        self.assertEqual(state.get("model"), "apex-pi")
+        # ownership must accept the recorded profile
+        result = self.run_inkling("start")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("REUSED", result.stdout)
+
+
 # -- busy-check against the real Splash schema --------------------------------------------
 
 class TestBusyLogic(unittest.TestCase):

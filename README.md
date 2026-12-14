@@ -101,7 +101,7 @@ terminal leaves the endpoint available to other clients. No server starts at log
 
 | Proposed control | Behaviour |
 |---|---|
-| `inkling start` | Reuse a healthy coding session with the same configuration. Reject a different configuration or an unrelated listener on 8090. Otherwise validate the files, start Splash and wait up to 120 s for readiness. |
+| `inkling start` | Reuse a healthy coding session with the same configuration. Reject a different configuration or an unrelated listener on 8090. Otherwise validate the files, start Splash and wait up to 120 s for readiness. `--model apex-pi\|ud-pi` selects the recipe profile (see below); an explicit `--model` that differs from the running session is rejected with a request to stop first. |
 | `inkling status` | Report job state, loaded model, effective context, weight residency and last error without generating tokens or warming the model. |
 | `inkling stop` | Refuse a busy stop. Once idle, prevent new work, remove the coding job and wait for its workers and listener to exit. Stopping an absent job succeeds. |
 
@@ -143,6 +143,50 @@ Start with the [artifact and launcher checks](IMPLEMENTATION_PLAN.md#1-validate-
 Then verify the endpoint and complete a [Pi coding task](IMPLEMENTATION_PLAN.md#3-prove-the-pi-tool-loop)
 in a disposable repository. Test the [session controls](IMPLEMENTATION_PLAN.md#4-manage-one-coding-session)
 with a stub before [acceptance on the M5](IMPLEMENTATION_PLAN.md#5-accept-the-stack-on-the-m5).
+
+## Managed model profiles
+
+Two pi-adapted GGUF profiles are wired into the controller (`inkling.py`).
+Both serve the same `inkling-pi` alias on port 8090 at a 14 GiB memory
+budget; only the weights differ.
+
+| Profile | Model id | File | Size | SHA-256 (prefix) |
+|---|---|---|---|---|
+| `apex-pi` (default) | `IsValorum/Inkling-2-Mini-pi-adapted-APEX-I-NanoPlus-V2.1-GGUF` | `~/models/Inkling-pi-adapted-NanoPlus/…V2.1.gguf` | 10,981,551,616 | `e77592c4…` |
+| `ud-pi` | `metazero/Inkling-2-Mini-pi-adapted-GGUF` | `~/models/Inkling-pi-adapted-UD/…UD-IQ3_XXS.gguf` | 11,707,400,128 | `b33d0c02…` |
+
+The selection is recorded in session state before the LaunchAgent is
+bootstrapped (launchd cannot pass the environment through), so the
+supervisor validates and serves exactly the profile `start` recorded.
+Switching profiles requires `inkling stop` first; `start --model` refuses
+a running session of the other profile. Each profile's digest is verified
+on start and cached per profile in Application Support. 14 GiB is the
+residency floor for `ud-pi` (weights + KV cache + draft model); check
+`experts_resident == experts_total` in `inkling status` to confirm no
+expert streaming.
+
+## Benchmark tooling
+
+`bench.py` runs benchmark suites against the endpoint: one isolated
+request per question (single-shot) or, with `--agentic ROUNDS`, a tool
+loop where the model tests its own work via bash and finishes with an
+explicit `submit`. `--repl` replaces bash with a stateful Python/R
+interpreter for questions in those languages. `--question-budget SEC`
+caps wall time per answer; the fallback submission is marked in the
+answer's meta line. Every tool call streams to `<id>-live.log` while a
+question runs; the full transcript lands in the answer file.
+
+`runboth.py` screens both managed profiles over the Python questions of
+both suites (`coding-20` ids 1,5,9,12,15,19 and `testset2/python`, 21
+questions each): stop, start profile, run, repeat, stop. Profiles land in
+`runs/apex-14g/` and `runs/ud-14g/`. It is resumable; grading is manual
+via the per-suite `private/` checkers with the project interpreter.
+
+The project interpreter is the repository-local micromamba environment
+`.micromamba/env` (Python 3.12, NumPy 2.5): `bench.py`'s shebang, the
+REPL worker, the model's bash-tool `python3` (PATH) and the grading
+checkers all resolve to it, so verification and grading share one
+environment.
 
 ## Optional manual model comparison
 
