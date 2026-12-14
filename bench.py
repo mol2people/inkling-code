@@ -15,7 +15,10 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
+import subprocess
 import sys
+import tempfile
 import time
 import urllib.error
 import urllib.request
@@ -25,15 +28,42 @@ ROOT = Path(__file__).resolve().parent
 DEFAULT_BASE = "http://127.0.0.1:8090/v1"
 DEFAULT_MODEL = "inkling-pi"
 
+AGENTIC_SYSTEM = (
+    "You are solving a standalone numerical coding problem. You have a bash "
+    "tool: write scripts to scratch files and execute them to test your "
+    "solution (python3/NumPy, Rscript, cc -std=c11 and go are available). "
+    "Iterate until you have verified correctness against your own tests. "
+    "Then call submit with the complete final solution code that will be "
+    "graded. Do not call submit until you have tested the code at least "
+    "once.")
 
-def post_chat(base: str, model: str, question: str, max_tokens: int,
-              temperature: float, timeout: float) -> dict:
+TOOLS = [
+    {"type": "function", "function": {
+        "name": "bash",
+        "description": "Run a bash command in the scratch working directory. "
+                       "Output (stdout+stderr) is returned, truncated.",
+        "parameters": {"type": "object",
+                       "properties": {"command": {"type": "string"}},
+                       "required": ["command"]}}},
+    {"type": "function", "function": {
+        "name": "submit",
+        "description": "Submit the final complete solution code for grading.",
+        "parameters": {"type": "object",
+                       "properties": {"code": {"type": "string"}},
+                       "required": ["code"]}}},
+]
+
+
+def post_chat(base: str, model: str, messages: list[dict], max_tokens: int,
+              temperature: float, timeout: float,
+              tools: list | None = None) -> dict:
+    body = {"model": model, "messages": messages,
+            "max_tokens": max_tokens, "temperature": temperature}
+    if tools:
+        body["tools"] = tools
     req = urllib.request.Request(
         f"{base}/chat/completions",
-        data=json.dumps({"model": model,
-                         "messages": [{"role": "user", "content": question}],
-                         "max_tokens": max_tokens,
-                         "temperature": temperature}).encode(),
+        data=json.dumps(body).encode(),
         headers={"Content-Type": "application/json"})
     return json.loads(urllib.request.urlopen(req, timeout=timeout).read())
 
@@ -47,7 +77,9 @@ def run_question(base: str, model: str, qid: int, question: str,
     for attempt in range(1, attempts + 1):
         t0 = time.time()
         try:
-            r = post_chat(base, model, question, max_tokens, temperature,
+            r = post_chat(base, model,
+                          [{"role": "user", "content": question}],
+                          max_tokens, temperature,
                           timeout=max(300.0, max_tokens / 10.0))
         except (urllib.error.URLError, TimeoutError, ConnectionError,
                 json.JSONDecodeError) as e:
@@ -77,6 +109,111 @@ def run_question(base: str, model: str, qid: int, question: str,
     return False, last_note
 
 
+def run_bash(command: str, cwd: Path, timeout: float) -> str:
+    try:
+        p = subprocess.run(["bash", "-c", command], cwd=cwd, timeout=timeout,
+                           capture_output=True, text=True)
+        out = (p.stdout + (("\n[stderr]\n" + p.stderr) if p.stderr else "")
+               + (f"\n[exit {p.returncode}]" if p.returncode else ""))
+    except subprocess.TimeoutExpired:
+        out = f"[timeout after {timeout:.0f}s]"
+    except Exception as e:  # sandbox-level failure, feed back to the model
+        out = f"[execution error] {type(e).__name__}: {e}"
+    if len(out) > 6000:  # keep head and tail
+        out = out[:4000] + "\n...[truncated]...\n" + out[-1500:]
+    return out
+
+
+def run_question_agentic(base: str, model: str, qid: int, question: str,
+                         out_dir: Path, max_tokens: int, temperature: float,
+                         max_rounds: int, tool_timeout: float,
+                         attempts: int = 3) -> tuple[bool, str]:
+    """Tool-loop run: bash to test, submit to finish. Returns (ok, note)."""
+    out_file = out_dir / f"{qid:02d}-answer.md"
+    sandbox = Path(tempfile.mkdtemp(prefix=f"bench-q{qid:02d}-"))
+    messages = [{"role": "system", "content": AGENTIC_SYSTEM},
+                {"role": "user", "content": question}]
+    transcript: list[str] = []
+    execs = 0
+    total_tokens = 0
+    t0 = time.time()
+    last_note = ""
+    for round_no in range(1, max_rounds + 1):
+        try:
+            r = post_chat(base, model, messages, max_tokens, temperature,
+                          timeout=max(300.0, max_tokens / 10.0), tools=TOOLS)
+        except (urllib.error.URLError, TimeoutError, ConnectionError,
+                json.JSONDecodeError) as e:
+            last_note = f"round {round_no}: {type(e).__name__}: {e}"
+            print(f"    {last_note}", file=sys.stderr)
+            time.sleep(5.0)
+            continue
+        msg = r["choices"][0]["message"]
+        u = r.get("usage", {})
+        total_tokens += u.get("completion_tokens") or 0
+        calls = msg.get("tool_calls") or []
+        if not calls:
+            content = msg.get("content") or ""
+            transcript.append(f"--- round {round_no}: no tool call\n{content[:800]}")
+            messages.append(msg)
+            messages.append({"role": "user", "content":
+                             "If the solution is verified and final, call submit "
+                             "with the complete code. Otherwise keep testing."})
+            continue
+        messages.append(msg)
+        for tc in calls:
+            fn = tc.get("function", {})
+            name = fn.get("name")
+            try:
+                fargs = json.loads(fn.get("arguments") or "{}")
+            except json.JSONDecodeError:
+                fargs = {}
+            if name == "submit":
+                code = fargs.get("code") or ""
+                if not code.strip():
+                    messages.append({"role": "tool", "tool_call_id": tc.get("id"),
+                                     "content": "[submit rejected: empty code]"})
+                    continue
+                wall = time.time() - t0
+                header = (f"<!-- profile={model} qid={qid} wall={wall:.1f}s "
+                          f"completion_tokens={total_tokens} "
+                          f"rounds={round_no} execs={execs} mode=agentic "
+                          f"max_tokens={max_tokens} temperature={temperature} "
+                          f"ts={time.strftime('%Y-%m-%dT%H:%M:%S')} -->\n")
+                body = header + ("<!-- tool transcript (not submitted) -->\n```\n"
+                                 + "\n".join(transcript) + "\n```\n<!-- answer -->\n"
+                                 + code)
+                out_file.write_text(body)
+                return True, (f"wall={wall:.1f}s tokens={total_tokens} "
+                              f"rounds={round_no} execs={execs} submitted")
+            if name == "bash":
+                execs += 1
+                cmd = fargs.get("command") or ""
+                out = run_bash(cmd, sandbox, tool_timeout)
+                transcript.append(f"$ {cmd}\n{out}")
+                messages.append({"role": "tool", "tool_call_id": tc.get("id"),
+                                 "content": out})
+            else:
+                messages.append({"role": "tool", "tool_call_id": tc.get("id"),
+                                 "content": f"[unknown tool {name}]"})
+    wall = time.time() - t0
+    # Rounds exhausted without submit: fall back to the last fenced block
+    # in the final assistant message.
+    last_content = next((m.get("content") or "" for m in reversed(messages)
+                         if m.get("role") == "assistant"), "")
+    blocks = re.findall(r"```[a-zA-Z0-9+#]*\n(.*?)```", last_content, re.S)
+    if not blocks:
+        return False, f"rounds exhausted without submit after {max_rounds} ({execs} execs)"
+    header = (f"<!-- profile={model} qid={qid} wall={wall:.1f}s "
+              f"completion_tokens={total_tokens} rounds={max_rounds} execs={execs} "
+              f"mode=agentic fallback=last-block "
+              f"ts={time.strftime('%Y-%m-%dT%H:%M:%S')} -->\n")
+    out_file.write_text(header + "<!-- answer (fallback: no submit call) -->\n"
+                        + blocks[-1])
+    return True, (f"wall={wall:.1f}s tokens={total_tokens} rounds={max_rounds} "
+                  f"execs={execs} FALLBACK last-block")
+
+
 def main(argv: list[str]) -> int:
     p = argparse.ArgumentParser(description=__doc__,
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -90,6 +227,11 @@ def main(argv: list[str]) -> int:
     p.add_argument("--max-tokens", type=int, default=16384)
     p.add_argument("--temperature", type=float, default=1.0)
     p.add_argument("--force", action="store_true", help="redo existing answers")
+    p.add_argument("--agentic", type=int, metavar="ROUNDS", default=0,
+                   help="tool-loop mode: bash to test, submit to finish, "
+                        "max ROUNDS assistant turns (0 = single-shot)")
+    p.add_argument("--tool-timeout", type=float, default=60.0,
+                   help="per-command timeout in agentic mode (default 60 s)")
     args = p.parse_args(argv[1:])
 
     suite_dir = ROOT / "benchmarks" / args.suite
@@ -118,8 +260,14 @@ def main(argv: list[str]) -> int:
             results.append((qid, True, "skipped"))
             continue
         print(f"[{qid:02d}] running ({len(question)} chars)...")
-        ok, note = run_question(args.base_url, args.profile, qid, question,
-                                out_dir, args.max_tokens, args.temperature)
+        if args.agentic:
+            ok, note = run_question_agentic(args.base_url, args.profile, qid,
+                                            question, out_dir, args.max_tokens,
+                                            args.temperature, args.agentic,
+                                            args.tool_timeout)
+        else:
+            ok, note = run_question(args.base_url, args.profile, qid, question,
+                                    out_dir, args.max_tokens, args.temperature)
         print(f"[{qid:02d}] {'ok' if ok else 'FAILED'}  {note}")
         results.append((qid, ok, note))
 
