@@ -158,22 +158,58 @@ def fig_clock(rows):
     ceil = [r for r in rows if r["kind"] == "ceiling"]
     order = ["v4.0", "v4.1", "v4.1.1", "v4.2", "v4.3", "v5.0.x"]
     vmap = {"v5.0": "v5.0.x", "v5.0.1": "v5.0.x", "v5.0.2": "v5.0.x"}
-    colors = dict(zip(order, ["#7a8ea6", "#5b7fa6", "#3d6fa8", "#2056a9", "#173f7a", "#192f40"]))
+    vstyle = {  # color, marker, launch date, legend span label
+        "v4.0":   ("#8fa3b8", "o", date(2026, 1, 6),  "Jan 6 – Jun 15"),
+        "v4.1":   ("#5b7fa6", "s", date(2026, 6, 15), "Jun 15 – Sep 1"),
+        "v4.1.1": ("#3d6fa8", "^", date(2026, 9, 1),  "Sep 1 – 4"),
+        "v4.2":   ("#2056a9", "D", date(2026, 9, 4),  "Sep 4 – 7"),
+        "v4.3":   ("#173f7a", "v", date(2026, 9, 7),  "Sep 7 – Oct 27"),
+        "v5.0.x": ("#192f40", "p", date(2026, 10, 27), "Oct 27 – Dec"),
+    }
+    # short names for ceiling point labels; manual placement for colliding ones
+    SHORT = {"Claude Opus 5.5": "Opus 5.5", "Claude Opus 5": "Opus 5",
+             "Claude Fable 5.2": "Fable 5.2", "Claude Fable 5.1": "Fable 5.1",
+             "Claude Fable 5": "Fable 5", "Claude Opus 4.6": "Opus 4.6",
+             "Gemini 4 Carbon": "Carbon", "Gemini 4 Neon": "Neon",
+             "GPT-6.2 Astra": "Astra", "GPT-6 Astra": "Astra",
+             "Gemini 3.1 Pro Preview": "Gemini 3.1 Pro"}
+    LBL = {("Claude Opus 5.5", date(2026, 10, 27)): (0, -15, "center"),
+           ("Gemini 4 Carbon", date(2026, 10, 28)): (10, 0, "left"),
+           ("GPT-6.2 Astra", date(2026, 11, 17)): (0, -15, "center"),
+           ("Claude Opus 5", date(2026, 7, 24)): (0, -15, "center"),
+           ("Claude Opus 5", date(2026, 9, 7)): (0, -15, "center"),
+           ("Claude Fable 5.2", date(2026, 12, 10)): (8, -14, "left"),
+           ("GPT-5.2", date(2026, 1, 6)): (10, 0, "left")}
     for ver in order:
-        pts = sorted((r["release"], r["score"]) for r in ceil
+        c, mk, launch, span = vstyle[ver]
+        pts = sorted((r["release"], r["score"], r["model"]) for r in ceil
                      if vmap.get(r["version"], r["version"]) == ver)
         if not pts:
             continue
-        xs, ys = zip(*pts)
-        axr.plot(xs, ys, "o-", color=colors[ver], lw=1.6, ms=4, label=ver)
-        # leave a visible gap at version boundaries: no connecting lines drawn
+        xs, ys = zip(*[(p[0], p[1]) for p in pts])
+        axr.plot(xs, ys, marker=mk, color=c, lw=1.8, ms=7.5, label=f"{ver} · {span}",
+                 markerfacecolor="white", markeredgecolor=c, markeredgewidth=1.6,
+                 zorder=3)
+        for x, y, m in pts:
+            dx, dy, ha = LBL.get((m, x), (0, 10, "center"))
+            axr.annotate(SHORT.get(m, m), (x, y), xytext=(dx, dy),
+                         textcoords="offset points", ha=ha, fontsize=6.8, color=c,
+                         zorder=4)
+    for ver in order[1:]:  # version launch separators
+        axr.axvline(vstyle[ver][2], color="#b6c2cc", lw=0.9, ls=":", zorder=1)
+    for ver in order:  # version names above the axis (legend covers the Sep trio)
+        c, mk, launch, span = vstyle[ver]
+        if ver in ("v4.1.1", "v4.2", "v4.3"):
+            continue
+        axr.text(launch, 1.015, ver, transform=axr.get_xaxis_transform(),
+                 ha="left", va="bottom", fontsize=7.5, color=c, fontweight="bold")
+    axr.annotate("index versions are rescaled;\nsegments are NOT comparable",
+                 (date(2026, 4, 20), 30), fontsize=8.5, color="#5a6a76", ha="center")
     for t, v, c, a in levels[:3]:
         axr.hlines(v, date(2026, 10, 20), date(2026, 12, 20), color=c,
                    lw=1.3, ls=(0, (6, 3)), alpha=0.8, zorder=1)
         axr.text(date(2026, 12, 18), v - 0.6, t.split("·")[0].strip(), ha="right",
                  va="top", fontsize=7.5, color=c)
-    axr.annotate("index versions are rescaled;\nsegments are NOT comparable",
-                 (date(2026, 6, 1), 44), fontsize=8, color="#5a6a76", ha="center")
     axr.set(xlabel="2026", ylabel="AA Index",
             title="Frontier ceiling through 2026,\nby index version",
             xlim=(date(2025, 12, 25), date(2027, 1, 5)), ylim=(5, 70))
@@ -181,8 +217,8 @@ def fig_clock(rows):
     axr.xaxis.set_major_locator(mdates.MonthLocator())
     axr.tick_params(axis="x", length=0, pad=4, labelsize=8.5)
     axr.grid(True, color="#e2e8ec", lw=0.6)
-    axr.legend(loc="lower left", frameon=False, fontsize=8, title="index version",
-               title_fontsize=8)
+    axr.legend(loc="lower left", frameon=False, fontsize=7.5, title="index version · live span",
+               title_fontsize=7.5, handletextpad=0.4, borderaxespad=0.2)
 
     fig.savefig(ROOT / "frontier-clock.png", dpi=160, bbox_inches="tight", pad_inches=0.15)
 
