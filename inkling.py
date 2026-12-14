@@ -31,6 +31,7 @@ import contextlib
 import fcntl
 import json
 import os
+import re
 import shutil
 import signal
 import socket
@@ -101,6 +102,8 @@ class Config:
     stub_command: list[str] | None = None  # test override for the child command
     model: str = DEFAULT_MODEL             # recipe profile key (MODELS)
     model_explicit: bool = False           # --model given on the command line
+    max_memory: str | None = None          # --max-memory override (e.g. "13G")
+    max_memory_explicit: bool = False
 
     @property
     def base_url(self) -> str:
@@ -142,8 +145,13 @@ def model_key_of(cfg: Config, state: dict | None = None) -> str:
 
 # --- recipe -------------------------------------------------------------------
 
-def splash_command(model_key: str = DEFAULT_MODEL) -> list[str]:
-    """The resolved recipe for the selected profile."""
+def splash_command(model_key: str = DEFAULT_MODEL,
+                   max_memory: str | None = None) -> list[str]:
+    """The resolved recipe for the selected profile.
+
+    max_memory overrides the profile's registry value (used by the
+    memory-vs-streaming sweep); None keeps the registered budget.
+    """
     m = MODELS[model_key]
     return [
         str(SPLASH_BIN), "serve",
@@ -153,7 +161,8 @@ def splash_command(model_key: str = DEFAULT_MODEL) -> list[str]:
         "--served-model-name", ALIAS, "--announce-served-name",
         "--language-only", "--offline", "--no-webui",
         "--host", "127.0.0.1", "--port", "8090",
-        "--max-memory", m["max_memory"], "--max-context", str(CONTEXT_TOKENS),
+        "--max-memory", max_memory or m["max_memory"],
+        "--max-context", str(CONTEXT_TOKENS),
         "--idle-release", "10m", "--max-concurrent-requests", "1",
         "--max-cache-disk", "0",
     ]
@@ -202,9 +211,11 @@ def validate_recipe(model_key: str = DEFAULT_MODEL) -> dict:
             "size": st.st_size, "stat": stat_key, "sha256": digest}
 
 
-def recipe_hash(model_key: str = DEFAULT_MODEL) -> str:
+def recipe_hash(model_key: str = DEFAULT_MODEL,
+                max_memory: str | None = None) -> str:
     import hashlib
-    return hashlib.sha256(json.dumps(splash_command(model_key)).encode()).hexdigest()[:16]
+    cmd = splash_command(model_key, max_memory)
+    return hashlib.sha256(json.dumps(cmd).encode()).hexdigest()[:16]
 
 
 # --- state --------------------------------------------------------------------
@@ -425,6 +436,10 @@ def cmd_start(cfg: Config) -> int:
                 print(f"REJECT: managed session is running model {state.get('model')!r}; "
                       f"--model {cfg.model} requires `inkling stop` first.", file=sys.stderr)
                 return 2
+            if cfg.max_memory_explicit and state.get("max_memory") != cfg.max_memory:
+                print(f"REJECT: managed session runs --max-memory {state.get('max_memory') or '(profile default)'}; "
+                      f"--max-memory {cfg.max_memory} requires `inkling stop` first.", file=sys.stderr)
+                return 2
             if busy_reason(status):
                 print(f"REUSE-DENIED: managed session is busy: {busy_reason(status)}", file=sys.stderr)
                 return 2
@@ -452,7 +467,7 @@ def cmd_start(cfg: Config) -> int:
                     return 1
             # Record the selected profile before bootstrap: the supervisor runs
             # under launchd and cannot inherit this process's environment.
-            write_state(cfg, model=cfg.model)
+            write_state(cfg, model=cfg.model, max_memory=cfg.max_memory)
 
             if cfg.use_launchd:
                 if job_bootstrapped(cfg):
@@ -668,7 +683,11 @@ def supervise(cfg: Config) -> int:
 
     # Profile selection: recorded by cmd_start before bootstrap (launchd
     # cannot pass environment); fall back to this process's config.
-    model_key = model_key_of(cfg, read_state(cfg))
+    state = read_state(cfg)
+    model_key = model_key_of(cfg, state)
+    max_memory = state.get("max_memory") if state else None
+    if max_memory is not None and not MAX_MEMORY_RE.match(max_memory):
+        max_memory = None  # corrupt state: fall back to the profile default
 
     # Preflight: failures end the session immediately, no retries.
     if cfg.stub_command is None:
@@ -684,16 +703,17 @@ def supervise(cfg: Config) -> int:
         return 1
 
     write_state(cfg, phase="starting", supervisor_pid=os.getpid(),
-                model=model_key, recipe_hash=recipe_hash(model_key),
+                model=model_key, recipe_hash=recipe_hash(model_key, max_memory),
                 stop_requested=False, retries=[], last_error=None)
-    print(f"supervisor {os.getpid()} preflight ok (model={model_key})", flush=True)
+    print(f"supervisor {os.getpid()} preflight ok "
+          f"(model={model_key}, max_memory={max_memory or 'profile default'})", flush=True)
 
     retries: list[float] = []
     while True:
         if stop_requested:
             write_state(cfg, phase="stopped")
             return 0
-        cmd = cfg.stub_command or splash_command(model_key)
+        cmd = cfg.stub_command or splash_command(model_key, max_memory)
         if cfg.stub_command is None and str(cfg.port) not in cmd:
             raise InklingError("recipe port does not match configured port")
         attempt = len(retries) + 1
@@ -782,20 +802,35 @@ def _drain(cfg: Config, child: subprocess.Popen) -> None:
 
 # --- main -----------------------------------------------------------------------
 
+MAX_MEMORY_RE = re.compile(r"^\d+G$")   # server accepts "<N>G" budgets
+
+
 def main(argv: list[str]) -> int:
     cfg = config_from_env()
-    # usage: inkling.py start [--model KEY] | status | stop | supervise
+    # usage: inkling.py start [--model KEY] [--max-memory NG] | status | stop | supervise
     if len(argv) >= 2 and argv[1] == "start":
         rest = argv[2:]
-        if len(rest) == 2 and rest[0] == "--model":
-            if rest[1] not in MODELS:
-                print(f"unknown model {rest[1]!r}; known: {', '.join(MODELS)}",
-                      file=sys.stderr)
-                return 2
-            cfg.model = rest[1]
-            cfg.model_explicit = True
-            return cmd_start(cfg)
-        if not rest:
+        i = 0
+        while i < len(rest):
+            if rest[i] == "--model" and i + 1 < len(rest):
+                if rest[i + 1] not in MODELS:
+                    print(f"unknown model {rest[i + 1]!r}; known: {', '.join(MODELS)}",
+                          file=sys.stderr)
+                    return 2
+                cfg.model = rest[i + 1]
+                cfg.model_explicit = True
+                i += 2
+            elif rest[i] == "--max-memory" and i + 1 < len(rest):
+                if not MAX_MEMORY_RE.match(rest[i + 1]):
+                    print(f"invalid --max-memory {rest[i + 1]!r}; expected '<N>G'",
+                          file=sys.stderr)
+                    return 2
+                cfg.max_memory = rest[i + 1]
+                cfg.max_memory_explicit = True
+                i += 2
+            else:
+                break
+        if i == len(rest):
             return cmd_start(cfg)
     if len(argv) == 2 and argv[1] in ("status", "stop", "supervise"):
         if argv[1] == "status":
@@ -803,8 +838,8 @@ def main(argv: list[str]) -> int:
         if argv[1] == "stop":
             return cmd_stop(cfg)
         return supervise(cfg)
-    print("usage: inkling.py start [--model apex-pi|ud-pi] | status | stop "
-          "  (supervise is internal)", file=sys.stderr)
+    print("usage: inkling.py start [--model apex-pi|ud-pi] [--max-memory NG] "
+          "| status | stop   (supervise is internal)", file=sys.stderr)
     return 2
 
 
