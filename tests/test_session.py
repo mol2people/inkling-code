@@ -9,6 +9,7 @@ a busy stop, startup timeout, crash retries and no retry after stop.
 """
 
 import contextlib
+import importlib.util
 import json
 import os
 import signal
@@ -19,6 +20,7 @@ import tempfile
 import threading
 import time
 import unittest
+import urllib.request
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -27,6 +29,21 @@ STUB = HERE / "stub_splash.py"
 FIXTURES = HERE / "fixtures"
 
 MODEL_ID = "IsValorum/Inkling-2-Mini-pi-adapted-APEX-I-NanoPlus-V2.1-GGUF"
+
+
+def load_inkling():
+    """Load inkling.py as a module.
+
+    The module must be registered in sys.modules before exec_module: its
+    dataclass annotations are strings (`from __future__ import annotations`),
+    and dataclasses resolves them via sys.modules[cls.__module__], which fails
+    under Python 3.12 otherwise.
+    """
+    spec = importlib.util.spec_from_file_location("inkling", INKLING)
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = mod
+    spec.loader.exec_module(mod)
+    return mod
 
 
 def free_port() -> int:
@@ -300,8 +317,9 @@ class TestFailureRecovery(SessionTestCase):
         state = self.wait_state_phase("failed", timeout=90)
         self.assertIn("retries exhausted", state["last_error"])
         self._wait_port_closed()
-        self.assertEqual(state.get("retries", 0) if isinstance(state.get("retries"), int)
-                         else 3, 3, "expected exactly two retries then failure")
+        # initial attempt + exactly two retries: three per-launch logs
+        logs = list(self.logs_dir.glob("splash-*.log"))
+        self.assertEqual(len(logs), 3, f"expected 3 attempts, logs: {logs}")
 
     def test_stop_after_crash_prevents_further_retries(self):
         self.stub_flags = ["--crash-after", "2"]
@@ -314,11 +332,48 @@ class TestFailureRecovery(SessionTestCase):
             time.sleep(0.3)
         else:
             self.fail("supervisor never recorded the first crash")
+        logs_before = len(list(self.logs_dir.glob("splash-*.log")))
+        supervisor_pid = state["supervisor_pid"]
         result = self.run_inkling("stop")
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertGone()
+        self.assertFalse(self._alive(supervisor_pid), "supervisor survived stop")
         time.sleep(6)  # longer than the pre-retry reap window
         self.assertFalse(self._port_listening(), "a retry appeared after stop")
+        logs_after = len(list(self.logs_dir.glob("splash-*.log")))
+        self.assertEqual(logs_before, logs_after, "supervisor spawned after stop")
+
+    def test_stop_while_child_down_signals_pending_supervisor(self):
+        # Hit the recovery window directly: child crashed, supervisor alive
+        # and about to retry, no listener on the port. Stop must go through
+        # the supervisor instead of treating the state as stale.
+        self.stub_flags = ["--crash-after", "2"]
+        self.assertStarted(self.run_inkling("start"))
+        deadline = time.monotonic() + 30
+        while time.monotonic() < deadline:
+            state = self.read_state() or {}
+            if "restarting" in (state.get("last_error") or ""):
+                break
+            time.sleep(0.2)
+        else:
+            self.fail("supervisor never recorded the first crash")
+        supervisor_pid = state["supervisor_pid"]
+        self.assertTrue(self._alive(supervisor_pid))
+        result = self.run_inkling("stop")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertGone()
+        self.assertFalse(self._alive(supervisor_pid), "supervisor survived stop")
+        time.sleep(6)
+        self.assertFalse(self._port_listening(), "a retry appeared after stop")
+
+    def test_supervisor_passes_watchdog_pid_to_child(self):
+        self.assertStarted(self.run_inkling("start"))
+        state = self.read_state()
+        with urllib.request.urlopen(
+                f"http://127.0.0.1:{self.port}/status", timeout=5) as resp:
+            status = json.loads(resp.read())
+        self.assertEqual(status["app_pid"], state["supervisor_pid"],
+                         "SPLASH_APP_PID was not passed to the child")
 
 
 # -- status phases --------------------------------------------------------------------
@@ -381,20 +436,13 @@ class TestBusyLogic(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.real_status = json.loads((FIXTURES / "status_ready.json").read_text())
+        cls.mod = load_inkling()
 
     def test_real_idle_status_is_not_busy(self):
-        import importlib.util
-        spec = importlib.util.spec_from_file_location("inkling", INKLING)
-        mod = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(mod)
-        self.assertIsNone(mod.busy_reason(self.real_status))
-        self.assertEqual(mod.phase_of(self.real_status), "ready")
+        self.assertIsNone(self.mod.busy_reason(self.real_status))
+        self.assertEqual(self.mod.phase_of(self.real_status), "ready")
 
     def test_phase_mapping(self):
-        import importlib.util
-        spec = importlib.util.spec_from_file_location("inkling", INKLING)
-        mod = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(mod)
         mutations = {
             "recovering": {"transport": {"recovering": True}},
             "restoring": {"weights": {"restoring": True}},
@@ -408,13 +456,9 @@ class TestBusyLogic(unittest.TestCase):
                     status[key].update(values)
                 else:
                     status[key] = values
-            self.assertEqual(mod.phase_of(status), expected, f"phase for {patch}")
+            self.assertEqual(self.mod.phase_of(status), expected, f"phase for {patch}")
 
     def test_active_markers_are_busy(self):
-        import importlib.util
-        spec = importlib.util.spec_from_file_location("inkling", INKLING)
-        mod = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(mod)
         for mutation in (
             {"scheduler": {"decoding": 1}},
             {"scheduler": {"queued": 2}},
@@ -428,16 +472,27 @@ class TestBusyLogic(unittest.TestCase):
             status = json.loads(json.dumps(self.real_status))
             for key, patch in mutation.items():
                 status[key].update(patch)
-            self.assertIsNotNone(mod.busy_reason(status), f"missed {mutation}")
+            self.assertIsNotNone(self.mod.busy_reason(status), f"missed {mutation}")
 
     def test_stale_status_cannot_establish_activity(self):
-        import importlib.util
-        spec = importlib.util.spec_from_file_location("inkling", INKLING)
-        mod = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(mod)
         status = json.loads(json.dumps(self.real_status))
         status["transport"]["status_stale"] = True
-        self.assertIn("stale", mod.busy_reason(status))
+        self.assertIn("stale", self.mod.busy_reason(status))
+
+    def test_missing_activity_sections_are_not_idle(self):
+        for key in ("transport", "weights", "admission", "scheduler", "frontend", "http"):
+            status = json.loads(json.dumps(self.real_status))
+            del status[key]
+            reason = self.mod.busy_reason(status)
+            self.assertIsNotNone(reason, f"missing {key} read as idle")
+            self.assertIn(key, reason)
+
+    def test_missing_nested_http_requests_is_not_idle(self):
+        status = json.loads(json.dumps(self.real_status))
+        del status["http"]["requests"]
+        reason = self.mod.busy_reason(status)
+        self.assertIsNotNone(reason)
+        self.assertIn("http", reason)
 
 
 if __name__ == "__main__":

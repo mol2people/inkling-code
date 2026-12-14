@@ -242,10 +242,20 @@ def port_open(cfg: Config) -> bool:
 
 
 def busy_reason(status: dict) -> str | None:
-    """Queued work, active requests, recovery or weight restoration => busy."""
+    """Queued work, active requests, recovery or weight restoration => busy.
+
+    Missing activity sections are treated as unknown, which refuses a stop;
+    absence of data never counts as idle.
+    """
     t = status.get("transport", {})
     if t.get("status_stale"):
         return "status stale (activity cannot be established)"
+    required = ("transport", "weights", "admission", "scheduler", "frontend", "http")
+    missing = [k for k in required
+               if not isinstance(status.get(k), dict)
+               or (k == "http" and not isinstance(status["http"].get("requests"), dict))]
+    if missing:
+        return f"missing activity data: {', '.join(missing)}"
     if t.get("recovering"):
         return "transport recovering"
     w = status.get("weights", {})
@@ -355,6 +365,14 @@ def cmd_start(cfg: Config) -> int:
     with session_lock(cfg):
         status = probe_status(cfg)
         state = read_state(cfg)
+
+        if status is None and port_open(cfg):
+            # A listener is present but /status did not answer: ownership and
+            # activity cannot be established. Never touch it.
+            print(f"REJECT: listener on port {cfg.port} did not answer /status; "
+                  f"identity and activity cannot be established. Not touched.",
+                  file=sys.stderr)
+            return 2
 
         if status is not None:
             if state is None:
@@ -513,41 +531,46 @@ def cmd_stop(cfg: Config) -> int:
         state = read_state(cfg)
         status = probe_status(cfg)
 
-        if state is None and status is None:
-            print("STOPPED: session already absent")
-            return 0
-        if state is None or status is None:
-            # Listener without state, or state without listener.
-            if state is None:
-                print("REFUSED: listener on port is not a managed session. Not signalled.",
-                      file=sys.stderr)
-                return 2
-            # State without listener: leftover registration; clean it up.
-            clear_state(cfg)
-            print("STOPPED: removed stale registration (no listener)")
-            return 0
-
-        reason = owned_and_healthy(cfg, state, status)
-        if reason:
-            print(f"REFUSED: listener is not a healthy managed session: {reason}. Not signalled.",
+        if state is None:
+            if status is None:
+                print("STOPPED: session already absent")
+                return 0
+            print("REFUSED: listener on port is not a managed session. Not signalled.",
                   file=sys.stderr)
             return 2
 
-        busy = busy_reason(status)
-        if busy:
-            print(f"BUSY: refusing stop ({busy}); retry when idle.", file=sys.stderr)
-            return 2
+        supervisor_pid = state.get("supervisor_pid")
+        sup_alive = bool(supervisor_pid and _pid_alive(supervisor_pid))
+
+        if status is None and not sup_alive:
+            # No listener and no live supervisor: registration is stale.
+            clear_state(cfg)
+            print("STOPPED: removed stale registration (no listener, no supervisor)")
+            return 0
+
+        if status is not None:
+            reason = owned_and_healthy(cfg, state, status)
+            if reason:
+                print(f"REFUSED: listener is not a healthy managed session: {reason}. Not signalled.",
+                      file=sys.stderr)
+                return 2
+            busy = busy_reason(status)
+            if busy:
+                print(f"BUSY: refusing stop ({busy}); retry when idle.", file=sys.stderr)
+                return 2
+        # status None but supervisor alive: the child is down or restarting.
+        # Stopping must still go through the supervisor so a pending retry
+        # cannot respawn Splash after we report success.
 
         # Intentional stop: disable supervisor retries, then boot out.
         write_state(cfg, phase="stopping", stop_requested=True)
-        supervisor_pid = state.get("supervisor_pid")
 
         if cfg.use_launchd:
             try:
                 launchd_bootout(cfg)
             except Exception as e:
                 print(f"bootout error: {e}", file=sys.stderr)
-        elif supervisor_pid and _pid_alive(supervisor_pid):
+        elif sup_alive:
             os.kill(supervisor_pid, signal.SIGTERM)
 
         deadline = time.monotonic() + cfg.stop_deadline_s
@@ -555,7 +578,7 @@ def cmd_stop(cfg: Config) -> int:
             splash_gone = not (state.get("splash_pid") and _pid_alive(state["splash_pid"]))
             sup_gone = not (supervisor_pid and _pid_alive(supervisor_pid))
             port_gone = not port_open(cfg)
-            if splash_gone and port_gone and (sup_gone or cfg.use_launchd):
+            if splash_gone and port_gone and sup_gone:
                 if _workers_present(cfg):
                     print("STOP INCOMPLETE: managed workers still alive", file=sys.stderr)
                     return 1
@@ -618,6 +641,9 @@ def supervise(cfg: Config) -> int:
 
     retries: list[float] = []
     while True:
+        if stop_requested:
+            write_state(cfg, phase="stopped")
+            return 0
         cmd = cfg.stub_command or splash_command()
         if cfg.stub_command is None and str(cfg.port) not in cmd:
             raise InklingError("recipe port does not match configured port")
@@ -625,7 +651,8 @@ def supervise(cfg: Config) -> int:
         log_path = cfg.logs_dir / f"splash-{time.strftime('%Y%m%d-%H%M%S')}-{attempt}.log"
         log = log_path.open("ab")
         env = dict(os.environ, SPLASH_APP_PID=str(os.getpid()))
-        child = subprocess.Popen(cmd, stdout=log, stderr=log, stdin=subprocess.DEVNULL)
+        child = subprocess.Popen(cmd, stdout=log, stderr=log, stdin=subprocess.DEVNULL,
+                                 env=env)
         write_state(cfg, splash_pid=child.pid, log_path=str(log_path), phase="starting")
         print(f"launched child {child.pid} (attempt {attempt}), log {log_path}", flush=True)
 
@@ -664,11 +691,22 @@ def supervise(cfg: Config) -> int:
             return 1
 
         # Monitor the ready child. Unexpected exit => bounded retries.
-        try:
-            rc = child.wait()
-        except subprocess.TimeoutExpired:  # drain timeout exceeded
-            child.kill()
-            rc = child.wait()
+        # The SIGTERM handler already forwarded one SIGTERM to the child;
+        # give it the drain window, then escalate so shutdown always
+        # terminates even if the child ignores SIGTERM.
+        stop_at: float | None = None
+        while True:
+            try:
+                rc = child.wait(timeout=0.5)
+                break
+            except subprocess.TimeoutExpired:
+                pass
+            if stop_requested and stop_at is None:
+                stop_at = time.monotonic()
+            elif stop_at is not None and time.monotonic() - stop_at > cfg.drain_s:
+                child.kill()
+                rc = child.wait()
+                break
         if stop_requested:
             write_state(cfg, phase="stopped")
             print("stopped by request", flush=True)

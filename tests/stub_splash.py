@@ -82,6 +82,7 @@ def main() -> int:
                 "streamed_experts": {"resident": 2481, "experts": 3072},
                 "memory_actual": {"current_bytes": 12_157_501_440},
                 "capabilities": {"max_context_tokens": args.context},
+                "app_pid": int(os.environ.get("SPLASH_APP_PID") or 0),
                 "instance": {"id": instance_id, "pid": args.instance_pid,
                              "model": args.model, "port": args.port,
                              "started_at": started},
