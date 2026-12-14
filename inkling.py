@@ -802,7 +802,7 @@ def _drain(cfg: Config, child: subprocess.Popen) -> None:
 
 # --- main -----------------------------------------------------------------------
 
-MAX_MEMORY_RE = re.compile(r"^\d+G$")   # server accepts "<N>G" budgets
+MAX_MEMORY_RE = re.compile(r"^\d+(\.\d+)?G$")   # server accepts "<N>G" budgets (fractions ok)
 
 
 def main(argv: list[str]) -> int:
