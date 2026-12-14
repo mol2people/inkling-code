@@ -12,7 +12,7 @@ other arm. Created 2026-12-14.
 | glm53-flash-ck | zai-org/GLM-5.3-Flash | medium | runs/glm53-flash-ck/ | **complete: 20/21** |
 | dsv41-flash-ck | deepseek-ai/DeepSeek-V4.1-Flash | max | runs/dsv41-flash-ck/ | **complete: 21/21** |
 | sonnet55_low | Sonnet 5.5 (user-launched) | low | runs/sonnet55_low/ | **complete: 21/21** |
-| opus55-medium | Opus 5.5 (user-launched) | medium | runs/opus55-medium/ | running: 14/14 graded so far |
+| opus55-medium | Opus 5.5 (user-launched) | medium | runs/opus55-medium/ | **partial: 14/14 passed, run aborted** |
 
 DeepSeek-V4 Pro is not available on tudai (only on the expired opencode-go
 key), so the arm is V4.1-Flash at `max` reasoning — chosen over `low` so its
@@ -52,7 +52,7 @@ the `<!-- answer -->` marker. Scratch execution uses the project interpreter
 | sonnet55_low | 6/6 | 15/15 | **21/21** | — |
 | glm53-flash-ck | 6/6 | 14/15 | **20/21** | ts2 q11 |
 | qwen38-27b-ck | 5/6 | 15/15 | **20/21** | c20 q01 |
-| opus55-medium | 6/6 | 8/8 (7 pending) | 14/14 so far | — |
+| opus55-medium | 6/6 | 8/8 | **14/14 (partial)** | — (ts2 q09–15 unattempted; run ended when the account ran out of credit) |
 
 Failure notes:
 - **c20 q01 (Qwen)**: returns a correct tuple but fails the birthday-window
@@ -72,9 +72,12 @@ for GLM/DeepSeek (batched) and ~1.5 min/question for Qwen.
 
 Context vs the bench.py Inkling arms: API arms ran the fixed wording blind
 without the check tool, in a subagent harness (no REPL tool, no 900 s cutoff).
-Against the ck arms (20/21 both): all three API arms match or exceed at
-21 questions, with disjoint failure sets — DeepSeek V4.1-Flash was the only
-perfect run of the day.
+Against the ck arms (20/21 both): sonnet55_low and dsv41-flash-ck match or
+exceed with perfect runs; qwen38-27b-ck and glm53-flash-ck match at 20/21
+with disjoint failure sets. opus55-medium passed everything it attempted
+(14/14) but never reached the hard testset2 tail (q09 Kalman stability,
+q11 memory contract — the questions that produced every local-quant
+failure), so its partial result is not comparable to the complete arms.
 
 ## Local Qwen smoke tests (2026-12-14, one question: coding-20 id 05)
 
