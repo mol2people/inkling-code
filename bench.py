@@ -229,6 +229,14 @@ def run_question_agentic(base: str, model: str, qid: int, question: str,
     t0 = time.time()
     last_note = ""
     try:
+        def _countdown() -> str:
+            """Salience for the harness limits the system prompt doesn't state."""
+            s = f"\n\n[system: {max_rounds - round_no} of {max_rounds} " \
+                f"assistant turns left"
+            if budget_s:
+                s += f"; {time.time() - t0:.0f} of {budget_s:.0f} s budget used"
+            return s + "]"
+
         for round_no in range(1, max_rounds + 1):
             if budget_s and time.time() - t0 > budget_s:
                 break  # wall budget exhausted: fall back below
@@ -286,7 +294,7 @@ def run_question_agentic(base: str, model: str, qid: int, question: str,
                     out = run_bash(cmd, sandbox, tool_timeout)
                     log(f"$ {cmd}\n{out}")
                     messages.append({"role": "tool", "tool_call_id": tc.get("id"),
-                                     "content": out})
+                                     "content": out + _countdown()})
                 elif name == "repl":
                     execs += 1
                     code = fargs.get("code") or ""
@@ -295,7 +303,7 @@ def run_question_agentic(base: str, model: str, qid: int, question: str,
                     out = repl.run(code)
                     log(f">>> {code}\n{out}")
                     messages.append({"role": "tool", "tool_call_id": tc.get("id"),
-                                     "content": out})
+                                     "content": out + _countdown()})
                 else:
                     messages.append({"role": "tool", "tool_call_id": tc.get("id"),
                                      "content": f"[unknown tool {name}]"})
