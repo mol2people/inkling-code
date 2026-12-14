@@ -22,6 +22,7 @@ import tempfile
 import time
 import urllib.error
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -124,13 +125,94 @@ def run_bash(command: str, cwd: Path, timeout: float) -> str:
     return out
 
 
+class Repl:
+    """Stateful interpreter worker (repl_worker.py / repl_worker.R).
+
+    Globals persist across run() calls. On a timeout or crash the worker is
+    restarted and the model is told its state is gone.
+    """
+
+    def __init__(self, argv: list[str], cwd: Path, timeout: float):
+        self.argv, self.cwd, self.timeout = argv, cwd, timeout
+        self._executor = ThreadPoolExecutor(max_workers=1)
+        self._start()
+
+    def _start(self) -> None:
+        self.p = subprocess.Popen(self.argv, stdin=subprocess.PIPE,
+                                  stdout=subprocess.PIPE, cwd=self.cwd,
+                                  text=True)
+
+    def _restart(self, note: str) -> str:
+        self.kill()
+        self._start()
+        return f"[{note}; interpreter restarted, all state lost]"
+
+    def run(self, code: str) -> str:
+        data = code.encode()
+        try:
+            self.p.stdin.write(f"{len(data)}\n")
+            self.p.stdin.write(code)
+            self.p.stdin.flush()
+        except (BrokenPipeError, ValueError):
+            return self._restart("interpreter died")
+        try:
+            hdr = self._executor.submit(self.p.stdout.readline).result(
+                timeout=self.timeout)
+            if not hdr:
+                return self._restart("interpreter died")
+            n = int(hdr.strip())
+            body = self._executor.submit(self.p.stdout.read, n).result(
+                timeout=self.timeout)
+        except TimeoutError:
+            return self._restart(f"timeout after {self.timeout:.0f}s")
+        except (ValueError, OSError):
+            return self._restart("interpreter died")
+        resp = json.loads(body)
+        out = resp["stdout"]
+        if resp["stderr"]:
+            out += ("\n[stderr]\n" + resp["stderr"]) if out else resp["stderr"]
+        if resp["status"] == "error":
+            out += "\n[error raised]"
+        return out if out.strip() else "(no output)"
+
+    def kill(self) -> None:
+        if self.p.poll() is None:
+            self.p.kill()
+            self.p.wait()
+
+
+def q_language(question: str) -> str:
+    """Language tag from the question header, e.g. 'Python · ...' -> 'python'."""
+    return question.split("·", 1)[0].strip().lower()
+
+
+REPL_LANGS = {"python": [sys.executable, str(ROOT / "repl_worker.py")],
+              "r": ["Rscript", str(ROOT / "repl_worker.R")]}
+REPL_TOOL = {"type": "function", "function": {
+    "name": "repl",
+    "description": "Evaluate code in a stateful interpreter (python3 or R, "
+                   "matching the question's language). Variables, imports and "
+                   "loaded data persist between calls within this question. "
+                   "Stdout and the value of a final expression are returned.",
+    "parameters": {"type": "object",
+                   "properties": {"code": {"type": "string"}},
+                   "required": ["code"]}}}
+
+
 def run_question_agentic(base: str, model: str, qid: int, question: str,
                          out_dir: Path, max_tokens: int, temperature: float,
                          max_rounds: int, tool_timeout: float,
+                         use_repl: bool = False,
                          attempts: int = 3) -> tuple[bool, str]:
     """Tool-loop run: bash to test, submit to finish. Returns (ok, note)."""
     out_file = out_dir / f"{qid:02d}-answer.md"
     sandbox = Path(tempfile.mkdtemp(prefix=f"bench-q{qid:02d}-"))
+    lang = q_language(question)
+    repl = None
+    if use_repl and lang in REPL_LANGS:
+        tools = [REPL_TOOL, TOOLS[1]]  # repl + submit (no bash)
+    else:
+        tools = TOOLS  # bash + submit
     messages = [{"role": "system", "content": AGENTIC_SYSTEM},
                 {"role": "user", "content": question}]
     transcript: list[str] = []
@@ -138,80 +220,94 @@ def run_question_agentic(base: str, model: str, qid: int, question: str,
     total_tokens = 0
     t0 = time.time()
     last_note = ""
-    for round_no in range(1, max_rounds + 1):
-        try:
-            r = post_chat(base, model, messages, max_tokens, temperature,
-                          timeout=max(300.0, max_tokens / 10.0), tools=TOOLS)
-        except (urllib.error.URLError, TimeoutError, ConnectionError,
-                json.JSONDecodeError) as e:
-            last_note = f"round {round_no}: {type(e).__name__}: {e}"
-            print(f"    {last_note}", file=sys.stderr)
-            time.sleep(5.0)
-            continue
-        msg = r["choices"][0]["message"]
-        u = r.get("usage", {})
-        total_tokens += u.get("completion_tokens") or 0
-        calls = msg.get("tool_calls") or []
-        if not calls:
-            content = msg.get("content") or ""
-            transcript.append(f"--- round {round_no}: no tool call\n{content[:800]}")
-            messages.append(msg)
-            messages.append({"role": "user", "content":
-                             "If the solution is verified and final, call submit "
-                             "with the complete code. Otherwise keep testing."})
-            continue
-        messages.append(msg)
-        for tc in calls:
-            fn = tc.get("function", {})
-            name = fn.get("name")
+    try:
+        for round_no in range(1, max_rounds + 1):
             try:
-                fargs = json.loads(fn.get("arguments") or "{}")
-            except json.JSONDecodeError:
-                fargs = {}
-            if name == "submit":
-                code = fargs.get("code") or ""
-                if not code.strip():
+                r = post_chat(base, model, messages, max_tokens, temperature,
+                              timeout=max(300.0, max_tokens / 10.0), tools=tools)
+            except (urllib.error.URLError, TimeoutError, ConnectionError,
+                    json.JSONDecodeError) as e:
+                last_note = f"round {round_no}: {type(e).__name__}: {e}"
+                print(f"    {last_note}", file=sys.stderr)
+                time.sleep(5.0)
+                continue
+            msg = r["choices"][0]["message"]
+            u = r.get("usage", {})
+            total_tokens += u.get("completion_tokens") or 0
+            calls = msg.get("tool_calls") or []
+            if not calls:
+                content = msg.get("content") or ""
+                transcript.append(f"--- round {round_no}: no tool call\n{content[:800]}")
+                messages.append(msg)
+                messages.append({"role": "user", "content":
+                                 "If the solution is verified and final, call submit "
+                                 "with the complete code. Otherwise keep testing."})
+                continue
+            messages.append(msg)
+            for tc in calls:
+                fn = tc.get("function", {})
+                name = fn.get("name")
+                try:
+                    fargs = json.loads(fn.get("arguments") or "{}")
+                except json.JSONDecodeError:
+                    fargs = {}
+                if name == "submit":
+                    code = fargs.get("code") or ""
+                    if not code.strip():
+                        messages.append({"role": "tool", "tool_call_id": tc.get("id"),
+                                         "content": "[submit rejected: empty code]"})
+                        continue
+                    wall = time.time() - t0
+                    header = (f"<!-- profile={model} qid={qid} wall={wall:.1f}s "
+                              f"completion_tokens={total_tokens} "
+                              f"rounds={round_no} execs={execs} mode=agentic "
+                              f"repl={'yes' if repl is not None else 'no'} "
+                              f"max_tokens={max_tokens} temperature={temperature} "
+                              f"ts={time.strftime('%Y-%m-%dT%H:%M:%S')} -->\n")
+                    body = header + ("<!-- tool transcript (not submitted) -->\n```\n"
+                                     + "\n".join(transcript) + "\n```\n<!-- answer -->\n"
+                                     + code)
+                    out_file.write_text(body)
+                    return True, (f"wall={wall:.1f}s tokens={total_tokens} "
+                                  f"rounds={round_no} execs={execs} submitted")
+                if name == "bash":
+                    execs += 1
+                    cmd = fargs.get("command") or ""
+                    out = run_bash(cmd, sandbox, tool_timeout)
+                    transcript.append(f"$ {cmd}\n{out}")
                     messages.append({"role": "tool", "tool_call_id": tc.get("id"),
-                                     "content": "[submit rejected: empty code]"})
-                    continue
-                wall = time.time() - t0
-                header = (f"<!-- profile={model} qid={qid} wall={wall:.1f}s "
-                          f"completion_tokens={total_tokens} "
-                          f"rounds={round_no} execs={execs} mode=agentic "
-                          f"max_tokens={max_tokens} temperature={temperature} "
-                          f"ts={time.strftime('%Y-%m-%dT%H:%M:%S')} -->\n")
-                body = header + ("<!-- tool transcript (not submitted) -->\n```\n"
-                                 + "\n".join(transcript) + "\n```\n<!-- answer -->\n"
-                                 + code)
-                out_file.write_text(body)
-                return True, (f"wall={wall:.1f}s tokens={total_tokens} "
-                              f"rounds={round_no} execs={execs} submitted")
-            if name == "bash":
-                execs += 1
-                cmd = fargs.get("command") or ""
-                out = run_bash(cmd, sandbox, tool_timeout)
-                transcript.append(f"$ {cmd}\n{out}")
-                messages.append({"role": "tool", "tool_call_id": tc.get("id"),
-                                 "content": out})
-            else:
-                messages.append({"role": "tool", "tool_call_id": tc.get("id"),
-                                 "content": f"[unknown tool {name}]"})
-    wall = time.time() - t0
-    # Rounds exhausted without submit: fall back to the last fenced block
-    # in the final assistant message.
-    last_content = next((m.get("content") or "" for m in reversed(messages)
-                         if m.get("role") == "assistant"), "")
-    blocks = re.findall(r"```[a-zA-Z0-9+#]*\n(.*?)```", last_content, re.S)
-    if not blocks:
-        return False, f"rounds exhausted without submit after {max_rounds} ({execs} execs)"
-    header = (f"<!-- profile={model} qid={qid} wall={wall:.1f}s "
-              f"completion_tokens={total_tokens} rounds={max_rounds} execs={execs} "
-              f"mode=agentic fallback=last-block "
-              f"ts={time.strftime('%Y-%m-%dT%H:%M:%S')} -->\n")
-    out_file.write_text(header + "<!-- answer (fallback: no submit call) -->\n"
-                        + blocks[-1])
-    return True, (f"wall={wall:.1f}s tokens={total_tokens} rounds={max_rounds} "
-                  f"execs={execs} FALLBACK last-block")
+                                     "content": out})
+                elif name == "repl":
+                    execs += 1
+                    code = fargs.get("code") or ""
+                    if repl is None:
+                        repl = Repl(REPL_LANGS[lang], sandbox, tool_timeout)
+                    out = repl.run(code)
+                    transcript.append(f">>> {code}\n{out}")
+                    messages.append({"role": "tool", "tool_call_id": tc.get("id"),
+                                     "content": out})
+                else:
+                    messages.append({"role": "tool", "tool_call_id": tc.get("id"),
+                                     "content": f"[unknown tool {name}]"})
+        wall = time.time() - t0
+        # Rounds exhausted without submit: fall back to the last fenced block
+        # in the final assistant message.
+        last_content = next((m.get("content") or "" for m in reversed(messages)
+                             if m.get("role") == "assistant"), "")
+        blocks = re.findall(r"```[a-zA-Z0-9+#]*\n(.*?)```", last_content, re.S)
+        if not blocks:
+            return False, f"rounds exhausted without submit after {max_rounds} ({execs} execs)"
+        header = (f"<!-- profile={model} qid={qid} wall={wall:.1f}s "
+                  f"completion_tokens={total_tokens} rounds={max_rounds} execs={execs} "
+                  f"mode=agentic fallback=last-block "
+                  f"ts={time.strftime('%Y-%m-%dT%H:%M:%S')} -->\n")
+        out_file.write_text(header + "<!-- answer (fallback: no submit call) -->\n"
+                            + blocks[-1])
+        return True, (f"wall={wall:.1f}s tokens={total_tokens} rounds={max_rounds} "
+                      f"execs={execs} FALLBACK last-block")
+    finally:
+        if repl is not None:
+            repl.kill()
 
 
 def main(argv: list[str]) -> int:
@@ -232,6 +328,9 @@ def main(argv: list[str]) -> int:
     p.add_argument("--agentic", type=int, metavar="ROUNDS", default=0,
                    help="tool-loop mode: bash to test, submit to finish, "
                         "max ROUNDS assistant turns (0 = single-shot)")
+    p.add_argument("--repl", action="store_true",
+                   help="agentic mode: use a stateful python/R REPL for "
+                        "questions in those languages (bash for C/Go)")
     p.add_argument("--tool-timeout", type=float, default=60.0,
                    help="per-command timeout in agentic mode (default 60 s)")
     args = p.parse_args(argv[1:])
@@ -266,7 +365,8 @@ def main(argv: list[str]) -> int:
             ok, note = run_question_agentic(args.base_url, args.model, qid,
                                             question, out_dir, args.max_tokens,
                                             args.temperature, args.agentic,
-                                            args.tool_timeout)
+                                            args.tool_timeout,
+                                            use_repl=args.repl)
         else:
             ok, note = run_question(args.base_url, args.model, qid, question,
                                     out_dir, args.max_tokens, args.temperature)
