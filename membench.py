@@ -18,6 +18,7 @@ Results append to runs/memsweep/memsweep.csv; a summary table prints at the
 end and after every point (Ctrl-C safe: completed points are kept).
 """
 
+import argparse
 import csv
 import statistics
 import subprocess
@@ -76,9 +77,20 @@ def residency(cfg) -> tuple[int | None, int | None, int | None]:
     return se.get("resident"), se.get("total"), mem.get("current_bytes")
 
 
+def stop_session() -> bool:
+    """Stop with retries: a mid-load session reports busy until it settles."""
+    for attempt in range(9):
+        if sh([INKLING, "stop"]) == 0:
+            return True
+        print(f"  stop refused (attempt {attempt + 1}); retrying in 10 s",
+              file=sys.stderr)
+        time.sleep(10)
+    return False
+
+
 def sweep_point(cfg, model: str, budget: str) -> dict | None:
-    if sh([INKLING, "stop"]) != 0:
-        print(f"  stop failed; aborting sweep", file=sys.stderr)
+    if not stop_session():
+        print("  stop kept failing; aborting sweep", file=sys.stderr)
         return None
     if sh([INKLING, "start", "--model", model, "--max-memory", budget]) != 0:
         print(f"  start failed at {budget}", file=sys.stderr)
@@ -105,6 +117,14 @@ def sweep_point(cfg, model: str, budget: str) -> dict | None:
 
 
 def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--models", default=",".join(MODELS),
+                    help="comma-separated profile keys (default: both)")
+    ap.add_argument("--budgets", default=",".join(BUDGETS),
+                    help="comma-separated --max-memory values in sweep order")
+    args = ap.parse_args()
+    models = [m.strip() for m in args.models.split(",") if m.strip()]
+    budgets = [b.strip() for b in args.budgets.split(",") if b.strip()]
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     cfg = inkling.config_from_env()
     fields = ["model", "budget", "resident_cold", "resident_after",
@@ -114,8 +134,8 @@ def main() -> int:
     print(f"# results -> {CSV_PATH}", flush=True)
 
     try:
-        for model in MODELS:
-            for budget in BUDGETS:
+        for model in models:
+            for budget in budgets:
                 print(f"\n=== {model} @ {budget} ===", flush=True)
                 t0 = time.time()
                 try:
