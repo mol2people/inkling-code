@@ -1,0 +1,46 @@
+model,benchmark,value
+Inkling 2 Mini,deepswe,48.2
+Qwen3.8-27B,deepswe,42.2
+Nemotron 3.5 Super VL,deepswe,24.7
+Muse Glimmer,deepswe,4.4
+Gemma 4 31B,deepswe,0.3
+Inkling 2 Mini,swe_pro_hard,77.9
+Qwen3.8-27B,swe_pro_hard,73.8
+Nemotron 3.5 Super VL,swe_pro_hard,44.1
+Muse Glimmer,swe_pro_hard,44.3
+Gemma 4 31B,swe_pro_hard,14.2
+Inkling 2 Mini,swe_verified,79.2
+Qwen3.8-27B,swe_verified,77.8
+Nemotron 3.5 Super VL,swe_verified,71.1
+Muse Glimmer,swe_verified,76.0
+Gemma 4 31B,swe_verified,46.1
+Inkling 2 Mini,tbench21,71.6
+Qwen3.8-27B,tbench21,73.0
+Nemotron 3.5 Super VL,tbench21,60.7
+Muse Glimmer,tbench21,51.7
+Gemma 4 31B,tbench21,43.4
+Inkling 2 Mini,frontiercode,15.1
+Qwen3.8-27B,frontiercode,14.9
+Nemotron 3.5 Super VL,frontiercode,6.1
+Muse Glimmer,frontiercode,1.5
+Gemma 4 31B,frontiercode,0.0
+Inkling 2 Mini,browsecomp,79.0
+Qwen3.8-27B,browsecomp,61.6
+Nemotron 3.5 Super VL,browsecomp,78.9
+Muse Glimmer,browsecomp,63.9
+Gemma 4 31B,browsecomp,37.0
+Inkling 2 Mini,mcp_atlas,82.7
+Qwen3.8-27B,mcp_atlas,77.3
+Nemotron 3.5 Super VL,mcp_atlas,67.7
+Muse Glimmer,mcp_atlas,75.5
+Gemma 4 31B,mcp_atlas,54.2
+Inkling 2 Mini,gpqa,86.6
+Qwen3.8-27B,gpqa,90.5
+Nemotron 3.5 Super VL,gpqa,89.5
+Muse Glimmer,gpqa,83.5
+Gemma 4 31B,gpqa,84.3
+Inkling 2 Mini,hle_text,30.7
+Qwen3.8-27B,hle_text,33.9
+Nemotron 3.5 Super VL,hle_text,31.8
+Muse Glimmer,hle_text,22.0
+Gemma 4 31B,hle_text,23.6

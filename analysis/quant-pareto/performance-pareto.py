@@ -20,9 +20,8 @@ explicitly not comparable):
                      Hard                 Inkling-Small 56.5
   gpqa               GPQA Diamond         Mini 86.6, Small 93.0,
                                           Inkling-Small 89.5, Inkling 87.2
-  hle                HLE text-only        Small 44.1, Inkling 29.7;
-                     (%)                  Mini 39.5 is a benchgap ESTIMATE
-                                          (+/-6.5pp), drawn hollow
+  hle                HLE text-only        Small 44.1, Inkling 29.7, Mini 30.7
+                      (%)                  (all lab-published, no tools)
 
 Figure 2 (quant-capability-estimate.png): first-order capability proxy per
 quant = published full-precision score x top-1 token agreement. HEURISTIC,
@@ -44,7 +43,6 @@ plt.rcParams.update({"font.size": 11, "axes.spines.top": False, "axes.spines.rig
 
 FAMILY = {"Inkling 2 Mini": BLUE, "Inkling 2 Small": TEAL,
           "Inkling-Small": "#8a4a00", "Inkling": ORANGE}
-ESTIMATED = {("Inkling 2 Mini", "hle")}
 PANELS_1 = [
     ("aa_v5", "AA Index (v5.0)"),
     ("aa_v4", "AA Index (v4.1) · older version, not comparable"),
@@ -107,9 +105,7 @@ def draw_panel(ax, metric, title, rows):
     ax.step(*zip(*front), where="post", color="#192f40", lw=1.2, ls="--",
             alpha=0.6, label="Pareto front (open weights)", zorder=1)
     for p, v, m in fam:
-        est = (m, metric) in ESTIMATED
-        ax.scatter([p], [v], s=55, facecolors="none" if est else FAMILY[m],
-                   edgecolors=FAMILY[m], linewidths=1.6 if est else 0, zorder=3)
+        ax.scatter([p], [v], s=55, color=FAMILY[m], zorder=3)
         # drop the label below the point when a closed-frontier line sits just above
         near_line = any(0 <= lv - v < 0.04 * span for lv, _ in closed_groups(rows, metric))
         off = (0, -14) if near_line else (0, 8)

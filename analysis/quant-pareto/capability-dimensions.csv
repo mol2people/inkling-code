@@ -1,0 +1,25 @@
+model,kind,active_b,total_b,aa_v5,gpqa,swe_verified
+Inkling 2 Mini,family,3.4,26.4,20.1,86.6,79.2
+Inkling 2 Small,family,17,594,30.7,93.0,82.2
+Inkling-Small,family,12,276,12.9,89.5,
+Inkling,family,41,975,13.0,87.2,77.6
+Qwen3.8-27B,open,27,27,20.1,90.5,77.8
+Gemma 4 31B,open,30.7,31,4.4,84.3,46.1
+Muse Glimmer,open,29.6,30,6.3,83.5,76.0
+Nemotron 3.5 Super VL,open,12,124.5,13.6,89.5,71.1
+Qwen3.8-Flash-Next,open,6,176,28.6,,,
+Qwen4-35B-A3B,open,3,35,25.0,,,
+GLM-5.3-Flash,open,18,320,27.8,91.2,
+MiMo V2.6 Flash,open,15,309,26.8,88.7,
+DeepSeek-V4.1-Flash-1017,open,16,552,32.0,92.2,
+Muse Spark Open,open,42,816,24.9,89.0,
+Mistral Large 4,open,49,1050,26.1,89.7,
+Tencent Hy4,open,49,770,34.6,,
+Amazon Ergo,open,55,1100,38.0,,
+Nemotron 3 Ultra,open,55,550,11.8,86.7,70.7
+Kimi K2.6,open,,,,90.5,80.2
+DeepSeek V4 Pro,open,,,,90.1,80.6
+GLM 5.2,open,,,,91.2,78.7
+Gemini 3.1 Pro,closed,,,,94.1,80.6
+Claude Fable 5,closed,,,,92.6,95.0
+GPT-5.6 Sol,closed,,,,94.1,82.2
