@@ -360,7 +360,8 @@ def owned_and_healthy(cfg: Config, state: dict, status: dict,
     caps = status.get("capabilities", {})
     if caps.get("max_context_tokens") != CONTEXT_TOKENS:
         return f"max_context_tokens={caps.get('max_context_tokens')} != {CONTEXT_TOKENS}"
-    if state.get("recipe_hash") != recipe_hash(model_key_of(cfg, state)) and require_recipe:
+    if state.get("recipe_hash") != recipe_hash(model_key_of(cfg, state),
+                                               state.get("max_memory")) and require_recipe:
         return "recipe changed since launch"
     return None
 

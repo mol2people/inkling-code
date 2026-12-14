@@ -87,9 +87,10 @@ class SessionTestCase(unittest.TestCase):
             env.pop("INKLING_STUB_COMMAND", None)
         return env
 
-    def run_inkling(self, command: str, timeout: float = 90) -> subprocess.CompletedProcess:
+    def run_inkling(self, command: str, *flags: str,
+                    timeout: float = 90) -> subprocess.CompletedProcess:
         return subprocess.run(
-            [sys.executable, str(INKLING), command],
+            [sys.executable, str(INKLING), command, *flags],
             capture_output=True, text=True, timeout=timeout, env=self.env())
 
     def start_stub(self, *flags: str) -> subprocess.Popen:
@@ -452,6 +453,19 @@ class TestModelSelection(SessionTestCase):
             capture_output=True, text=True, timeout=90, env=self.env())
         self.assertEqual(result.returncode, 2)
         self.assertIn("unknown model", result.stderr)
+
+    def test_max_memory_override_reuse_and_mismatch(self):
+        self.assertStarted(self.run_inkling("start", "--max-memory", "13G"))
+        self.assertEqual(self.read_state().get("max_memory"), "13G")
+        # same override: recognized as the same recipe (regression: the
+        # readiness check used to hash without the override and time out)
+        again = self.run_inkling("start", "--max-memory", "13G")
+        self.assertEqual(again.returncode, 0, again.stderr)
+        self.assertIn("REUSED", again.stdout)
+        # different override: rejected
+        diff = self.run_inkling("start", "--max-memory", "15G")
+        self.assertEqual(diff.returncode, 2)
+        self.assertIn("--max-memory 15G", diff.stderr)
 
     def test_model_selection_survives_stub_mode(self):
         """Stub children announce the apex id; state model must still be set."""
