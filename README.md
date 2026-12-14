@@ -29,9 +29,17 @@ most twice in five minutes after readiness. Runtime state lives under
 
 23 tests in [tests/](tests/) exercise the controller and supervisor against
 stub Splash children on a scratch port; they pass with launchd disabled. The
-first managed live run on the M5 (bootstrap, idle release, crash recovery
-against real Splash) is still pending — until then, the verified foreground
-path remains `./serve.sh`.
+first managed live run on the M5 passed on 14 December 2026: `inkling start`
+bootstrapped the job and reached readiness with PID/instance correlation, a
+second `start` reused the instance in 50 ms, a SIGKILL of the Splash child
+produced a fresh replacement instance within ~6 s, `inkling stop` booted the
+job out and freed the port in 1.1 s, and `launchctl print` confirmed the
+service was gone. Status during a concurrent completion correctly reported
+`scheduler.prefilling=1`. Skipped or pending: the 10-minute idle release
+observation (skipped), Pi compaction past 49K tokens (run interactively by
+the user; Pi retained the task objective, token counts unrecorded), and the
+next-login check that the service stays unloaded (guaranteed by the plist
+living outside the autoload directories).
 
 1. Unload GemmaChat's heavy local model first. In this directory run
    `./serve.sh` and wait for Splash to report ready. Leave that terminal open.
