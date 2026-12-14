@@ -292,7 +292,7 @@ def run_question_agentic(base: str, model: str, qid: int, question: str,
                     execs += 1
                     cmd = fargs.get("command") or ""
                     out = run_bash(cmd, sandbox, tool_timeout)
-                    log(f"$ {cmd}\n{out}")
+                    log(f"$ {cmd}\n{out}" + _countdown())
                     messages.append({"role": "tool", "tool_call_id": tc.get("id"),
                                      "content": out + _countdown()})
                 elif name == "repl":
@@ -301,7 +301,7 @@ def run_question_agentic(base: str, model: str, qid: int, question: str,
                     if repl is None:
                         repl = Repl(REPL_LANGS[lang], sandbox, tool_timeout)
                     out = repl.run(code)
-                    log(f">>> {code}\n{out}")
+                    log(f">>> {code}\n{out}" + _countdown())
                     messages.append({"role": "tool", "tool_call_id": tc.get("id"),
                                      "content": out + _countdown()})
                 else:
