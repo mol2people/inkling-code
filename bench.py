@@ -217,7 +217,15 @@ def run_question_agentic(base: str, model: str, qid: int, question: str,
         tools = TOOLS  # bash + submit
     messages = [{"role": "system", "content": AGENTIC_SYSTEM},
                 {"role": "user", "content": question}]
+    live_file = out_dir / f"{qid:02d}-live.log"
+    live_file.write_text("")
     transcript: list[str] = []
+
+    def log(entry: str) -> None:
+        transcript.append(entry)
+        with live_file.open("a") as fh:
+            fh.write(entry + "\n")
+
     execs = 0
     total_tokens = 0
     t0 = time.time()
@@ -239,7 +247,7 @@ def run_question_agentic(base: str, model: str, qid: int, question: str,
             calls = msg.get("tool_calls") or []
             if not calls:
                 content = msg.get("content") or ""
-                transcript.append(f"--- round {round_no}: no tool call\n{content[:800]}")
+                log(f"--- round {round_no}: no tool call\n{content[:800]}")
                 messages.append(msg)
                 messages.append({"role": "user", "content":
                                  "If the solution is verified and final, call submit "
@@ -276,7 +284,7 @@ def run_question_agentic(base: str, model: str, qid: int, question: str,
                     execs += 1
                     cmd = fargs.get("command") or ""
                     out = run_bash(cmd, sandbox, tool_timeout)
-                    transcript.append(f"$ {cmd}\n{out}")
+                    log(f"$ {cmd}\n{out}")
                     messages.append({"role": "tool", "tool_call_id": tc.get("id"),
                                      "content": out})
                 elif name == "repl":
@@ -285,7 +293,7 @@ def run_question_agentic(base: str, model: str, qid: int, question: str,
                     if repl is None:
                         repl = Repl(REPL_LANGS[lang], sandbox, tool_timeout)
                     out = repl.run(code)
-                    transcript.append(f">>> {code}\n{out}")
+                    log(f">>> {code}\n{out}")
                     messages.append({"role": "tool", "tool_call_id": tc.get("id"),
                                      "content": out})
                 else:
