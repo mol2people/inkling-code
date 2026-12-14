@@ -31,3 +31,11 @@ serves the local Inkling weights for Pi sessions. It is started manually with
 `./serve.sh` in this directory and is not always running. See
 [README.md](README.md) for the session lifecycle and
 [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) for the remaining work.
+
+## Bench result hygiene
+
+Before attributing a benchmark result to a specific run, check the answer
+file's `ts=` / mtime against the run that is claimed to have produced it.
+Resumable runners skip existing answers, so "the current run produced X" is
+guilty until the timestamp proves it. Report what a run computed, not what
+was already on disk.
