@@ -5,7 +5,7 @@ Each question stands alone. Submit a complete function with imports or headers. 
 ## Easy
 
 ### 01 · Python · Age sensitivity
-Implement ages(day, birth) for an integer day relative to 1970-01-01 and integer birth year. Return three integer ages at window start, assuming birthdays on December 1, January 1 and December 31 respectively, in that order. Include the birthday itself. Support pre-epoch dates within years 1 through 9999.
+Implement ages(day, birth) for an integer day relative to 1970-01-01 and integer birth year. Return a tuple of three integer ages on the given day, assuming birthdays on December 1, January 1 and December 31 respectively, in that order. Include the birthday itself. Support pre-epoch dates within years 1 through 9999.
 
 ### 02 · R · Annual change
 Implement rate(dq, dt) for equal-length numeric vectors of endpoint changes and elapsed years. Fit a zero-intercept least-squares slope of change on time. Keep only finite pairs with positive time. Return NaN if none survive.

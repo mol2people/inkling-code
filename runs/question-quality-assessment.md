@@ -256,3 +256,102 @@ Systemic fix, two audit items added to question authoring:
 The four proven minimal patches (add `diff,`; `out[:, positions]`; `tuple(out)`;
 order-agnostic guard) are the signature of this pattern: interface and domain
 gaps, not mathematical ambiguity.
+
+## Applied prompt fixes (14 December 2026)
+
+The five wording fixes below were applied on 14 December 2026 to both
+`prompts.jsonl` and `questions.md` of the affected suites. No checker,
+solution, pilot file or grading logic was modified. Quoted spans show the
+changed text only; lead-ins are elided.
+
+### testset2/python q01 · boot_indices — output layout
+
+**Before**
+
+> … make exactly one generator.choice(positions, size=(B, cell_size),
+> replace=True) call per cell. Return an int64 array of shape (B, n).
+
+**After**
+
+> … make exactly one generator.choice(positions, size=(B, cell_size),
+> replace=True) call per cell. Scatter each cell's block of draws into that
+> cell's own columns, matching the block's columns to those ascending
+> positions in order, so column j of every row holds a position drawn from the
+> cell containing position j. Return an int64 array of shape (B, n).
+
+Pins the checker's `out[:, idx] = rng_.choice(idx, size=(B, len(idx)),
+replace=True)` scatter (block column k lands at the cell's k-th ascending
+position); the generator-stream clauses are untouched.
+
+### testset2/python q03 · paired_diff — return signature
+
+**Before**
+
+> For kept rows and columns form A - B and return the type-7 2.5% and 97.5%
+> percentiles down each column, ignoring NaN within a column, plus the number
+> of kept rows.
+
+**After**
+
+> For kept rows and columns form A - B and return (diff, lo, hi, nb), where
+> diff is point_a - point_b on the kept columns, lo and hi are the type-7
+> 2.5% and 97.5% percentiles down each column, ignoring NaN within a column,
+> and nb is the number of kept rows.
+
+Pins the checker's four-value unpack `diff, lo, hi, nb = f(…)` in that order;
+the degenerate-return sentence ("NaN bounds with the same length as diff") is
+unchanged and now consistent.
+
+### testset2/python q06 · band_counts — sex filter
+
+**Before**
+
+> Sex must be exactly 0 or 1, with 0 male and 1 female.
+
+**After**
+
+> Drop observations whose sex is not exactly 0 or 1, with 0 male and 1
+> female.
+
+States the filter the checker tests (sex 2.0/-1.0 yield zero counts) instead
+of an input precondition.
+
+### testset2/python q14 · peak_refine — input domain
+
+**Before**
+
+> … aligned 1-D float arrays with freqs increasing; periods need not equal
+> 1/freqs.
+
+**After**
+
+> … aligned 1-D float arrays with freqs monotone, either increasing or
+> decreasing; periods need not equal 1/freqs.
+
+Admits the checker's first case (`freqs = 1.0/periods`, strictly decreasing);
+the existing "closed interval spanned by the three frequencies" wording
+already specifies the order-agnostic span guard.
+
+### coding-20 q01 · ages — container and anchor
+
+**Before**
+
+> Return three integer ages at window start, assuming birthdays on December
+> 1, January 1 and December 31 respectively, in that order.
+
+**After**
+
+> Return a tuple of three integer ages on the given day, assuming birthdays
+> on December 1, January 1 and December 31 respectively, in that order.
+
+Pins the tuple the checker compares against and replaces the undefined
+"window start" with the only date the prompt provides.
+
+### Comparability
+
+Graded before the fixes (older wording): every `apex-14g` row; the whole
+`ud-14g` coding-20 leg; `ud-14g` testset2 answers 01-05 (fixed questions q01
+and q03 among them, on their old wording). On the fixed prompts: the pending
+`ud-14g` testset2 questions 06-15 (including q06 and q14) and any check-tool
+run. No checker changed, so PASS/FAIL semantics are identical across wordings.
+
