@@ -1,0 +1,38 @@
+model,params_b,metric,value
+Inkling 2 Mini,26.4,aa_v5,20.1
+Inkling 2 Mini,26.4,deepswe,48.2
+Inkling 2 Small,594,aa_v5,30.6
+Inkling 2 Small,594,deepswe,72.1
+Inkling-Small,276,aa_v4,40.0
+Inkling,975,aa_v4,41.0
+Qwen3.8-27B,27.0,aa_v5,20.1
+Qwen3.8-27B,27.0,deepswe,42.2
+Gemma 4 31B,31.0,aa_v5,4.4
+Gemma 4 31B,31.0,deepswe,0.3
+Muse Glimmer,30.0,aa_v5,6.3
+Muse Glimmer,30.0,deepswe,4.4
+Nemotron 3.5 Super VL,124.5,aa_v5,13.6
+Nemotron 3.5 Super VL,124.5,deepswe,24.7
+Beam 1.0,501,aa_v5,17.7
+GLM-5.3-Flash,320,aa_v5,27.8
+GLM-5.3-Flash,320,deepswe,63.4
+MiMo V2.6 Flash,309,aa_v5,26.7
+MiMo V2.6 Flash,309,deepswe,67.9
+MiniMax-M3.1-Flash,428,aa_v5,29.1
+MiniMax-M3.1-Flash,428,deepswe,73.7
+DeepSeek-V4.1-Flash-1017,552,aa_v5,32.6
+DeepSeek-V4.1-Flash-1017,552,deepswe,77.0
+Muse Spark Open,816,aa_v5,24.9
+Muse Spark Open,816,deepswe,60.0
+GLM 5.3,753,aa_v5,31.7
+GLM 5.3,753,deepswe,66.9
+MiMo V2.6 Pro,1020,aa_v5,29.9
+MiMo V2.6 Pro,1020,deepswe,71.9
+Mistral Large 4,1050,aa_v5,26.1
+Mistral Large 4,1050,deepswe,61.7
+Kimi K3,2800,deepswe,68.5
+Minimax M2.7,230,aa_v4,38.0
+DeepSeek V4 Flash,284,aa_v4,40.0
+MiMo V2.5,310,aa_v4,37.0
+Qwen3.5-397B-A17B,397,aa_v4,34.0
+Nemotron 3 Ultra,550,aa_v4,38.0
