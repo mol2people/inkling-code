@@ -8,9 +8,9 @@ other arm. Created 2026-12-14.
 
 | arm | model (tudai) | reasoning | runs dir | status |
 |---|---|---|---|---|
-| qwen38-27b-ck | Qwen/Qwen3.8-27B | medium | runs/qwen38-27b-ck/ | running |
-| glm53-flash-ck | zai-org/GLM-5.3-Flash | medium | runs/glm53-flash-ck/ | running |
-| dsv41-flash-ck | deepseek-ai/DeepSeek-V4.1-Flash | max | runs/dsv41-flash-ck/ | running |
+| qwen38-27b-ck | Qwen/Qwen3.8-27B | medium | runs/qwen38-27b-ck/ | **complete: 20/21** |
+| glm53-flash-ck | zai-org/GLM-5.3-Flash | medium | runs/glm53-flash-ck/ | **complete: 20/21** |
+| dsv41-flash-ck | deepseek-ai/DeepSeek-V4.1-Flash | max | runs/dsv41-flash-ck/ | **complete: 21/21** |
 
 DeepSeek-V4 Pro is not available on tudai (only on the expired opencode-go
 key), so the arm is V4.1-Flash at `max` reasoning — chosen over `low` so its
@@ -42,22 +42,46 @@ the `<!-- answer -->` marker. Scratch execution uses the project interpreter
 4. Concurrency is safe: GIL is per-process; no question is graded on wall
    time; scratch dirs and output dirs are disjoint.
 
-## Results so far
+## Results (final, graded 2026-12-14)
 
-### qwen38-27b-ck · coding-20 (graded 2026-12-14)
+| arm | coding-20 | testset2 | total | failed |
+|---|---|---|---|---|
+| qwen38-27b-ck | 5/6 | 15/15 | **20/21** | c20 q01 |
+| glm53-flash-ck | 6/6 | 14/15 | **20/21** | ts2 q11 |
+| dsv41-flash-ck | 6/6 | 15/15 | **21/21** | — |
 
-**5/6** — q01 FAIL; q05, q09, q12, q15, q19 PASS.
+Failure notes:
+- **c20 q01 (Qwen)**: returns a correct tuple but fails the birthday-window
+  cases (e.g. `ages(-32, 1950) == (18,19,18)`) — a genuine edge-case bug in
+  age arithmetic, a different mechanism from the Inkling arms' list-vs-tuple
+  trap.
+- **ts2 q11 (GLM-Flash)**: the same memory-contract question UD-ck failed
+  (peak allocation budget). Two independent models failed it; apex-ck passed.
 
-q01 failure mode differs from the Inkling arms: Qwen returns a proper tuple
-(no list-vs-tuple trap) but fails the checker's birthday-window cases
-(e.g. `ages(-32, 1950) == (18,19,18)`) — a genuine edge-case bug in its
-age arithmetic.
+Self-testing verified real for all three arms via scratch-dir artifacts
+(`/tmp/qbench`, `/tmp/glmqbench` 22 files, `/tmp/dsqbench`); GLM used
+exact-rational arbiters, DeepSeek mpmath, Qwen independent double-precision
+references. Contamination grep over all transcripts: clean. Header
+`wall=`/`execs=` fields are self-reported and partly fabricated — do not use
+them for cost comparisons; observed answer-write pace was ~25–95 s/question
+for GLM/DeepSeek (batched) and ~1.5 min/question for Qwen.
 
-Inkling ck arms for reference: apex-14g-ck 6/6, ud-14g-ck 6/6 on this suite.
+Context vs the bench.py Inkling arms: API arms ran the fixed wording blind
+without the check tool, in a subagent harness (no REPL tool, no 900 s cutoff).
+Against the ck arms (20/21 both): all three API arms match or exceed at
+21 questions, with disjoint failure sets — DeepSeek V4.1-Flash was the only
+perfect run of the day.
 
-## Status / next steps
+## Local Qwen smoke tests (2026-12-14, one question: coding-20 id 05)
 
-- qwen38-27b-ck: coding-20 complete, testset2 in progress.
-- glm53-flash-ck: coding-20 in progress.
-- On completion: grade both fully, append rows to runs/scorecard-14g.md
-  (as a separate API-arm table, not merged into the bench arms), commit.
+| model | budget | ctx | time | grade |
+|---|---|---|---|---|
+| qwen4 (ISTA-DASLab Qwen4-35B-A3B IQ3_XXS) | 12 G | 65,536 | 25 s | PASS |
+| swift-qwen4 (ukisai Swift post-train) | 12 G | 65,536 | 57 s | PASS |
+| swift-qwen38 (Swift-1.5-Qwen3.8 NanoPlus) | 17 G | 65,521 | 71 s | PASS |
+| qwen38 (unsloth Qwen3.8-27B UD-IQ3_XXS, dense) | **15 G** | **57,329** | 94 s | PASS |
+
+qwen38 OOMs at 12 G (needs 14.3 GB with reserves) and cannot reach 65k context
+at 15 G; 57,329 is ample for this benchmark. Its UD-IQ3_XXS quant matches the
+ud-14g Inkling arms' quant family — clean same-quant base-model comparison.
+Runs in runs/qwen-smoke-*/.
