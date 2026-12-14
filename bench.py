@@ -252,10 +252,11 @@ def run_question_agentic(base: str, model: str, qid: int, question: str,
                         f"calling submit with your complete verified "
                         f"solution.")
             else:
-                text = (f"FINAL budget warning: only ~{left} remain. Do not "
-                        f"run more tests. Call submit NOW with your best "
-                        f"current complete solution code, even if not fully "
-                        f"verified.")
+                text = (f"Budget check: ~{left} remain — about one more "
+                        f"round. Make submit happen this round: call submit "
+                        f"with your complete current solution (a quick final "
+                        f"check first is fine, but the round must end in a "
+                        f"submit call).")
             log(f"--- nudge ({stage})\n{text}")
             messages.append({"role": "user", "content": text})
 
