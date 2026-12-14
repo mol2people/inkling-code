@@ -10,6 +10,13 @@ other arm. Created 2026-12-14.
 |---|---|---|---|---|
 | qwen38-27b-ck | Qwen/Qwen3.8-27B | medium | runs/qwen38-27b-ck/ | running |
 | glm53-flash-ck | zai-org/GLM-5.3-Flash | medium | runs/glm53-flash-ck/ | running |
+| dsv41-flash-ck | deepseek-ai/DeepSeek-V4.1-Flash | max | runs/dsv41-flash-ck/ | running |
+
+DeepSeek-V4 Pro is not available on tudai (only on the expired opencode-go
+key), so the arm is V4.1-Flash at `max` reasoning — chosen over `low` so its
+thinking budget is not below the other arms' medium. The contamination rule
+was part of this arm's initial instructions; the first two received it only
+mid-run.
 
 Both solve all 21 Python questions (coding-20 1,5,9,12,15,19; testset2 01–15)
 under the fixed wording (post-`ac104c7`), blind (no `private/` access, no
