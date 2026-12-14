@@ -100,10 +100,12 @@ def sweep_point(cfg, model: str, budget: str) -> dict | None:
     if not stop_session(cfg):
         print("  stop kept failing; aborting sweep", file=sys.stderr)
         return None
+    t_load = time.time()
     if sh([INKLING, "start", "--model", model, "--max-memory", budget]) != 0:
         print(f"  start failed at {budget}", file=sys.stderr)
-        return {"model": model, "budget": budget, "error": "start failed"}
-    time.sleep(3)
+        return {"model": model, "budget": budget, "error": "start failed",
+                "load_s": round(time.time() - t_load, 1)}
+    load_s = time.time() - t_load
     res_cold, tot, mem_bytes = residency(cfg)
 
     wall, _ = generate(cfg, 64)  # warmup
@@ -123,6 +125,7 @@ def sweep_point(cfg, model: str, budget: str) -> dict | None:
         "tok_s_all": [round(s, 2) for s in speeds],
         "gen_tokens": statistics.median(tokcounts),
         "memory_gb": round(mem_after / 2**30, 2) if mem_after else None,
+        "load_s": round(load_s, 1),
     }
 
 
@@ -139,7 +142,7 @@ def main() -> int:
     cfg = inkling.config_from_env()
     fields = ["model", "budget", "resident_cold", "resident_after",
               "experts_total", "resident_frac_after", "tok_s_median",
-              "tok_s_all", "gen_tokens", "memory_gb", "error"]
+              "tok_s_all", "gen_tokens", "memory_gb", "load_s", "error"]
     new_file = not CSV_PATH.exists()
     print(f"# results -> {CSV_PATH}", flush=True)
 
