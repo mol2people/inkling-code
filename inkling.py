@@ -326,9 +326,15 @@ def phase_of(status: dict) -> str:
     return "starting"
 
 
-def owned_and_healthy(cfg: Config, state: dict, status: dict) -> str | None:
+def owned_and_healthy(cfg: Config, state: dict, status: dict,
+                      require_recipe: bool = True) -> str | None:
     """Return a rejection reason unless the listener is our managed session
-    with the expected recipe, verified by PID correlation."""
+    with the expected recipe, verified by PID correlation.
+
+    require_recipe=False relaxes the recipe check: stop must be able to
+    remove a session whose recipe has drifted since launch (that drift is
+    a reason to stop and relaunch, never a reason to be stuck with it).
+    """
     inst = status.get("instance", {})
     if not state.get("splash_pid"):
         return "state has no recorded pid"
@@ -343,7 +349,7 @@ def owned_and_healthy(cfg: Config, state: dict, status: dict) -> str | None:
     caps = status.get("capabilities", {})
     if caps.get("max_context_tokens") != CONTEXT_TOKENS:
         return f"max_context_tokens={caps.get('max_context_tokens')} != {CONTEXT_TOKENS}"
-    if state.get("recipe_hash") != recipe_hash(model_key_of(cfg, state)):
+    if state.get("recipe_hash") != recipe_hash(model_key_of(cfg, state)) and require_recipe:
         return "recipe changed since launch"
     return None
 
@@ -587,7 +593,7 @@ def cmd_stop(cfg: Config) -> int:
             return 0
 
         if status is not None:
-            reason = owned_and_healthy(cfg, state, status)
+            reason = owned_and_healthy(cfg, state, status, require_recipe=False)
             if reason:
                 print(f"REFUSED: listener is not a healthy managed session: {reason}. Not signalled.",
                       file=sys.stderr)
