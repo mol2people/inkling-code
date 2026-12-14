@@ -9,7 +9,29 @@ Switch between heavy local models manually. GemmaChat requires no changes.
 The Pi-adapted NanoPlus GGUF passed its SHA-256 check. Pi 1.10.0 runs via
 `~/.local/bin/pi` using the `inkling-pi` micromamba environment. Its local
 provider in `~/.pi/agent/models.json` points to port 8090. The CLI lists the
-model and the launcher passed a dry run. Live inference and tool use are pending.
+model and the launcher passed a dry run. Live inference and tool use are
+**verified** (14 December 2026): `./verify.sh` passed all critical checks,
+decode ran at ~39 tok/s, and Pi completed the smoke task twice — isolated and
+on the merged config — fixing a failing unittest with the intended one-line
+change while leaving the tests untouched.
+
+## Managed session controls
+
+`inkling.py` (also on PATH as `~/.local/bin/inkling`) implements the session
+lifecycle below: `inkling start`, `inkling status`, `inkling stop`, with the
+supervisor entry point for the [LaunchAgent](ml.bulat.splash-inkling.plist).
+It pins the apex-pi recipe, verifies the GGUF digest (cached by inode/mtime),
+serializes start and stop with a file lock, correlates listener ownership by
+PID and instance ID, refuses busy stops, and retries an unexpected exit at
+most twice in five minutes after readiness. Runtime state lives under
+`~/Library/Application Support/inkling-code/`, logs under
+`~/Library/Logs/inkling-code/`.
+
+23 tests in [tests/](tests/) exercise the controller and supervisor against
+stub Splash children on a scratch port; they pass with launchd disabled. The
+first managed live run on the M5 (bootstrap, idle release, crash recovery
+against real Splash) is still pending — until then, the verified foreground
+path remains `./serve.sh`.
 
 1. Unload GemmaChat's heavy local model first. In this directory run
    `./serve.sh` and wait for Splash to report ready. Leave that terminal open.
@@ -22,6 +44,13 @@ model and the launcher passed a dry run. Live inference and tool use are pending
 The [implementation plan](IMPLEMENTATION_PLAN.md) covers the remaining tests,
 managed session controls and alternative profiles. Those controls, the plist
 and `verify.sh` are outside this first trial.
+
+## Agent instructions
+
+Coding agents (Pi, OpenCode) read [AGENTS.md](AGENTS.md) on session start. It
+pins the `inkling` micromamba environment (Python 3.12,
+`~/micromamba/envs/inkling`) for project code and points at the local endpoint
+documentation. The `inkling-pi` env stays reserved for the Pi CLI itself.
 
 ## Original discussion
 
