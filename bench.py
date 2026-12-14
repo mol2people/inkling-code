@@ -252,6 +252,11 @@ def run_question_agentic(base: str, model: str, qid: int, question: str,
             msg = r["choices"][0]["message"]
             u = r.get("usage", {})
             total_tokens += u.get("completion_tokens") or 0
+            reasoning = (msg.get("reasoning_content") or msg.get("reasoning")
+                         or "")
+            if reasoning:
+                log(f"--- round {round_no} thinking\n{reasoning[:4000]}")
+                transcript.append(f"[round {round_no} thinking]\n{reasoning[:4000]}")
             calls = msg.get("tool_calls") or []
             if not calls:
                 content = msg.get("content") or ""
