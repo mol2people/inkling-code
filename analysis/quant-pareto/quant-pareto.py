@@ -39,6 +39,24 @@ FAM = [  # (model, color, legend label)
     ("Inkling", ORANGE, "Inkling · 975B (full)"),
 ]
 
+# Locally served quants, sizes measured from disk (stat, 14 Dec 2026):
+#   ~/models/Inkling-2-Mini-APEX-NanoPlus     10.98 GB
+#   ~/models/Inkling-pi-adapted-NanoPlus      10.98 GB (same file size)
+#   ~/models/Inkling-pi-adapted-UD            11.71 GB
+LOCALS = [  # (gb, label)
+    (10.98, "NanoPlus ×2\n(base + pi-adapted)"),
+    (11.71, "pi-adapted\nUD-IQ3_XXS"),
+]
+MARK = "#6b4fa0"
+
+
+def mark_locals(ax, lx, ly):
+    """Vertical size markers for the locally served quants + one shared label."""
+    for gb, _ in LOCALS:
+        ax.axvline(gb, color=MARK, lw=1.2, ls=(0, (4, 3)), alpha=0.8, zorder=1)
+    ax.annotate("this Mac's quants\nNanoPlus ×2 · 11.0 GB\nUD-IQ3_XXS · 11.7 GB",
+                (lx, ly), ha="left", va="top", fontsize=7.5, color=MARK)
+
 
 def load():
     with (ROOT / "quant-pareto.csv").open() as f:
@@ -61,8 +79,7 @@ def label_ends(ax, pts, key, dx=6):
                     xytext=(dx, 4), textcoords="offset points", fontsize=8)
 
 
-def main():
-    rows = load()
+def draw(rows, log, out):
     fig, axes = plt.subplots(1, 2, figsize=(11.5, 4.0), layout="constrained")
 
     # Panel 1: mean KLD, Mini + Small-594B
@@ -75,12 +92,20 @@ def main():
     e = sorted_pts(rows, "Inkling 2 Mini", "eaddario", "kld")
     ax.plot([p["gb"] for p in e], [p["kld"] for p in e], "o--", color=BLUE,
             lw=1.0, ms=3, alpha=0.55, label="Mini · Eaddario (F16 ref)")
-    ax.set_xscale("log"), ax.set_yscale("log")
+    if log:
+        ax.set_xscale("log"), ax.set_yscale("log")
+        ax.set_xlim(7.5, 500)
+        ax.annotate("fits on this Mac\n(24 GB)", (9.0, 0.32), fontsize=8.5, color="#007567")
+        ax.legend(loc="lower left", frameon=False, fontsize=8.5)
+    else:
+        ax.set_xlim(0, 900), ax.set_ylim(0, 0.105)
+        ax.annotate("fits on this Mac (24 GB)", (8.5, 0.002), fontsize=8.5,
+                    color="#007567", va="bottom")
+        ax.legend(loc="upper right", frameon=False, fontsize=8.5)
     ax.axvspan(8, 17.6, color="#e4f3ed", zorder=0)
-    ax.annotate("fits on this Mac\n(24 GB)", (9.0, 0.32), fontsize=8.5, color="#007567")
     ax.set(xlabel="GGUF size (GB)", ylabel="Mean KL divergence",
-           title="KLD · where published", xlim=(7.5, 500))
-    ax.legend(loc="lower left", frameon=False, fontsize=8.5)
+           title="KLD · where published")
+    mark_locals(ax, 30, 0.062) if not log else mark_locals(ax, 24, 0.075)
 
     # Panel 2: top-1 agreement, all three incl. the full 975B
     ax = axes[1]
@@ -91,18 +116,32 @@ def main():
                 "o-" if model != "Inkling" else "o--", color=color,
                 lw=1.8, ms=4.5, label=label)
         label_ends(ax, pts, "top1")
-    ax.set_xscale("log")
-    ax.set(xlabel="GGUF size (GB)", ylabel="Top-1 token agreement (%)",
-           title="Top-1 agreement · all published", xlim=(7.5, 1200), ylim=(70, 101))
+    if log:
+        ax.set_xscale("log")
+        ax.set_xlim(7.5, 1200)
+        ax.annotate("1-bit Inkling (975B):\n74.2–77.4% vs BF16", (280, 71.5),
+                    fontsize=8.5, color=ORANGE)
+        ax.legend(loc="lower left", frameon=False, fontsize=8.5)
+    else:
+        ax.set_xlim(0, 1000)
+        ax.annotate("1-bit Inkling (975B):\n74.2–77.4% vs BF16", (450, 72),
+                    fontsize=8.5, color=ORANGE)
+        ax.legend(loc="lower left", frameon=False, fontsize=8.5)
     ax.axvspan(8, 17.6, color="#e4f3ed", zorder=0)
-    ax.annotate("1-bit Inkling (975B):\n74.2–77.4% vs BF16", (280, 71.5),
-                fontsize=8.5, color=ORANGE)
-    ax.legend(loc="lower left", frameon=False, fontsize=8.5)
+    ax.set(xlabel="GGUF size (GB)", ylabel="Top-1 token agreement (%)",
+           title="Top-1 agreement · all published", ylim=(70, 101))
+    mark_locals(ax, 30, 87) if not log else mark_locals(ax, 30, 98)
 
     for ax in axes:
         ax.grid(True, which="both", color="#e2e8ec", lw=0.6)
         ax.tick_params(length=0, pad=6)
-    fig.savefig(ROOT / "quant-pareto.png", dpi=160, bbox_inches="tight", pad_inches=0.15)
+    fig.savefig(ROOT / out, dpi=160, bbox_inches="tight", pad_inches=0.15)
+
+
+def main():
+    rows = load()
+    draw(rows, log=True, out="quant-pareto.png")
+    draw(rows, log=False, out="quant-pareto-linear.png")
 
 
 if __name__ == "__main__":
