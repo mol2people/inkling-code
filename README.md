@@ -4,9 +4,24 @@ Run Pi against Inkling 2 Mini on the 24 GB M5. Give Pi a stable local endpoint
 throughout a coding session, independent of GemmaChat and individual terminals.
 Switch between heavy local models manually. GemmaChat requires no changes.
 
-**[Implementation plan](IMPLEMENTATION_PLAN.md) · 14 December 2026.** The
-scripts, plist and Pi snippet are prototypes. Follow the plan for file changes,
-acceptance tests and rollback. The session controls below still need implementation.
+## First foreground trial on this Mac
+
+The Pi-adapted NanoPlus GGUF passed its SHA-256 check. Pi 1.10.0 runs via
+`~/.local/bin/pi` using the `inkling-pi` micromamba environment. Its local
+provider in `~/.pi/agent/models.json` points to port 8090. The CLI lists the
+model and the launcher passed a dry run. Live inference and tool use are pending.
+
+1. Unload GemmaChat's heavy local model first. In this directory run
+   `./serve.sh` and wait for Splash to report ready. Leave that terminal open.
+2. In another terminal, enter a disposable project and run
+   `pi --offline --model splash-inkling/inkling-pi --thinking high`.
+   Pi's `--offline` disables startup network checks. It does not sandbox tools.
+3. Exit Pi, then press Ctrl+C in the server terminal and wait for Splash to
+   exit before loading a heavy model in GemmaChat.
+
+The [implementation plan](IMPLEMENTATION_PLAN.md) covers the remaining tests,
+managed session controls and alternative profiles. Those controls, the plist
+and `verify.sh` are outside this first trial.
 
 ## Original discussion
 
