@@ -278,7 +278,7 @@ def busy_reason(status: dict) -> str | None:
     Missing activity sections are treated as unknown, which refuses a stop;
     absence of data never counts as idle.
     """
-    t = status.get("transport", {})
+    t = status.get("transport") or {}
     if t.get("status_stale"):
         return "status stale (activity cannot be established)"
     required = ("transport", "weights", "admission", "scheduler", "frontend", "http")
@@ -289,32 +289,32 @@ def busy_reason(status: dict) -> str | None:
         return f"missing activity data: {', '.join(missing)}"
     if t.get("recovering"):
         return "transport recovering"
-    w = status.get("weights", {})
+    w = status.get("weights") or {}
     if w.get("restoring"):
         return "weights restoring"
-    a = status.get("admission", {})
+    a = status.get("admission") or {}
     for key in ("waiting", "waiting_memory", "waiting_concurrency", "restoring", "suspended"):
         if a.get(key):
             return f"admission.{key}={a[key]}"
     if a.get("draining"):
         return "admission.draining"
-    s = status.get("scheduler", {})
+    s = status.get("scheduler") or {}
     for key in ("queued", "prefilling", "decoding"):
         if s.get(key):
             return f"scheduler.{key}={s[key]}"
-    f = status.get("frontend", {})
+    f = status.get("frontend") or {}
     for key in ("active", "waiting"):
         if f.get(key):
             return f"frontend.{key}={f[key]}"
-    h = status.get("http", {}).get("requests", {})
+    h = (status.get("http") or {}).get("requests") or {}
     if h.get("active"):
         return f"http.requests.active={h['active']}"
     return None
 
 
 def phase_of(status: dict) -> str:
-    w = status.get("weights", {})
-    t = status.get("transport", {})
+    w = status.get("weights") or {}
+    t = status.get("transport") or {}
     if t.get("recovering"):
         return "recovering"
     if w.get("restoring"):
@@ -335,7 +335,7 @@ def owned_and_healthy(cfg: Config, state: dict, status: dict,
     remove a session whose recipe has drifted since launch (that drift is
     a reason to stop and relaunch, never a reason to be stuck with it).
     """
-    inst = status.get("instance", {})
+    inst = status.get("instance") or {}
     if not state.get("splash_pid"):
         return "state has no recorded pid"
     if not _pid_alive(state["splash_pid"]):
@@ -548,9 +548,9 @@ def cmd_status(cfg: Config) -> int:
         return 0
 
     reason = owned_and_healthy(cfg, state, status)
-    inst = status.get("instance", {})
-    w = status.get("weights", {})
-    se = status.get("streamed_experts", {})
+    inst = status.get("instance") or {}
+    w = status.get("weights") or {}
+    se = status.get("streamed_experts") or {}
     out.update(
         phase=phase_of(status) if reason is None else "unowned",
         ownership_error=reason,
@@ -561,7 +561,7 @@ def cmd_status(cfg: Config) -> int:
         weights_released=w.get("released"),
         experts_resident=se.get("resident"),
         experts_total=se.get("experts"),
-        memory_current_bytes=status.get("memory_actual", {}).get("current_bytes"),
+        memory_current_bytes=(status.get("memory_actual") or {}).get("current_bytes"),
         busy=busy_reason(status),
         log_path=state.get("log_path"),
         last_error=state.get("last_error"),
@@ -715,7 +715,7 @@ def supervise(cfg: Config) -> int:
                 break  # died before readiness: no retry (failed initial launch)
             status = probe_status(cfg)
             if status is not None and status.get("ready"):
-                inst = status.get("instance", {})
+                inst = status.get("instance") or {}
                 if inst.get("pid") == child.pid and inst.get("model") == MODELS[model_key]["id"] \
                         and status.get("capabilities", {}).get("max_context_tokens") == CONTEXT_TOKENS:
                     write_state(cfg, phase=phase_of(status), instance_id=inst.get("id"),
