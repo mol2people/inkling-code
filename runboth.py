@@ -57,8 +57,10 @@ def main() -> int:
                      "--agentic", "10", "--repl", "--question-budget", "900",
                      "--profile", tag, "--suite", suite, *extra])
             if rc != 0:
-                print(f"bench failed on {suite} ({model}); aborting", file=sys.stderr)
-                return 1
+                # Individual question failures (rounds exhausted etc.) are
+                # data, not fatal: record and continue with the screen.
+                print(f"bench on {suite} ({model}) exited {rc}; continuing",
+                      file=sys.stderr)
     sh([INKLING, "stop"])
     mins = (time.time() - started) / 60
     print(f"\n=== screen complete in {mins:.0f} min ===", flush=True)
