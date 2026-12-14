@@ -74,22 +74,30 @@ def residency(cfg) -> tuple[int | None, int | None, int | None]:
         return None, None, None
     se = st.get("streamed_experts") or {}
     mem = st.get("memory_actual") or {}
-    return se.get("resident"), se.get("total"), mem.get("current_bytes")
+    return se.get("resident"), se.get("experts"), mem.get("current_bytes")
 
 
-def stop_session() -> bool:
-    """Stop with retries: a mid-load session reports busy until it settles."""
+def stop_session(cfg) -> bool:
+    """Stop with retries: a mid-load session reports busy until it settles.
+
+    Only success when the listener is really gone (no warm-session reuse).
+    """
     for attempt in range(9):
         if sh([INKLING, "stop"]) == 0:
-            return True
-        print(f"  stop refused (attempt {attempt + 1}); retrying in 10 s",
-              file=sys.stderr)
-        time.sleep(10)
+            for _ in range(30):
+                if not inkling.port_open(cfg):
+                    return True
+                time.sleep(1)
+            print("  port still open after stop", file=sys.stderr)
+        else:
+            print(f"  stop refused (attempt {attempt + 1}); retrying in 10 s",
+                  file=sys.stderr)
+            time.sleep(10)
     return False
 
 
 def sweep_point(cfg, model: str, budget: str) -> dict | None:
-    if not stop_session():
+    if not stop_session(cfg):
         print("  stop kept failing; aborting sweep", file=sys.stderr)
         return None
     if sh([INKLING, "start", "--model", model, "--max-memory", budget]) != 0:
@@ -99,10 +107,11 @@ def sweep_point(cfg, model: str, budget: str) -> dict | None:
     res_cold, tot, mem_bytes = residency(cfg)
 
     wall, _ = generate(cfg, 64)  # warmup
-    speeds = []
+    speeds, tokcounts = [], []
     for _ in range(REPS):
         wall, ctoks = generate(cfg, MAX_TOKENS)
         speeds.append(ctoks / wall)
+        tokcounts.append(ctoks)
     res_after, tot2, mem_after = residency(cfg)
     return {
         "model": model, "budget": budget,
@@ -112,6 +121,7 @@ def sweep_point(cfg, model: str, budget: str) -> dict | None:
                                 if res_after and tot2 else None),
         "tok_s_median": round(statistics.median(speeds), 2),
         "tok_s_all": [round(s, 2) for s in speeds],
+        "gen_tokens": statistics.median(tokcounts),
         "memory_gb": round(mem_after / 2**30, 2) if mem_after else None,
     }
 
@@ -129,7 +139,7 @@ def main() -> int:
     cfg = inkling.config_from_env()
     fields = ["model", "budget", "resident_cold", "resident_after",
               "experts_total", "resident_frac_after", "tok_s_median",
-              "tok_s_all", "memory_gb", "error"]
+              "tok_s_all", "gen_tokens", "memory_gb", "error"]
     new_file = not CSV_PATH.exists()
     print(f"# results -> {CSV_PATH}", flush=True)
 
