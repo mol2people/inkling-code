@@ -54,7 +54,7 @@ def main() -> int:
         for suite, extra in RUNS:
             print(f"\n=== {model}: {suite} ===", flush=True)
             rc = sh([PYTHON, str(ROOT / "bench.py"),
-                     "--agentic", "10", "--repl",
+                     "--agentic", "10", "--repl", "--question-budget", "900",
                      "--profile", tag, "--suite", suite, *extra])
             if rc != 0:
                 print(f"bench failed on {suite} ({model}); aborting", file=sys.stderr)

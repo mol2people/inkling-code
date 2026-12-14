@@ -202,7 +202,7 @@ REPL_TOOL = {"type": "function", "function": {
 def run_question_agentic(base: str, model: str, qid: int, question: str,
                          out_dir: Path, max_tokens: int, temperature: float,
                          max_rounds: int, tool_timeout: float,
-                         use_repl: bool = False,
+                         use_repl: bool = False, budget_s: float = 0.0,
                          attempts: int = 3) -> tuple[bool, str]:
     """Tool-loop run: bash to test, submit to finish. Returns (ok, note)."""
     out_file = out_dir / f"{qid:02d}-answer.md"
@@ -230,6 +230,8 @@ def run_question_agentic(base: str, model: str, qid: int, question: str,
     last_note = ""
     try:
         for round_no in range(1, max_rounds + 1):
+            if budget_s and time.time() - t0 > budget_s:
+                break  # wall budget exhausted: fall back below
             try:
                 r = post_chat(base, model, messages, max_tokens, temperature,
                               timeout=max(300.0, max_tokens / 10.0), tools=tools)
@@ -308,7 +310,9 @@ def run_question_agentic(base: str, model: str, qid: int, question: str,
         header = (f"<!-- profile={model} qid={qid} wall={wall:.1f}s "
                   f"completion_tokens={total_tokens} rounds={max_rounds} execs={execs} "
                   f"mode=agentic fallback=last-block "
-                  f"ts={time.strftime('%Y-%m-%dT%H:%M:%S')} -->\n")
+                  + (f"budget={budget_s:.0f}s budget_exhausted=yes "
+                     if budget_s and wall > budget_s else "")
+                  + f"ts={time.strftime('%Y-%m-%dT%H:%M:%S')} -->\n")
         out_file.write_text(header + "<!-- answer (fallback: no submit call) -->\n"
                             + blocks[-1])
         return True, (f"wall={wall:.1f}s tokens={total_tokens} rounds={max_rounds} "
@@ -341,6 +345,10 @@ def main(argv: list[str]) -> int:
                         "questions in those languages (bash for C/Go)")
     p.add_argument("--tool-timeout", type=float, default=60.0,
                    help="per-command timeout in agentic mode (default 60 s)")
+    p.add_argument("--question-budget", type=float, default=0.0, metavar="SEC",
+                   help="agentic mode: wall-clock cap per question; when "
+                        "exceeded, submit the best answer via fallback "
+                        "(0 = no cap)")
     args = p.parse_args(argv[1:])
 
     suite_dir = ROOT / "benchmarks" / args.suite
@@ -374,7 +382,8 @@ def main(argv: list[str]) -> int:
                                             question, out_dir, args.max_tokens,
                                             args.temperature, args.agentic,
                                             args.tool_timeout,
-                                            use_repl=args.repl)
+                                            use_repl=args.repl,
+                                            budget_s=args.question_budget)
         else:
             ok, note = run_question(args.base_url, args.model, qid, question,
                                     out_dir, args.max_tokens, args.temperature)
