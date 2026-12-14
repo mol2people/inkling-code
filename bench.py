@@ -237,12 +237,52 @@ def run_question_agentic(base: str, model: str, qid: int, question: str,
                 s += f"; {time.time() - t0:.0f} of {budget_s:.0f} s budget used"
             return s + "]"
 
+        warned = escalated = False
+
+        def _nudge(stage: str) -> None:
+            """User-role budget warning: stronger prompt position than the
+            tool-result suffix, injected once per stage."""
+            turns_used, time_used = round_no - 1, time.time() - t0
+            left = f"{max_rounds - turns_used} turns / " \
+                   f"{max(0.0, budget_s - time_used):.0f} s" if budget_s \
+                else f"{max_rounds - turns_used} turns"
+            if stage == "warn":
+                text = (f"Budget check: you have used half your budget "
+                        f"({left} left). Wrap up testing and move toward "
+                        f"calling submit with your complete verified "
+                        f"solution.")
+            else:
+                text = (f"FINAL budget warning: only ~{left} remain. Do not "
+                        f"run more tests. Call submit NOW with your best "
+                        f"current complete solution code, even if not fully "
+                        f"verified.")
+            log(f"--- nudge ({stage})\n{text}")
+            messages.append({"role": "user", "content": text})
+
         for round_no in range(1, max_rounds + 1):
             if budget_s and time.time() - t0 > budget_s:
                 break  # wall budget exhausted: fall back below
+            turns_used, time_used = round_no - 1, time.time() - t0
+            if not escalated and (turns_used >= 0.8 * max_rounds
+                                  or (budget_s and time_used >= 0.8 * budget_s)):
+                _nudge("final")
+                escalated = True
+            elif not warned and not escalated and (
+                    turns_used >= 0.5 * max_rounds
+                    or (budget_s and time_used >= 0.5 * budget_s)):
+                _nudge("warn")
+                warned = True
             try:
                 r = post_chat(base, model, messages, max_tokens, temperature,
                               timeout=max(300.0, max_tokens / 10.0), tools=tools)
+            except urllib.error.HTTPError as e:
+                # hard API rejection (e.g. message-order validation):
+                # do not spin; fall back below
+                body = e.read().decode(errors="replace")[:300]
+                last_note = f"round {round_no}: HTTP {e.code}: {body}"
+                print(f"    {last_note}", file=sys.stderr)
+                log(f"--- {last_note}")
+                break
             except (urllib.error.URLError, TimeoutError, ConnectionError,
                     json.JSONDecodeError) as e:
                 last_note = f"round {round_no}: {type(e).__name__}: {e}"
