@@ -191,17 +191,21 @@ micromamba run -n inkling python runqwen.py --dry-run
 micromamba run -n inkling python runqwen.py --model qwen4
 ```
 
-Omit `--model` to run `qwen4`, `swift-qwen4` and `swift-qwen38` (NanoPlus)
-sequentially. Each gets the same 21 Python questions, 10 rounds per question,
-a 900 s budget, and the REPL, check and submit tools. Sampling and reasoning
-follow the same request defaults as `runboth.py --check-tool`. The models'
-default reasoning levels may differ.
+Omit `--model` to run `qwen4`, `swift-qwen4`, `swift-qwen38` (NanoPlus) and
+`qwen38` (unsloth dense, UD-IQ3_XXS) sequentially. Each gets the same 21
+Python questions, 10 rounds per question, a 900 s budget, and the REPL, check
+and submit tools. Sampling and reasoning follow the same request defaults as
+`runboth.py --check-tool`. The models' default reasoning levels may differ.
+Memory budgets: qwen4/swift-qwen4 12G (65,536 ctx), swift-qwen38 17G
+(65,521), qwen38 15G (splash caps context at 57,329 — it needs 14.3 GB with
+reserves and OOMs at 12G; 57k is ample for these questions).
 
 `runqwen.py` starts its own offline Splash server on loopback port 8091.
 The benchmark, REPL and checkers use the launcher's Python interpreter
 (`inkling` with NumPy 2.5.5 above). Rerunning skips existing answer files
-under `runs/qwen4-12g-ck/`, `runs/swift-qwen4-12g-ck/` and
-`runs/swift-qwen38-nanoplus-17g-ck/`. Grade final submissions separately.
+under `runs/qwen4-12g-ck/`, `runs/swift-qwen4-12g-ck/`,
+`runs/swift-qwen38-nanoplus-17g-ck/` and `runs/qwen38-ud-iq3xxs-15g-ck/`.
+Grade final submissions separately.
 
 ### Time budget and fallback grading (14 December 2026 audit)
 

@@ -27,6 +27,11 @@ BASE = f"http://{HOST}:{PORT}"
 OFFLINE = {"HF_HUB_OFFLINE": "1", "HF_HUB_DISABLE_TELEMETRY": "1"}
 QWEN4_FLAGS = ("--kv-format", "nvfp4", "--ple-memory", "256M")
 SWIFT_GGUF = Path.home() / "models/Swift-1.5-Qwen3.8-27B-Uncensored-VAL-APEX-I-NanoPlus-V3.gguf"
+QWEN38_SNAP = (
+    Path.home() / ".cache/huggingface/hub/models--unsloth--Qwen3.8-27B-GGUF"
+    / "snapshots"
+)
+QWEN38_GGUF = next(iter(sorted(QWEN38_SNAP.glob("*/Qwen3.8-27B-UD-IQ3_XXS.gguf"))))
 MODELS = {
     "qwen4": (
         "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF:IQ3_XXS",
@@ -39,6 +44,12 @@ MODELS = {
     "swift-qwen38": (
         "IsValorum/Swift-1.5-Qwen3.8-27B-Uncensored-MTP-VAL-APEX-I-NanoPlus-V3-GGUF",
         "swift-qwen38-nanoplus-17g-ck", "17G", "65521", ("--model-dir", str(SWIFT_GGUF)),
+    ),
+    # Dense 27B: needs 14.3 GB with reserves (OOMs at 12G); 65k context does
+    # not fit in 15G, splash caps it at 57,329 tokens (ample for this bench).
+    "qwen38": (
+        "unsloth/Qwen3.8-27B-GGUF",
+        "qwen38-ud-iq3xxs-15g-ck", "15G", "57329", ("--model-dir", str(QWEN38_GGUF)),
     ),
 }
 LOCAL_HTTP = urllib.request.build_opener(urllib.request.ProxyHandler({}))

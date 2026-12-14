@@ -52,10 +52,10 @@ class QwenScreen(unittest.TestCase):
 
     def test_matched_tool_runs(self):
         commands = preview()
-        self.assertEqual(len(commands), 9)
+        self.assertEqual(len(commands), 12)
         profiles = set()
         aliases = set()
-        for i in range(0, 9, 3):
+        for i in range(0, 12, 3):
             server, coding, python = commands[i:i + 3]
             self.assertIn("--offline", server)
             self.assertNotIn("--draft-model", server)
@@ -77,8 +77,8 @@ class QwenScreen(unittest.TestCase):
                 self.assertNotIn("--force", cmd)
                 profiles.add(option(cmd, "--profile"))
             self.assertEqual(option(coding, "--profile"), option(python, "--profile"))
-        self.assertEqual(len(profiles), 3)
-        self.assertEqual(len(aliases), 3)
+        self.assertEqual(len(profiles), 4)
+        self.assertEqual(len(aliases), 4)
 
     def test_individual_recipes(self):
         for name, publisher in (("qwen4", "ISTA-DASLab/"), ("swift-qwen4", "ukisai/")):
@@ -92,4 +92,9 @@ class QwenScreen(unittest.TestCase):
         self.assertTrue(option(server, "--model-dir").endswith("NanoPlus-V3.gguf"))
         self.assertEqual(option(server, "--max-memory"), "17G")
         self.assertEqual(option(server, "--max-context"), "65521")
+        self.assertNotIn("--ple-memory", server)
+        server, _, _ = preview("--model", "qwen38")
+        self.assertTrue(option(server, "--model-dir").endswith("UD-IQ3_XXS.gguf"))
+        self.assertEqual(option(server, "--max-memory"), "15G")
+        self.assertEqual(option(server, "--max-context"), "57329")
         self.assertNotIn("--ple-memory", server)
