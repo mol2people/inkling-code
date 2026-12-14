@@ -164,7 +164,7 @@ def splash_command(model_key: str = DEFAULT_MODEL,
         "--max-memory", max_memory or m["max_memory"],
         "--max-context", str(CONTEXT_TOKENS),
         "--idle-release", "10m", "--max-concurrent-requests", "1",
-        "--max-cache-disk", "0",
+        "--max-cache-disk", "auto",
     ]
 
 
