@@ -19,3 +19,11 @@ preserve the references.
 Copied on 14 December 2026 from `GemmaChat/coding-20` and the OpenCode scratch
 directory `testset2`. The original Python prompt backup is retained under
 `testset2/python/private/`. Use the current `prompts.jsonl` for comparisons.
+
+The prompt boilerplate "Use Python 3 with NumPy, base R, C11 or Go standard
+library as indicated. Go submissions use package bench." was shortened to
+"Use Python 3 with NumPy." on 14 December 2026 — in all `testset2/python`
+records and the six Python coding-20 records used by the screen (ids
+1, 5, 9, 12, 15, 19). The multi-language wording remains in the remaining
+coding-20 records and in the original backup, where it is still needed to
+select each question's language. Rows already run used the old boilerplate.
