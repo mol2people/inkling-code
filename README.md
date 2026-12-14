@@ -182,6 +182,49 @@ questions each): stop, start profile, run, repeat, stop. Profiles land in
 `runs/apex-14g/` and `runs/ud-14g/`. It is resumable; grading is manual
 via the per-suite `private/` checkers with the project interpreter.
 
+### Agentic instrument stack (14 December 2026)
+
+All agentic rows run with, in force from their first tool call:
+
+- **Countdown suffix** — every tool result ends with
+  `[system: N of ROUNDS assistant turns left; X of BUDGET s budget used]`.
+- **Staged budget nudges** — a user-role message once when 50% of either
+  budget is spent ("wrap up testing") and once when 20% remains ("make
+  submit happen this round"). Only the limits that actually crossed the
+  stage threshold are reported.
+- **Reasoning logging** — the model's per-round thinking (up to 4000
+  chars) is logged to the live log and the answer transcript.
+- **Environment** — `.micromamba/env` includes `mpmath` 1.4.1 (installed
+  13:23, 14 Dec 2026, at the apex→UD model swap of the first instrumented
+  screen; apex rows of that screen ran without it).
+- **Prompts** — the multi-language boilerplate was removed from the
+  Python prompts of the screen (see `benchmarks/README.md`).
+
+### Check-tool protocol (`--check-tool`)
+
+Experimental, separately labeled: `bench.py --check-tool` (or
+`runboth.py --check-tool`, profile tags gain `-ck`) exposes an extra
+`check` tool. The model submits complete current solution code; the tool
+runs the suite's real checker in a fresh sandbox and returns exactly
+`PASS` or `FAIL` — no expected values, no diffs, no tracebacks. Sandbox
+contents: `check.py` (for coding-20, with the module-level reference test
+loop stripped) and the submission itself; reference solutions are never
+copied.
+
+Estimand: solve-and-iterate against a blind grader, i.e. recovery from
+spec ambiguity and interface mismatch, not just one-shot solving. Known
+limitations, recorded here for honesty:
+
+- The model executes Python on this machine and could in principle
+  locate and read the check sandbox or `private/` sources. The prompt
+  does not reveal the path; transcripts are auditable for attempts.
+- Checker source contains inline reference computations; anyone (or any
+  model) with file access has the answer key. Same trust model as the
+  grading protocol itself: bench and checkers are trusted, the model is
+  not.
+- Check calls are unlimited within the existing 10-round / 900 s budget
+  and counted in the answer header (`checks=N`, `check_tool=yes`).
+
 The project interpreter is the repository-local micromamba environment
 `.micromamba/env` (Python 3.12, NumPy 2.5): `bench.py`'s shebang, the
 REPL worker, the model's bash-tool `python3` (PATH) and the grading

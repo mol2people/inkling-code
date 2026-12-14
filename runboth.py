@@ -18,6 +18,7 @@ Grading (afterwards): run the private/ checkers with the project env python:
     .micromamba/env/bin/python check.py
 """
 
+import argparse
 import subprocess
 import sys
 import time
@@ -40,9 +41,16 @@ def sh(cmd: list[str]) -> int:
 
 
 def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--check-tool", action="store_true",
+                    help="expose the sanitized PASS/FAIL check tool; "
+                         "profile tags gain a -ck suffix (apex-14g-ck)")
+    args = ap.parse_args()
+    bench_extra = ["--check-tool"] if args.check_tool else []
+    suffix = "-ck" if args.check_tool else ""
     started = time.time()
     for model in MODELS:
-        tag = model.removesuffix("-pi") + "-14g"  # apex-14g / ud-14g
+        tag = model.removesuffix("-pi") + "-14g" + suffix  # apex-14g / ud-14g
         print(f"\n{'=' * 60}\n=== model {model} (profile {tag}) ===\n{'=' * 60}",
               flush=True)
         if sh([INKLING, "stop"]) != 0:
@@ -55,7 +63,7 @@ def main() -> int:
             print(f"\n=== {model}: {suite} ===", flush=True)
             rc = sh([PYTHON, str(ROOT / "bench.py"),
                      "--agentic", "10", "--repl", "--question-budget", "900",
-                     "--profile", tag, "--suite", suite, *extra])
+                     "--profile", tag, "--suite", suite, *extra, *bench_extra])
             if rc != 0:
                 # Individual question failures (rounds exhausted etc.) are
                 # data, not fatal: record and continue with the screen.

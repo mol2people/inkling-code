@@ -55,6 +55,60 @@ TOOLS = [
 ]
 
 
+def run_check(suite: str, qid: int, code: str, timeout: float) -> str:
+    """Run the suite's checker against submitted code; return 'PASS' or
+    'FAIL' only. No expected values, no tracebacks, no diffs. The sandbox
+    lives outside the model's scratch directory; the checker only ever
+    sees this one submission."""
+    import subprocess
+    import tempfile
+
+    if suite == "coding-20":
+        private = ROOT / "benchmarks" / "coding-20" / "private"
+        sub_path, sub_name = f"pilot/{qid:02}.py", "test"
+    else:
+        private = ROOT / "benchmarks" / suite / "private"
+        sub_path, sub_name = f"solutions/q{qid:02d}.py", "case"
+
+    src = (private / "check.py").read_text()
+    if suite == "coding-20":
+        # strip the module-level test loop (it exercises reference C/Go
+        # submissions we do not copy into the sandbox)
+        marker = "\nfor i in ["
+        if marker in src:
+            src = src[:src.index(marker)]
+
+    with tempfile.TemporaryDirectory(prefix="benchcheck-") as d:
+        (Path(d) / "check.py").write_text(src)
+        out_path = Path(d) / sub_path
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_text(code)
+        runner = f'''
+import runpy, sys
+ns = runpy.run_path("check.py", run_name="checkmod")
+qid = int(sys.argv[1])
+try:
+    f = ns["test"](qid) if {sub_name!r} == "test" else \\
+        dict(ns["CASES"])[qid]()
+except Exception:
+    print("FAIL")
+else:
+    print("PASS")
+'''
+        (Path(d) / "runner.py").write_text(runner)
+        try:
+            r = subprocess.run(
+                [sys.executable, "runner.py", str(qid)], cwd=d,
+                capture_output=True, text=True, timeout=timeout)
+        except subprocess.TimeoutExpired:
+            return "FAIL (check timed out)"
+        lines = [l.strip() for l in r.stdout.splitlines() if l.strip()]
+        for l in lines:
+            if l in ("PASS", "FAIL"):
+                return l
+        return "FAIL (checker error)"
+
+
 def post_chat(base: str, model: str, messages: list[dict], max_tokens: int,
               temperature: float, timeout: float,
               tools: list | None = None) -> dict:
@@ -203,6 +257,7 @@ def run_question_agentic(base: str, model: str, qid: int, question: str,
                          out_dir: Path, max_tokens: int, temperature: float,
                          max_rounds: int, tool_timeout: float,
                          use_repl: bool = False, budget_s: float = 0.0,
+                         check_tool: bool = False,
                          attempts: int = 3) -> tuple[bool, str]:
     """Tool-loop run: bash to test, submit to finish. Returns (ok, note)."""
     out_file = out_dir / f"{qid:02d}-answer.md"
@@ -213,7 +268,24 @@ def run_question_agentic(base: str, model: str, qid: int, question: str,
         tools = [REPL_TOOL, TOOLS[1]]  # repl + submit (no bash)
     else:
         tools = TOOLS  # bash + submit
-    messages = [{"role": "system", "content": AGENTIC_SYSTEM},
+    if check_tool:
+        suite = "/".join(out_dir.relative_to(ROOT / "runs").parts[1:])
+        tools = tools + [{
+            "type": "function",
+            "function": {
+                "name": "check",
+                "description": "Run the grader on your complete current "
+                               "solution code. Returns PASS or FAIL only; "
+                               "no further detail is available.",
+                "parameters": {"type": "object",
+                               "properties": {"code": {"type": "string"}},
+                               "required": ["code"]}}}]
+    messages = [{"role": "system", "content": AGENTIC_SYSTEM
+                 + (" You may also call check with your complete current"
+                    " solution code: it reports PASS or FAIL against the"
+                    " grader for this question, with no further detail."
+                    " Use it to verify before submitting." if check_tool
+                    else "")},
                 {"role": "user", "content": question}]
     live_file = out_dir / f"{qid:02d}-live.log"
     live_file.write_text("")
@@ -225,6 +297,7 @@ def run_question_agentic(base: str, model: str, qid: int, question: str,
             fh.write(entry + "\n")
 
     execs = 0
+    checks = 0
     total_tokens = 0
     t0 = time.time()
     last_note = ""
@@ -326,8 +399,10 @@ def run_question_agentic(base: str, model: str, qid: int, question: str,
                     wall = time.time() - t0
                     header = (f"<!-- profile={model} qid={qid} wall={wall:.1f}s "
                               f"completion_tokens={total_tokens} "
-                              f"rounds={round_no} execs={execs} mode=agentic "
+                              f"rounds={round_no} execs={execs} "
+                              f"checks={checks} mode=agentic "
                               f"repl={'yes' if repl is not None else 'no'} "
+                              f"check_tool={'yes' if check_tool else 'no'} "
                               f"max_tokens={max_tokens} temperature={temperature} "
                               f"ts={time.strftime('%Y-%m-%dT%H:%M:%S')} -->\n")
                     body = header + ("<!-- tool transcript (not submitted) -->\n```\n"
@@ -350,6 +425,16 @@ def run_question_agentic(base: str, model: str, qid: int, question: str,
                         repl = Repl(REPL_LANGS[lang], sandbox, tool_timeout)
                     out = repl.run(code)
                     log(f">>> {code}\n{out}" + _countdown())
+                    messages.append({"role": "tool", "tool_call_id": tc.get("id"),
+                                     "content": out + _countdown()})
+                elif name == "check":
+                    checks += 1
+                    code = fargs.get("code") or ""
+                    if not code.strip():
+                        out = "[check rejected: empty code]"
+                    else:
+                        out = run_check(suite, qid, code, tool_timeout)
+                    log(f"--- check #{checks}\n{out}" + _countdown())
                     messages.append({"role": "tool", "tool_call_id": tc.get("id"),
                                      "content": out + _countdown()})
                 else:
@@ -401,6 +486,10 @@ def main(argv: list[str]) -> int:
                         "questions in those languages (bash for C/Go)")
     p.add_argument("--tool-timeout", type=float, default=60.0,
                    help="per-command timeout in agentic mode (default 60 s)")
+    p.add_argument("--check-tool", action="store_true",
+                   help="agentic mode: expose a sanitized check tool that "
+                        "runs the suite checker on submitted code and "
+                        "returns PASS/FAIL only (no expected values)")
     p.add_argument("--question-budget", type=float, default=0.0, metavar="SEC",
                    help="agentic mode: wall-clock cap per question; when "
                         "exceeded, submit the best answer via fallback "
@@ -439,7 +528,8 @@ def main(argv: list[str]) -> int:
                                             args.temperature, args.agentic,
                                             args.tool_timeout,
                                             use_repl=args.repl,
-                                            budget_s=args.question_budget)
+                                            budget_s=args.question_budget,
+                                            check_tool=args.check_tool)
         else:
             ok, note = run_question(args.base_url, args.model, qid, question,
                                     out_dir, args.max_tokens, args.temperature)
