@@ -36,3 +36,64 @@ DeepSeek V4 Flash,284,aa_v4,40.0
 MiMo V2.5,310,aa_v4,37.0
 Qwen3.5-397B-A17B,397,aa_v4,34.0
 Nemotron 3 Ultra,550,aa_v4,38.0
+# --- gen-1 on AA Index v5.0 (AA-published; Artificial Analysis model pages) ---
+Inkling-Small,276,aa_v5,12.9
+Inkling,975,aa_v5,13.0
+# --- closed-weights frontier: no published param counts -> reference lines (params_b empty) ---
+Claude Haiku 5.5,,aa_v5,36.5
+Gemini 3.8 Flash,,aa_v5,30.8
+GPT-6 Luna,,aa_v5,27.9
+GPT-6 Astra,,deepswe,74
+Gemini 3.8 Flash,,deepswe,74
+Claude Opus 5,,deepswe,74
+Claude Fable 5,,swebench_verified,95.0
+GPT-5.6 Sol,,swebench_verified,82.2
+Gemini 3.1 Pro,,swebench_verified,80.6
+Claude Fable 5,,gpqa,92.6
+GPT-5.6 Sol,,gpqa,94.1
+Gemini 3.1 Pro,,gpqa,94.1
+Gemini 3.8 Flash,,gpqa,95.3
+Claude Fable 5,,hle,53.3
+GPT-5.6 Sol,,hle,47.2
+Gemini 3.1 Pro,,hle,44.7
+# --- SWE-bench Verified (bash-only, lab model cards) ---
+Inkling 2 Mini,26.4,swebench_verified,79.2
+Inkling 2 Small,594,swebench_verified,82.2
+Inkling,975,swebench_verified,77.6
+Qwen3.8-27B,27.0,swebench_verified,77.8
+Gemma 4 31B,31.0,swebench_verified,46.1
+Muse Glimmer,30.0,swebench_verified,76.0
+Nemotron 3.5 Super VL,124.5,swebench_verified,71.1
+Nemotron 3 Ultra,550,swebench_verified,70.7
+# --- SWE-bench Pro v2 Hard (Scale AI, lab model cards) ---
+Inkling 2 Mini,26.4,swebench_pro_hard,77.9
+Inkling 2 Small,594,swebench_pro_hard,86.3
+Inkling-Small,276,swebench_pro_hard,56.5
+Qwen3.8-27B,27.0,swebench_pro_hard,73.8
+Gemma 4 31B,31.0,swebench_pro_hard,14.2
+Muse Glimmer,30.0,swebench_pro_hard,44.3
+Nemotron 3.5 Super VL,124.5,swebench_pro_hard,44.1
+# --- GPQA Diamond ---
+Inkling 2 Mini,26.4,gpqa,86.6
+Inkling 2 Small,594,gpqa,93.0
+Inkling-Small,276,gpqa,89.5
+Inkling,975,gpqa,87.2
+Qwen3.8-27B,27.0,gpqa,90.5
+Gemma 4 31B,31.0,gpqa,72.2
+Muse Glimmer,30.0,gpqa,74.8
+Nemotron 3.5 Super VL,124.5,gpqa,89.5
+Nemotron 3 Ultra,550,gpqa,86.7
+GLM-5.3-Flash,320,gpqa,91.2
+MiMo V2.6 Flash,309,gpqa,88.7
+MiniMax-M3.1-Flash,428,gpqa,86.7
+DeepSeek-V4.1-Flash-1017,552,gpqa,92.2
+Muse Spark Open,816,gpqa,89.0
+GLM 5.3,753,gpqa,91.7
+MiMo V2.6 Pro,1020,gpqa,89.0
+Mistral Large 4,1050,gpqa,89.7
+Kimi K3,2800,gpqa,93.5
+# --- HLE text-only (Mini value is a benchgap ESTIMATE, +/-6.5pp; others lab-published) ---
+Inkling 2 Mini,26.4,hle,39.5
+Inkling 2 Small,594,hle,44.1
+Inkling,975,hle,29.7
+Nemotron 3 Ultra,550,hle,26.6
