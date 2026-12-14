@@ -239,20 +239,23 @@ def run_question_agentic(base: str, model: str, qid: int, question: str,
 
         warned = escalated = False
 
-        def _nudge(stage: str) -> None:
+        def _nudge(stage: str, frac: float) -> None:
             """User-role budget warning: stronger prompt position than the
-            tool-result suffix, injected once per stage."""
+            tool-result suffix, injected once per stage. Only the limits
+            that actually crossed the stage threshold are reported."""
             turns_used, time_used = round_no - 1, time.time() - t0
-            left = f"{max_rounds - turns_used} turns / " \
-                   f"{max(0.0, budget_s - time_used):.0f} s" if budget_s \
-                else f"{max_rounds - turns_used} turns"
+            parts = []
+            if turns_used >= frac * max_rounds:
+                parts.append(f"~{max_rounds - turns_used} turns")
+            if budget_s and time_used >= frac * budget_s:
+                parts.append(f"~{max(0.0, budget_s - time_used):.0f} s")
+            left = " / ".join(parts) + " remain"
             if stage == "warn":
-                text = (f"Budget check: you have used half your budget "
-                        f"({left} left). Wrap up testing and move toward "
-                        f"calling submit with your complete verified "
+                text = (f"Budget check: {left}. Wrap up testing and move "
+                        f"toward calling submit with your complete verified "
                         f"solution.")
             else:
-                text = (f"Budget check: ~{left} remain. Make submit happen "
+                text = (f"Budget check: {left}. Make submit happen "
                         f"this round: call submit with your complete current "
                         f"solution (a quick final check first is fine, but "
                         f"the round must end in a submit call).")
@@ -265,12 +268,12 @@ def run_question_agentic(base: str, model: str, qid: int, question: str,
             turns_used, time_used = round_no - 1, time.time() - t0
             if not escalated and (turns_used >= 0.8 * max_rounds
                                   or (budget_s and time_used >= 0.8 * budget_s)):
-                _nudge("final")
+                _nudge("final", 0.8)
                 escalated = True
             elif not warned and not escalated and (
                     turns_used >= 0.5 * max_rounds
                     or (budget_s and time_used >= 0.5 * budget_s)):
-                _nudge("warn")
+                _nudge("warn", 0.5)
                 warned = True
             try:
                 r = post_chat(base, model, messages, max_tokens, temperature,
