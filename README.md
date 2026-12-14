@@ -171,16 +171,58 @@ expert streaming.
 request per question (single-shot) or, with `--agentic ROUNDS`, a tool
 loop where the model tests its own work via bash and finishes with an
 explicit `submit`. `--repl` replaces bash with a stateful Python/R
-interpreter for questions in those languages. `--question-budget SEC`
-caps wall time per answer; the fallback submission is marked in the
-answer's meta line. Every tool call streams to `<id>-live.log` while a
-question runs; the full transcript lands in the answer file.
+interpreter for questions in those languages. Every tool call streams to
+`<id>-live.log` while a question runs. Explicit submissions include the
+transcript in the answer file.
 
 `runboth.py` screens both managed profiles over the Python questions of
 both suites (`coding-20` ids 1,5,9,12,15,19 and `testset2/python`, 21
 questions each): stop, start profile, run, repeat, stop. Profiles land in
 `runs/apex-14g/` and `runs/ud-14g/`. It is resumable; grading is manual
 via the per-suite `private/` checkers with the project interpreter.
+
+### Qwen screen with checker feedback
+
+After the Inkling screen finishes, unload any heavy GemmaChat model. Preview
+the commands or run one model from this directory.
+
+```sh
+micromamba run -n inkling python runqwen.py --dry-run
+micromamba run -n inkling python runqwen.py --model qwen4
+```
+
+Omit `--model` to run `qwen4`, `swift-qwen4` and `swift-qwen38` (NanoPlus)
+sequentially. Each gets the same 21 Python questions, 10 rounds per question,
+a 900 s budget, and the REPL, check and submit tools. Sampling and reasoning
+follow the same request defaults as `runboth.py --check-tool`. The models'
+default reasoning levels may differ.
+
+`runqwen.py` starts its own offline Splash server on loopback port 8091.
+The benchmark, REPL and checkers use the launcher's Python interpreter
+(`inkling` with NumPy 2.5.5 above). Rerunning skips existing answer files
+under `runs/qwen4-12g-ck/`, `runs/swift-qwen4-12g-ck/` and
+`runs/swift-qwen38-nanoplus-17g-ck/`. Grade final submissions separately.
+
+### Time budget and fallback grading (14 December 2026 audit)
+
+**The 900 s budget is soft.** `bench.py` checks `--question-budget` at the
+start of each round. Generation and tool calls already in progress can
+finish after the deadline. Use the answer header's `wall` value for elapsed
+seconds.
+
+**A saved answer can remain ungraded.** If the loop ends without a valid
+`submit`, `bench.py` saves the last fenced code block from the final
+assistant message, if present. It marks the header `fallback=last-block`
+and writes `<!-- answer (fallback: no submit call) -->` before the code.
+Resume skips this file. `grade_check.py` only recognizes `<!-- answer -->`,
+so it reports `NO ANSWER MARKER` and skips the checker for that question.
+Record such cases as ungraded until the saved code is checked separately.
+No new inference is needed. If the message has no fenced block, the runner
+reports failure and writes no answer file.
+
+At the time of inspection, none of the 19 saved answers in
+`runs/apex-14g-ck/` used the fallback marker. This was a file inspection
+of a partial screen. No answers were regraded.
 
 ### Agentic instrument stack (14 December 2026)
 

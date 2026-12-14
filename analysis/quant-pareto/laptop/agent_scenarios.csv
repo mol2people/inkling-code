@@ -1,0 +1,12 @@
+model,benchmark,source,before,after,stress,flat,evidence
+Qwen4,tb21,ISTA,61.8,62.9,,,measured
+Swift Qwen4,tb21,UkisAI,77.12,74.87,72.62,77.12,scenario
+Qwen3.8,tb21,Prism,70.8,68.55,66.3,70.8,scenario
+Swift Qwen3.8,tb21,UkisAI,72.13,69.88,67.63,72.13,scenario
+Inkling Mini,tb21,TML,71.6,69.35,67.1,71.6,scenario
+Inkling Pi · 1 h,tb21,Harness Hub,56.9,54.65,52.4,56.9,scenario
+Inkling Pi · 4 h,tb21,Harness Hub,61.0,58.75,56.5,61.0,scenario
+Qwen4,deep,ISTA,62.8,63.7,,,measured
+Swift Qwen4,deep,UkisAI,53.39,51.84,50.29,53.39,scenario
+Qwen3.8,deep,Prism,30.1,28.55,27.0,30.1,scenario
+Inkling Mini,deep,TML,48.2,46.65,45.1,48.2,scenario

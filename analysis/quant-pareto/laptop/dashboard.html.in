@@ -1,0 +1,51 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantized models on a 24 GB M5</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:4vw 5vw 6rem;max-width:1180px;background:#fafaf7;color:#142d40;font:17px/1.55 system-ui}
+h1,h2{line-height:1.12;letter-spacing:-.03em}h1{font-size:clamp(34px,5vw,63px);max-width:17em;margin:.26em 0}h2{font-size:29px}p{max-width:78ch}a{color:#275db8}small,.note{font-size:14px;color:#51636e}header small{font-weight:bold;letter-spacing:.13em;color:#00776b}
+section{padding:1.5rem 0;border-top:1px solid #c8d3d4;margin-top:2rem}select,button{padding:.45em .7em;border:1px solid #bcc9cf;border-radius:6px;color:inherit;background:white;font:inherit;font-size:15px;cursor:pointer}button:hover{background:#e5eceb}
+.controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:20px 0}output{font-size:24px;font-weight:bold;min-width:5ch;text-align:right;font-variant-numeric:tabular-nums}input{flex:1;min-width:115px;accent-color:#00776b}
+.row{display:grid;grid-template-columns:145px 1fr 65px;align-items:center;gap:1em;font-size:15px;margin:.8rem 0;font-weight:650}
+.bar{background:#e6eceb;height:19px;border-radius:3px;overflow:hidden}.bar i{display:block;height:100%}.row b{text-align:right;font-variant-numeric:tabular-nums}
+img{width:100%;display:block}figure{margin:2rem 0;border-top:1px solid #ccd7d7}nav{display:flex;gap:1.4em;flex-wrap:wrap;font-size:15px}
+@media(max-width:640px){.row{grid-template-columns:104px 1fr 49px;gap:6px;font-size:12px}.controls{gap:7px}select{width:100%}nav{gap:.7em}}
+table{border-collapse:collapse;width:100%;font-size:15px;white-space:nowrap}td,th{padding:.35rem .7rem;text-align:right}td:nth-child(-n+2),th:nth-child(-n+2){text-align:left}tbody tr:nth-child(odd){background:#edf1f0}tbody tr:hover{background:#dcece8}</style>
+<header><small>14 DEC 2026 &nbsp; / &nbsp; APPLE M5 &nbsp; / &nbsp; 24 GB</small>
+<h1>How long is a better answer worth waiting for?</h1>
+<p>On 20 wearable-data coding problems, stock Qwen4 solved 15 in 21 minutes total. Inkling UD solved 18 in 57 minutes. The models disagreed on seven questions. Inkling alone solved five and Qwen4 alone solved two.</p>
+<nav><a href="#timing">Change deadline</a><a href="#before_after">Quant losses</a><a href="#size_frontiers">File size</a><a href="#timeline">Release timeline</a><a href="#historical">Dates and scores</a><a href="#agents">Tool estimates</a><a href="#sources">Sources</a></nav></header>
+<section id="timing"><h2>Correct answers delivered by the deadline</h2>
+<div class="controls"><select id="suite" aria-label="Task set"><option value="20">Coding · 20 tasks</option><option value="15">Coding · first 15 incl. APEX</option><option value="paper">Papers · 15 questions</option></select>
+<input type="range" min="0" max="600" value="60" id="budget" aria-label="Seconds per question"><output id="seconds"></output></div>
+<div class="controls"><button data-t="60">1 min</button><button data-t="120">2 min</button><button data-t="240">4 min</button><button data-t="600">Full time</button></div>
+<div id="bars" aria-live="polite"></div><p class="note">Each correct answer counts only once it was finished. Every question keeps its original time limit during generation. The slider replays saved answers, so it cannot tell us whether giving a shorter deadline up front would change the model’s strategy.</p></section>
+<script>
+const data=LOCAL_DATA;
+const palette={'Qwen4':'#275db8','Inkling UD':'#00776b','Inkling APEX':'#298d89','Swift Qwen4':'#8457a5'};
+const slider=document.querySelector('#budget'), suite=document.querySelector('#suite');
+function update(){
+ const paper=suite.value==='paper', n=paper?15:Number(suite.value);
+ slider.max=paper?300:600;
+ const t=Math.min(Number(slider.value),Number(slider.max));
+ document.querySelector('#seconds').textContent=t+' s';
+ const active=data.filter(d=>paper?d.task==='paper':d.task==='coding'&&Number(d.id)<=n);
+ let html='';
+ for(const name of new Set(active.map(d=>d.model))){
+   const group=active.filter(d=>d.model===name);
+   if(group.length!==n)continue;
+   const count=group.filter(d=>d.passed==='1'&&Number(d.seconds)<=t).length;
+   const color=palette[name]||'#60707a';
+   html+='<div class="row"><span style="color:'+color+'">'+name+'</span><div class="bar"><i style="background:'+color+';width:'+count/n*100+'%"></i></div><b>'+count+' / '+n+'</b></div>';
+ }
+ document.querySelector('#bars').innerHTML=html;
+}
+slider.oninput=update;suite.onchange=update;
+document.querySelectorAll('button').forEach(b=>b.onclick=()=>{slider.value=b.dataset.t;update()});
+update();
+</script>
+FIGURES
+<section id="sources"><h2>Reading the evidence</h2>
+<p>GemmaChat’s archived Mac results use the unadapted Inkling models. A separate Pi-adapted APEX run with Python and checker feedback scored <b>20/21</b> in the saved grading report. Its task set and available tools differ. Comparing that result with 18/20 cannot isolate a quantization or checker effect.</p>
+<p>The strongest evidence for stock Qwen4 comes from <a href="https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF#results">ISTA’s exact build</a>. A single additional solve explains each apparent gain on the two agent benchmarks. <a href="https://huggingface.co/oracomputing/Qwen4-35B-A3B-Ora-GGUF">Ora’s multi-turn result</a> shows why the small average loss can be misleading.</p>
+<p>Size interpolation uses the nearest <a href="https://huggingface.co/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF">Qwen3.8 UD variants</a> and, more speculatively, a different <a href="https://huggingface.co/ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF">Inkling GSQ</a> recipe for APEX. HumanEval and GSM8K come from <a href="https://geekbyte.com/post/inkling-2-mini-low-bit-gguf-accuracy/">GeekByte</a>. The estimated changes can be smaller than the variation across evaluation setups. The same Qwen3.8 GSQ IQ3_XXS lost 1.14 points on LiveCodeBench in ISTA’s tests and 9 in <a href="https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF">Prism’s</a>.</p>
+<p>Historical references use <a href="https://huggingface.co/XiaomiMiMo/MiMo-V2-Flash">MiMo</a>, <a href="https://huggingface.co/Qwen/Qwen3.5-4B">Qwen</a>, <a href="https://huggingface.co/Qwen/Qwen3.5-397B-A17B-FP8">Qwen’s flagship comparison</a>, <a href="https://www-cdn.anthropic.com/bf10f64990cfda0ba858290be7b8cc6317685f47.pdf#page=19">Anthropic</a> and <a href="https://www.tbench.ai/?version=2.1">Terminal-Bench 2.1</a>. Agent baselines include <a href="https://huggingface.co/harness-hub/Inkling-2-Mini-pi-adapted">Pi</a>, <a href="https://thinkingmachines.ai/model-card/inkling-2-mini/">Thinking Machines</a>, <a href="https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B">Swift Qwen4</a> and <a href="https://huggingface.co/ukisai/Swift-1.5-Qwen3.8-27B-GGUF">Swift 1.5</a>. See the accompanying README for assumptions and data provenance.</p></section></html>

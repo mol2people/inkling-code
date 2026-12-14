@@ -1,0 +1,31 @@
+release,model,gpqa,lcb6,tb21,gpqa_source,lcb6_source,tb21_source
+2024-03-04,Claude 3 Opus,50.4,,,claude3,,
+2024-05-13,GPT-4o,53.6,,,claude3,,
+2024-06-21,Claude 3.5 Sonnet,59.4,,,claude3,,
+2024-09-12,o1-preview,73.3,,,o1,,
+2025-04-16,o3 High,83.3,58.6,,gpt5,qwen25,
+2025-04-16,o4-mini High,81.4,71.8,,gpt5,qwen25,
+2025-05-22,Claude Opus 4,79.6,48.9,,qwen25,qwen25,
+2025-06-17,Gemini 2.5 Pro (stable),86.4,72.5,,qwen25,qwen25,
+2025-07-09,Grok 4,87.5,,,kimi,,
+2025-08-05,GPT-OSS 20B,71.5,74.6,,qwen4b,qwen4b,
+2025-08-05,GPT-OSS 120B,80.1,82.7,,qwen4b,qwen4b,
+2025-08-07,GPT-5 High,85.7,84.5,,gpt5,mimo,
+2025-08-07,GPT-5 Pro,88.4,,,pro,,
+2025-09-29,Claude Sonnet 4.5,83.4,64,,opus45,mimo,
+2025-11-12,GPT-5.1,88.1,,,opus45,,
+2025-11-18,Gemini 3 Pro,91.9,90.7,73.9,google,mimo,tb
+2025-11-24,Claude Opus 4.5,87,84.8,,opus45,qwen397,
+2025-12-11,GPT-5.2 Thinking,92.4,87.7,,gpt52,qwen397,
+2025-12-11,GPT-5.2 Pro,93.2,,,gpt52,,
+2025-12-17,Gemini 3 Flash,,,54.2,,,retest
+2026-02-05,Claude Opus 4.6,91.3,88.8,63.8,google,kimi26,retest
+2026-02-05,GPT-5.3-Codex,,,68.5,,,retest
+2026-02-19,Gemini 3.1 Pro,94.3,91.7,65.6,google,kimi26,tb
+2026-03-05,GPT-5.4,,,54.8,,,retest
+2026-04-16,Claude Opus 4.7,,,66.1,,,tb
+2026-04-23,GPT-5.5,,,78,,,tb
+2026-06-09,Claude Fable 5,,,80.5,,,tb
+2026-09-03,GPT-6 Astra,96,,,astra,,
+2026-11-17,GPT-6.2 Astra,97,,,astra,,
+2026-12-11,GPT-6.3 Astra,96.59,,,astra,,

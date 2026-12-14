@@ -1,0 +1,17 @@
+id,url
+claude3,https://www-cdn.anthropic.com/f2986af8d052f26236f6251da62d16172cfabd6e/claude-3-model-card.pdf#page=44
+o1,https://openai.com/index/learning-to-reason-with-llms/
+gpt5,https://openai.com/index/introducing-gpt-5-for-developers/
+qwen25,https://huggingface.co/Qwen/Qwen3-235B-A22B-Thinking-2507-FP8
+kimi,https://huggingface.co/moonshotai/Kimi-K2-Thinking
+qwen4b,https://huggingface.co/Qwen/Qwen3.5-4B/blob/851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a/README.md
+mimo,https://huggingface.co/XiaomiMiMo/MiMo-V2-Flash
+pro,https://openai.com/index/introducing-gpt-5/
+opus45,https://www-cdn.anthropic.com/bf10f64990cfda0ba858290be7b8cc6317685f47.pdf#page=19
+google,https://deepmind.google/models/model-cards/gemini-3-1-pro/
+qwen397,https://huggingface.co/Qwen/Qwen3.5-397B-A17B-FP8/blob/0cbad850b99e46399f2b600e120e69ebe3dcb499/README.md
+gpt52,https://openai.com/index/gpt-5-2-for-science-and-math/
+kimi26,https://huggingface.co/moonshotai/Kimi-K2.6
+tb,https://www.tbench.ai/?version=2.1
+retest,https://www.tbench.ai/news/terminal-bench-2-1
+astra,https://deploymentsafety.openai.com/gpt-6-3-astra/safety-overview

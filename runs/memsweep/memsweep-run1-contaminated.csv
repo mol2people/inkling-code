@@ -1,0 +1,8 @@
+model,budget,resident_cold,resident_after,experts_total,resident_frac_after,tok_s_median,tok_s_all,memory_gb,error
+apex-pi,11G,,,,,,,,start failed
+apex-pi,12G,,,,,,,,start failed
+apex-pi,13.25G,,,,,,,,start failed
+apex-pi,14.5G,,,,,,,,start failed
+apex-pi,13.25G,1418,2565,,,92.23,"[92.23, 92.56, 83.82]",10.81,
+apex-pi,14.5G,,,,,88.57,"[89.7, 88.57, 86.94]",11.34,
+apex-pi,15.75G,,,,,88.44,"[91.23, 88.44, 87.62]",11.37,

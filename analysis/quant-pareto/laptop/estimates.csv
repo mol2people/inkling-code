@@ -1,0 +1,15 @@
+model,quant,benchmark,before,after,low,high,kind
+Qwen4 35B,BF16 → GSQ IQ3_XXS,AIME 2025,95.33,95.0,,,Measured
+Qwen4 35B,BF16 → GSQ IQ3_XXS,GPQA Diamond,88.72,87.54,,,Measured
+Qwen4 35B,BF16 → GSQ IQ3_XXS,LiveCodeBench v6,70.86,71.24,,,Measured
+Qwen4 35B,BF16 → GSQ IQ3_XXS,Terminal-Bench 2.1,61.8,62.9,,,Measured
+Qwen4 35B,BF16 → GSQ IQ3_XXS,DeepSWE 1.1,62.8,63.7,,,Measured
+Qwen4 35B,BF16 → GSQ IQ3_XXS,BFCL multi-turn,56.5,49.2,,,Measured
+Inkling 2 Mini,Q8 → UD IQ3_XXS,HumanEval,90,86.7,,,Measured
+Inkling 2 Mini,Q8 → UD IQ3_XXS,GSM8K,97.8,96.7,,,Measured
+Qwen3.8 27B,BF16 → UD IQ3_XXS,LiveCodeBench v6,85.71,83.167,82.28,84.0,Interpolated
+Qwen3.8 27B,BF16 → UD IQ3_XXS,GPQA Diamond,89.9,88.433,86.87,89.9,Interpolated
+Qwen3.8 27B,BF16 → UD IQ3_XXS,AIME 2025,100.0,98.282,96.67,100.0,Interpolated
+Inkling 2 Mini,Release → APEX via GSQ,LiveCodeBench v6,79.62,78.421,77.9,79.05,Proxy
+Inkling 2 Mini,Release → APEX via GSQ,GPQA Diamond,86.87,86.014,85.86,86.2,Proxy
+Inkling 2 Mini,Release → APEX via GSQ,AIME 2025,99.33,97.056,96.0,98.33,Proxy

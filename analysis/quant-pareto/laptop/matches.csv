@@ -1,0 +1,8 @@
+metric,laptop,score,first_ge,nearest,release,reference
+gpqa,Inkling APEX,86.0,2025-06-17,GPT-5 High,2025-08-07,85.7
+gpqa,Qwen3.8 UD,88.4,2025-08-07,GPT-5 Pro,2025-08-07,88.4
+gpqa,Qwen4 IQ3,87.5,2025-07-09,Grok 4,2025-07-09,87.5
+lcb6,Inkling APEX,78.4,2025-08-05,GPT-OSS 20B,2025-08-05,74.6
+lcb6,Qwen3.8 UD,83.2,2025-08-07,GPT-OSS 120B,2025-08-05,82.7
+lcb6,Qwen4 IQ3,71.2,2025-04-16,o4-mini High,2025-04-16,71.8
+tb21,Qwen4 IQ3,62.9,2025-11-18,Claude Opus 4.6,2026-02-05,63.8
