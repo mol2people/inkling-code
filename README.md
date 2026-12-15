@@ -10,14 +10,23 @@ Both Inkling 2 Mini variants and Qwen4 passed **20 of 21** questions.
 Inkling UD had the shortest median time among the three (104 s).
 Swift Qwen4 was fastest overall (86 s) and passed 19 of 21.
 
-| Local model | Memory budget | coding-20 /6 | testset2 /15 | Total /21 | Median seconds | Failed IDs | Missing IDs |
+| Local model | RAM budget (GiB) | coding-20 /6 | testset2 /15 | Total /21 | Median seconds | Failed IDs | Missing IDs |
 |---|---:|---:|---:|---:|---:|---|---|
-| [Inkling 2 Mini UD-IQ3_XXS](runs/ud-14g-ck/) | 14 GiB | 6 | 14 | **20** | 104 | 11 | — |
-| [Inkling 2 Mini APEX-I NanoPlus](runs/apex-14g-ck/) | 14 GiB | 6 | 14 | **20** | 133 | 09 | — |
-| [Qwen4 35B-A3B IQ3_XXS](runs/qwen4-12g-ck/) | 12 GiB | 6 | 14 | **20** | 150 | — | 04 |
-| [Swift Qwen4 35B-A3B IQ3_XXS](runs/swift-qwen4-12g-ck/) | 12 GiB | 6 | 13 | **19** | 86 | 08, 10 | — |
-| [Qwen3.8 27B UD-IQ3_XXS](runs/qwen38-ud-iq3xxs-15g-ck/) | 15 GiB | 6 | 12 | **18** | 494 | 01 | 09, 14 |
-| [Swift 1.5 Qwen3.8 27B NanoPlus](runs/swift-qwen38-nanoplus-17g-ck/) | 17 GiB | 6 | 11 | **17** | 406 | 09 | 02, 10, 14 |
+| [Inkling 2 Mini UD-IQ3_XXS](runs/ud-14g-ck/) | 14 | 6 | 14 | **20** | 104 | 11 | — |
+| [Inkling 2 Mini APEX-I NanoPlus](runs/apex-14g-ck/) | 14 | 6 | 14 | **20** | 133 | 09 | — |
+| [Qwen4 35B-A3B IQ3_XXS](runs/qwen4-12g-ck/) | 12 | 6 | 14 | **20** | 150 | — | 04 |
+| [Swift Qwen4 35B-A3B IQ3_XXS](runs/swift-qwen4-12g-ck/) | 12 | 6 | 13 | **19** | 86 | 08, 10 | — |
+| [Qwen3.8 27B UD-IQ3_XXS](runs/qwen38-ud-iq3xxs-15g-ck/) | 15 | 6 | 12 | **18** | 494 | 01 | 09, 14 |
+| [Swift 1.5 Qwen3.8 27B NanoPlus](runs/swift-qwen38-nanoplus-17g-ck/) | 16.8 | 6 | 11 | **17** | 406 | 09 | 02, 10, 14 |
+
+**RAM usage.** The coding logs do not establish peak RAM for any model.
+The table gives Splash's effective budget. Splash capped Swift Qwen3.8
+at 16.8 GiB on this Mac despite the 17 GiB request.
+In a [separate memory benchmark](runs/memsweep/quick-14g-20261214.md)
+at the same 14 GiB budget, Splash reported **11.57 GiB for Inkling UD**
+and **11.31 GiB for Inkling APEX** immediately after generation.
+These readings exclude other process memory. The original benchmark
+records contain no equivalent readings for the four Qwen variants.
 
 Each local model attempted the same six `coding-20` questions (01, 05, 09,
 12, 15, 19) and all 15 `testset2/python` questions with a Python REPL,
