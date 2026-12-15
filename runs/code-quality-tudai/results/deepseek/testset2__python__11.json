@@ -1,0 +1,127 @@
+{
+  "judge": "deepseek",
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+  "question_key": "testset2/python/11",
+  "timestamp_utc": "2026-12-15T06:33:16.492947+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 9,
+        "numerics": 9,
+        "clarity": 6,
+        "efficiency": 9,
+        "overall": 88,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "No docstring/comments explaining complexity or numerical guarantee.",
+          "Rejects negative phi outright, which may be overly restrictive if integer dates make K real."
+        ],
+        "summary": "Correct O(nr^2) exponential-kernel recursion with manual Cholesky and robust finite checks; memory is linear in n. Minor documentation omission and conservative negative-phi handling.",
+        "confidence": 0.85
+      },
+      "B": {
+        "correctness": 8,
+        "numerics": 6,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 75,
+        "defect_level": "major",
+        "major_defects": [
+          "Thomas solve on the OU precision matrix suffers catastrophic cancellation in the final pivot when phi is very close to 1 (v=1-phi^dt small), so relative error can exceed 1e-10 against dense linear algebra."
+        ],
+        "minor_defects": [
+          "phi=0 with duplicate dates produces NaN via log(0)*0 and returns inf.",
+          "Docstring claims ~1e-12 accuracy, which is not true near phi=1.",
+          "Computes both kernel forms even when v1 or v2 is zero."
+        ],
+        "summary": "Efficient O(nr^2) OU-precision/Thomas implementation, but numerically unstable for phi very close to 1 and mishandles phi=0 with duplicate dates. The stated accuracy guarantee is overstated.",
+        "confidence": 0.8
+      },
+      "C": {
+        "correctness": 9,
+        "numerics": 9,
+        "clarity": 5,
+        "efficiency": 4,
+        "overall": 78,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Block size 512 forms an n-by-n block when n<=512, though memory remains O(512n).",
+          "O(n^2 r) time is gratuitously inefficient versus O(nr^2) kernel recursions.",
+          "No complexity/accuracy explanation."
+        ],
+        "summary": "Numerically sound direct block computation of Q^T K Q with linear-in-n memory for large n, but O(n^2 r) time and no documentation. For n<=512 it technically forms an n-by-n block.",
+        "confidence": 0.8
+      },
+      "D": {
+        "correctness": 9,
+        "numerics": 9,
+        "clarity": 7,
+        "efficiency": 8,
+        "overall": 87,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "No explicit relative-error guarantee in comments.",
+          "Scalar per-column Python loops are slower than vectorized-over-r recursion."
+        ],
+        "summary": "Correct O(nr^2) recursion, symmetrizes S, and handles negative phi when exponents are real; memory linear in n. Slightly slower scalar loops and minimal documentation.",
+        "confidence": 0.85
+      }
+    },
+    "ranking": [
+      [
+        "A"
+      ],
+      [
+        "D"
+      ],
+      [
+        "C"
+      ],
+      [
+        "B"
+      ]
+    ],
+    "notes": "A and D are stable O(nr^2) solutions; C is numerically sound but O(n^2) in time; B is efficient but has a major cancellation issue near phi=1."
+  },
+  "transport": {
+    "latency_s": 250.01859092712402,
+    "model_requested": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "model_returned": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "litellm_model_name": "hosted_vllm/deepseek-ai/DeepSeek-V4.1-Flash",
+    "usage": {
+      "completion_tokens": 47030,
+      "prompt_tokens": 4244,
+      "total_tokens": 51274,
+      "completion_tokens_details": {
+        "reasoning_tokens": 46375
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 4224,
+        "created_cache_tokens": 0
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.028233672",
+      "x-litellm-response-cost-original": "0.028233672",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "3.0000000000000018e-06",
+      "x-litellm-response-cost-output": "0.028218",
+      "x-litellm-response-cost-cache-read": "1.2672e-05",
+      "x-litellm-response-cost-reasoning": "0.027825",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "58",
+      "x-ratelimit-model_per_key-limit-requests": "60",
+      "x-ratelimit-model_per_key-remaining-tokens": "19998",
+      "x-ratelimit-model_per_key-limit-tokens": "20000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "3",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "6"
+    }
+  },
+  "raw_content": "{\"samples\":{\"A\":{\"correctness\":9,\"numerics\":9,\"clarity\":6,\"efficiency\":9,\"overall\":88,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"No docstring/comments explaining complexity or numerical guarantee.\",\"Rejects negative phi outright, which may be overly restrictive if integer dates make K real.\"],\"summary\":\"Correct O(nr^2) exponential-kernel recursion with manual Cholesky and robust finite checks; memory is linear in n. Minor documentation omission and conservative negative-phi handling.\",\"confidence\":0.85},\"B\":{\"correctness\":8,\"numerics\":6,\"clarity\":8,\"efficiency\":9,\"overall\":75,\"defect_level\":\"major\",\"major_defects\":[\"Thomas solve on the OU precision matrix suffers catastrophic cancellation in the final pivot when phi is very close to 1 (v=1-phi^dt small), so relative error can exceed 1e-10 against dense linear algebra.\"],\"minor_defects\":[\"phi=0 with duplicate dates produces NaN via log(0)*0 and returns inf.\",\"Docstring claims ~1e-12 accuracy, which is not true near phi=1.\",\"Computes both kernel forms even when v1 or v2 is zero.\"],\"summary\":\"Efficient O(nr^2) OU-precision/Thomas implementation, but numerically unstable for phi very close to 1 and mishandles phi=0 with duplicate dates. The stated accuracy guarantee is overstated.\",\"confidence\":0.8},\"C\":{\"correctness\":9,\"numerics\":9,\"clarity\":5,\"efficiency\":4,\"overall\":78,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Block size 512 forms an n-by-n block when n<=512, though memory remains O(512n).\",\"O(n^2 r) time is gratuitously inefficient versus O(nr^2) kernel recursions.\",\"No complexity/accuracy explanation.\"],\"summary\":\"Numerically sound direct block computation of Q^T K Q with linear-in-n memory for large n, but O(n^2 r) time and no documentation. For n<=512 it technically forms an n-by-n block.\",\"confidence\":0.8},\"D\":{\"correctness\":9,\"numerics\":9,\"clarity\":7,\"efficiency\":8,\"overall\":87,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"No explicit relative-error guarantee in comments.\",\"Scalar per-column Python loops are slower than vectorized-over-r recursion.\"],\"summary\":\"Correct O(nr^2) recursion, symmetrizes S, and handles negative phi when exponents are real; memory linear in n. Slightly slower scalar loops and minimal documentation.\",\"confidence\":0.85}},\"ranking\":[[\"A\"],[\"D\"],[\"C\"],[\"B\"]],\"notes\":\"A and D are stable O(nr^2) solutions; C is numerically sound but O(n^2) in time; B is efficient but has a major cancellation issue near phi=1.\"}"
+}

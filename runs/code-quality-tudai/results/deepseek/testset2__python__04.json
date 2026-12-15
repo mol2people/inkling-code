@@ -1,0 +1,118 @@
+{
+  "judge": "deepseek",
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+  "question_key": "testset2/python/04",
+  "timestamp_utc": "2026-12-15T06:30:10.513270+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "B": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 8,
+        "overall": 90,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct vectorized implementation; clamps finite x, enforces exact zeros, propagates nonfinite values as NaN, and handles empty/singleton inputs.",
+        "confidence": 0.95
+      },
+      "C": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 7,
+        "efficiency": 8,
+        "overall": 88,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "No docstring or explanation of clamping/NaN behavior."
+        ],
+        "summary": "Correct implementation with early return for no finite values; lacks documentation.",
+        "confidence": 0.95
+      },
+      "D": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 89,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Docstring does not mention clamping/exact-zero guarantee.",
+          "Precomputing scale=6/(d-a)^2 can overflow for extremely small knot spacing where direct 6*num/denom would remain finite."
+        ],
+        "summary": "Correct and efficient implementation, but has a minor extreme-scale numerical issue and slightly incomplete documentation.",
+        "confidence": 0.9
+      }
+    },
+    "ranking": [
+      [
+        "B"
+      ],
+      [
+        "D"
+      ],
+      [
+        "C"
+      ],
+      [
+        "A"
+      ]
+    ],
+    "notes": "B, C, and D are functionally correct; B has the clearest numerical documentation, D is slightly more efficient but has a minor extreme-scale overflow, and C lacks documentation."
+  },
+  "transport": {
+    "latency_s": 95.19066190719604,
+    "model_requested": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "model_returned": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "litellm_model_name": "hosted_vllm/deepseek-ai/DeepSeek-V4.1-Flash",
+    "usage": {
+      "completion_tokens": 18535,
+      "prompt_tokens": 2352,
+      "total_tokens": 20887,
+      "completion_tokens_details": {
+        "reasoning_tokens": 18132
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 2304,
+        "created_cache_tokens": 0
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.011135112",
+      "x-litellm-response-cost-original": "0.011135112",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "7.2e-06",
+      "x-litellm-response-cost-output": "0.011121",
+      "x-litellm-response-cost-cache-read": "6.912e-06",
+      "x-litellm-response-cost-reasoning": "0.0108792",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "59",
+      "x-ratelimit-model_per_key-limit-requests": "60",
+      "x-ratelimit-model_per_key-remaining-tokens": "19999",
+      "x-ratelimit-model_per_key-limit-tokens": "20000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "4",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "6"
+    }
+  },
+  "raw_content": "{\"samples\":{\"A\":{\"correctness\":0,\"numerics\":0,\"clarity\":0,\"efficiency\":0,\"overall\":0,\"defect_level\":\"critical\",\"major_defects\":[\"No code submitted\"],\"minor_defects\":[],\"summary\":\"No submission.\",\"confidence\":1.0},\"B\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":8,\"overall\":90,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct vectorized implementation; clamps finite x, enforces exact zeros, propagates nonfinite values as NaN, and handles empty/singleton inputs.\",\"confidence\":0.95},\"C\":{\"correctness\":10,\"numerics\":10,\"clarity\":7,\"efficiency\":8,\"overall\":88,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"No docstring or explanation of clamping/NaN behavior.\"],\"summary\":\"Correct implementation with early return for no finite values; lacks documentation.\",\"confidence\":0.95},\"D\":{\"correctness\":10,\"numerics\":9,\"clarity\":8,\"efficiency\":9,\"overall\":89,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Docstring does not mention clamping/exact-zero guarantee.\",\"Precomputing scale=6/(d-a)^2 can overflow for extremely small knot spacing where direct 6*num/denom would remain finite.\"],\"summary\":\"Correct and efficient implementation, but has a minor extreme-scale numerical issue and slightly incomplete documentation.\",\"confidence\":0.9}},\"ranking\":[[\"B\"],[\"D\"],[\"C\"],[\"A\"]],\"notes\":\"B, C, and D are functionally correct; B has the clearest numerical documentation, D is slightly more efficient but has a minor extreme-scale overflow, and C lacks documentation.\"}"
+}

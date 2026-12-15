@@ -1,0 +1,120 @@
+{
+  "judge": "glm",
+  "model": "zai-org/GLM-5.3",
+  "question_key": "testset2/python/09",
+  "timestamp_utc": "2026-12-15T06:27:02.564123+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 9,
+        "numerics": 7,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 80,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Process noise computed as var*(1.0 - q*q) naively; when phi is within ~1e-13 of 1 and noise << var (e.g. noise=1e-12, var=O(1)), cancellation in 1-q^2 can degrade the process-noise relative accuracy and, in unlucky rounding cases, push returned variances beyond the 1e-6 relative tolerance (an expm1/log formulation would be robust)"
+        ],
+        "summary": "Clean, correct O(n) Kalman filter with Joseph-form updates and a proper RTS backward pass; signatures, shapes, clipping, and input preservation all match the spec. The only weakness is the naive 1-q^2 computation in the exact regime the spec flags (phi within 1e-13 of 1 with tiny noise relative to var).",
+        "confidence": 0.75
+      },
+      "B": {
+        "correctness": 7,
+        "numerics": 6,
+        "clarity": 6,
+        "efficiency": 3,
+        "overall": 60,
+        "defect_level": "major",
+        "major_defects": [
+          "Mandated method violated: the Kalman-filter/RTS results are computed and then discarded; the returned mean and variances come from full-covariance Gaussian conditioning (Sigma @ solve(Sigma + noise*I, ...))",
+          "Marginal variances via diag(Sigma - Sigma(Sigma+noise*I)^{-1}Sigma) suffer catastrophic cancellation when noise << var (posterior variance ~noise computed as difference of ~var quantities), jeopardizing the 1e-6 relative tolerance in the spec's tiny-noise regime"
+        ],
+        "minor_defects": [
+          "O(n^3) time (triple-nested covariance build plus dense solves) and O(n^2) memory for an intrinsically O(n) scalar-state problem, with dead RTS code left in",
+          "Docstring contains garbled claims ('ratability', 'log-structure') and misrepresents the algorithm actually used for the outputs"
+        ],
+        "summary": "Mathematically exact posterior in exact arithmetic and expm1 is used for the transition noise, but the required KF/RTS results are thrown away in favor of an O(n^3) dense Schur-complement computation that is numerically fragile when noise is tiny relative to var. Method-constraint violation plus gratuitous inefficiency and cancellation risk place it well below the direct smoothers.",
+        "confidence": 0.75
+      },
+      "C": {
+        "correctness": 9,
+        "numerics": 7,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 79,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Process noise computed as var*(1-q)*(1+q); like the naive 1-q^2, this cancels when phi is within ~1e-13 of 1, and with noise << var the resulting error can, in unlucky rounding cases, exceed the 1e-6 relative tolerance",
+          "Docstring overclaims a 'relative error far below 1e-6' down to the stated edge cases, which the naive noise computation does not strictly guarantee"
+        ],
+        "summary": "Correct O(n) Joseph-form Kalman filter and RTS smoother with proper clipping and input preservation, essentially equivalent to Sample A. The factored 1-q^2 still cancels near phi=1, and the docstring asserts a numerical guarantee the implementation cannot unconditionally deliver.",
+        "confidence": 0.75
+      },
+      "D": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 92,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct O(n) Kalman filter with Joseph-form updates and RTS smoother; the transition noise is computed stably as var*(-expm1(2*dt*log(phi))), exactly addressing the phi-within-1e-13-of-1 edge case, and variances are clipped at zero. Clean, minimal, and faithful to the contract.",
+        "confidence": 0.85
+      }
+    },
+    "ranking": [
+      [
+        "D"
+      ],
+      [
+        "A",
+        "C"
+      ],
+      [
+        "B"
+      ]
+    ],
+    "notes": "D is the only submission that combines the mandated KF/RTS method with a cancellation-safe process-noise formula. A and C are algorithmically correct O(n) smoothers but compute 1-q^2 naively, a risk in the spec's phi-near-1, tiny-noise regime. B returns exact-in-theory values but discards the required smoother in favor of an O(n^3) dense conditioning that is itself numerically fragile for noise << var."
+  },
+  "transport": {
+    "latency_s": 167.13396525382996,
+    "model_requested": "zai-org/GLM-5.3",
+    "model_returned": "zai-org/GLM-5.3",
+    "litellm_model_name": "hosted_vllm/zai-org/GLM-5.3",
+    "usage": {
+      "completion_tokens": 14779,
+      "prompt_tokens": 3860,
+      "total_tokens": 18639,
+      "completion_tokens_details": {
+        "reasoning_tokens": 13638
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 640,
+        "created_cache_tokens": 3200
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.069702",
+      "x-litellm-response-cost-original": "0.069702",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "0.004508",
+      "x-litellm-response-cost-output": "0.0650276",
+      "x-litellm-response-cost-cache-read": "0.0001664",
+      "x-litellm-response-cost-reasoning": "0.060007200000000004",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "17",
+      "x-ratelimit-model_per_key-limit-requests": "20",
+      "x-ratelimit-model_per_key-remaining-tokens": "2999",
+      "x-ratelimit-model_per_key-limit-tokens": "6000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "1",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "4"
+    }
+  },
+  "raw_content": "{\n  \"samples\": {\n    \"A\": {\n      \"correctness\": 9,\n      \"numerics\": 7,\n      \"clarity\": 9,\n      \"efficiency\": 9,\n      \"overall\": 80,\n      \"defect_level\": \"minor\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"Process noise computed as var*(1.0 - q*q) naively; when phi is within ~1e-13 of 1 and noise << var (e.g. noise=1e-12, var=O(1)), cancellation in 1-q^2 can degrade the process-noise relative accuracy and, in unlucky rounding cases, push returned variances beyond the 1e-6 relative tolerance (an expm1/log formulation would be robust)\"\n      ],\n      \"summary\": \"Clean, correct O(n) Kalman filter with Joseph-form updates and a proper RTS backward pass; signatures, shapes, clipping, and input preservation all match the spec. The only weakness is the naive 1-q^2 computation in the exact regime the spec flags (phi within 1e-13 of 1 with tiny noise relative to var).\",\n      \"confidence\": 0.75\n    },\n    \"B\": {\n      \"correctness\": 7,\n      \"numerics\": 6,\n      \"clarity\": 6,\n      \"efficiency\": 3,\n      \"overall\": 60,\n      \"defect_level\": \"major\",\n      \"major_defects\": [\n        \"Mandated method violated: the Kalman-filter/RTS results are computed and then discarded; the returned mean and variances come from full-covariance Gaussian conditioning (Sigma @ solve(Sigma + noise*I, ...))\",\n        \"Marginal variances via diag(Sigma - Sigma(Sigma+noise*I)^{-1}Sigma) suffer catastrophic cancellation when noise << var (posterior variance ~noise computed as difference of ~var quantities), jeopardizing the 1e-6 relative tolerance in the spec's tiny-noise regime\"\n      ],\n      \"minor_defects\": [\n        \"O(n^3) time (triple-nested covariance build plus dense solves) and O(n^2) memory for an intrinsically O(n) scalar-state problem, with dead RTS code left in\",\n        \"Docstring contains garbled claims ('ratability', 'log-structure') and misrepresents the algorithm actually used for the outputs\"\n      ],\n      \"summary\": \"Mathematically exact posterior in exact arithmetic and expm1 is used for the transition noise, but the required KF/RTS results are thrown away in favor of an O(n^3) dense Schur-complement computation that is numerically fragile when noise is tiny relative to var. Method-constraint violation plus gratuitous inefficiency and cancellation risk place it well below the direct smoothers.\",\n      \"confidence\": 0.75\n    },\n    \"C\": {\n      \"correctness\": 9,\n      \"numerics\": 7,\n      \"clarity\": 8,\n      \"efficiency\": 9,\n      \"overall\": 79,\n      \"defect_level\": \"minor\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"Process noise computed as var*(1-q)*(1+q); like the naive 1-q^2, this cancels when phi is within ~1e-13 of 1, and with noise << var the resulting error can, in unlucky rounding cases, exceed the 1e-6 relative tolerance\",\n        \"Docstring overclaims a 'relative error far below 1e-6' down to the stated edge cases, which the naive noise computation does not strictly guarantee\"\n      ],\n      \"summary\": \"Correct O(n) Joseph-form Kalman filter and RTS smoother with proper clipping and input preservation, essentially equivalent to Sample A. The factored 1-q^2 still cancels near phi=1, and the docstring asserts a numerical guarantee the implementation cannot unconditionally deliver.\",\n      \"confidence\": 0.75\n    },\n    \"D\": {\n      \"correctness\": 10,\n      \"numerics\": 9,\n      \"clarity\": 9,\n      \"efficiency\": 10,\n      \"overall\": 92,\n      \"defect_level\": \"none\",\n      \"major_defects\": [],\n      \"minor_defects\": [],\n      \"summary\": \"Correct O(n) Kalman filter with Joseph-form updates and RTS smoother; the transition noise is computed stably as var*(-expm1(2*dt*log(phi))), exactly addressing the phi-within-1e-13-of-1 edge case, and variances are clipped at zero. Clean, minimal, and faithful to the contract.\",\n      \"confidence\": 0.85\n    }\n  },\n  \"ranking\": [[\"D\"], [\"A\", \"C\"], [\"B\"]],\n  \"notes\": \"D is the only submission that combines the mandated KF/RTS method with a cancellation-safe process-noise formula. A and C are algorithmically correct O(n) smoothers but compute 1-q^2 naively, a risk in the spec's phi-near-1, tiny-noise regime. B returns exact-in-theory values but discards the required smoother in favor of an O(n^3) dense conditioning that is itself numerically fragile for noise << var.\"\n}"
+}

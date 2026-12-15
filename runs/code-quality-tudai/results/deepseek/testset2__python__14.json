@@ -1,0 +1,120 @@
+{
+  "judge": "deepseek",
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+  "question_key": "testset2/python/14",
+  "timestamp_utc": "2026-12-15T06:29:08.189755+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 8,
+        "numerics": 5,
+        "clarity": 8,
+        "efficiency": 8,
+        "overall": 68,
+        "defect_level": "major",
+        "major_defects": [
+          "Fits the parabola by solving a global Vandermonde system; for large frequency offsets the 3x3 matrix is severely ill-conditioned and can return an inaccurate leading coefficient/vertex on valid inputs."
+        ],
+        "minor_defects": [
+          "No docstring/complexity note; uses a linear solve where a direct divided-difference formula is cheaper and more stable."
+        ],
+        "summary": "Algebraically correct and preserves inputs, but the global Vandermonde solve is numerically unstable for large frequency offsets and can produce wrong refined periods.",
+        "confidence": 0.9
+      },
+      "B": {
+        "correctness": 9,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 84,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "No guard for duplicate/near-duplicate frequencies; products of frequency differences can underflow or divide by zero on degenerate monotone inputs.",
+          "Uses Python-float division for 1/xv, so an exact zero vertex raises ZeroDivisionError instead of returning an IEEE infinity."
+        ],
+        "summary": "Algebraically correct direct Lagrange fit, but lacks duplicate-frequency guards and can crash if the fitted vertex frequency is exactly zero.",
+        "confidence": 0.85
+      },
+      "C": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 94,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct, numerically stable local-coordinate parabola fit with duplicate-frequency guard; preserves inputs and meets the contract.",
+        "confidence": 0.95
+      },
+      "D": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 10,
+        "efficiency": 10,
+        "overall": 89,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Uses global-coordinate b and -b/(2a), which can lose some precision for very large frequency offsets compared with a local-coordinate vertex formula."
+        ],
+        "summary": "Correct and well-documented; uses a stable divided-difference fit but global-coordinate vertex evaluation is slightly less accurate for large offsets.",
+        "confidence": 0.9
+      }
+    },
+    "ranking": [
+      [
+        "C"
+      ],
+      [
+        "D"
+      ],
+      [
+        "B"
+      ],
+      [
+        "A"
+      ]
+    ],
+    "notes": "C is the most numerically stable; A's global Vandermonde solve is the main substantive defect."
+  },
+  "transport": {
+    "latency_s": 78.57580709457397,
+    "model_requested": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "model_returned": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "litellm_model_name": "hosted_vllm/deepseek-ai/DeepSeek-V4.1-Flash",
+    "usage": {
+      "completion_tokens": 15795,
+      "prompt_tokens": 2625,
+      "total_tokens": 18420,
+      "completion_tokens_details": {
+        "reasoning_tokens": 15277
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 704,
+        "created_cache_tokens": 1920
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.009767261999999999",
+      "x-litellm-response-cost-original": "0.009767261999999999",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "0.00028815",
+      "x-litellm-response-cost-output": "0.009477",
+      "x-litellm-response-cost-cache-read": "2.112e-06",
+      "x-litellm-response-cost-reasoning": "0.0091662",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "58",
+      "x-ratelimit-model_per_key-limit-requests": "60",
+      "x-ratelimit-model_per_key-remaining-tokens": "1758",
+      "x-ratelimit-model_per_key-limit-tokens": "20000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "2",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "6"
+    }
+  },
+  "raw_content": "{\"samples\":{\"A\":{\"correctness\":8,\"numerics\":5,\"clarity\":8,\"efficiency\":8,\"overall\":68,\"defect_level\":\"major\",\"major_defects\":[\"Fits the parabola by solving a global Vandermonde system; for large frequency offsets the 3x3 matrix is severely ill-conditioned and can return an inaccurate leading coefficient/vertex on valid inputs.\"],\"minor_defects\":[\"No docstring/complexity note; uses a linear solve where a direct divided-difference formula is cheaper and more stable.\"],\"summary\":\"Algebraically correct and preserves inputs, but the global Vandermonde solve is numerically unstable for large frequency offsets and can produce wrong refined periods.\",\"confidence\":0.9},\"B\":{\"correctness\":9,\"numerics\":9,\"clarity\":9,\"efficiency\":10,\"overall\":84,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"No guard for duplicate/near-duplicate frequencies; products of frequency differences can underflow or divide by zero on degenerate monotone inputs.\",\"Uses Python-float division for 1/xv, so an exact zero vertex raises ZeroDivisionError instead of returning an IEEE infinity.\"],\"summary\":\"Algebraically correct direct Lagrange fit, but lacks duplicate-frequency guards and can crash if the fitted vertex frequency is exactly zero.\",\"confidence\":0.85},\"C\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":10,\"overall\":94,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct, numerically stable local-coordinate parabola fit with duplicate-frequency guard; preserves inputs and meets the contract.\",\"confidence\":0.95},\"D\":{\"correctness\":10,\"numerics\":9,\"clarity\":10,\"efficiency\":10,\"overall\":89,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Uses global-coordinate b and -b/(2a), which can lose some precision for very large frequency offsets compared with a local-coordinate vertex formula.\"],\"summary\":\"Correct and well-documented; uses a stable divided-difference fit but global-coordinate vertex evaluation is slightly less accurate for large offsets.\",\"confidence\":0.9}},\"ranking\":[[\"C\"],[\"D\"],[\"B\"],[\"A\"]],\"notes\":\"C is the most numerically stable; A's global Vandermonde solve is the main substantive defect.\"}"
+}

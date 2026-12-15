@@ -1,0 +1,120 @@
+{
+  "judge": "glm",
+  "model": "zai-org/GLM-5.3",
+  "question_key": "testset2/python/03",
+  "timestamp_utc": "2026-12-15T06:22:12.391969+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 93,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "No docstring; per-column Python loop (acceptable, spec-compliant)"
+        ],
+        "summary": "Fully spec-compliant: correct validation, float64 coercion, exact type-7 quantiles implemented manually (no warning risk), NaN-only filtering per spec, and correct empty/degenerate returns with NaN bounds matching diff length. Inputs preserved.",
+        "confidence": null
+      },
+      "B": {
+        "correctness": 8,
+        "numerics": 9,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 80,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "No float64 coercion: with integer inputs, diff (and intermediate D) stay integer dtype, violating the double-precision requirement",
+          "`vals == vals` NaN filter is a readability wart"
+        ],
+        "summary": "Logic and type-7 quantiles are correct, including the no-row and no-column degenerate paths, and NaN-only filtering matches spec. However it never coerces to double precision, so integer inputs yield integer-typed diff.",
+        "confidence": null
+      },
+      "C": {
+        "correctness": 9,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 8,
+        "overall": 84,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Filters with isfinite, silently dropping \u00b1Inf from columns instead of ignoring only NaN as specified",
+          "`method=` kwarg requires NumPy >= 1.22; astype(float) copies even float64 inputs"
+        ],
+        "summary": "Correct validation, degenerate-case handling, and type-7 percentiles via np.percentile(method='linear') with NaN pre-filtering so no warnings are emitted. Main wart is isfinite filtering that drops Inf values beyond the spec's NaN-only rule.",
+        "confidence": null
+      },
+      "D": {
+        "correctness": 9,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 85,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Filters with isfinite, dropping \u00b1Inf rather than ignoring only NaN as specified",
+          "When no column survives, lo and hi are the same empty array object (vacuous but aliased)"
+        ],
+        "summary": "Correct validation, float64 coercion, degenerate paths, and a clean documented type-7 quantile helper with no warning risk. Only real deviation is isfinite filtering that drops Inf entries beyond the spec's NaN-only rule.",
+        "confidence": null
+      }
+    },
+    "ranking": [
+      [
+        "A"
+      ],
+      [
+        "D",
+        "C"
+      ],
+      [
+        "B"
+      ]
+    ],
+    "notes": "All four implement correct type-7 quantiles and handle degenerate cases; A is the only one that both coerces to float64 and filters NaN only (literal spec). C/D drop Inf; B keeps Inf but can return integer-typed diff."
+  },
+  "transport": {
+    "latency_s": 76.38611793518066,
+    "model_requested": "zai-org/GLM-5.3",
+    "model_returned": "zai-org/GLM-5.3",
+    "litellm_model_name": "hosted_vllm/zai-org/GLM-5.3",
+    "usage": {
+      "completion_tokens": 6354,
+      "prompt_tokens": 3003,
+      "total_tokens": 9357,
+      "completion_tokens_details": {
+        "reasoning_tokens": 5774
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 640,
+        "created_cache_tokens": 2304
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.0314322",
+      "x-litellm-response-cost-original": "0.0314322",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "0.0033082",
+      "x-litellm-response-cost-output": "0.0279576",
+      "x-litellm-response-cost-cache-read": "0.0001664",
+      "x-litellm-response-cost-reasoning": "0.0254056",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "17",
+      "x-ratelimit-model_per_key-limit-requests": "20",
+      "x-ratelimit-model_per_key-remaining-tokens": "5997",
+      "x-ratelimit-model_per_key-limit-tokens": "6000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "1",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "4"
+    }
+  },
+  "raw_content": "{\"samples\":{\"A\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":93,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"No docstring; per-column Python loop (acceptable, spec-compliant)\"],\"summary\":\"Fully spec-compliant: correct validation, float64 coercion, exact type-7 quantiles implemented manually (no warning risk), NaN-only filtering per spec, and correct empty/degenerate returns with NaN bounds matching diff length. Inputs preserved.\"},\"B\":{\"correctness\":8,\"numerics\":9,\"clarity\":8,\"efficiency\":9,\"overall\":80,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"No float64 coercion: with integer inputs, diff (and intermediate D) stay integer dtype, violating the double-precision requirement\",\"`vals == vals` NaN filter is a readability wart\"],\"summary\":\"Logic and type-7 quantiles are correct, including the no-row and no-column degenerate paths, and NaN-only filtering matches spec. However it never coerces to double precision, so integer inputs yield integer-typed diff.\"},\"C\":{\"correctness\":9,\"numerics\":9,\"clarity\":9,\"efficiency\":8,\"overall\":84,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Filters with isfinite, silently dropping \u00b1Inf from columns instead of ignoring only NaN as specified\",\"`method=` kwarg requires NumPy >= 1.22; astype(float) copies even float64 inputs\"],\"summary\":\"Correct validation, degenerate-case handling, and type-7 percentiles via np.percentile(method='linear') with NaN pre-filtering so no warnings are emitted. Main wart is isfinite filtering that drops Inf values beyond the spec's NaN-only rule.\"},\"D\":{\"correctness\":9,\"numerics\":9,\"clarity\":9,\"efficiency\":9,\"overall\":85,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Filters with isfinite, dropping \u00b1Inf rather than ignoring only NaN as specified\",\"When no column survives, lo and hi are the same empty array object (vacuous but aliased)\"],\"summary\":\"Correct validation, float64 coercion, degenerate paths, and a clean documented type-7 quantile helper with no warning risk. Only real deviation is isfinite filtering that drops Inf entries beyond the spec's NaN-only rule.\"}},\"ranking\":[[\"A\"],[\"D\",\"C\"],[\"B\"]],\"notes\":\"All four implement correct type-7 quantiles and handle degenerate cases; A is the only one that both coerces to float64 and filters NaN only (literal spec). C/D drop Inf; B keeps Inf but can return integer-typed diff.\"}"
+}

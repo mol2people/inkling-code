@@ -1,0 +1,117 @@
+{
+  "judge": "deepseek",
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+  "question_key": "coding-20/05",
+  "timestamp_utc": "2026-12-15T06:19:16.113167+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 8,
+        "numerics": 7,
+        "clarity": 8,
+        "efficiency": 10,
+        "overall": 72,
+        "defect_level": "major",
+        "major_defects": [
+          "Does not cast inputs to float64; float32 inputs use single-precision arithmetic and integer inputs can fail, violating the double-precision requirement."
+        ],
+        "minor_defects": [],
+        "summary": "Correct for float64 inputs and avoids an n-by-n array, but fails the explicit double-precision requirement for other real dtypes.",
+        "confidence": 0.95
+      },
+      "B": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 93,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Docstring says inputs are copied, but np.asarray may return a view when already float64."
+        ],
+        "summary": "Correct, double-precision implementation with O(n*p) memory and no n-by-n allocation; only a minor docstring inaccuracy.",
+        "confidence": 0.97
+      },
+      "C": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 7,
+        "efficiency": 10,
+        "overall": 88,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "No docstring or explicit complexity/numerical-guarantee explanation; only a brief comment."
+        ],
+        "summary": "Correct and efficient double-precision implementation, but documentation is minimal.",
+        "confidence": 0.96
+      },
+      "D": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 10,
+        "efficiency": 10,
+        "overall": 95,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Clean, correct double-precision implementation with accurate documentation, shape validation, and no n-by-n allocation.",
+        "confidence": 0.98
+      }
+    },
+    "ranking": [
+      [
+        "D"
+      ],
+      [
+        "B"
+      ],
+      [
+        "C"
+      ],
+      [
+        "A"
+      ]
+    ],
+    "notes": "D is the cleanest; B and C are correct with minor documentation issues; A violates the double-precision requirement for non-float64 inputs."
+  },
+  "transport": {
+    "latency_s": 11.36956524848938,
+    "model_requested": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "model_returned": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "litellm_model_name": "hosted_vllm/deepseek-ai/DeepSeek-V4.1-Flash",
+    "usage": {
+      "completion_tokens": 2423,
+      "prompt_tokens": 1542,
+      "total_tokens": 3965,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1993
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 704,
+        "created_cache_tokens": 832
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.0015816119999999998",
+      "x-litellm-response-cost-original": "0.0015816119999999998",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "0.0001257",
+      "x-litellm-response-cost-output": "0.0014537999999999999",
+      "x-litellm-response-cost-cache-read": "2.112e-06",
+      "x-litellm-response-cost-reasoning": "0.0011958",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "55",
+      "x-ratelimit-model_per_key-limit-requests": "60",
+      "x-ratelimit-model_per_key-remaining-tokens": "19533",
+      "x-ratelimit-model_per_key-limit-tokens": "20000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "2",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "6"
+    }
+  },
+  "raw_content": "{\"samples\":{\"A\":{\"correctness\":8,\"numerics\":7,\"clarity\":8,\"efficiency\":10,\"overall\":72,\"defect_level\":\"major\",\"major_defects\":[\"Does not cast inputs to float64; float32 inputs use single-precision arithmetic and integer inputs can fail, violating the double-precision requirement.\"],\"minor_defects\":[],\"summary\":\"Correct for float64 inputs and avoids an n-by-n array, but fails the explicit double-precision requirement for other real dtypes.\",\"confidence\":0.95},\"B\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":10,\"overall\":93,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Docstring says inputs are copied, but np.asarray may return a view when already float64.\"],\"summary\":\"Correct, double-precision implementation with O(n*p) memory and no n-by-n allocation; only a minor docstring inaccuracy.\",\"confidence\":0.97},\"C\":{\"correctness\":10,\"numerics\":10,\"clarity\":7,\"efficiency\":10,\"overall\":88,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"No docstring or explicit complexity/numerical-guarantee explanation; only a brief comment.\"],\"summary\":\"Correct and efficient double-precision implementation, but documentation is minimal.\",\"confidence\":0.96},\"D\":{\"correctness\":10,\"numerics\":10,\"clarity\":10,\"efficiency\":10,\"overall\":95,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Clean, correct double-precision implementation with accurate documentation, shape validation, and no n-by-n allocation.\",\"confidence\":0.98}},\"ranking\":[[\"D\"],[\"B\"],[\"C\"],[\"A\"]],\"notes\":\"D is the cleanest; B and C are correct with minor documentation issues; A violates the double-precision requirement for non-float64 inputs.\"}"
+}

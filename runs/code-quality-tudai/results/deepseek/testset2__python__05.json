@@ -1,0 +1,119 @@
+{
+  "judge": "deepseek",
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+  "question_key": "testset2/python/05",
+  "timestamp_utc": "2026-12-15T06:22:59.346697+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 92,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Docstring does not explicitly state the no-n-by-n memory/complexity guarantee."
+        ],
+        "summary": "Correct, shape-preserving implementation with explicit n=0/n=1 handling and no n-by-n allocation. Only a minor documentation omission.",
+        "confidence": 0.9
+      },
+      "B": {
+        "correctness": 9,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 88,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "np.outer flattens multi-dimensional or scalar freqs, so output shape is not preserved for n>0.",
+          "Complexity claim O(nL+mL) omits the O(n log n) searchsorted cost per lag and O(n) memory."
+        ],
+        "summary": "Numerically correct for standard 1-D frequency arrays and avoids n-by-n allocation. Minor shape-preservation and complexity-documentation issues.",
+        "confidence": 0.88
+      },
+      "C": {
+        "correctness": 9,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 88,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Docstring says output has the same shape as freqs, but np.outer flattens multi-dimensional freqs when L>0.",
+          "Scalar freqs with L>0 returns a length-1 array rather than a 0-D result."
+        ],
+        "summary": "Correct for standard 1-D frequency arrays and handles n=0/n=1 correctly. Minor output-shape and docstring fidelity issues.",
+        "confidence": 0.88
+      },
+      "D": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 10,
+        "overall": 91,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Docstring incorrectly says the cosine is evaluated out-of-loop; it is evaluated inside the lag loop, though vectorized over freqs."
+        ],
+        "summary": "Correct, shape-preserving implementation with O(n+m) memory and no n-by-n allocation. Only a minor inaccurate complexity/docstring statement.",
+        "confidence": 0.9
+      }
+    },
+    "ranking": [
+      [
+        "A"
+      ],
+      [
+        "D"
+      ],
+      [
+        "B",
+        "C"
+      ]
+    ],
+    "notes": "All four are numerically correct for standard 1-D frequency arrays; A and D preserve arbitrary freqs shapes, while B/C flatten via np.outer. D has the best memory profile; A is the most robust overall."
+  },
+  "transport": {
+    "latency_s": 77.92623901367188,
+    "model_requested": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "model_returned": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "litellm_model_name": "hosted_vllm/deepseek-ai/DeepSeek-V4.1-Flash",
+    "usage": {
+      "completion_tokens": 15850,
+      "prompt_tokens": 3098,
+      "total_tokens": 18948,
+      "completion_tokens_details": {
+        "reasoning_tokens": 15302
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 704,
+        "created_cache_tokens": 2368
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.009871211999999999",
+      "x-litellm-response-cost-original": "0.009871211999999999",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "0.0003591",
+      "x-litellm-response-cost-output": "0.00951",
+      "x-litellm-response-cost-cache-read": "2.112e-06",
+      "x-litellm-response-cost-reasoning": "0.009181199999999999",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "59",
+      "x-ratelimit-model_per_key-limit-requests": "60",
+      "x-ratelimit-model_per_key-remaining-tokens": "19999",
+      "x-ratelimit-model_per_key-limit-tokens": "20000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "2",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "6"
+    }
+  },
+  "raw_content": "{\"samples\":{\"A\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":92,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Docstring does not explicitly state the no-n-by-n memory/complexity guarantee.\"],\"summary\":\"Correct, shape-preserving implementation with explicit n=0/n=1 handling and no n-by-n allocation. Only a minor documentation omission.\",\"confidence\":0.9},\"B\":{\"correctness\":9,\"numerics\":10,\"clarity\":8,\"efficiency\":9,\"overall\":88,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"np.outer flattens multi-dimensional or scalar freqs, so output shape is not preserved for n>0.\",\"Complexity claim O(nL+mL) omits the O(n log n) searchsorted cost per lag and O(n) memory.\"],\"summary\":\"Numerically correct for standard 1-D frequency arrays and avoids n-by-n allocation. Minor shape-preservation and complexity-documentation issues.\",\"confidence\":0.88},\"C\":{\"correctness\":9,\"numerics\":10,\"clarity\":8,\"efficiency\":9,\"overall\":88,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Docstring says output has the same shape as freqs, but np.outer flattens multi-dimensional freqs when L>0.\",\"Scalar freqs with L>0 returns a length-1 array rather than a 0-D result.\"],\"summary\":\"Correct for standard 1-D frequency arrays and handles n=0/n=1 correctly. Minor output-shape and docstring fidelity issues.\",\"confidence\":0.88},\"D\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":10,\"overall\":91,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Docstring incorrectly says the cosine is evaluated out-of-loop; it is evaluated inside the lag loop, though vectorized over freqs.\"],\"summary\":\"Correct, shape-preserving implementation with O(n+m) memory and no n-by-n allocation. Only a minor inaccurate complexity/docstring statement.\",\"confidence\":0.9}},\"ranking\":[[\"A\"],[\"D\"],[\"B\",\"C\"]],\"notes\":\"All four are numerically correct for standard 1-D frequency arrays; A and D preserve arbitrary freqs shapes, while B/C flatten via np.outer. D has the best memory profile; A is the most robust overall.\"}"
+}

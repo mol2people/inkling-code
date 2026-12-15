@@ -1,0 +1,124 @@
+{
+  "judge": "deepseek",
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+  "question_key": "testset2/python/02",
+  "timestamp_utc": "2026-12-15T06:27:30.732549+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 94,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct, numerically stable near phi=1 and across extreme magnitudes; vectorized and well documented.",
+        "confidence": 0.95
+      },
+      "B": {
+        "correctness": 8,
+        "numerics": 7,
+        "clarity": 6,
+        "efficiency": 9,
+        "overall": 80,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "log1p(phi - 1.0) loses precision for very small phi",
+          "No docstring/explanation of complexity or numerical guarantee"
+        ],
+        "summary": "Correct and stable near phi=1 with safe scaling, but small-phi log(phi) is inaccurate and documentation is missing.",
+        "confidence": 0.9
+      },
+      "C": {
+        "correctness": 6,
+        "numerics": 5,
+        "clarity": 7,
+        "efficiency": 6,
+        "overall": 62,
+        "defect_level": "major",
+        "major_defects": [
+          "Direct residual y_i - q*y_{i-1} loses precision near phi=1, violating the required 1e-12 relative error for moderate residuals"
+        ],
+        "minor_defects": [
+          "Docstring overclaims near-1 accuracy",
+          "Python loop over n is less efficient than vectorized NumPy"
+        ],
+        "summary": "Log-space magnitude handling is good, but direct residual subtraction fails the near-phi=1 accuracy requirement and the loop is slow.",
+        "confidence": 0.9
+      },
+      "D": {
+        "correctness": 6,
+        "numerics": 5,
+        "clarity": 7,
+        "efficiency": 9,
+        "overall": 60,
+        "defect_level": "major",
+        "major_defects": [
+          "Direct residual y_i - q*y_{i-1} loses precision near phi=1, violating the required 1e-12 relative error for moderate residuals"
+        ],
+        "minor_defects": [
+          "log1p(phi - 1.0) loses precision for very small phi",
+          "Docstring does not state complexity/numerical guarantee"
+        ],
+        "summary": "Vectorized and uses fsum, but shares the near-phi=1 residual cancellation bug and has small-phi log(phi) inaccuracy.",
+        "confidence": 0.9
+      }
+    },
+    "ranking": [
+      [
+        "A"
+      ],
+      [
+        "B"
+      ],
+      [
+        "C"
+      ],
+      [
+        "D"
+      ]
+    ],
+    "notes": "A is the only submission that combines stable near-1 residuals, accurate log(phi) for all phi, and exact power-of-two scaling. B is next but has a small-phi log(phi) issue; C and D fail the explicit near-1 relative-error requirement due to direct residual subtraction."
+  },
+  "transport": {
+    "latency_s": 222.36694240570068,
+    "model_requested": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "model_returned": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "litellm_model_name": "hosted_vllm/deepseek-ai/DeepSeek-V4.1-Flash",
+    "usage": {
+      "completion_tokens": 38470,
+      "prompt_tokens": 3463,
+      "total_tokens": 41933,
+      "completion_tokens_details": {
+        "reasoning_tokens": 37916
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 3456,
+        "created_cache_tokens": 0
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.023093417999999998",
+      "x-litellm-response-cost-original": "0.023093417999999998",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "1.0500000000000001e-06",
+      "x-litellm-response-cost-output": "0.023082",
+      "x-litellm-response-cost-cache-read": "1.0368e-05",
+      "x-litellm-response-cost-reasoning": "0.0227496",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "59",
+      "x-ratelimit-model_per_key-limit-requests": "60",
+      "x-ratelimit-model_per_key-remaining-tokens": "19999",
+      "x-ratelimit-model_per_key-limit-tokens": "20000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "4",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "6"
+    }
+  },
+  "raw_content": "{\"samples\":{\"A\":{\"correctness\":10,\"numerics\":9,\"clarity\":9,\"efficiency\":9,\"overall\":94,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct, numerically stable near phi=1 and across extreme magnitudes; vectorized and well documented.\",\"confidence\":0.95},\"B\":{\"correctness\":8,\"numerics\":7,\"clarity\":6,\"efficiency\":9,\"overall\":80,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"log1p(phi - 1.0) loses precision for very small phi\",\"No docstring/explanation of complexity or numerical guarantee\"],\"summary\":\"Correct and stable near phi=1 with safe scaling, but small-phi log(phi) is inaccurate and documentation is missing.\",\"confidence\":0.9},\"C\":{\"correctness\":6,\"numerics\":5,\"clarity\":7,\"efficiency\":6,\"overall\":62,\"defect_level\":\"major\",\"major_defects\":[\"Direct residual y_i - q*y_{i-1} loses precision near phi=1, violating the required 1e-12 relative error for moderate residuals\"],\"minor_defects\":[\"Docstring overclaims near-1 accuracy\",\"Python loop over n is less efficient than vectorized NumPy\"],\"summary\":\"Log-space magnitude handling is good, but direct residual subtraction fails the near-phi=1 accuracy requirement and the loop is slow.\",\"confidence\":0.9},\"D\":{\"correctness\":6,\"numerics\":5,\"clarity\":7,\"efficiency\":9,\"overall\":60,\"defect_level\":\"major\",\"major_defects\":[\"Direct residual y_i - q*y_{i-1} loses precision near phi=1, violating the required 1e-12 relative error for moderate residuals\"],\"minor_defects\":[\"log1p(phi - 1.0) loses precision for very small phi\",\"Docstring does not state complexity/numerical guarantee\"],\"summary\":\"Vectorized and uses fsum, but shares the near-phi=1 residual cancellation bug and has small-phi log(phi) inaccuracy.\",\"confidence\":0.9}},\"ranking\":[[\"A\"],[\"B\"],[\"C\"],[\"D\"]],\"notes\":\"A is the only submission that combines stable near-1 residuals, accurate log(phi) for all phi, and exact power-of-two scaling. B is next but has a small-phi log(phi) issue; C and D fail the explicit near-1 relative-error requirement due to direct residual subtraction.\"}"
+}

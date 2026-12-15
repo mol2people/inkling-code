@@ -1,0 +1,118 @@
+{
+  "judge": "glm",
+  "model": "zai-org/GLM-5.3",
+  "question_key": "testset2/python/07",
+  "timestamp_utc": "2026-12-15T06:22:39.221969+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 8,
+        "overall": 90,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "Per-candidate Python loop with repeated searchsorted calls is slightly less efficient than a vectorized approach, though still O(n log n) as documented"
+        ],
+        "summary": "Correct greedy implementation with exact integer searchsorted counting, proper 180-day spacing rule, empty-input handling, and input preservation. Straightforward and well-documented; only mild inefficiency from the scalar loop.",
+        "confidence": null
+      },
+      "B": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 8,
+        "overall": 89,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "No explicit empty-input guard (though iterating an empty array still yields ()) and no dtype coercion; scalar loop with repeated searchsorted calls"
+        ],
+        "summary": "Correct greedy solution matching the spec exactly, including block counts, spacing, and tuple return. Relies on implicit handling of the empty case and is slightly less efficient than vectorized alternatives.",
+        "confidence": null
+      },
+      "C": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 8,
+        "overall": 90,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "Scalar loop with repeated searchsorted calls; O(1)-extra-space claim is approximately true but ignores the asarray copy semantics"
+        ],
+        "summary": "Correct implementation that cleverly reuses the candidate index i for the total count, with exact integer arithmetic and honest complexity notes. Same mild scalar-loop inefficiency as A and B.",
+        "confidence": null
+      },
+      "D": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 91,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "Docstring is terse and does not state the acceptance criteria or complexity; validity is computed for all candidates even those skipped by spacing"
+        ],
+        "summary": "Fully vectorized validity computation via searchsorted on broadcast arrays followed by a correct greedy spacing scan; the most efficient of the four. Documentation is minimal but the code is correct and clear.",
+        "confidence": null
+      },
+      "confidence": 0.95
+    },
+    "ranking": [
+      [
+        "D"
+      ],
+      [
+        "A",
+        "C"
+      ],
+      [
+        "B"
+      ]
+    ],
+    "notes": "All four submissions are correct implementations of the greedy window-starts contract with exact integer counting; they differ only marginally in efficiency and documentation quality."
+  },
+  "transport": {
+    "latency_s": 13.8593008518219,
+    "model_requested": "zai-org/GLM-5.3",
+    "model_returned": "zai-org/GLM-5.3",
+    "litellm_model_name": "hosted_vllm/zai-org/GLM-5.3",
+    "usage": {
+      "completion_tokens": 1111,
+      "prompt_tokens": 2015,
+      "total_tokens": 3126,
+      "completion_tokens_details": {
+        "reasoning_tokens": 612
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 640,
+        "created_cache_tokens": 1344
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.0069797999999999995",
+      "x-litellm-response-cost-original": "0.0069797999999999995",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "0.0019249999999999998",
+      "x-litellm-response-cost-output": "0.0048884",
+      "x-litellm-response-cost-cache-read": "0.0001664",
+      "x-litellm-response-cost-reasoning": "0.0026928",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "18",
+      "x-ratelimit-model_per_key-limit-requests": "20",
+      "x-ratelimit-model_per_key-remaining-tokens": "337",
+      "x-ratelimit-model_per_key-limit-tokens": "6000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "1",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "4"
+    }
+  },
+  "raw_content": "{\"samples\":{\"A\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":8,\"overall\":90,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"Per-candidate Python loop with repeated searchsorted calls is slightly less efficient than a vectorized approach, though still O(n log n) as documented\"],\"summary\":\"Correct greedy implementation with exact integer searchsorted counting, proper 180-day spacing rule, empty-input handling, and input preservation. Straightforward and well-documented; only mild inefficiency from the scalar loop.\"},\"B\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":8,\"overall\":89,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"No explicit empty-input guard (though iterating an empty array still yields ()) and no dtype coercion; scalar loop with repeated searchsorted calls\"],\"summary\":\"Correct greedy solution matching the spec exactly, including block counts, spacing, and tuple return. Relies on implicit handling of the empty case and is slightly less efficient than vectorized alternatives.\"},\"C\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":8,\"overall\":90,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"Scalar loop with repeated searchsorted calls; O(1)-extra-space claim is approximately true but ignores the asarray copy semantics\"],\"summary\":\"Correct implementation that cleverly reuses the candidate index i for the total count, with exact integer arithmetic and honest complexity notes. Same mild scalar-loop inefficiency as A and B.\"},\"D\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":9,\"overall\":91,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"Docstring is terse and does not state the acceptance criteria or complexity; validity is computed for all candidates even those skipped by spacing\"],\"summary\":\"Fully vectorized validity computation via searchsorted on broadcast arrays followed by a correct greedy spacing scan; the most efficient of the four. Documentation is minimal but the code is correct and clear.\"},\"confidence\":0.95},\"ranking\":[[\"D\"],[\"A\",\"C\"],[\"B\"]],\"notes\":\"All four submissions are correct implementations of the greedy window-starts contract with exact integer counting; they differ only marginally in efficiency and documentation quality.\"}"
+}

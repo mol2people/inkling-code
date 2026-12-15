@@ -1,0 +1,120 @@
+{
+  "judge": "glm",
+  "model": "zai-org/GLM-5.3",
+  "question_key": "testset2/python/12",
+  "timestamp_utc": "2026-12-15T06:27:03.274275+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 93,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "Converts dates to float64 upfront, which is harmless for integer dates but slightly deviates from treating dates as integers"
+        ],
+        "summary": "Faithful, clean implementation of the spec: finite-mask alignment, >=6 points, gaps in [1,3] with >=5 count, sqrt(dt) scaling, ddof=1 variance/covariance, NaN guards, and clipping to [0,1]. Inputs are preserved and the docstring accurately describes behavior.",
+        "confidence": null
+      },
+      "B": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 90,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "Manual two-pass variance/covariance duplicates numpy functionality; extra isfinite(dates) branch is dead code for integer dates"
+        ],
+        "summary": "Correct implementation with equivalent manual ddof=1 variance and covariance computations matching np.var/np.cov exactly for these inputs. Slightly more verbose than needed but numerically sound and spec-compliant.",
+        "confidence": null
+      },
+      "C": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 7,
+        "efficiency": 10,
+        "overall": 88,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "No docstring or comments explaining the algorithm"
+        ],
+        "summary": "Correct and concise implementation matching the spec exactly, using np.var/np.cov with ddof=1 and proper NaN guards. Lacks any documentation, which hurts scientific readability.",
+        "confidence": null
+      },
+      "D": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 92,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "broadcast_arrays plus explicit copies adds unnecessary overhead for equal-length vector inputs"
+        ],
+        "summary": "Correct implementation with an accurate docstring including an honest O(n) complexity claim; manual covariance matches np.cov with ddof=1. The broadcasting step is superfluous for the specified inputs but harmless.",
+        "confidence": null
+      }
+    },
+    "ranking": [
+      [
+        "A"
+      ],
+      [
+        "D"
+      ],
+      [
+        "B"
+      ],
+      [
+        "C"
+      ]
+    ],
+    "notes": "All four submissions are correct and numerically equivalent; they differ only in documentation quality and minor stylistic/efficiency choices.",
+    "confidence": 0.9
+  },
+  "transport": {
+    "latency_s": 25.931873083114624,
+    "model_requested": "zai-org/GLM-5.3",
+    "model_returned": "zai-org/GLM-5.3",
+    "litellm_model_name": "hosted_vllm/zai-org/GLM-5.3",
+    "usage": {
+      "completion_tokens": 2218,
+      "prompt_tokens": 2653,
+      "total_tokens": 4871,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1727
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 640,
+        "created_cache_tokens": 1984
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.012743800000000001",
+      "x-litellm-response-cost-original": "0.012743800000000001",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "0.0028182",
+      "x-litellm-response-cost-output": "0.0097592",
+      "x-litellm-response-cost-cache-read": "0.0001664",
+      "x-litellm-response-cost-reasoning": "0.0075988",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "18",
+      "x-ratelimit-model_per_key-limit-requests": "20",
+      "x-ratelimit-model_per_key-remaining-tokens": "4811",
+      "x-ratelimit-model_per_key-limit-tokens": "6000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "1",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "4"
+    }
+  },
+  "raw_content": "{\"samples\":{\"A\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":10,\"overall\":93,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"Converts dates to float64 upfront, which is harmless for integer dates but slightly deviates from treating dates as integers\"],\"summary\":\"Faithful, clean implementation of the spec: finite-mask alignment, >=6 points, gaps in [1,3] with >=5 count, sqrt(dt) scaling, ddof=1 variance/covariance, NaN guards, and clipping to [0,1]. Inputs are preserved and the docstring accurately describes behavior.\"},\"B\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":9,\"overall\":90,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"Manual two-pass variance/covariance duplicates numpy functionality; extra isfinite(dates) branch is dead code for integer dates\"],\"summary\":\"Correct implementation with equivalent manual ddof=1 variance and covariance computations matching np.var/np.cov exactly for these inputs. Slightly more verbose than needed but numerically sound and spec-compliant.\"},\"C\":{\"correctness\":10,\"numerics\":10,\"clarity\":7,\"efficiency\":10,\"overall\":88,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"No docstring or comments explaining the algorithm\"],\"summary\":\"Correct and concise implementation matching the spec exactly, using np.var/np.cov with ddof=1 and proper NaN guards. Lacks any documentation, which hurts scientific readability.\"},\"D\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":92,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"broadcast_arrays plus explicit copies adds unnecessary overhead for equal-length vector inputs\"],\"summary\":\"Correct implementation with an accurate docstring including an honest O(n) complexity claim; manual covariance matches np.cov with ddof=1. The broadcasting step is superfluous for the specified inputs but harmless.\"}},\"ranking\":[[\"A\"],[\"D\"],[\"B\"],[\"C\"]],\"notes\":\"All four submissions are correct and numerically equivalent; they differ only in documentation quality and minor stylistic/efficiency choices.\",\"confidence\":0.9}"
+}

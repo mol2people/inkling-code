@@ -1,0 +1,388 @@
+--- round 1 thinking
+We need implement peak_refine(P, periods, freqs). Let's analyze carefully.
+
+We have P power spectrum? Need refined period at highest spectral peak. i = first index attaining max of P. If i first or last index, return periods[i]. Otherwise fit unique parabola through three points (freqs[i-1:i+2], P[i-1:i+2]) using frequency as abscissa. If leading coefficient is non-finite or nonnegative, or vertex lies outside closed interval spanned by three frequencies, return periods[i] unchanged; otherwise return reciprocal of vertex frequency.
+
+Inputs valid: finite, n>=1, P, periods, freqs aligned 1-D float arrays with freqs monotone increasing or decreasing; periods need not equal 1/freqs. Preserve inputs. Double precision.
+
+Need implement in Python with NumPy.
+
+We need consider edge cases: n=1, n=2 -> return periods[i]. n>=3.
+
+Fitting parabola through 3 points: y = a x^2 + b x + c. Leading coefficient a =? For x0,x1,x2, y0,y1,y2. Unique if x distinct? freqs monotone, but if monotone non-strict? "monotone, either increasing or decreasing" likely strictly? It says monotone, maybe non-strict; inputs valid. If frequencies equal? Unique parabola requires distinct abscissas? If repeated x, not unique. But likely monotone strictly. We can handle by fallback if leading coefficient non-finite.
+
+Need compute vertex frequency x_v = -b/(2a) if a<0 finite. Parabola through three points. Could use formula for quadratic interpolation.
+
+We can derive a via second divided difference if x distinct:
+a = ((y2 - y1)/(x2 - x1) - (y1 - y0)/(x0 - x1)) / (x2 - x0)? Let's derive.
+General second divided difference f[x0,x1,x2] = ((f[x1,x2] - f[x0,x1])/(x2 - x0)). That's coefficient of (x-x0)(x-x1)? In Newton form: y = f0 + f[x0,x1](x-x0) + f[x0,x1,x2](x-x0)(x-x1). The coefficient of x^2 is f[x0,x1,x2]. So a = (( (y2-y1)/(x2-x1) - (y1-y0)/(x1-x0) ) / (x2 - x0)). Need check with x0,x1,x2. Yes.
+
+Then b = f[x0,x1] - a*(x0+x1)? Because polynomial y = a x^2 + b x + c, in Newton: a x^2 + (b - a(x0+x1)) x + c. Coeff of x is f[x0,x1] = (y1-y0)/(x1-x0) = b - a(x0+x1). So b = f01 + a*(x0+x1). Vertex = -b/(2a) = -(f01 + a*(x0+x1))/(2a) = -f01/(2a) - (x0+x1)/2.
+
+Alternatively compute using local interpolation with centered? Could be stable.
+
+Given three consecutive monotone frequencies, we can fit.
+
+Potential numerical issues: if freqs are large and close? Use double precision. We need leading coefficient non-finite: check np.isfinite(a). If a >=0 (including zero) fallback. Vertex outside closed interval spanned by three frequencies: min(x0,x1,x2) <= xv <= max(...). Because monotone, x0,x2 endpoints. If not, fallback.
+
+Then return 1/xv. Need if xv == 0? Reciprocal infinite? Input finite; if vertex frequency zero? If a<0 and xv=0 possible? Then reciprocal non-finite. Spec says if leading coefficient non-finite or nonnegative, or vertex outside interval, return unchanged. Does not say if reciprocal non-finite. But "return reciprocal" maybe can be inf. Should we guard? Since all entries finite, but 1/0 could be inf. It says use double precision; not explicitly finite output. Could return np.inf? But maybe tests expect finite? We need decide. The condition doesn't include vertex zero; reciprocal is inf. In Python float, 1.0/0.0 raises ZeroDivisionError if scalar. NumPy scalar gives inf with warning. We should avoid exceptions. Use np.divide? If xv==0 return np.inf with sign? Vertex frequency can be negative? Frequencies monotone, not necessarily positive? Spectral peak frequency likely nonnegative. If xv=0, reciprocal undefined. The problem says return reciprocal of vertex frequency; mathematically infinite. In double precision, should be inf. But "All entries are finite" input; output maybe finite? It doesn't specify output finite. We can use numpy float 1.0 / xv, if xv is numpy float returns inf and RuntimeWarning. We can suppress. If xv is Python float from numpy operations? It will be numpy.float64. 1.0 / np.float64(0.0) yields inf with warning. To avoid warning, handle if xv 
+>>> import numpy as np
+
+def peak_refine(P, periods, freqs):
+    P = np.asarray(P, dtype=np.float64).reshape(-1)
+    periods = np.asarray(periods, dtype=np.float64).reshape(-1)
+    freqs = np.asarray(freqs, dtype=np.float64).reshape(-1)
+    n = P.size
+    i = int(np.argmax(P))
+    if i == 0 or i == n - 1:
+        return float(periods[i])
+    x0 = freqs[i-1]
+    x1 = freqs[i]
+    x2 = freqs[i+1]
+    y0 = P[i-1]
+    y1 = P[i]
+    y2 = P[i+1]
+    dx0 = x1 - x0
+    dx1 = x2 - x1
+    D = x2 - x0
+    if dx0 == 0.0 or dx1 == 0.0 or D == 0.0:
+        return float(periods[i])
+    with np.errstate(divide='ignore', over='ignore', invalid='ignore'):
+        m01 = (y1 - y0) / dx0
+        m12 = (y2 - y1) / dx1
+        a = (m12 - m01) / D
+    if not np.isfinite(a) or a >= 0.0:
+        return float(periods[i])
+    with np.errstate(divide='ignore', over='ignore', invalid='ignore'):
+        B = 0.5 * (m01 + m12 + a * (dx0 - dx1))
+        xv = x1 - B / (2.0 * a)
+    if not np.isfinite(xv):
+        return float(periods[i])
+    lo = min(x0, x2)
+    hi = max(x0, x2)
+    # small tolerance for roundoff at the interval boundary
+    tol = 10.0 * np.finfo(np.float64).eps * max(1.0, abs(lo), abs(hi), abs(xv))
+    if xv < lo - tol or xv > hi + tol:
+        return float(periods[i])
+    if xv == 0.0:
+        return float(np.inf if not np.signbit(xv) else -np.inf)
+    with np.errstate(divide='ignore', over='ignore', invalid='ignore'):
+        period = 1.0 / xv
+    return float(period)
+
+# tests
+print(peak_refine([0,1,0], [10,1,10], [0.9,1.0,1.1]))
+print(peak_refine([0,1,0], [10,1,10], [1.1,1.0,0.9]))
+print(peak_refine([0,1,0.1], [10,1,10], [0,1,2]))
+print(peak_refine([1,0,0], [10,1,10], [0,1,2]))
+print(peak_refine([0,0,1], [10,1,10], [0,1,2]))
+print(peak_refine([1], [5], [2]))
+print(peak_refine([1,2], [5,4], [2,1]))
+1.0
+1.0
+0.9743589743589742
+10.0
+10.0
+5.0
+4.0
+
+
+[system: 9 of 10 assistant turns left; 576 of 900 s budget used]
+--- nudge (warn)
+Budget check: ~324 s remain. Wrap up testing and move toward calling submit with your complete verified solution.
+--- round 2 thinking
+Summary so far: I defined peak_refine and tested some basic cases. Need finalize. Let's test more edge cases: nonuniform, decreasing, leading coefficient positive, zero vertex, repeated freqs, large values, first/last, preserve inputs.
+
+Potential issue: P, periods, freqs lengths maybe not same? Valid. Use .size.
+
+Need verify formula against np.polyfit for random cases. Let's do random tests comparing to direct solving with shifted coordinates and checking conditions.
+
+Also consider if a<0 but vertex outside due to non-max? But i max. Random all cases.
+
+Let's test.
+
+>>> import numpy as np
+
+def peak_refine(P, periods, freqs):
+    P = np.asarray(P, dtype=np.float64).reshape(-1)
+    periods = np.asarray(periods, dtype=np.float64).reshape(-1)
+    freqs = np.asarray(freqs, dtype=np.float64).reshape(-1)
+    n = P.size
+    i = int(np.argmax(P))
+    if i == 0 or i == n - 1:
+        return float(periods[i])
+    x0 = freqs[i-1]
+    x1 = freqs[i]
+    x2 = freqs[i+1]
+    y0 = P[i-1]
+    y1 = P[i]
+    y2 = P[i+1]
+    dx0 = x1 - x0
+    dx1 = x2 - x1
+    D = x2 - x0
+    if dx0 == 0.0 or dx1 == 0.0 or D == 0.0:
+        return float(periods[i])
+    with np.errstate(divide='ignore', over='ignore', invalid='ignore'):
+        m01 = (y1 - y0) / dx0
+        m12 = (y2 - y1) / dx1
+        a = (m12 - m01) / D
+    if not np.isfinite(a) or a >= 0.0:
+        return float(periods[i])
+    with np.errstate(divide='ignore', over='ignore', invalid='ignore'):
+        B = 0.5 * (m01 + m12 + a * (dx0 - dx1))
+        xv = x1 - B / (2.0 * a)
+    if not np.isfinite(xv):
+        return float(periods[i])
+    lo = min(x0, x2)
+    hi = max(x0, x2)
+    tol = 10.0 * np.finfo(np.float64).eps * max(1.0, abs(lo), abs(hi), abs(xv))
+    if xv < lo - tol or xv > hi + tol:
+        return float(periods[i])
+    if xv == 0.0:
+        return float(np.inf if not np.signbit(xv) else -np.inf)
+    with np.errstate(divide='ignore', over='ignore', invalid='ignore'):
+        period = 1.0 / xv
+    return float(period)
+
+# random test compare with polyfit on shifted x
+rng = np.random.default_rng(12345)
+for _ in range(10000):
+    n = int(rng.integers(1, 12))
+    x = rng.uniform(-10, 10, size=n)
+    # make monotone strictly by sorting, optionally reverse
+    x = np.sort(x)
+    if rng.random() < 0.5:
+        x = x[::-1]
+    # ensure strict? sort may have duplicates only if uniform very rare; add small jitter
+    x = x + np.arange(n)*1e-12
+    if n % 2 == 0 and rng.random() < 0.5:
+        x = x[::-1]
+    P = rng.uniform(0, 10, size=n)
+    periods = rng.uniform(1, 10, size=n)
+    res = peak_refine(P, periods, x)
+    i = int(np.argmax(P))
+    if i == 0 or i == n-1:
+        expected = periods[i]
+        assert np.isclose(res, expected, rtol=1e-12, atol=1e-12)
+        continue
+    xs = x[i-1:i+2]
+    ys = P[i-1:i+2]
+    # fit shifted
+    u = xs - xs[1]
+    # solve A,B using formulas? use polyfit
+    coeff = np.polyfit(u, ys, 2)
+    a = coeff[0]
+    if not np.isfinite(a) or a >= 0:
+        expected = periods[i]
+    else:
+        b = coeff[1]
+        xv = xs[1] - b/(2*a)
+        lo, hi = min(xs[0], xs[2]), max(xs[0], xs[2])
+        if not np.isfinite(xv) or xv < lo - 1e-9 or xv > hi + 1e-9:
+            expected = periods[i]
+        else:
+            expected = 1.0/xv if xv != 0 else np.inf
+    if np.isinf(expected):
+        assert np.isinf(res) and np.sign(res) == np.sign(expected), (P,x,res,expected)
+    else:
+        assert np.isclose(res, expected, rtol=1e-9, atol=1e-9), (P,x,res,expected)
+print("random ok")
+random ok
+
+
+[system: 8 of 10 assistant turns left; 613 of 900 s budget used]
+--- round 3 thinking
+Need test edge cases: repeated frequencies, zero vertex, large numbers, nonfinite a due to overflow, preserve inputs.
+
+Let's run.
+
+>>> # edge tests
+import numpy as np
+# zero vertex
+print(peak_refine([0,1,0], [9,9,9], [-1.0,0.0,1.0]))  # vertex 0 -> inf
+print(peak_refine([0,1,0], [9,9,9], [1.0,0.0,-1.0]))  # decreasing vertex 0 -> inf
+# positive leading coeff
+print(peak_refine([0,1,-10], [9,9,9], [0,1,2])) # a? ( -11 -1)/2=-6 negative? vertex? 0.5 - 1/(2*-6)=0.583 inside, period 1.714
+print(peak_refine([0,1,10], [9,9,9], [0,1,2])) # max at last? i=2 fallback 9
+# repeated freqs
+print(peak_refine([0,1,0], [9,9,9], [1,1,1]))
+print(peak_refine([0,1,0], [9,9,9], [1,1,2]))
+print(peak_refine([0,1,0], [9,9,9], [1,2,2]))
+# n=2
+print(peak_refine([5,5], [7,8], [0,1]))
+# large values overflow?
+print(peak_refine([0,1,0], [9,9,9], [1e308, 1e308*(1+1e-15), 1e308*(1+2e-15)]))
+# preserve inputs
+P = np.array([0.,1.,0.]); freqs=np.array([0.,1.,2.]); periods=np.array([10.,1.,10.])
+Pc = P.copy(); fc=freqs.copy(); pc=periods.copy()
+peak_refine(P, periods, freqs)
+print(np.array_equal(P,Pc), np.array_equal(freqs,fc), np.array_equal(periods,pc))
+inf
+inf
+1.7142857142857144
+9.0
+9.0
+9.0
+9.0
+7.0
+9.0
+True True True
+
+
+[system: 7 of 10 assistant turns left; 634 of 900 s budget used]
+--- round 4 thinking
+Need inspect large values result 9.0? For x ~1e308 with spacing 1e293, P [0,1,0]. Vertex should x1=1e308*(1+1e-15). Period ~1e-308. But our code returned 9.0, likely due to dx0 or D underflow/overflow? Let's examine. x0=1e308, x1=1e308*(1+1e-15). In double, 1e308*(1+1e-15) may equal 1e308 because eps ~2.22e-16, 1e-15 is representable? It should differ by ~1e293, many ulps. x2=1e308*(1+2e-15). dx0 ~1.004e293? D ~2e293. m01=(1-0)/dx0 ~1e-293. m12=-1/dx1 ~-1e-293. a=(m12-m01)/D ~ -2e-293 /2e293 = -1e-586 underflows to -0.0? Then a>=0? -0.0 >=0 True, fallback. Mathematically a ~ -1e-586 below double min, leading coefficient underflows to 0; non-finite? It's finite zero, nonnegative, fallback per condition. Is that acceptable? The true leading coefficient is negative but not representable. In double precision, a is -0.0? The condition says leading coefficient non-finite or nonnegative; in double it's zero, so fallback. Probably okay. But if tests include huge values where true refinement possible but underflow, they may expect fallback? Using double precision, yes.
+
+But maybe we can compute a in scaled way to avoid underflow? The problem says use double precision; inputs finite. It doesn't require preserving full accuracy for extreme. But if a underflows to zero, fallback. Could there be a case where a underflows but vertex finite and inside? For symmetric [0,1,0] with huge frequencies, vertex at x1, period ~1/x1. Our fallback returns periods[i] (9) not refined. Is that acceptable? The mathematical leading coefficient is negative, but in double it's zero. The spec: "fit the unique parabola ... using frequency as abscissa. If the leading coefficient is non-finite or nonnegative..." In exact arithmetic, leading coefficient negative. But we are using double precision; the computed leading coefficient may underflow. Numerical guarantee? They might expect stable computation avoiding underflow when possible. Need think.
+
+Can we compute vertex without forming tiny a? For symmetric [0,1,0], B=0, a underflows to 0, B/(2a) = 0/0 nan. We fallback. But we could detect B==0 and return 1/x1? More generally, we can compute vertex formula that avoids underflow of a by using ratios. Need consider numerical robustness.
+
+The problem likely not test extreme 1e308, but let's see. It says use double precision for real arithmetic. Inputs finite. They may include values near limits to test nonfinite handling. We need decide expected behavior.
+
+The condition is based on the fitted parabola's leading coefficient. If in double precision the coefficient underflows to 0, is it "nonnegative"? I'd argue computed leading coefficient is 0, so fallback. But if we can compute vertex accurately without underflow, should we? The phrase "fit the unique parabola" in double precision: the coefficient may not be representable. However, the parabola exists mathematically. Numerical algorithms often scale to avoid under/overflow.
+
+Could design more stable computation of vertex directly using differences that avoid under/overflow. Let's explore.
+
+We need determine a sign and vertex. The sign of a = sign(m12 - m01)/sign(D). We can compute sign robustly even if a underflows. For vertex, formula xv = x1 + (dx1 - dx0)/4 - (m01 + m12)/(4a). If a underflows but m01+m12 also underflows? We can express xv as x1 - B/(2a) where B = 0.5*(m01+m12 + a*(dx0-dx1)). If a tiny, B ~ 0.5*(m01+m12). For symmetric, m01=-m12, B=0. Then xv=x1. We can handle if a is too small: use alternative formula based on slopes maybe.
+
+We can compute vertex using quadratic interpolation in a scaled coordinate to avoid underflow. Let's derive direct formula for xv in terms of x0,x1,x2,y0,y1,y2 that may be more stable.
+
+We have a = (m12 - m01)/D.
+B = 0.5*(m01 + m12 + a*(dx0 - dx1)).
+xv = x1 - B/(2a).
+
+Substitute a:
+B = 0.5*(m01+m12) + 0.5*(dx0-dx1)*(m12-m01)/D.
+Let S = m01+m12, T = m12-m01.
+B = 0.5*( S + (dx0-dx1)/D * T ).
+2a = 2T/D.
+B/(2a) = [0.5*( S + (dx0-dx1)T/D )] / [2T/D] = [D S + (dx0-dx1) T] / (4 T).
+Thu
+>>> import numpy as np
+
+def _safe_ratio(num_factors, den_factors):
+    # positive factors, returns magnitude
+    maxf = 0.0
+    for f in num_factors:
+        if f > maxf: maxf = f
+    for f in den_factors:
+        if f > maxf: maxf = f
+    if maxf == 0.0:
+        return 0.0
+    num = 1.0
+    for f in num_factors:
+        num *= (f / maxf)
+    den = 1.0
+    for f in den_factors:
+        den *= (f / maxf)
+    if den == 0.0:
+        log_num = 0.0
+        log_den = 0.0
+        for f in num_factors:
+            if f == 0.0:
+                return 0.0
+            log_num += float(np.log2(f))
+        for f in den_factors:
+            if f == 0.0:
+                return np.inf
+            log_den += float(np.log2(f))
+        lr = log_num - log_den
+        if lr > 1024.0:
+            return np.inf
+        if lr < -1074.0:
+            return 0.0
+        return float(np.exp2(lr))
+    val = num / den
+    if not np.isfinite(val):
+        log_num = 0.0
+        log_den = 0.0
+        for f in num_factors:
+            if f == 0.0:
+                return 0.0
+            log_num += float(np.log2(f))
+        for f in den_factors:
+            if f == 0.0:
+                return np.inf
+            log_den += float(np.log2(f))
+        lr = log_num - log_den
+        if lr > 1024.0:
+            return np.inf
+        if lr < -1074.0:
+            return 0.0
+        return float(np.exp2(lr))
+    return float(val)
+
+def peak_refine(P, periods, freqs):
+    P = np.asarray(P, dtype=np.float64).reshape(-1)
+    periods = np.asarray(periods, dtype=np.float64).reshape(-1)
+    freqs = np.asarray(freqs, dtype=np.float64).reshape(-1)
+    n = P.size
+    i = int(np.argmax(P))
+    if i == 0 or i == n - 1:
+        return float(periods[i])
+    x0 = freqs[i-1]
+    x1 = freqs[i]
+    x2 = freqs[i+1]
+    y0 = P[i-1]
+    y1 = P[i]
+    y2 = P[i+1]
+    A = x1 - x0
+    B = x2 - x1
+    if A == 0.0 or B == 0.0:
+        return float(periods[i])
+    u = y1 - y0
+    v = y2 - y1
+    sA = max(abs(A), abs(B))
+    sY = max(abs(u), abs(v))
+    if sA == 0.0 or sY == 0.0:
+        return float(periods[i])
+    A1 = A / sA
+    B1 = B / sA
+    u1 = u / sY
+    v1 = v / sY
+    den1 = A1 * v1 - B1 * u1
+    if den1 == 0.0:
+        return float(periods[i])
+    # a < 0  <=>  A and (A*v - B*u) have opposite signs
+    if not ((A > 0.0 and den1 < 0.0) or (A < 0.0 and den1 > 0.0)):
+        return float(periods[i])
+    num1 = A1 * A1 * v1 + B1 * B1 * u1
+    if num1 == 0.0:
+        offset = 0.0
+    else:
+        sign = 1.0 if (num1 > 0.0) == (den1 > 0.0) else -1.0
+        mag = _safe_ratio([sA, abs(num1)], [sY, abs(2.0 * den1)])
+        offset = sign * mag
+    if not np.isfinite(offset):
+        return float(periods[i])
+    xv = x1 - offset
+    if not np.isfinite(xv):
+        return float(periods[i])
+    lo = min(x0, x2)
+    hi = max(x0, x2)
+    tol = 10.0 * np.finfo(np.float64).eps * max(1.0, abs(lo), abs(hi), abs(xv))
+    if xv < lo - tol or xv > hi + tol:
+        return float(periods[i])
+    if xv == 0.0:
+        return float(np.inf if not np.signbit(xv) else -np.inf)
+    with np.errstate(divide='ignore', over='ignore', invalid='ignore'):
+        period = 1.0 / xv
+    return float(period)
+
+# test extreme symmetric
+print(peak_refine([0,1,0], [9,9,9], [1e308, 1e308*(1+1e-15), 1e308*(1+2e-15)]))
+# previous cases
+print(peak_refine([0,1,0], [10,1,10], [0.9,1.0,1.1]))
+print(peak_refine([0,1,0], [10,1,10], [1.1,1.0,0.9]))
+print(peak_refine([0,1,0.1], [10,1,10], [0,1,2]))
+print(peak_refine([0,1,-1], [9,9,9], [0,1,2]))
+print(peak_refine([0,1,0], [9,9,9], [-1,0,1]))
+9.99999999999999e-309
+1.0
+1.0
+0.9743589743589742
+1.090909090909091
+inf
+
+
+[system: 6 of 10 assistant turns left; 1156 of 900 s budget used]

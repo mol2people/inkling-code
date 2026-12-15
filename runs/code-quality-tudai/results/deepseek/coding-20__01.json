@@ -1,0 +1,111 @@
+{
+  "judge": "deepseek",
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+  "question_key": "coding-20/01",
+  "timestamp_utc": "2026-12-15T06:19:40.318639+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 10,
+        "overall": 90,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct and concise datetime implementation; handles pre-epoch dates and birthday boundaries exactly.",
+        "confidence": 0.98
+      },
+      "B": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 92,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct NumPy-based implementation with an accurate docstring; string parsing of datetime64 is slightly less direct but valid for years 1..9999.",
+        "confidence": 0.97
+      },
+      "C": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 94,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct, clear datetime implementation with docstring and explicit integer conversion.",
+        "confidence": 0.99
+      },
+      "D": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 10,
+        "overall": 89,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct datetime implementation using a small helper; clear but lacks a docstring.",
+        "confidence": 0.98
+      }
+    },
+    "ranking": [
+      [
+        "C"
+      ],
+      [
+        "B"
+      ],
+      [
+        "A"
+      ],
+      [
+        "D"
+      ]
+    ],
+    "notes": "All four submissions are functionally correct. C is cleanest; B uses NumPy but parses datetime strings; A and D are correct but less documented."
+  },
+  "transport": {
+    "latency_s": 35.57661700248718,
+    "model_requested": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "model_returned": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "litellm_model_name": "hosted_vllm/deepseek-ai/DeepSeek-V4.1-Flash",
+    "usage": {
+      "completion_tokens": 7470,
+      "prompt_tokens": 1577,
+      "total_tokens": 9047,
+      "completion_tokens_details": {
+        "reasoning_tokens": 7121
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 704,
+        "created_cache_tokens": 832
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.004615062",
+      "x-litellm-response-cost-original": "0.004615062",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "0.00013094999999999998",
+      "x-litellm-response-cost-output": "0.004482",
+      "x-litellm-response-cost-cache-read": "2.112e-06",
+      "x-litellm-response-cost-reasoning": "0.0042726",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "57",
+      "x-ratelimit-model_per_key-limit-requests": "60",
+      "x-ratelimit-model_per_key-remaining-tokens": "19535",
+      "x-ratelimit-model_per_key-limit-tokens": "20000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "4",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "6"
+    }
+  },
+  "raw_content": "{\"samples\":{\"A\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":10,\"overall\":90,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct and concise datetime implementation; handles pre-epoch dates and birthday boundaries exactly.\",\"confidence\":0.98},\"B\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":92,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct NumPy-based implementation with an accurate docstring; string parsing of datetime64 is slightly less direct but valid for years 1..9999.\",\"confidence\":0.97},\"C\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":10,\"overall\":94,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct, clear datetime implementation with docstring and explicit integer conversion.\",\"confidence\":0.99},\"D\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":10,\"overall\":89,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct datetime implementation using a small helper; clear but lacks a docstring.\",\"confidence\":0.98}},\"ranking\":[[\"C\"],[\"B\"],[\"A\"],[\"D\"]],\"notes\":\"All four submissions are functionally correct. C is cleanest; B uses NumPy but parses datetime strings; A and D are correct but less documented.\"}"
+}

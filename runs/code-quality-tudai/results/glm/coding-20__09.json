@@ -1,0 +1,118 @@
+{
+  "judge": "glm",
+  "model": "zai-org/GLM-5.3",
+  "question_key": "coding-20/09",
+  "timestamp_utc": "2026-12-15T06:19:55.242464+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 7,
+        "efficiency": 10,
+        "overall": 86,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "No docstring or comments explaining the quadratic-form expansion"
+        ],
+        "summary": "Correct, fully vectorized implementation using a (k,2) reshape and the (g01+g10) cross-term; handles scalar and leading-shape rss, unbatched and batched cases, and noncontiguous inputs. Only weakness is absent documentation.",
+        "confidence": 0.95
+      },
+      "B": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 7,
+        "efficiency": 10,
+        "overall": 85,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "No docstring",
+          "Defensive shape validation adds noise without spec benefit and hard-requires G.ndim==3"
+        ],
+        "summary": "Mathematically correct and vectorized with proper scalar/leading-shape rss handling and correct output shape. Lacks documentation and includes validation beyond the spec's 'inputs are valid' contract.",
+        "confidence": 0.93
+      },
+      "C": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 10,
+        "efficiency": 10,
+        "overall": 95,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Clean, correct, fully vectorized solution with an accurate docstring; computes the full four-term quadratic form (robust even to nonsymmetric G) and broadcasts rss correctly for scalar, unbatched, and batched cases. No issues found.",
+        "confidence": 0.97
+      },
+      "D": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 93,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "Comment describing scalar rss broadcast shape is slightly loosely worded"
+        ],
+        "summary": "Correct vectorized implementation with a good docstring; uses the symmetry assumption (2*b*cs), which is valid per spec, and broadcasts rss properly across all cases. Only trivial comment wording keeps it just below C.",
+        "confidence": 0.95
+      }
+    },
+    "ranking": [
+      [
+        "C"
+      ],
+      [
+        "D"
+      ],
+      [
+        "A"
+      ],
+      [
+        "B"
+      ]
+    ],
+    "notes": "All four submissions are mathematically correct and satisfy the contract (shape, clipping, scalar/leading-shape rss, no loops, noncontiguous support). C and D distinguish themselves with accurate docstrings; A and B are correct but undocumented, with B additionally carrying unnecessary validation."
+  },
+  "transport": {
+    "latency_s": 51.5182409286499,
+    "model_requested": "zai-org/GLM-5.3",
+    "model_returned": "zai-org/GLM-5.3",
+    "litellm_model_name": "hosted_vllm/zai-org/GLM-5.3",
+    "usage": {
+      "completion_tokens": 4040,
+      "prompt_tokens": 2054,
+      "total_tokens": 6094,
+      "completion_tokens_details": {
+        "reasoning_tokens": 3366
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 640,
+        "created_cache_tokens": 1408
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.019922",
+      "x-litellm-response-cost-original": "0.019922",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "0.0019795999999999998",
+      "x-litellm-response-cost-output": "0.017776",
+      "x-litellm-response-cost-cache-read": "0.0001664",
+      "x-litellm-response-cost-reasoning": "0.014810400000000001",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "17",
+      "x-ratelimit-model_per_key-limit-requests": "20",
+      "x-ratelimit-model_per_key-remaining-tokens": "5997",
+      "x-ratelimit-model_per_key-limit-tokens": "6000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "1",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "4"
+    }
+  },
+  "raw_content": "{\n  \"samples\": {\n    \"A\": {\n      \"correctness\": 10,\n      \"numerics\": 10,\n      \"clarity\": 7,\n      \"efficiency\": 10,\n      \"overall\": 86,\n      \"defect_level\": \"none\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"No docstring or comments explaining the quadratic-form expansion\"\n      ],\n      \"summary\": \"Correct, fully vectorized implementation using a (k,2) reshape and the (g01+g10) cross-term; handles scalar and leading-shape rss, unbatched and batched cases, and noncontiguous inputs. Only weakness is absent documentation.\",\n      \"confidence\": 0.95\n    },\n    \"B\": {\n      \"correctness\": 10,\n      \"numerics\": 10,\n      \"clarity\": 7,\n      \"efficiency\": 10,\n      \"overall\": 85,\n      \"defect_level\": \"none\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"No docstring\",\n        \"Defensive shape validation adds noise without spec benefit and hard-requires G.ndim==3\"\n      ],\n      \"summary\": \"Mathematically correct and vectorized with proper scalar/leading-shape rss handling and correct output shape. Lacks documentation and includes validation beyond the spec's 'inputs are valid' contract.\",\n      \"confidence\": 0.93\n    },\n    \"C\": {\n      \"correctness\": 10,\n      \"numerics\": 10,\n      \"clarity\": 10,\n      \"efficiency\": 10,\n      \"overall\": 95,\n      \"defect_level\": \"none\",\n      \"major_defects\": [],\n      \"minor_defects\": [],\n      \"summary\": \"Clean, correct, fully vectorized solution with an accurate docstring; computes the full four-term quadratic form (robust even to nonsymmetric G) and broadcasts rss correctly for scalar, unbatched, and batched cases. No issues found.\",\n      \"confidence\": 0.97\n    },\n    \"D\": {\n      \"correctness\": 10,\n      \"numerics\": 10,\n      \"clarity\": 9,\n      \"efficiency\": 10,\n      \"overall\": 93,\n      \"defect_level\": \"none\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"Comment describing scalar rss broadcast shape is slightly loosely worded\"\n      ],\n      \"summary\": \"Correct vectorized implementation with a good docstring; uses the symmetry assumption (2*b*cs), which is valid per spec, and broadcasts rss properly across all cases. Only trivial comment wording keeps it just below C.\",\n      \"confidence\": 0.95\n    }\n  },\n  \"ranking\": [[\"C\"], [\"D\"], [\"A\"], [\"B\"]],\n  \"notes\": \"All four submissions are mathematically correct and satisfy the contract (shape, clipping, scalar/leading-shape rss, no loops, noncontiguous support). C and D distinguish themselves with accurate docstrings; A and B are correct but undocumented, with B additionally carrying unnecessary validation.\"\n}"
+}

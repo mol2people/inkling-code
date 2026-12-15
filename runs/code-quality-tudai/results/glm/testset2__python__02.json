@@ -1,0 +1,124 @@
+{
+  "judge": "glm",
+  "model": "zai-org/GLM-5.3",
+  "question_key": "testset2/python/02",
+  "timestamp_utc": "2026-12-15T06:24:45.424285+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 93,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Fully meets the contract (signature, -inf on all-zero y, n=1, phi=0, input preservation) and handles all three designed hazards: exact power-of-two rescaling via frexp/ldexp for 1e\u00b1200 magnitudes, expm1/log1p for 1-q, 1-q^2 and its log when phi is within 1e-13 of 1, and the split residual (y_i - y_{i-1}) + (1-q)y_{i-1} in the near-unity branch. Vectorized O(n) with an honest, detailed docstring.",
+        "confidence": 0.85
+      },
+      "B": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 6,
+        "efficiency": 9,
+        "overall": 85,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Dead variable q = np.exp(x) computed but never used",
+          "No docstring or comments explaining the method",
+          "Scaling by a = max(|y0|, max|r|) is not exact (rounds each term by ~eps), unlike a power-of-two rescaling; still far within the 1e-12 tolerance"
+        ],
+        "summary": "Contract-correct and numerically robust: expm1-based 1-q and 1-q^2, the cancellation-avoiding residual form used unconditionally, and max-magnitude scaling so S is evaluated in log form without overflow for 1e\u00b1200 data. Presentation is terse (no docstring) with a dead variable, but the math is right.",
+        "confidence": 0.85
+      },
+      "C": {
+        "correctness": 8,
+        "numerics": 5,
+        "clarity": 7,
+        "efficiency": 5,
+        "overall": 58,
+        "defect_level": "major",
+        "major_defects": [
+          "Residual computed directly as y[i] - q*y[i-1]; when phi is within 1e-13 of 1 and the residual is dominated by (1-q)*y_{i-1} (smooth series with small y0), cancellation gives ~1e-3 relative error in the residual, violating the required 1e-12 overall tolerance"
+        ],
+        "minor_defects": [
+          "Python loop with NumPy scalar ops is ~100x slower than vectorized equivalents",
+          "Docstring claims ~1e-16 relative accuracy for phi near 1, which the direct residual does not deliver"
+        ],
+        "summary": "The formula, log-sum-exp structure, and edge cases (all-zero y, phi=0, n=1) are correct, and log-space evaluation handles 1e\u00b1200 magnitudes. However, the missing residual-splitting trick breaks the mandated 1e-12 accuracy in the phi-near-1 regime, and the scalar loop is slow.",
+        "confidence": 0.8
+      },
+      "D": {
+        "correctness": 8,
+        "numerics": 5,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 64,
+        "defect_level": "major",
+        "major_defects": [
+          "Residual computed directly as ys[1:] - q*ys[:-1]; for phi within 1e-13 of 1 with a smooth series and small y0, cancellation yields ~1e-3 relative residual error, violating the required 1e-12 tolerance"
+        ],
+        "minor_defects": [
+          "ys = y/amax scaling rounds each element (unlike exact power-of-two scaling), adding ~eps-level noise; harmless for the tolerance"
+        ],
+        "summary": "Correct algebra and structure (expm1 for 1-q^2, max-scaling, fsum, vectorized O(n)) with clean, honest comments, but it omits the cancellation-avoiding residual form, so it fails the stated 1e-12 accuracy requirement when phi is within 1e-13 of 1 and residuals are dominated by (1-q)y. Better engineered than C but shares the same core numerical flaw.",
+        "confidence": 0.8
+      }
+    },
+    "ranking": [
+      [
+        "A"
+      ],
+      [
+        "B"
+      ],
+      [
+        "D"
+      ],
+      [
+        "C"
+      ]
+    ],
+    "notes": "The decisive differentiator is the residual (y_i - y_{i-1}) + (1-q)y_{i-1} trick: A (near-unity branch) and B (always) implement it, while C and D compute y_i - q*y_{i-1} directly and can lose ~1e-3 relative accuracy in the mandated phi-within-1e-13-of-1 regime when y0 is small and the series is smooth; all four handle the 1e\u00b1200 magnitude hazard correctly."
+  },
+  "transport": {
+    "latency_s": 229.58827805519104,
+    "model_requested": "zai-org/GLM-5.3",
+    "model_returned": "zai-org/GLM-5.3",
+    "litellm_model_name": "hosted_vllm/zai-org/GLM-5.3",
+    "usage": {
+      "completion_tokens": 21614,
+      "prompt_tokens": 3357,
+      "total_tokens": 24971,
+      "completion_tokens_details": {
+        "reasoning_tokens": 20471
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 640,
+        "created_cache_tokens": 2688
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.09907180000000002",
+      "x-litellm-response-cost-original": "0.09907180000000002",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "0.0038038",
+      "x-litellm-response-cost-output": "0.09510160000000001",
+      "x-litellm-response-cost-cache-read": "0.0001664",
+      "x-litellm-response-cost-reasoning": "0.09007240000000001",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "18",
+      "x-ratelimit-model_per_key-limit-requests": "20",
+      "x-ratelimit-model_per_key-remaining-tokens": "5998",
+      "x-ratelimit-model_per_key-limit-tokens": "6000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "2",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "4"
+    }
+  },
+  "raw_content": "{\n  \"samples\": {\n    \"A\": {\n      \"correctness\": 10,\n      \"numerics\": 10,\n      \"clarity\": 9,\n      \"efficiency\": 9,\n      \"overall\": 93,\n      \"defect_level\": \"none\",\n      \"major_defects\": [],\n      \"minor_defects\": [],\n      \"summary\": \"Fully meets the contract (signature, -inf on all-zero y, n=1, phi=0, input preservation) and handles all three designed hazards: exact power-of-two rescaling via frexp/ldexp for 1e\u00b1200 magnitudes, expm1/log1p for 1-q, 1-q^2 and its log when phi is within 1e-13 of 1, and the split residual (y_i - y_{i-1}) + (1-q)y_{i-1} in the near-unity branch. Vectorized O(n) with an honest, detailed docstring.\",\n      \"confidence\": 0.85\n    },\n    \"B\": {\n      \"correctness\": 10,\n      \"numerics\": 9,\n      \"clarity\": 6,\n      \"efficiency\": 9,\n      \"overall\": 85,\n      \"defect_level\": \"minor\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"Dead variable q = np.exp(x) computed but never used\",\n        \"No docstring or comments explaining the method\",\n        \"Scaling by a = max(|y0|, max|r|) is not exact (rounds each term by ~eps), unlike a power-of-two rescaling; still far within the 1e-12 tolerance\"\n      ],\n      \"summary\": \"Contract-correct and numerically robust: expm1-based 1-q and 1-q^2, the cancellation-avoiding residual form used unconditionally, and max-magnitude scaling so S is evaluated in log form without overflow for 1e\u00b1200 data. Presentation is terse (no docstring) with a dead variable, but the math is right.\",\n      \"confidence\": 0.85\n    },\n    \"C\": {\n      \"correctness\": 8,\n      \"numerics\": 5,\n      \"clarity\": 7,\n      \"efficiency\": 5,\n      \"overall\": 58,\n      \"defect_level\": \"major\",\n      \"major_defects\": [\n        \"Residual computed directly as y[i] - q*y[i-1]; when phi is within 1e-13 of 1 and the residual is dominated by (1-q)*y_{i-1} (smooth series with small y0), cancellation gives ~1e-3 relative error in the residual, violating the required 1e-12 overall tolerance\"\n      ],\n      \"minor_defects\": [\n        \"Python loop with NumPy scalar ops is ~100x slower than vectorized equivalents\",\n        \"Docstring claims ~1e-16 relative accuracy for phi near 1, which the direct residual does not deliver\"\n      ],\n      \"summary\": \"The formula, log-sum-exp structure, and edge cases (all-zero y, phi=0, n=1) are correct, and log-space evaluation handles 1e\u00b1200 magnitudes. However, the missing residual-splitting trick breaks the mandated 1e-12 accuracy in the phi-near-1 regime, and the scalar loop is slow.\",\n      \"confidence\": 0.8\n    },\n    \"D\": {\n      \"correctness\": 8,\n      \"numerics\": 5,\n      \"clarity\": 8,\n      \"efficiency\": 9,\n      \"overall\": 64,\n      \"defect_level\": \"major\",\n      \"major_defects\": [\n        \"Residual computed directly as ys[1:] - q*ys[:-1]; for phi within 1e-13 of 1 with a smooth series and small y0, cancellation yields ~1e-3 relative residual error, violating the required 1e-12 tolerance\"\n      ],\n      \"minor_defects\": [\n        \"ys = y/amax scaling rounds each element (unlike exact power-of-two scaling), adding ~eps-level noise; harmless for the tolerance\"\n      ],\n      \"summary\": \"Correct algebra and structure (expm1 for 1-q^2, max-scaling, fsum, vectorized O(n)) with clean, honest comments, but it omits the cancellation-avoiding residual form, so it fails the stated 1e-12 accuracy requirement when phi is within 1e-13 of 1 and residuals are dominated by (1-q)y. Better engineered than C but shares the same core numerical flaw.\",\n      \"confidence\": 0.8\n    }\n  },\n  \"ranking\": [[\"A\"], [\"B\"], [\"D\"], [\"C\"]],\n  \"notes\": \"The decisive differentiator is the residual (y_i - y_{i-1}) + (1-q)y_{i-1} trick: A (near-unity branch) and B (always) implement it, while C and D compute y_i - q*y_{i-1} directly and can lose ~1e-3 relative accuracy in the mandated phi-within-1e-13-of-1 regime when y0 is small and the series is smooth; all four handle the 1e\u00b1200 magnitude hazard correctly.\"\n}"
+}

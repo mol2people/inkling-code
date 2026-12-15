@@ -1,0 +1,114 @@
+{
+  "judge": "glm",
+  "model": "zai-org/GLM-5.3",
+  "question_key": "testset2/python/06",
+  "timestamp_utc": "2026-12-15T06:24:29.148039+00:00",
+  "parse_try": 2,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 93,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Fully correct: proper validity/range filtering, searchsorted-right band indexing, and a single flattened bincount mapping female (s=1) to column 0 and male (s=0) to column 1, with exact int64 counts and correct both-positive mask. Clean, vectorized, and handles empty inputs and p=0 gracefully.",
+        "confidence": 0.95
+      },
+      "B": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 90,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct implementation with dtype-aware sex validation (avoids unnecessary float conversion for integer sex) and proper band filtering via searchsorted index bounds. Two separate bincount calls and searchsorted over out-of-range ages are negligible inefficiencies.",
+        "confidence": 0.93
+      },
+      "C": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 91,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct single-pass filtering, searchsorted band assignment, and per-sex bincounts with the right column ordering; docstring honestly states O(n log p) time and exact integer counts. Early returns for p=0 or empty input are clean.",
+        "confidence": 0.93
+      },
+      "D": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 7,
+        "efficiency": 6,
+        "overall": 80,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Uses np.add.at on strided column views, which is correct but typically an order of magnitude slower than bincount-based accumulation",
+          "No docstring explaining behavior or guarantees"
+        ],
+        "summary": "Correct results with proper filtering and column ordering, but the np.add.at accumulation is a known slow path and the code lacks any documentation. Functionally sound for scientific use, just inefficient and under-documented.",
+        "confidence": 0.9
+      }
+    },
+    "ranking": [
+      [
+        "A"
+      ],
+      [
+        "C"
+      ],
+      [
+        "B"
+      ],
+      [
+        "D"
+      ]
+    ],
+    "notes": "All four submissions produce correct counts and masks; differences are purely in accumulation strategy (A's single flattened bincount is fastest/cleanest, D's np.add.at is the main inefficiency) and documentation quality."
+  },
+  "transport": {
+    "latency_s": 50.614139795303345,
+    "model_requested": "zai-org/GLM-5.3",
+    "model_returned": "zai-org/GLM-5.3",
+    "litellm_model_name": "hosted_vllm/zai-org/GLM-5.3",
+    "usage": {
+      "completion_tokens": 4338,
+      "prompt_tokens": 2316,
+      "total_tokens": 6654,
+      "completion_tokens_details": {
+        "reasoning_tokens": 3829
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 2304,
+        "created_cache_tokens": 0
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.01970304",
+      "x-litellm-response-cost-original": "0.01970304",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "1.6799999999999975e-05",
+      "x-litellm-response-cost-output": "0.019087200000000002",
+      "x-litellm-response-cost-cache-read": "0.00059904",
+      "x-litellm-response-cost-reasoning": "0.0168476",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "19",
+      "x-ratelimit-model_per_key-limit-requests": "20",
+      "x-ratelimit-model_per_key-remaining-tokens": "5999",
+      "x-ratelimit-model_per_key-limit-tokens": "6000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "2",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "4"
+    }
+  },
+  "raw_content": "{\"samples\":{\"A\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":10,\"overall\":93,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Fully correct: proper validity/range filtering, searchsorted-right band indexing, and a single flattened bincount mapping female (s=1) to column 0 and male (s=0) to column 1, with exact int64 counts and correct both-positive mask. Clean, vectorized, and handles empty inputs and p=0 gracefully.\",\"confidence\":0.95},\"B\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":90,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct implementation with dtype-aware sex validation (avoids unnecessary float conversion for integer sex) and proper band filtering via searchsorted index bounds. Two separate bincount calls and searchsorted over out-of-range ages are negligible inefficiencies.\",\"confidence\":0.93},\"C\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":91,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct single-pass filtering, searchsorted band assignment, and per-sex bincounts with the right column ordering; docstring honestly states O(n log p) time and exact integer counts. Early returns for p=0 or empty input are clean.\",\"confidence\":0.93},\"D\":{\"correctness\":10,\"numerics\":10,\"clarity\":7,\"efficiency\":6,\"overall\":80,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Uses np.add.at on strided column views, which is correct but typically an order of magnitude slower than bincount-based accumulation\",\"No docstring explaining behavior or guarantees\"],\"summary\":\"Correct results with proper filtering and column ordering, but the np.add.at accumulation is a known slow path and the code lacks any documentation. Functionally sound for scientific use, just inefficient and under-documented.\",\"confidence\":0.9}},\"ranking\":[[\"A\"],[\"C\"],[\"B\"],[\"D\"]],\"notes\":\"All four submissions produce correct counts and masks; differences are purely in accumulation strategy (A's single flattened bincount is fastest/cleanest, D's np.add.at is the main inefficiency) and documentation quality.\"}"
+}

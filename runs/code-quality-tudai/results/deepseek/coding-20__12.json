@@ -1,0 +1,122 @@
+{
+  "judge": "deepseek",
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+  "question_key": "coding-20/12",
+  "timestamp_utc": "2026-12-15T06:20:03.995938+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 8,
+        "efficiency": 8,
+        "overall": 88,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Uses np.maximum(total, 1e-300) as a denominator floor, which can understate R\u00b2 for nonzero transformed energies below that scale.",
+          "Uses general np.linalg.solve on triangular L twice per frequency rather than a triangular solve."
+        ],
+        "summary": "Correct implementation with SVD rank handling and zero-energy guard; minor numerical floor and triangular-solve inefficiency.",
+        "confidence": 0.95
+      },
+      "B": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 8,
+        "overall": 91,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Uses general np.linalg.solve on triangular L rather than a triangular solve, a minor inefficiency."
+        ],
+        "summary": "Correct, well-documented implementation using one solve per frequency; only minor inefficiency from general solve on triangular L.",
+        "confidence": 0.95
+      },
+      "C": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 8,
+        "efficiency": 7,
+        "overall": 87,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Complexity comment understates per-frequency Q.T multiplication cost (O(nr), not O(n)).",
+          "np.where evaluates expl/energy for zero-energy signals, producing a divide-by-zero warning though the output is correct.",
+          "Loops over B in Python for forward substitution, less efficient for large B."
+        ],
+        "summary": "Correct implementation with manual triangular solves and SVD rank handling; minor complexity-comment inaccuracy, zero-energy warning, and Python loop over B.",
+        "confidence": 0.95
+      },
+      "D": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 92,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Complexity comment omits the O(rB) projection cost per frequency."
+        ],
+        "summary": "Correct, robust implementation with vectorized triangular solve and SVD rank handling; only minor complexity-comment omission.",
+        "confidence": 0.95
+      }
+    },
+    "ranking": [
+      [
+        "D"
+      ],
+      [
+        "B"
+      ],
+      [
+        "A"
+      ],
+      [
+        "C"
+      ]
+    ],
+    "notes": "All four submissions are functionally correct and satisfy the no-inverse/no-normal-equations/no-n\u00d7n-projector constraints. D is strongest overall; C has the most notable minor efficiency and documentation issues."
+  },
+  "transport": {
+    "latency_s": 59.25079393386841,
+    "model_requested": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "model_returned": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "litellm_model_name": "hosted_vllm/deepseek-ai/DeepSeek-V4.1-Flash",
+    "usage": {
+      "completion_tokens": 13572,
+      "prompt_tokens": 3315,
+      "total_tokens": 16887,
+      "completion_tokens_details": {
+        "reasoning_tokens": 13039
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 704,
+        "created_cache_tokens": 2560
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.008536962",
+      "x-litellm-response-cost-original": "0.008536962",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "0.00039165",
+      "x-litellm-response-cost-output": "0.0081432",
+      "x-litellm-response-cost-cache-read": "2.112e-06",
+      "x-litellm-response-cost-reasoning": "0.0078234",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "56",
+      "x-ratelimit-model_per_key-limit-requests": "60",
+      "x-ratelimit-model_per_key-remaining-tokens": "19534",
+      "x-ratelimit-model_per_key-limit-tokens": "20000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "3",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "6"
+    }
+  },
+  "raw_content": "{\"samples\":{\"A\":{\"correctness\":10,\"numerics\":9,\"clarity\":8,\"efficiency\":8,\"overall\":88,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Uses np.maximum(total, 1e-300) as a denominator floor, which can understate R\u00b2 for nonzero transformed energies below that scale.\",\"Uses general np.linalg.solve on triangular L twice per frequency rather than a triangular solve.\"],\"summary\":\"Correct implementation with SVD rank handling and zero-energy guard; minor numerical floor and triangular-solve inefficiency.\",\"confidence\":0.95},\"B\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":8,\"overall\":91,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Uses general np.linalg.solve on triangular L rather than a triangular solve, a minor inefficiency.\"],\"summary\":\"Correct, well-documented implementation using one solve per frequency; only minor inefficiency from general solve on triangular L.\",\"confidence\":0.95},\"C\":{\"correctness\":10,\"numerics\":9,\"clarity\":8,\"efficiency\":7,\"overall\":87,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Complexity comment understates per-frequency Q.T multiplication cost (O(nr), not O(n)).\",\"np.where evaluates expl/energy for zero-energy signals, producing a divide-by-zero warning though the output is correct.\",\"Loops over B in Python for forward substitution, less efficient for large B.\"],\"summary\":\"Correct implementation with manual triangular solves and SVD rank handling; minor complexity-comment inaccuracy, zero-energy warning, and Python loop over B.\",\"confidence\":0.95},\"D\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":92,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Complexity comment omits the O(rB) projection cost per frequency.\"],\"summary\":\"Correct, robust implementation with vectorized triangular solve and SVD rank handling; only minor complexity-comment omission.\",\"confidence\":0.95}},\"ranking\":[[\"D\"],[\"B\"],[\"A\"],[\"C\"]],\"notes\":\"All four submissions are functionally correct and satisfy the no-inverse/no-normal-equations/no-n\u00d7n-projector constraints. D is strongest overall; C has the most notable minor efficiency and documentation issues.\"}"
+}

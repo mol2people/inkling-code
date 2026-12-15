@@ -1,0 +1,113 @@
+{
+  "judge": "glm",
+  "model": "zai-org/GLM-5.3",
+  "question_key": "coding-20/01",
+  "timestamp_utc": "2026-12-15T06:19:21.905469+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 10,
+        "overall": 90,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "No docstring explaining the convention"
+        ],
+        "summary": "Correct tuple-lexicographic month/day comparison against the three birthdays using datetime, which natively supports years 1-9999 and pre-epoch days. Logic for all three ages, including the birthday itself, is right; only lacks a docstring.",
+        "confidence": 0.97
+      },
+      "B": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 92,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "String round-trip through str(datetime64) is a slightly indirect parse, though exact for padded years 1-9999"
+        ],
+        "summary": "Correct implementation via NumPy datetime64 with day precision, which exactly covers years 1-9999 including pre-epoch days; the padded YYYY-MM-DD string parse is safe. Age logic with birthday inclusion is right and documented.",
+        "confidence": 0.95
+      },
+      "C": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 92,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct, concise datetime-based implementation with a docstring; tuple comparisons against (12,1), (1,1), (12,31) correctly include the birthday and handle pre-epoch dates within years 1-9999. No issues found.",
+        "confidence": 0.97
+      },
+      "D": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 10,
+        "overall": 90,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "No docstring; helper adds little over inline expressions"
+        ],
+        "summary": "Correct logic identical in effect to the others, with a small helper function for the birthday comparison. No docstring, but behavior is right for all valid inputs including pre-epoch dates.",
+        "confidence": 0.97
+      }
+    },
+    "ranking": [
+      [
+        "B",
+        "C"
+      ],
+      [
+        "A",
+        "D"
+      ]
+    ],
+    "notes": "All four submissions are functionally correct with identical age logic; ranking reflects documentation quality only (B and C have docstrings, A and D do not)."
+  },
+  "transport": {
+    "latency_s": 18.181846141815186,
+    "model_requested": "zai-org/GLM-5.3",
+    "model_returned": "zai-org/GLM-5.3",
+    "litellm_model_name": "hosted_vllm/zai-org/GLM-5.3",
+    "usage": {
+      "completion_tokens": 1357,
+      "prompt_tokens": 1510,
+      "total_tokens": 2867,
+      "completion_tokens_details": {
+        "reasoning_tokens": 870
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 640,
+        "created_cache_tokens": 832
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.0073552",
+      "x-litellm-response-cost-original": "0.0073552",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "0.001218",
+      "x-litellm-response-cost-output": "0.0059708",
+      "x-litellm-response-cost-cache-read": "0.0001664",
+      "x-litellm-response-cost-reasoning": "0.0038280000000000002",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "18",
+      "x-ratelimit-model_per_key-limit-requests": "20",
+      "x-ratelimit-model_per_key-remaining-tokens": "5998",
+      "x-ratelimit-model_per_key-limit-tokens": "6000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "2",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "4"
+    }
+  },
+  "raw_content": "{\"samples\":{\"A\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":10,\"overall\":90,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"No docstring explaining the convention\"],\"summary\":\"Correct tuple-lexicographic month/day comparison against the three birthdays using datetime, which natively supports years 1-9999 and pre-epoch days. Logic for all three ages, including the birthday itself, is right; only lacks a docstring.\",\"confidence\":0.97},\"B\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":10,\"overall\":92,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"String round-trip through str(datetime64) is a slightly indirect parse, though exact for padded years 1-9999\"],\"summary\":\"Correct implementation via NumPy datetime64 with day precision, which exactly covers years 1-9999 including pre-epoch days; the padded YYYY-MM-DD string parse is safe. Age logic with birthday inclusion is right and documented.\",\"confidence\":0.95},\"C\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":10,\"overall\":92,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct, concise datetime-based implementation with a docstring; tuple comparisons against (12,1), (1,1), (12,31) correctly include the birthday and handle pre-epoch dates within years 1-9999. No issues found.\",\"confidence\":0.97},\"D\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":10,\"overall\":90,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"No docstring; helper adds little over inline expressions\"],\"summary\":\"Correct logic identical in effect to the others, with a small helper function for the birthday comparison. No docstring, but behavior is right for all valid inputs including pre-epoch dates.\",\"confidence\":0.97}},\"ranking\":[[\"B\",\"C\"],[\"A\",\"D\"]],\"notes\":\"All four submissions are functionally correct with identical age logic; ranking reflects documentation quality only (B and C have docstrings, A and D do not).\"}"
+}

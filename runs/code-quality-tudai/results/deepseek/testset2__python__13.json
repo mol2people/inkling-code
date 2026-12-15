@@ -1,0 +1,114 @@
+{
+  "judge": "deepseek",
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+  "question_key": "testset2/python/13",
+  "timestamp_utc": "2026-12-15T06:28:11.280531+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 7,
+        "overall": 88,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Docstring complexity/memory claim is slightly inaccurate: it loops over all null rows, not only kept b, and uses temporary O(n_band) memory.",
+          "Row-wise Python loop is less vectorized than the alternatives."
+        ],
+        "summary": "Correct and numerically faithful for specified inputs, with clear docstring and input preservation. Main drawbacks are a Python row loop and a slightly inaccurate complexity/memory claim.",
+        "confidence": 0.95
+      },
+      "B": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 93,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct vectorized implementation with accurate docstring and exact formulas. Allocates band-sized copies but is computationally appropriate.",
+        "confidence": 0.95
+      },
+      "C": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 93,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct vectorized implementation using NumPy trapezoid with fallback, exact formulas, and clear docstring. Inputs are preserved and double precision is used.",
+        "confidence": 0.95
+      },
+      "D": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 6,
+        "efficiency": 9,
+        "overall": 86,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "No docstring or explanation of numerical/double-precision behavior."
+        ],
+        "summary": "Correct vectorized implementation with exact formulas and input preservation. Clarity is reduced by the absence of any docstring or explanatory comments.",
+        "confidence": 0.95
+      }
+    },
+    "ranking": [
+      [
+        "B",
+        "C"
+      ],
+      [
+        "A"
+      ],
+      [
+        "D"
+      ]
+    ],
+    "notes": "B and C are essentially equivalent; A is correct but row-looping; D is correct but undocumented."
+  },
+  "transport": {
+    "latency_s": 40.54709720611572,
+    "model_requested": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "model_returned": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "litellm_model_name": "hosted_vllm/deepseek-ai/DeepSeek-V4.1-Flash",
+    "usage": {
+      "completion_tokens": 7962,
+      "prompt_tokens": 2914,
+      "total_tokens": 10876,
+      "completion_tokens_details": {
+        "reasoning_tokens": 7528
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 704,
+        "created_cache_tokens": 2176
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.005110811999999999",
+      "x-litellm-response-cost-original": "0.005110811999999999",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "0.0003315",
+      "x-litellm-response-cost-output": "0.0047772",
+      "x-litellm-response-cost-cache-read": "2.112e-06",
+      "x-litellm-response-cost-reasoning": "0.0045168",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "59",
+      "x-ratelimit-model_per_key-limit-requests": "60",
+      "x-ratelimit-model_per_key-remaining-tokens": "19999",
+      "x-ratelimit-model_per_key-limit-tokens": "20000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "2",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "6"
+    }
+  },
+  "raw_content": "{\"samples\":{\"A\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":7,\"overall\":88,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Docstring complexity/memory claim is slightly inaccurate: it loops over all null rows, not only kept b, and uses temporary O(n_band) memory.\",\"Row-wise Python loop is less vectorized than the alternatives.\"],\"summary\":\"Correct and numerically faithful for specified inputs, with clear docstring and input preservation. Main drawbacks are a Python row loop and a slightly inaccurate complexity/memory claim.\",\"confidence\":0.95},\"B\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":93,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct vectorized implementation with accurate docstring and exact formulas. Allocates band-sized copies but is computationally appropriate.\",\"confidence\":0.95},\"C\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":93,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct vectorized implementation using NumPy trapezoid with fallback, exact formulas, and clear docstring. Inputs are preserved and double precision is used.\",\"confidence\":0.95},\"D\":{\"correctness\":10,\"numerics\":10,\"clarity\":6,\"efficiency\":9,\"overall\":86,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"No docstring or explanation of numerical/double-precision behavior.\"],\"summary\":\"Correct vectorized implementation with exact formulas and input preservation. Clarity is reduced by the absence of any docstring or explanatory comments.\",\"confidence\":0.95}},\"ranking\":[[\"B\",\"C\"],[\"A\"],[\"D\"]],\"notes\":\"B and C are essentially equivalent; A is correct but row-looping; D is correct but undocumented.\"}"
+}

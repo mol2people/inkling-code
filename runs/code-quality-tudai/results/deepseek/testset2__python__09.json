@@ -1,0 +1,124 @@
+{
+  "judge": "deepseek",
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+  "question_key": "testset2/python/09",
+  "timestamp_utc": "2026-12-15T06:25:57.439382+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 7,
+        "numerics": 5,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 62,
+        "defect_level": "major",
+        "major_defects": [
+          "Uses var*(1.0 - q*q) for process variance; near phi=1 this subtracts nearly equal numbers and can exceed 1e-6 relative error in posterior variances (e.g. var=1, noise=1e-12, phi=1-1e-13)."
+        ],
+        "minor_defects": [
+          "Recomputes q in the backward pass instead of storing it."
+        ],
+        "summary": "Correct RTS structure and Joseph updates, but the process-variance formula suffers cancellation near phi=1 and can violate the required relative accuracy.",
+        "confidence": 0.9
+      },
+      "B": {
+        "correctness": 4,
+        "numerics": 4,
+        "clarity": 5,
+        "efficiency": 2,
+        "overall": 38,
+        "defect_level": "major",
+        "major_defects": [
+          "Final mean and variance are computed by O(n^3) dense Gaussian Schur conditioning rather than by the mandated RTS smoother; the RTS mean is computed and then discarded.",
+          "Dense solve and covariance subtraction are ill-conditioned for phi near 1 and small noise, losing precision beyond 1e-6.",
+          "O(n^3) time and O(n^2) memory violate the expected O(n) RTS complexity."
+        ],
+        "minor_defects": [
+          "Sigma construction uses nested loops with repeated products, adding avoidable O(n^3) work."
+        ],
+        "summary": "Mathematically exact in principle, but it violates the required RTS algorithm and complexity and is numerically fragile in the specified near-unit-phi regime.",
+        "confidence": 0.9
+      },
+      "C": {
+        "correctness": 7,
+        "numerics": 6,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 68,
+        "defect_level": "major",
+        "major_defects": [
+          "Computes q=phi**dt and then Q=var*(1-q)*(1+q); for phi within 1e-13 of 1 and dt>1, 1-q suffers cancellation and can exceed 1e-6 relative error in posterior variances.",
+          "Docstring overstates numerical stability and relative-error guarantees."
+        ],
+        "minor_defects": [],
+        "summary": "Clean O(n) RTS implementation with Joseph updates, but the process-variance calculation is not robust for near-unit phi when time gaps exceed one day.",
+        "confidence": 0.9
+      },
+      "D": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 92,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct O(n) Kalman/RTS implementation using expm1 for stable process variances and Joseph-form covariance updates; handles the specified near-unit-phi and small-variance/noise regimes well.",
+        "confidence": 0.95
+      }
+    },
+    "ranking": [
+      [
+        "D"
+      ],
+      [
+        "C"
+      ],
+      [
+        "A"
+      ],
+      [
+        "B"
+      ]
+    ],
+    "notes": "D is the only submission that robustly forms var*(1-q^2) near phi=1 via expm1 while preserving the mandated O(n) RTS algorithm. C improves on A for unit gaps but still cancels in 1-q for larger gaps; B violates the RTS/complexity requirement and is ill-conditioned."
+  },
+  "transport": {
+    "latency_s": 102.5155930519104,
+    "model_requested": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "model_returned": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "litellm_model_name": "hosted_vllm/deepseek-ai/DeepSeek-V4.1-Flash",
+    "usage": {
+      "completion_tokens": 16146,
+      "prompt_tokens": 3993,
+      "total_tokens": 20139,
+      "completion_tokens_details": {
+        "reasoning_tokens": 15456
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 704,
+        "created_cache_tokens": 3264
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.010183062",
+      "x-litellm-response-cost-original": "0.010183062",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "0.0004933499999999999",
+      "x-litellm-response-cost-output": "0.0096876",
+      "x-litellm-response-cost-cache-read": "2.112e-06",
+      "x-litellm-response-cost-reasoning": "0.0092736",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "58",
+      "x-ratelimit-model_per_key-limit-requests": "60",
+      "x-ratelimit-model_per_key-remaining-tokens": "4061",
+      "x-ratelimit-model_per_key-limit-tokens": "20000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "4",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "6"
+    }
+  },
+  "raw_content": "{\"samples\":{\"A\":{\"correctness\":7,\"numerics\":5,\"clarity\":8,\"efficiency\":9,\"overall\":62,\"defect_level\":\"major\",\"major_defects\":[\"Uses var*(1.0 - q*q) for process variance; near phi=1 this subtracts nearly equal numbers and can exceed 1e-6 relative error in posterior variances (e.g. var=1, noise=1e-12, phi=1-1e-13).\"],\"minor_defects\":[\"Recomputes q in the backward pass instead of storing it.\"],\"summary\":\"Correct RTS structure and Joseph updates, but the process-variance formula suffers cancellation near phi=1 and can violate the required relative accuracy.\",\"confidence\":0.9},\"B\":{\"correctness\":4,\"numerics\":4,\"clarity\":5,\"efficiency\":2,\"overall\":38,\"defect_level\":\"major\",\"major_defects\":[\"Final mean and variance are computed by O(n^3) dense Gaussian Schur conditioning rather than by the mandated RTS smoother; the RTS mean is computed and then discarded.\",\"Dense solve and covariance subtraction are ill-conditioned for phi near 1 and small noise, losing precision beyond 1e-6.\",\"O(n^3) time and O(n^2) memory violate the expected O(n) RTS complexity.\"],\"minor_defects\":[\"Sigma construction uses nested loops with repeated products, adding avoidable O(n^3) work.\"],\"summary\":\"Mathematically exact in principle, but it violates the required RTS algorithm and complexity and is numerically fragile in the specified near-unit-phi regime.\",\"confidence\":0.9},\"C\":{\"correctness\":7,\"numerics\":6,\"clarity\":8,\"efficiency\":9,\"overall\":68,\"defect_level\":\"major\",\"major_defects\":[\"Computes q=phi**dt and then Q=var*(1-q)*(1+q); for phi within 1e-13 of 1 and dt>1, 1-q suffers cancellation and can exceed 1e-6 relative error in posterior variances.\",\"Docstring overstates numerical stability and relative-error guarantees.\"],\"minor_defects\":[],\"summary\":\"Clean O(n) RTS implementation with Joseph updates, but the process-variance calculation is not robust for near-unit phi when time gaps exceed one day.\",\"confidence\":0.9},\"D\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":10,\"overall\":92,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct O(n) Kalman/RTS implementation using expm1 for stable process variances and Joseph-form covariance updates; handles the specified near-unit-phi and small-variance/noise regimes well.\",\"confidence\":0.95}},\"ranking\":[[\"D\"],[\"C\"],[\"A\"],[\"B\"]],\"notes\":\"D is the only submission that robustly forms var*(1-q^2) near phi=1 via expm1 while preserving the mandated O(n) RTS algorithm. C improves on A for unit gaps but still cancels in 1-q for larger gaps; B violates the RTS/complexity requirement and is ill-conditioned.\"}"
+}

@@ -1,0 +1,120 @@
+{
+  "judge": "deepseek",
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+  "question_key": "testset2/python/03",
+  "timestamp_utc": "2026-12-15T06:22:45.368699+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 92,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct, double-precision implementation with manual type-7 quantiles, proper masks, and no all-NaN warnings.",
+        "confidence": 0.95
+      },
+      "B": {
+        "correctness": 7,
+        "numerics": 5,
+        "clarity": 8,
+        "efficiency": 8,
+        "overall": 72,
+        "defect_level": "major",
+        "major_defects": [
+          "Does not cast inputs to float64, violating the double-precision requirement for real arithmetic.",
+          "Percentile interpolation uses a weighted sum and can yield NaN when frac=0 and the next sorted value is inf (0*inf)."
+        ],
+        "minor_defects": [
+          "Uses vals == vals to drop NaN; acceptable for NaN but less explicit than np.isnan."
+        ],
+        "summary": "Mostly correct for float64 finite/NaN inputs, but fails the mandated double-precision arithmetic and has an inf interpolation edge case.",
+        "confidence": 0.9
+      },
+      "C": {
+        "correctness": 8,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 8,
+        "overall": 84,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Filters with np.isfinite in percentile, so inf values are ignored although the spec only says to ignore NaN.",
+          "Calls np.percentile twice per column, sorting each column twice."
+        ],
+        "summary": "Correct for finite/NaN data and type-7 percentiles, but silently drops inf values and sorts each column twice.",
+        "confidence": 0.88
+      },
+      "D": {
+        "correctness": 8,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 8,
+        "overall": 84,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Filters with np.isfinite in percentile, so inf values are ignored although the spec only says to ignore NaN.",
+          "_q7 sorts the column on each call, so each column is sorted twice."
+        ],
+        "summary": "Correct for finite/NaN data with explicit type-7 quantiles, but drops inf values and sorts each column twice.",
+        "confidence": 0.88
+      }
+    },
+    "ranking": [
+      [
+        "A"
+      ],
+      [
+        "C",
+        "D"
+      ],
+      [
+        "B"
+      ]
+    ],
+    "notes": "A is the most spec-faithful and efficient. C and D are equivalent for typical finite/NaN inputs but filter inf and sort twice. B violates the double-precision requirement and has an inf interpolation edge case."
+  },
+  "transport": {
+    "latency_s": 109.05047702789307,
+    "model_requested": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "model_returned": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "litellm_model_name": "hosted_vllm/deepseek-ai/DeepSeek-V4.1-Flash",
+    "usage": {
+      "completion_tokens": 16481,
+      "prompt_tokens": 3184,
+      "total_tokens": 19665,
+      "completion_tokens_details": {
+        "reasoning_tokens": 15947
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 704,
+        "created_cache_tokens": 2432
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.010262711999999998",
+      "x-litellm-response-cost-original": "0.010262711999999998",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "0.000372",
+      "x-litellm-response-cost-output": "0.009888599999999999",
+      "x-litellm-response-cost-cache-read": "2.112e-06",
+      "x-litellm-response-cost-reasoning": "0.009568199999999999",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "57",
+      "x-ratelimit-model_per_key-limit-requests": "60",
+      "x-ratelimit-model_per_key-remaining-tokens": "19997",
+      "x-ratelimit-model_per_key-limit-tokens": "20000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "3",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "6"
+    }
+  },
+  "raw_content": "{\"samples\":{\"A\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":92,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct, double-precision implementation with manual type-7 quantiles, proper masks, and no all-NaN warnings.\",\"confidence\":0.95},\"B\":{\"correctness\":7,\"numerics\":5,\"clarity\":8,\"efficiency\":8,\"overall\":72,\"defect_level\":\"major\",\"major_defects\":[\"Does not cast inputs to float64, violating the double-precision requirement for real arithmetic.\",\"Percentile interpolation uses a weighted sum and can yield NaN when frac=0 and the next sorted value is inf (0*inf).\"],\"minor_defects\":[\"Uses vals == vals to drop NaN; acceptable for NaN but less explicit than np.isnan.\"],\"summary\":\"Mostly correct for float64 finite/NaN inputs, but fails the mandated double-precision arithmetic and has an inf interpolation edge case.\",\"confidence\":0.9},\"C\":{\"correctness\":8,\"numerics\":9,\"clarity\":9,\"efficiency\":8,\"overall\":84,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Filters with np.isfinite in percentile, so inf values are ignored although the spec only says to ignore NaN.\",\"Calls np.percentile twice per column, sorting each column twice.\"],\"summary\":\"Correct for finite/NaN data and type-7 percentiles, but silently drops inf values and sorts each column twice.\",\"confidence\":0.88},\"D\":{\"correctness\":8,\"numerics\":9,\"clarity\":9,\"efficiency\":8,\"overall\":84,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Filters with np.isfinite in percentile, so inf values are ignored although the spec only says to ignore NaN.\",\"_q7 sorts the column on each call, so each column is sorted twice.\"],\"summary\":\"Correct for finite/NaN data with explicit type-7 quantiles, but drops inf values and sorts each column twice.\",\"confidence\":0.88}},\"ranking\":[[\"A\"],[\"C\",\"D\"],[\"B\"]],\"notes\":\"A is the most spec-faithful and efficient. C and D are equivalent for typical finite/NaN inputs but filter inf and sort twice. B violates the double-precision requirement and has an inf interpolation edge case.\"}"
+}

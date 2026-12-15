@@ -1,0 +1,61 @@
+--- round 1 thinking
+Let me carefully analyze the problem.
+
+Implement `peak_refine(P, periods, freqs)`, which returns the refined period of the highest spectral peak.
+
+- Let `i` be the first index that attains the maximum of P (in case of ties).
+- If `i` is the first or last index, return `periods[i]`.
+- Otherwise, fit the unique parabola through the three points `(freqs[i-1:i+2], P[i-1:i+2])`, using frequency as the abscissa (x).
+- If the leading coefficient is non-finite or non-positive, or the vertex lies outside the closed interval spanned by the three frequencies, return `periods[i]` as-is; otherwise, return the reciprocal of the vertex frequency.
+- All entries are finite, n >= 1, and P, periods, freqs are aligned 1D float arrays; freqs is monotonic (increasing or decreasing); periods need not equal 1/freqs. Preserve the inputs.
+
+So what I need to do is:
+1. Find the index of the maximum (the first index of the maximum).
+2. If i == 0 or i == n-1, return periods[i].
+3. Otherwise, fit a parabola y = a x^2 + b x + c through the three points (x1, y1), (x2, y2), (x3, y3). x = freqs[i-1], freqs[i], freqs[i+1], y = P[i-1], P[i], P[i+1].
+4. Compute the leading coefficient a. If it's not finite, or a >= 0, return periods[i].
+5. Vertex: x_v = -b/(2a). If x_v is outside [min(x1,x3), max(x1,x3)] (the closed interval spanned by the three frequencies), return periods[i]. Otherwise, return 1/x_v.
+
+Edge cases to consider:
+- What if a is 0? Then it's not a parabola; leading coefficient is finite but 0, and in that case "non-positive" includes 0 (a >= 0 => return periods[i]). Good, a=0 is non-positive so it's covered.
+- What if a is extremely small but negative? The vertex could be at a huge frequency. In that case, the vertex outside the closed interval spanned by the three frequencies => return periods[i].
+- If the vertex frequency is 0 (x_v == 0)? Then 1/x_v is infinity. Hmm. Can the vertex frequency be zero? The vertex is within the closed interval spanned by the three frequencies. If the three frequencies span a range that includes 0... for example, if freqs is like [-1, 0, 1]? Wait, but freqs is monotonic. Hmm, the problem doesn't say freqs is positive. The frequencies could be negative, or could be zero? Hmm. "Periods need not equal 1/freqs" — this suggests the periods array is separate.
+
+Wait, but if the vertex frequency is 0, then 1/0 is undefined. The problem statement says "otherwise, return the reciprocal of the vertex frequency". All entries are finite. Hmm, but if x_v = 0 exactly, the reciprocal is infinity. The problem says "return the reciprocal of the vertex frequency" — perhaps this case doesn't arise, or we should just do 1/x_v and get inf/nan. Hmm.
+
+Actually, let me think about the numerical approach. Fit the parabola through 3 points. Standard approach: compute the Lagrange coefficients, or solve a 3x3 Vandermonde system. Since x values could be large or close together, solving the Vandermonde system numerically could be unstable, but the problem probably expects a reasonably stable approach.
+
+Actually, a more robust approach: fit the parabola via Lagrange interpolation in an offset form. Let x0 = x1, and consider points with t_j = (x_j - x0)/h, where h = x3 - x1 (h/2 spacing if uniform). Actually, the three frequencies may not be evenly spaced (freqs is monotonic but not necessarily uniform). Hmm, but in typical spectral peaks, frequencies are uniform. The problem says "fit the unique parabola through the three points" — the unique parabola exists unless the x values are degenerate (two equal), which is impossible for monotonic with distinct... wait, can freqs have duplicate values? "Monotonic" — could be non-strictly monotonic (allowing duplicates)? Hmm. If two of the three frequencies are equal, no unique parabola exists through the three points (infinitely many). The problem says "fit the unique parabola through the three points" suggesting a unique one exists, so presumably the three frequencies are distinct. But to be safe, if the x v
+--- round 1: no tool call
+
+--- nudge (warn)
+Budget check: ~260 s remain. Wrap up testing and move toward calling submit with your complete verified solution.
+--- round 2 thinking
+Let me quickly re-read the problem:
+
+Implement peak_refine(P, periods, freqs) and return the refined period at the maximum spectral peak.
+- Let i be the first index attaining the maximum value of P.
+- If i is the first or last index, return periods[i].
+- Otherwise, using frequency as the abscissa (x-axis), fit the unique parabola passing through the three points (freqs[i-1:i+2], P[i-1:i+2]).
+- If the leading coefficient is not finite or is not positive, or if the vertex lies outside the closed interval spanned by the three frequencies, return periods[i] unchanged; otherwise, return the reciprocal of the vertex frequency.
+- All entries are finite, n >= 1, and P, periods, freqs are aligned 1D floating-point arrays; freqs is monotonically increasing or decreasing; periods need not equal 1/freqs. Preserve the input.
+
+Approach: use np.argmax(P) to get i. If i == 0 or i == n-1, return periods[i]. Otherwise fit a quadratic through the 3 points. Compute the leading coefficient of the parabola and the vertex x-coordinate.
+
+Stable way to fit a quadratic through 3 points: use Lagrange interpolation or solve a Vandermonde system. For numerical stability, a good approach is: let x0 = freqs[i-1] be a shift, and let t1 = 0, t2 = x2 - x0, t3 = x3 - x0. Then fit p(t) = a t^2 + b t + c through (t1, y1), (t2, y2), (t3, y3). a is the leading coefficient (invariant under linear shift of abscissa… wait, is that so? If x = t + x0, then a parabola in x is a parabola in t, and the leading coefficient of the t^2 term is the same as that of the x^2 term, since the t^2 coefficient maps to the x^2 coefficient. Yes, a is invariant under shift and scale of +1. In fact, scaling changes it, but a pure shift preserves the leading coefficient. Good.)
+
+Vertex in x: x_vertex = -b/(2a) in x-space. In t-space the vertex is at t_v = -b_t/(2a). Since x = t + x0, x_v = t_v + x0.
+
+Alternative robust way: compute a via the formula for the leading coefficient of the Lagrange interpolation:
+
+a = y1/((x1-x2)(x1-x3)) + y2/((x2-x1)(x2-x3)) + y3/((x3-x1)(x3-x2))
+
+This is the coefficient of x^2 in the Lagrange interpolation. And the vertex… the b coefficient too: b = -Σ y_j (x_k + x_l)/((x_j-x_k)(x_j-x_l)) (for {j,k,l} = {1,2,3}). Actually, b = -a * Σ x_j * (sum of the two other roots)… Let me recall: Lagrange: L_j(x) = Π_{m≠j} (x - x_m)/((x_j - x_m)). Coefficient of x^2: for each L_j, the x^2 term is 1/d_j, where d_j = (x_j - x_{j1})(x_j - x_{j2}). Coefficient of x: for L_j, - (x_{j1} + x_{j2}) / d_j.
+
+So a = Σ y_j / d_j, b = -Σ y_j (x_{j1} + x_{j2}) / d_j, c = Σ y_j (x_{j1} x_{j2}) / d_j.
+
+This is a well-known formula. Numerical issues may arise if x values are far from zero (e.g., frequencies near 1e6) and close to each other, since subtracting shifts loses precision. A more stable approach: shift coordinates by x0 = x1 (the first of the three points). That is, define u = x - x0. Then fit in u-space; the leading coefficient is invariant. The vertex in u-space: u_v = -b_u/(2a), then x_v = u_v + x0.
+
+Even better: normalize spacing: let h = (x3 - x1) or use relative spacing. For robustness, shift by x1 and scale by the median spacing… Actually, the simplest and most robust: let u_j = (x_j - x0) / s, where s is some nonzero scale, e.g., s = x3 - x1 (the span of the 3 points; since freqs is monotone, they're distinct… wait, monotone could allow equality? "freqs is monotone" — if strictly monotone then distinct. If non-strictly then two frequencies could be equal, in which case a "unique parabola through 3 points" doesn't exist unless the y values also match. Hmm, the problem statement says "fit the unique parabola through the three points (freqs[i-1:i+2], P[i-1:i+2])" — this unique parabola exists when the 3 x-values are distinct. If two frequencies are equal (non-strictly monotone), no unique parabola exists. What to do then? The problem states "using frequency as the abscissa, fit the unique parabola through the three points" — probably assumes distinctness, or the test inputs
+--- round 2: no tool call
+

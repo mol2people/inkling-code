@@ -1,0 +1,111 @@
+{
+  "judge": "deepseek",
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+  "question_key": "coding-20/09",
+  "timestamp_utc": "2026-12-15T06:19:51.823767+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 90,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct vectorized implementation using reshape and full quadratic form; handles scalar/leading-shape rss and noncontiguous inputs. Lacks a docstring and may copy noncontiguous beta during reshape.",
+        "confidence": null
+      },
+      "B": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 89,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct vectorized implementation with explicit shape validation and full quadratic form. Slightly stricter G-shape assumption and no docstring.",
+        "confidence": null
+      },
+      "C": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 10,
+        "efficiency": 10,
+        "overall": 95,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct, clear, vectorized implementation with accurate docstring and full quadratic form; handles scalar and leading-shape rss cleanly.",
+        "confidence": null
+      },
+      "D": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 93,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct vectorized implementation exploiting G symmetry with accurate docstring. Slightly less general G indexing than C but valid for the specified (k,2,2) symmetric Gram matrices.",
+        "confidence": null
+      }
+    },
+    "ranking": [
+      [
+        "C"
+      ],
+      [
+        "D"
+      ],
+      [
+        "A"
+      ],
+      [
+        "B"
+      ]
+    ],
+    "notes": "All four are correct and loop-free; C and D have clearer documentation, with C slightly more general in its G indexing and quadratic-form evaluation."
+  },
+  "transport": {
+    "latency_s": 47.07914113998413,
+    "model_requested": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "model_returned": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "litellm_model_name": "hosted_vllm/deepseek-ai/DeepSeek-V4.1-Flash",
+    "usage": {
+      "completion_tokens": 10543,
+      "prompt_tokens": 2173,
+      "total_tokens": 12716,
+      "completion_tokens_details": {
+        "reasoning_tokens": 10166
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 704,
+        "created_cache_tokens": 1408
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.006548261999999999",
+      "x-litellm-response-cost-original": "0.006548261999999999",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "0.00022035",
+      "x-litellm-response-cost-output": "0.0063257999999999995",
+      "x-litellm-response-cost-cache-read": "2.112e-06",
+      "x-litellm-response-cost-reasoning": "0.006099599999999999",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "54",
+      "x-ratelimit-model_per_key-limit-requests": "60",
+      "x-ratelimit-model_per_key-remaining-tokens": "19532",
+      "x-ratelimit-model_per_key-limit-tokens": "20000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "1",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "6"
+    }
+  },
+  "raw_content": "{\"samples\":{\"A\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":9,\"overall\":90,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct vectorized implementation using reshape and full quadratic form; handles scalar/leading-shape rss and noncontiguous inputs. Lacks a docstring and may copy noncontiguous beta during reshape.\"},\"B\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":9,\"overall\":89,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct vectorized implementation with explicit shape validation and full quadratic form. Slightly stricter G-shape assumption and no docstring.\"},\"C\":{\"correctness\":10,\"numerics\":10,\"clarity\":10,\"efficiency\":10,\"overall\":95,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct, clear, vectorized implementation with accurate docstring and full quadratic form; handles scalar and leading-shape rss cleanly.\"},\"D\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":10,\"overall\":93,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct vectorized implementation exploiting G symmetry with accurate docstring. Slightly less general G indexing than C but valid for the specified (k,2,2) symmetric Gram matrices.\"}},\"ranking\":[[\"C\"],[\"D\"],[\"A\"],[\"B\"]],\"notes\":\"All four are correct and loop-free; C and D have clearer documentation, with C slightly more general in its G indexing and quadratic-form evaluation.\"}"
+}

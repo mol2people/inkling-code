@@ -1,0 +1,113 @@
+{
+  "judge": "glm",
+  "model": "zai-org/GLM-5.3",
+  "question_key": "coding-20/15",
+  "timestamp_utc": "2026-12-15T06:19:35.826230+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 8,
+        "overall": 88,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Pure-Python forward substitution is O(n^2) with per-row Python overhead instead of a vectorized triangular solve; harmless for small inputs but gratuitous"
+        ],
+        "summary": "Correct REML implementation with Cholesky whitening, reduced QR, and both log-determinants from the factors; formula and edge handling are right. Only wart is a hand-rolled forward-substitution loop where a BLAS triangular solve would be standard.",
+        "confidence": null
+      },
+      "B": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 87,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Residual energy computed as ||y_w||^2 - ||Q^T y_w||^2 is cancellation-prone versus forming the residual directly (mitigated by a negative clamp); returns np.float64 rather than Python float"
+        ],
+        "summary": "Correct REML value with all required terms and factor-based determinants, plus a guard against tiny negative residual energy. The subtraction form for the residual energy is slightly less numerically robust than explicitly forming the residual.",
+        "confidence": null
+      },
+      "C": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 10,
+        "efficiency": 10,
+        "overall": 93,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Clean, correct REML implementation: Cholesky whitening, reduced QR, explicit whitened residual, and both log-determinants from diag(L) and diag(R), returning a Python float. Honest complexity claims and no forbidden constructs.",
+        "confidence": null
+      },
+      "D": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 10,
+        "efficiency": 10,
+        "overall": 93,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct and clean implementation matching the spec exactly: whitened residual formed explicitly, determinants from Cholesky and R diagonals, all required terms present, no inverse/projector/normal equations. Equivalent in quality to the best submission.",
+        "confidence": null
+      }
+    },
+    "ranking": [
+      [
+        "C",
+        "D"
+      ],
+      [
+        "A"
+      ],
+      [
+        "B"
+      ]
+    ],
+    "notes": "All four submissions implement the same correct algorithm and produce the same REML value; they differ only in minor style/numerics details (A's Python-loop triangular solve, B's cancellation-prone residual energy via difference of squares)."
+  },
+  "transport": {
+    "latency_s": 13.919919967651367,
+    "model_requested": "zai-org/GLM-5.3",
+    "model_returned": "zai-org/GLM-5.3",
+    "litellm_model_name": "hosted_vllm/zai-org/GLM-5.3",
+    "usage": {
+      "completion_tokens": 854,
+      "prompt_tokens": 2789,
+      "total_tokens": 3643,
+      "completion_tokens_details": {
+        "reasoning_tokens": 333
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 640,
+        "created_cache_tokens": 2112
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.0069326",
+      "x-litellm-response-cost-original": "0.0069326",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "0.0030085999999999997",
+      "x-litellm-response-cost-output": "0.0037576",
+      "x-litellm-response-cost-cache-read": "0.0001664",
+      "x-litellm-response-cost-reasoning": "0.0014652",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "15",
+      "x-ratelimit-model_per_key-limit-requests": "20",
+      "x-ratelimit-model_per_key-remaining-tokens": "3832",
+      "x-ratelimit-model_per_key-limit-tokens": "6000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "1",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "4"
+    }
+  },
+  "raw_content": "{\"samples\":{\"A\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":8,\"overall\":88,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Pure-Python forward substitution is O(n^2) with per-row Python overhead instead of a vectorized triangular solve; harmless for small inputs but gratuitous\"],\"summary\":\"Correct REML implementation with Cholesky whitening, reduced QR, and both log-determinants from the factors; formula and edge handling are right. Only wart is a hand-rolled forward-substitution loop where a BLAS triangular solve would be standard.\"},\"B\":{\"correctness\":10,\"numerics\":9,\"clarity\":9,\"efficiency\":9,\"overall\":87,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Residual energy computed as ||y_w||^2 - ||Q^T y_w||^2 is cancellation-prone versus forming the residual directly (mitigated by a negative clamp); returns np.float64 rather than Python float\"],\"summary\":\"Correct REML value with all required terms and factor-based determinants, plus a guard against tiny negative residual energy. The subtraction form for the residual energy is slightly less numerically robust than explicitly forming the residual.\"},\"C\":{\"correctness\":10,\"numerics\":10,\"clarity\":10,\"efficiency\":10,\"overall\":93,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Clean, correct REML implementation: Cholesky whitening, reduced QR, explicit whitened residual, and both log-determinants from diag(L) and diag(R), returning a Python float. Honest complexity claims and no forbidden constructs.\"},\"D\":{\"correctness\":10,\"numerics\":10,\"clarity\":10,\"efficiency\":10,\"overall\":93,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct and clean implementation matching the spec exactly: whitened residual formed explicitly, determinants from Cholesky and R diagonals, all required terms present, no inverse/projector/normal equations. Equivalent in quality to the best submission.\"}},\"ranking\":[[\"C\",\"D\"],[\"A\"],[\"B\"]],\"notes\":\"All four submissions implement the same correct algorithm and produce the same REML value; they differ only in minor style/numerics details (A's Python-loop triangular solve, B's cancellation-prone residual energy via difference of squares).\"}"
+}

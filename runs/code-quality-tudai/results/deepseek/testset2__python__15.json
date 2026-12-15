@@ -1,0 +1,119 @@
+{
+  "judge": "deepseek",
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+  "question_key": "testset2/python/15",
+  "timestamp_utc": "2026-12-15T06:29:56.639773+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 90,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Docstring says it avoids an explicit matrix inverse, but it forms Ainv = T.T @ T from the Cholesky factor; wording is slightly imprecise."
+        ],
+        "summary": "Correct and efficient HC3 implementation using Cholesky triangular solves and stable leverage computation. Only a minor docstring imprecision about forming the inverse matrix.",
+        "confidence": 0.95
+      },
+      "B": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 8,
+        "efficiency": 6,
+        "overall": 78,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "_chol_inverse calls np.linalg.solve on L and L.T for each column, causing repeated O(p^3) factorizations and O(p^4) total work; the stated O(np^2+p^3) complexity is inaccurate.",
+          "Docstring says it never forms an inverse directly while it explicitly constructs K=(L^T L)^-1, though not via np.linalg.inv."
+        ],
+        "summary": "Mathematically correct HC3 implementation, but the Cholesky inverse helper is gratuitously inefficient and the complexity claim is wrong.",
+        "confidence": 0.93
+      },
+      "C": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 8,
+        "overall": 85,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Computes Linv with nested Python loops and uses explicit XtXinv for theta and leverage rather than triangular solves, making it less efficient and slightly less stable than solve-based variants.",
+          "Does not ravel y, so a column-vector y would not satisfy the specified output shapes."
+        ],
+        "summary": "Correct HC3 implementation with a valid Cholesky-derived inverse, but less efficient and slightly less numerically careful than the best submissions.",
+        "confidence": 0.93
+      },
+      "D": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 93,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct, efficient HC3 implementation that applies (X^T X)^-1 through Cholesky solves without forming an explicit inverse. Shapes, symmetry, clipping, and df are all handled properly.",
+        "confidence": 0.96
+      }
+    },
+    "ranking": [
+      [
+        "D"
+      ],
+      [
+        "A"
+      ],
+      [
+        "C"
+      ],
+      [
+        "B"
+      ]
+    ],
+    "notes": "All four are mathematically correct; D is cleanest and avoids forming the inverse, A is efficient and stable, C is correct but less efficient, and B has an O(p^4) inverse helper with an inaccurate complexity claim."
+  },
+  "transport": {
+    "latency_s": 45.008715867996216,
+    "model_requested": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "model_returned": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "litellm_model_name": "hosted_vllm/deepseek-ai/DeepSeek-V4.1-Flash",
+    "usage": {
+      "completion_tokens": 13152,
+      "prompt_tokens": 3028,
+      "total_tokens": 16180,
+      "completion_tokens_details": {
+        "reasoning_tokens": 12563
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 704,
+        "created_cache_tokens": 2304
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.008241911999999999",
+      "x-litellm-response-cost-original": "0.008241911999999999",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "0.00034859999999999996",
+      "x-litellm-response-cost-output": "0.0078912",
+      "x-litellm-response-cost-cache-read": "2.112e-06",
+      "x-litellm-response-cost-reasoning": "0.0075378",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "57",
+      "x-ratelimit-model_per_key-limit-requests": "60",
+      "x-ratelimit-model_per_key-remaining-tokens": "4202",
+      "x-ratelimit-model_per_key-limit-tokens": "20000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "3",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "6"
+    }
+  },
+  "raw_content": "{\"samples\":{\"A\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":90,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Docstring says it avoids an explicit matrix inverse, but it forms Ainv = T.T @ T from the Cholesky factor; wording is slightly imprecise.\"],\"summary\":\"Correct and efficient HC3 implementation using Cholesky triangular solves and stable leverage computation. Only a minor docstring imprecision about forming the inverse matrix.\",\"confidence\":0.95},\"B\":{\"correctness\":10,\"numerics\":9,\"clarity\":8,\"efficiency\":6,\"overall\":78,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"_chol_inverse calls np.linalg.solve on L and L.T for each column, causing repeated O(p^3) factorizations and O(p^4) total work; the stated O(np^2+p^3) complexity is inaccurate.\",\"Docstring says it never forms an inverse directly while it explicitly constructs K=(L^T L)^-1, though not via np.linalg.inv.\"],\"summary\":\"Mathematically correct HC3 implementation, but the Cholesky inverse helper is gratuitously inefficient and the complexity claim is wrong.\",\"confidence\":0.93},\"C\":{\"correctness\":10,\"numerics\":9,\"clarity\":9,\"efficiency\":8,\"overall\":85,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Computes Linv with nested Python loops and uses explicit XtXinv for theta and leverage rather than triangular solves, making it less efficient and slightly less stable than solve-based variants.\",\"Does not ravel y, so a column-vector y would not satisfy the specified output shapes.\"],\"summary\":\"Correct HC3 implementation with a valid Cholesky-derived inverse, but less efficient and slightly less numerically careful than the best submissions.\",\"confidence\":0.93},\"D\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":93,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct, efficient HC3 implementation that applies (X^T X)^-1 through Cholesky solves without forming an explicit inverse. Shapes, symmetry, clipping, and df are all handled properly.\",\"confidence\":0.96}},\"ranking\":[[\"D\"],[\"A\"],[\"C\"],[\"B\"]],\"notes\":\"All four are mathematically correct; D is cleanest and avoids forming the inverse, A is efficient and stable, C is correct but less efficient, and B has an O(p^4) inverse helper with an inaccurate complexity claim.\"}"
+}

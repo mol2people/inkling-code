@@ -1,0 +1,109 @@
+{
+  "judge": "deepseek",
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+  "question_key": "coding-20/19",
+  "timestamp_utc": "2026-12-15T06:19:55.404165+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 94,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct implementation with explicit type-7 percentile and proper column/row masking; lacks a docstring.",
+        "confidence": null
+      },
+      "B": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 95,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct concise implementation with a clear docstring; relies on NumPy's default linear percentile, which is type-7.",
+        "confidence": null
+      },
+      "C": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 10,
+        "efficiency": 9,
+        "overall": 96,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct, well-documented implementation using np.ix_ for masking and NumPy's default type-7 percentile.",
+        "confidence": null
+      },
+      "D": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 94,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct implementation with proper masking and percentile calculation; lacks a docstring.",
+        "confidence": null
+      }
+    },
+    "ranking": [
+      [
+        "C"
+      ],
+      [
+        "B"
+      ],
+      [
+        "A",
+        "D"
+      ]
+    ],
+    "notes": "All four submissions implement the specified masking, ddof=1 SD, type-7 95th percentile, and output contract correctly; differences are only clarity/documentation."
+  },
+  "transport": {
+    "latency_s": 15.084669828414917,
+    "model_requested": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "model_returned": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "litellm_model_name": "hosted_vllm/deepseek-ai/DeepSeek-V4.1-Flash",
+    "usage": {
+      "completion_tokens": 4026,
+      "prompt_tokens": 2419,
+      "total_tokens": 6445,
+      "completion_tokens_details": {
+        "reasoning_tokens": 3692
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 704,
+        "created_cache_tokens": 1664
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.002674962",
+      "x-litellm-response-cost-original": "0.002674962",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "0.00025725",
+      "x-litellm-response-cost-output": "0.0024156",
+      "x-litellm-response-cost-cache-read": "2.112e-06",
+      "x-litellm-response-cost-reasoning": "0.0022152",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "52",
+      "x-ratelimit-model_per_key-limit-requests": "60",
+      "x-ratelimit-model_per_key-remaining-tokens": "8382",
+      "x-ratelimit-model_per_key-limit-tokens": "20000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "2",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "6"
+    }
+  },
+  "raw_content": "{\"samples\":{\"A\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":9,\"overall\":94,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct implementation with explicit type-7 percentile and proper column/row masking; lacks a docstring.\"},\"B\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":95,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct concise implementation with a clear docstring; relies on NumPy's default linear percentile, which is type-7.\"},\"C\":{\"correctness\":10,\"numerics\":10,\"clarity\":10,\"efficiency\":9,\"overall\":96,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct, well-documented implementation using np.ix_ for masking and NumPy's default type-7 percentile.\"},\"D\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":9,\"overall\":94,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct implementation with proper masking and percentile calculation; lacks a docstring.\"}},\"ranking\":[[\"C\"],[\"B\"],[\"A\",\"D\"]],\"notes\":\"All four submissions implement the specified masking, ddof=1 SD, type-7 95th percentile, and output contract correctly; differences are only clarity/documentation.\"}"
+}

@@ -1,0 +1,119 @@
+{
+  "judge": "deepseek",
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+  "question_key": "coding-20/15",
+  "timestamp_utc": "2026-12-15T06:19:56.077821+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 94,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct and numerically stable; uses triangular forward substitution, reduced QR, and direct residual norm, with no prohibited operations.",
+        "confidence": 0.95
+      },
+      "B": {
+        "correctness": 10,
+        "numerics": 8,
+        "clarity": 9,
+        "efficiency": 8,
+        "overall": 85,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Residual energy computed as ||y_w||^2 - ||Q^T y_w||^2, which can suffer cancellation when the residual is small.",
+          "Uses general np.linalg.solve on the triangular Cholesky factor instead of a triangular solve; minor inefficiency."
+        ],
+        "summary": "Correct formula and constraints, but residual energy via subtraction is less stable than forming the residual vector and uses general solve on triangular L.",
+        "confidence": 0.9
+      },
+      "C": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 10,
+        "efficiency": 8,
+        "overall": 91,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Uses general np.linalg.solve on the triangular Cholesky factor instead of a triangular solve; minor inefficiency."
+        ],
+        "summary": "Correct and stable; forms the residual directly and states complexity accurately, but uses general solve on triangular L.",
+        "confidence": 0.93
+      },
+      "D": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 8,
+        "overall": 89,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Docstring residual-energy formula omits V^{-1} between y^T and X.",
+          "Uses general np.linalg.solve on the triangular Cholesky factor instead of a triangular solve; minor inefficiency."
+        ],
+        "summary": "Correct and stable; forms the residual directly, but the docstring formula is slightly wrong and it uses general solve on triangular L.",
+        "confidence": 0.92
+      }
+    },
+    "ranking": [
+      [
+        "A"
+      ],
+      [
+        "C"
+      ],
+      [
+        "D"
+      ],
+      [
+        "B"
+      ]
+    ],
+    "notes": "All four implement the required REML expression correctly; differences are minor numerical-stability, documentation, and triangular-solve efficiency issues."
+  },
+  "transport": {
+    "latency_s": 39.96376395225525,
+    "model_requested": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "model_returned": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "litellm_model_name": "hosted_vllm/deepseek-ai/DeepSeek-V4.1-Flash",
+    "usage": {
+      "completion_tokens": 7015,
+      "prompt_tokens": 2922,
+      "total_tokens": 9937,
+      "completion_tokens_details": {
+        "reasoning_tokens": 6519
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 704,
+        "created_cache_tokens": 2176
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.004543812",
+      "x-litellm-response-cost-original": "0.004543812",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "0.0003327",
+      "x-litellm-response-cost-output": "0.004209",
+      "x-litellm-response-cost-cache-read": "2.112e-06",
+      "x-litellm-response-cost-reasoning": "0.0039114",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "53",
+      "x-ratelimit-model_per_key-limit-requests": "60",
+      "x-ratelimit-model_per_key-remaining-tokens": "15853",
+      "x-ratelimit-model_per_key-limit-tokens": "20000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "2",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "6"
+    }
+  },
+  "raw_content": "{\"samples\":{\"A\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":94,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct and numerically stable; uses triangular forward substitution, reduced QR, and direct residual norm, with no prohibited operations.\",\"confidence\":0.95},\"B\":{\"correctness\":10,\"numerics\":8,\"clarity\":9,\"efficiency\":8,\"overall\":85,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Residual energy computed as ||y_w||^2 - ||Q^T y_w||^2, which can suffer cancellation when the residual is small.\",\"Uses general np.linalg.solve on the triangular Cholesky factor instead of a triangular solve; minor inefficiency.\"],\"summary\":\"Correct formula and constraints, but residual energy via subtraction is less stable than forming the residual vector and uses general solve on triangular L.\",\"confidence\":0.9},\"C\":{\"correctness\":10,\"numerics\":10,\"clarity\":10,\"efficiency\":8,\"overall\":91,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Uses general np.linalg.solve on the triangular Cholesky factor instead of a triangular solve; minor inefficiency.\"],\"summary\":\"Correct and stable; forms the residual directly and states complexity accurately, but uses general solve on triangular L.\",\"confidence\":0.93},\"D\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":8,\"overall\":89,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Docstring residual-energy formula omits V^{-1} between y^T and X.\",\"Uses general np.linalg.solve on the triangular Cholesky factor instead of a triangular solve; minor inefficiency.\"],\"summary\":\"Correct and stable; forms the residual directly, but the docstring formula is slightly wrong and it uses general solve on triangular L.\",\"confidence\":0.92}},\"ranking\":[[\"A\"],[\"C\"],[\"D\"],[\"B\"]],\"notes\":\"All four implement the required REML expression correctly; differences are minor numerical-stability, documentation, and triangular-solve efficiency issues.\"}"
+}

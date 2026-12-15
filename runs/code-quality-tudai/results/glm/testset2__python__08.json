@@ -1,0 +1,115 @@
+{
+  "judge": "glm",
+  "model": "zai-org/GLM-5.3",
+  "question_key": "testset2/python/08",
+  "timestamp_utc": "2026-12-15T06:24:15.429231+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 93,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "Docstring slightly less detailed than D (no explicit tie/non-contiguity note)"
+        ],
+        "summary": "Correct BH (suffix-min) and Holm (prefix-max) with clipping, NaN passthrough, stable tie handling, and proper mapping back to original positions via idx[order]. Handles empty/all-NaN and non-contiguous inputs without mutating them.",
+        "confidence": 0.95
+      },
+      "B": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 10,
+        "overall": 88,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "No docstring or complexity/numerical note; terse variable names"
+        ],
+        "summary": "Correct and compact: sorts a clipped copy in place, computes suffix-min BH and prefix-max Holm, and assigns via boolean mask so order matches sorted values. Input is preserved and all edge cases behave correctly.",
+        "confidence": 0.93
+      },
+      "C": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 10,
+        "overall": 88,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "No docstring or complexity note; np.array always copies input (negligible)"
+        ],
+        "summary": "Correct BH and Holm computations with stable sort, suffix-min/prefix-max, clipping, and NaN handling; scatter-back via finite_idx[order] is right. Only lacks documentation compared to A/D.",
+        "confidence": 0.93
+      },
+      "D": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 10,
+        "efficiency": 10,
+        "overall": 94,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Fully correct BH and Holm adjustments with clipping, NaN passthrough, tie-equal values, and correct inverse-permutation mapping (rb[order] = bh_sorted). Clear, honest docstring covering complexity, precision, ties, and non-contiguous support.",
+        "confidence": 0.95
+      }
+    },
+    "ranking": [
+      [
+        "D"
+      ],
+      [
+        "A"
+      ],
+      [
+        "B",
+        "C"
+      ]
+    ],
+    "notes": "All four submissions are algorithmically correct, including tie handling and edge cases; differences are purely documentation quality. D and A have docstrings; B and C are terse but correct."
+  },
+  "transport": {
+    "latency_s": 34.774768114089966,
+    "model_requested": "zai-org/GLM-5.3",
+    "model_returned": "zai-org/GLM-5.3",
+    "litellm_model_name": "hosted_vllm/zai-org/GLM-5.3",
+    "usage": {
+      "completion_tokens": 2998,
+      "prompt_tokens": 2369,
+      "total_tokens": 5367,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2501
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 640,
+        "created_cache_tokens": 1728
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.0157782",
+      "x-litellm-response-cost-original": "0.0157782",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "0.0024205999999999997",
+      "x-litellm-response-cost-output": "0.0131912",
+      "x-litellm-response-cost-cache-read": "0.0001664",
+      "x-litellm-response-cost-reasoning": "0.011004400000000001",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "18",
+      "x-ratelimit-model_per_key-limit-requests": "20",
+      "x-ratelimit-model_per_key-remaining-tokens": "5998",
+      "x-ratelimit-model_per_key-limit-tokens": "6000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "1",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "4"
+    }
+  },
+  "raw_content": "{\"samples\":{\"A\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":10,\"overall\":93,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"Docstring slightly less detailed than D (no explicit tie/non-contiguity note)\"],\"summary\":\"Correct BH (suffix-min) and Holm (prefix-max) with clipping, NaN passthrough, stable tie handling, and proper mapping back to original positions via idx[order]. Handles empty/all-NaN and non-contiguous inputs without mutating them.\",\"confidence\":0.95},\"B\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":10,\"overall\":88,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"No docstring or complexity/numerical note; terse variable names\"],\"summary\":\"Correct and compact: sorts a clipped copy in place, computes suffix-min BH and prefix-max Holm, and assigns via boolean mask so order matches sorted values. Input is preserved and all edge cases behave correctly.\",\"confidence\":0.93},\"C\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":10,\"overall\":88,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"No docstring or complexity note; np.array always copies input (negligible)\"],\"summary\":\"Correct BH and Holm computations with stable sort, suffix-min/prefix-max, clipping, and NaN handling; scatter-back via finite_idx[order] is right. Only lacks documentation compared to A/D.\",\"confidence\":0.93},\"D\":{\"correctness\":10,\"numerics\":10,\"clarity\":10,\"efficiency\":10,\"overall\":94,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Fully correct BH and Holm adjustments with clipping, NaN passthrough, tie-equal values, and correct inverse-permutation mapping (rb[order] = bh_sorted). Clear, honest docstring covering complexity, precision, ties, and non-contiguous support.\",\"confidence\":0.95}},\"ranking\":[[\"D\"],[\"A\"],[\"B\",\"C\"]],\"notes\":\"All four submissions are algorithmically correct, including tie handling and edge cases; differences are purely documentation quality. D and A have docstrings; B and C are terse but correct.\"}"
+}

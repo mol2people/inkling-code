@@ -1,0 +1,120 @@
+{
+  "judge": "glm",
+  "model": "zai-org/GLM-5.3",
+  "question_key": "testset2/python/10",
+  "timestamp_utc": "2026-12-15T06:26:37.341460+00:00",
+  "parse_try": 2,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 93,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "NaN padding branch is dead code given the guarantee and slightly obscures the contract"
+        ],
+        "summary": "Correct implementation: proper circular offset, stable ordering by rel, concatenation in starts order, truncation to n=len(e), with an early-break optimization. Input validation is harmless and inputs are preserved.",
+        "confidence": null
+      },
+      "B": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 92,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "No early termination once n values accumulated (negligible cost)"
+        ],
+        "summary": "Clean, correct implementation matching the spec exactly: rel computation, rel-ordering, concatenation, and truncation to (B, n). Would raise a broadcast error only on inputs the spec excludes.",
+        "confidence": null
+      },
+      "C": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 90,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "Non-stable argsort (harmless since rel values are distinct within a segment); spurious `if idx.size` guard"
+        ],
+        "summary": "Correct and essentially equivalent to B; distinct rel values per segment make the sort-order choice immaterial. Slightly less polished documentation and guards.",
+        "confidence": null
+      },
+      "D": {
+        "correctness": 4,
+        "numerics": 8,
+        "clarity": 7,
+        "efficiency": 7,
+        "overall": 45,
+        "defect_level": "major",
+        "major_defects": [
+          "Output width set to n = s*block instead of n = len(e), violating the required shape (B, len(e)) whenever s*block != len(e)",
+          "Zero-pads short rows instead of relying on the guarantee, silently producing wrong values"
+        ],
+        "minor_defects": [
+          "np.atleast_2d can silently reshape non-2D starts"
+        ],
+        "summary": "Core per-start selection and ordering logic is right, but the returned shape is s*block rather than len(e), a direct contract violation. The zero-padding fallback masks shortfalls instead of surfacing them.",
+        "confidence": null
+      },
+      "D_backup": null
+    },
+    "ranking": [
+      [
+        "A",
+        "B",
+        "C"
+      ],
+      [
+        "D"
+      ]
+    ],
+    "notes": "A, B, and C are all correct per spec; D fails the mandated output shape (B, n=len(e)) by using s*block.",
+    "confidence": 0.95
+  },
+  "transport": {
+    "latency_s": 14.57087516784668,
+    "model_requested": "zai-org/GLM-5.3",
+    "model_returned": "zai-org/GLM-5.3",
+    "litellm_model_name": "hosted_vllm/zai-org/GLM-5.3",
+    "usage": {
+      "completion_tokens": 1187,
+      "prompt_tokens": 2145,
+      "total_tokens": 3332,
+      "completion_tokens_details": {
+        "reasoning_tokens": 671
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 2112,
+        "created_cache_tokens": 0
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.0058181199999999995",
+      "x-litellm-response-cost-original": "0.0058181199999999995",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "4.620000000000004e-05",
+      "x-litellm-response-cost-output": "0.0052228",
+      "x-litellm-response-cost-cache-read": "0.00054912",
+      "x-litellm-response-cost-reasoning": "0.0029524",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "19",
+      "x-ratelimit-model_per_key-limit-requests": "20",
+      "x-ratelimit-model_per_key-remaining-tokens": "5999",
+      "x-ratelimit-model_per_key-limit-tokens": "6000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "1",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "4"
+    }
+  },
+  "raw_content": "{\"samples\":{\"A\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":93,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"NaN padding branch is dead code given the guarantee and slightly obscures the contract\"],\"summary\":\"Correct implementation: proper circular offset, stable ordering by rel, concatenation in starts order, truncation to n=len(e), with an early-break optimization. Input validation is harmless and inputs are preserved.\"},\"B\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":92,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"No early termination once n values accumulated (negligible cost)\"],\"summary\":\"Clean, correct implementation matching the spec exactly: rel computation, rel-ordering, concatenation, and truncation to (B, n). Would raise a broadcast error only on inputs the spec excludes.\"},\"C\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":9,\"overall\":90,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"Non-stable argsort (harmless since rel values are distinct within a segment); spurious `if idx.size` guard\"],\"summary\":\"Correct and essentially equivalent to B; distinct rel values per segment make the sort-order choice immaterial. Slightly less polished documentation and guards.\"},\"D\":{\"correctness\":4,\"numerics\":8,\"clarity\":7,\"efficiency\":7,\"overall\":45,\"defect_level\":\"major\",\"major_defects\":[\"Output width set to n = s*block instead of n = len(e), violating the required shape (B, len(e)) whenever s*block != len(e)\",\"Zero-pads short rows instead of relying on the guarantee, silently producing wrong values\"],\"minor_defects\":[\"np.atleast_2d can silently reshape non-2D starts\"],\"summary\":\"Core per-start selection and ordering logic is right, but the returned shape is s*block rather than len(e), a direct contract violation. The zero-padding fallback masks shortfalls instead of surfacing them.\"},\"D_backup\":null},\"ranking\":[[\"A\",\"B\",\"C\"],[\"D\"]],\"notes\":\"A, B, and C are all correct per spec; D fails the mandated output shape (B, n=len(e)) by using s*block.\",\"confidence\":0.95}"
+}

@@ -1,0 +1,121 @@
+{
+  "judge": "glm",
+  "model": "zai-org/GLM-5.3",
+  "question_key": "coding-20/12",
+  "timestamp_utc": "2026-12-15T06:19:55.237066+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 10,
+        "overall": 89,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "No docstring explaining method or guarantees",
+          "Unnecessary np.clip on ratios (harmless but undocumented)"
+        ],
+        "summary": "Correct, fully vectorized implementation using LAPACK triangular solves, per-pair SVD with strict 1e-10 relative threshold, and proper zero-energy/rank-zero handling. Lacks a docstring and adds a gratuitous clip, but numerics and contract fidelity are solid.",
+        "confidence": null
+      },
+      "B": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 10,
+        "efficiency": 10,
+        "overall": 94,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Clean, correct, vectorized solution with an accurate docstring, safe masked division for zero energy, strict relative singular-value threshold, and correct rank-zero/one handling. Best combination of contract fidelity, numerics, and readability.",
+        "confidence": null
+      },
+      "C": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 8,
+        "overall": 88,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Pure-Python forward substitution and per-signal loops add large constant-factor overhead",
+          "Complexity claim omits the r factor on the per-frequency n term (Q^T cos is O(nr), not O(n))"
+        ],
+        "summary": "Algorithmically correct with good documentation and honest method description, but hand-rolled substitution loops make it noticeably slower than LAPACK-based peers and the stated complexity slightly understates the per-frequency cost.",
+        "confidence": null
+      },
+      "D": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 90,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Python-loop triangular solve invoked 2*len(f)+1 times adds constant-factor overhead",
+          "No formal docstring (comments only)"
+        ],
+        "summary": "Correct implementation with accurate inline comments and complexity claims, proper strict thresholding and zero-energy/rank handling. Slightly slower than LAPACK-based versions due to loop-based substitution, and documentation is comment-level only.",
+        "confidence": null
+      }
+    },
+    "ranking": [
+      [
+        "B"
+      ],
+      [
+        "D"
+      ],
+      [
+        "A"
+      ],
+      [
+        "C"
+      ]
+    ],
+    "notes": "All four submissions implement the same correct algorithm (whitening via triangular solve, per-frequency SVD projection with strict 1e-10 relative cutoff, zero-energy guard); they differ mainly in documentation quality and vectorization of the triangular solve.",
+    "confidence": 0.9
+  },
+  "transport": {
+    "latency_s": 41.11282420158386,
+    "model_requested": "zai-org/GLM-5.3",
+    "model_returned": "zai-org/GLM-5.3",
+    "litellm_model_name": "hosted_vllm/zai-org/GLM-5.3",
+    "usage": {
+      "completion_tokens": 3160,
+      "prompt_tokens": 3174,
+      "total_tokens": 6334,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2624
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 640,
+        "created_cache_tokens": 2496
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.017618",
+      "x-litellm-response-cost-original": "0.017618",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "0.0035475999999999997",
+      "x-litellm-response-cost-output": "0.013904000000000001",
+      "x-litellm-response-cost-cache-read": "0.0001664",
+      "x-litellm-response-cost-reasoning": "0.011545600000000001",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "16",
+      "x-ratelimit-model_per_key-limit-requests": "20",
+      "x-ratelimit-model_per_key-remaining-tokens": "5190",
+      "x-ratelimit-model_per_key-limit-tokens": "6000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "1",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "4"
+    }
+  },
+  "raw_content": "{\"samples\":{\"A\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":10,\"overall\":89,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"No docstring explaining method or guarantees\",\"Unnecessary np.clip on ratios (harmless but undocumented)\"],\"summary\":\"Correct, fully vectorized implementation using LAPACK triangular solves, per-pair SVD with strict 1e-10 relative threshold, and proper zero-energy/rank-zero handling. Lacks a docstring and adds a gratuitous clip, but numerics and contract fidelity are solid.\"},\"B\":{\"correctness\":10,\"numerics\":10,\"clarity\":10,\"efficiency\":10,\"overall\":94,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Clean, correct, vectorized solution with an accurate docstring, safe masked division for zero energy, strict relative singular-value threshold, and correct rank-zero/one handling. Best combination of contract fidelity, numerics, and readability.\"},\"C\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":8,\"overall\":88,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Pure-Python forward substitution and per-signal loops add large constant-factor overhead\",\"Complexity claim omits the r factor on the per-frequency n term (Q^T cos is O(nr), not O(n))\"],\"summary\":\"Algorithmically correct with good documentation and honest method description, but hand-rolled substitution loops make it noticeably slower than LAPACK-based peers and the stated complexity slightly understates the per-frequency cost.\"},\"D\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":90,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Python-loop triangular solve invoked 2*len(f)+1 times adds constant-factor overhead\",\"No formal docstring (comments only)\"],\"summary\":\"Correct implementation with accurate inline comments and complexity claims, proper strict thresholding and zero-energy/rank handling. Slightly slower than LAPACK-based versions due to loop-based substitution, and documentation is comment-level only.\"}},\"ranking\":[[\"B\"],[\"D\"],[\"A\"],[\"C\"]],\"notes\":\"All four submissions implement the same correct algorithm (whitening via triangular solve, per-frequency SVD projection with strict 1e-10 relative cutoff, zero-energy guard); they differ mainly in documentation quality and vectorization of the triangular solve.\",\"confidence\":0.9}"
+}

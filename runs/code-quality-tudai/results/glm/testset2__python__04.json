@@ -1,0 +1,121 @@
+{
+  "judge": "glm",
+  "model": "zai-org/GLM-5.3",
+  "question_key": "testset2/python/04",
+  "timestamp_utc": "2026-12-15T06:21:18.348877+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "B": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 90,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "Computes hinge terms for non-finite entries before discarding them (harmless wasted work)",
+          "Assumes 1-D/scalar x; a multi-d input would break the (size,2) column assignment, though outside spec"
+        ],
+        "summary": "Correct formula, denominator, clamping, and exact-zero/NaN/inf edge handling including x near 1e300; empty and singleton x supported; inputs preserved. Clean docstring and straightforward vectorized implementation.",
+        "confidence": 0.95
+      },
+      "C": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 88,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "No docstring explaining the formula or edge-case behavior",
+          "Early return when no finite entries is fine but the finite-only subsetting adds slight complexity"
+        ],
+        "summary": "Fully correct implementation with proper clamping, strict-inequality zero mask, NaN/inf propagation, and empty/singleton support. Lacks any documentation, slightly reducing scientific clarity.",
+        "confidence": 0.93
+      },
+      "D": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 91,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "Assumes 1-D/scalar x; multi-d input would break column assignment (outside spec)"
+        ],
+        "summary": "Correct formula, scaling, clamping, exact zeros outside [k0,d), and NaN/inf propagation; shared hinge terms for c and d avoid recomputation. Accurate docstring and clean structure.",
+        "confidence": 0.95
+      }
+    },
+    "ranking": [
+      [
+        "D"
+      ],
+      [
+        "B"
+      ],
+      [
+        "C"
+      ],
+      [
+        "A"
+      ]
+    ],
+    "notes": "B, C, and D are all mathematically correct and handle every specified edge case (empty, singleton, x<=k0, x>=d, ~1e300, NaN, \u00b1inf); they differ only marginally in documentation and micro-efficiency. A submitted nothing."
+  },
+  "transport": {
+    "latency_s": 37.682340145111084,
+    "model_requested": "zai-org/GLM-5.3",
+    "model_returned": "zai-org/GLM-5.3",
+    "litellm_model_name": "hosted_vllm/zai-org/GLM-5.3",
+    "usage": {
+      "completion_tokens": 3561,
+      "prompt_tokens": 2257,
+      "total_tokens": 5818,
+      "completion_tokens_details": {
+        "reasoning_tokens": 3053
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 640,
+        "created_cache_tokens": 1600
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.018098600000000003",
+      "x-litellm-response-cost-original": "0.018098600000000003",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "0.0022638",
+      "x-litellm-response-cost-output": "0.015668400000000002",
+      "x-litellm-response-cost-cache-read": "0.0001664",
+      "x-litellm-response-cost-reasoning": "0.013433200000000001",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "19",
+      "x-ratelimit-model_per_key-limit-requests": "20",
+      "x-ratelimit-model_per_key-remaining-tokens": "5999",
+      "x-ratelimit-model_per_key-limit-tokens": "6000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "3",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "4"
+    }
+  },
+  "raw_content": "{\"samples\":{\"A\":{\"correctness\":0,\"numerics\":0,\"clarity\":0,\"efficiency\":0,\"overall\":0,\"defect_level\":\"critical\",\"major_defects\":[\"No code submitted\"],\"minor_defects\":[],\"summary\":\"No submission.\",\"confidence\":1.0},\"B\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":90,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"Computes hinge terms for non-finite entries before discarding them (harmless wasted work)\",\"Assumes 1-D/scalar x; a multi-d input would break the (size,2) column assignment, though outside spec\"],\"summary\":\"Correct formula, denominator, clamping, and exact-zero/NaN/inf edge handling including x near 1e300; empty and singleton x supported; inputs preserved. Clean docstring and straightforward vectorized implementation.\",\"confidence\":0.95},\"C\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":9,\"overall\":88,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"No docstring explaining the formula or edge-case behavior\",\"Early return when no finite entries is fine but the finite-only subsetting adds slight complexity\"],\"summary\":\"Fully correct implementation with proper clamping, strict-inequality zero mask, NaN/inf propagation, and empty/singleton support. Lacks any documentation, slightly reducing scientific clarity.\",\"confidence\":0.93},\"D\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":91,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"Assumes 1-D/scalar x; multi-d input would break column assignment (outside spec)\"],\"summary\":\"Correct formula, scaling, clamping, exact zeros outside [k0,d), and NaN/inf propagation; shared hinge terms for c and d avoid recomputation. Accurate docstring and clean structure.\",\"confidence\":0.95}},\"ranking\":[[\"D\"],[\"B\"],[\"C\"],[\"A\"]],\"notes\":\"B, C, and D are all mathematically correct and handle every specified edge case (empty, singleton, x<=k0, x>=d, ~1e300, NaN, \u00b1inf); they differ only marginally in documentation and micro-efficiency. A submitted nothing.\"}"
+}

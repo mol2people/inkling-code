@@ -1,0 +1,52 @@
+{
+ "A": {
+  "wall": 122.3,
+  "tokens": 7744.0,
+  "rounds": 6,
+  "execs": 5,
+  "timing_provenance": "harness-recorded",
+  "serving_ram": "12 GB local (GGUF ~11 GB)",
+  "transcript": "A.full.md",
+  "code_only": "A.py"
+ },
+ "B": {
+  "wall": 271.9,
+  "tokens": 12823.0,
+  "rounds": 8,
+  "execs": 7,
+  "timing_provenance": "harness-recorded",
+  "serving_ram": "11.0-11.3 GB local (GGUF 10.98 GB)",
+  "transcript": "B.full.md",
+  "code_only": "B.py"
+ },
+ "C": {
+  "wall": 226.4,
+  "tokens": 10041.0,
+  "rounds": 7,
+  "execs": 5,
+  "timing_provenance": "harness-recorded",
+  "serving_ram": "11.0-11.3 GB local (GGUF 10.98 GB)",
+  "transcript": "C.full.md",
+  "code_only": "C.py"
+ },
+ "E": {
+  "wall": 95.0,
+  "tokens": 4945.0,
+  "rounds": 4,
+  "execs": 2,
+  "timing_provenance": "harness-recorded",
+  "serving_ram": "11.5-12.5 GB local (GGUF 11.71 GB)",
+  "transcript": "E.full.md",
+  "code_only": "E.py"
+ },
+ "D": {
+  "wall": 201.5,
+  "tokens": 10236.0,
+  "rounds": 7,
+  "execs": 6,
+  "timing_provenance": "harness-recorded",
+  "serving_ram": "11.5-12.5 GB local (GGUF 11.71 GB)",
+  "transcript": "D.full.md",
+  "code_only": "D.py"
+ }
+}

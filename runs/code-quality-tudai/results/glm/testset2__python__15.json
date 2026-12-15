@@ -1,0 +1,122 @@
+{
+  "judge": "glm",
+  "model": "zai-org/GLM-5.3",
+  "question_key": "testset2/python/15",
+  "timestamp_utc": "2026-12-15T06:29:00.953948+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 8,
+        "overall": 91,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Hand-written Python triangular-solve loops add constant-factor overhead vs. vectorized solves",
+          "Forms (X^T X)^{-1} explicitly (via Cholesky solves), which is allowed but slightly less elegant than applying solves"
+        ],
+        "summary": "Fully correct HC3 implementation: leverage via ||L^{-1}x_i||^2, correct sandwich, symmetrized cov, int df, all shapes right. Hand-rolled forward/back substitution is correct but slower in constant factor than library triangular solves.",
+        "confidence": 0.95
+      },
+      "B": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 6,
+        "overall": 85,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "_chol_inverse calls np.linalg.solve (general LU) 2p times, giving ~O(p^4) work despite the docstring's O(np^2 + p^3) claim",
+          "Docstring wording 'never forms an inverse directly' is misleading since the full inverse matrix K is materialized"
+        ],
+        "summary": "Correct results and correct HC3 algebra throughout, with proper symmetrization and int df. However, building the inverse column-by-column with general np.linalg.solve calls is asymptotically wasteful and contradicts the stated complexity claim.",
+        "confidence": 0.9
+      },
+      "C": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 7,
+        "overall": 88,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Linv built with a Python double loop (O(p^2) interpreter iterations) instead of vectorized triangular solves",
+          "Forms the explicit inverse (X^T X)^{-1} = Linv^T Linv, permitted but less direct than solve-based application"
+        ],
+        "summary": "Correct HC3 computation with a properly derived triangular inverse of the Cholesky factor, correct leverage, sandwich, symmetrization, and int df. The scalar Python loop for Linv is a constant-factor inefficiency only.",
+        "confidence": 0.95
+      },
+      "D": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 93,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "np.linalg.solve on triangular L performs a general LU factorization (small constant-factor waste; scipy.linalg.solve_triangular would be tighter)"
+        ],
+        "summary": "Clean, fully correct HC3 implementation that never materializes (X^T X)^{-1}, applying it via two Cholesky-based solves; leverage, sandwich, symmetrization, shapes, and int df are all right. Only nit is using general solve instead of triangular solve on L.",
+        "confidence": 0.95
+      }
+    },
+    "ranking": [
+      [
+        "D"
+      ],
+      [
+        "A"
+      ],
+      [
+        "C"
+      ],
+      [
+        "B"
+      ]
+    ],
+    "notes": "All four submissions are mathematically correct and satisfy the contract; they differ only in how the Cholesky-based inverse/solves are realized, with D the cleanest and B carrying an O(p^4) inverse construction that contradicts its own complexity claim."
+  },
+  "transport": {
+    "latency_s": 25.055853128433228,
+    "model_requested": "zai-org/GLM-5.3",
+    "model_returned": "zai-org/GLM-5.3",
+    "litellm_model_name": "hosted_vllm/zai-org/GLM-5.3",
+    "usage": {
+      "completion_tokens": 2119,
+      "prompt_tokens": 2937,
+      "total_tokens": 5056,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1443
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 640,
+        "created_cache_tokens": 2240
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.012705800000000001",
+      "x-litellm-response-cost-original": "0.012705800000000001",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "0.0032158",
+      "x-litellm-response-cost-output": "0.009323600000000001",
+      "x-litellm-response-cost-cache-read": "0.0001664",
+      "x-litellm-response-cost-reasoning": "0.0063492",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "16",
+      "x-ratelimit-model_per_key-limit-requests": "20",
+      "x-ratelimit-model_per_key-remaining-tokens": "3386",
+      "x-ratelimit-model_per_key-limit-tokens": "6000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "1",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "4"
+    }
+  },
+  "raw_content": "{\"samples\":{\"A\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":8,\"overall\":91,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Hand-written Python triangular-solve loops add constant-factor overhead vs. vectorized solves\",\"Forms (X^T X)^{-1} explicitly (via Cholesky solves), which is allowed but slightly less elegant than applying solves\"],\"summary\":\"Fully correct HC3 implementation: leverage via ||L^{-1}x_i||^2, correct sandwich, symmetrized cov, int df, all shapes right. Hand-rolled forward/back substitution is correct but slower in constant factor than library triangular solves.\",\"confidence\":0.95},\"B\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":6,\"overall\":85,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"_chol_inverse calls np.linalg.solve (general LU) 2p times, giving ~O(p^4) work despite the docstring's O(np^2 + p^3) claim\",\"Docstring wording 'never forms an inverse directly' is misleading since the full inverse matrix K is materialized\"],\"summary\":\"Correct results and correct HC3 algebra throughout, with proper symmetrization and int df. However, building the inverse column-by-column with general np.linalg.solve calls is asymptotically wasteful and contradicts the stated complexity claim.\",\"confidence\":0.9},\"C\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":7,\"overall\":88,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Linv built with a Python double loop (O(p^2) interpreter iterations) instead of vectorized triangular solves\",\"Forms the explicit inverse (X^T X)^{-1} = Linv^T Linv, permitted but less direct than solve-based application\"],\"summary\":\"Correct HC3 computation with a properly derived triangular inverse of the Cholesky factor, correct leverage, sandwich, symmetrization, and int df. The scalar Python loop for Linv is a constant-factor inefficiency only.\",\"confidence\":0.95},\"D\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":93,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"np.linalg.solve on triangular L performs a general LU factorization (small constant-factor waste; scipy.linalg.solve_triangular would be tighter)\"],\"summary\":\"Clean, fully correct HC3 implementation that never materializes (X^T X)^{-1}, applying it via two Cholesky-based solves; leverage, sandwich, symmetrization, shapes, and int df are all right. Only nit is using general solve instead of triangular solve on L.\",\"confidence\":0.95}},\"ranking\":[[\"D\"],[\"A\"],[\"C\"],[\"B\"]],\"notes\":\"All four submissions are mathematically correct and satisfy the contract; they differ only in how the Cholesky-based inverse/solves are realized, with D the cleanest and B carrying an O(p^4) inverse construction that contradicts its own complexity claim.\"}"
+}

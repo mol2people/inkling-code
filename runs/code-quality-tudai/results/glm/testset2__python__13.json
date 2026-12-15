@@ -1,0 +1,116 @@
+{
+  "judge": "glm",
+  "model": "zai-org/GLM-5.3",
+  "question_key": "testset2/python/13",
+  "timestamp_utc": "2026-12-15T06:28:35.897299+00:00",
+  "parse_try": 2,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 8,
+        "overall": 90,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "Python-level loop over null rows instead of vectorized selection (still O(b*n_band))",
+          "Ad-hoc raveling of singleton-dim P_obs is defensive but slightly obscures the assumed 1-D contract"
+        ],
+        "summary": "Correct, spec-faithful implementation with proper NaN/edge handling and a clear docstring; the per-row loop is mildly less efficient than vectorized alternatives but asymptotically fine. Numerics are sound (double precision, exact trapezoid, correct ddof=1 SE and rank p-value).",
+        "confidence": 0.95
+      },
+      "B": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 93,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "Does not tolerate a 1-D P_null (spec implies 2-D, so out of scope)"
+        ],
+        "summary": "Fully vectorized, spec-exact implementation with a clear docstring and correct edge-case returns. Custom trapezoid via ellipsis handles both 1-D and 2-D inputs correctly and stably.",
+        "confidence": null
+      },
+      "C": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 93,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Clean vectorized solution using np.trapezoid with a np.trapz fallback, exact contract compliance, and correct SE/p formulas. atleast_2d gracefully handles a 1-D null input beyond the stated contract.",
+        "confidence": null
+      },
+      "D": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 7,
+        "efficiency": 10,
+        "overall": 88,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "No docstring or comments explaining the method, edge cases, or numerical behavior"
+        ],
+        "summary": "Correct and efficient vectorized implementation matching the spec exactly, including all NaN edge cases. Clarity is the only weakness: the code is terse and undocumented.",
+        "confidence": null
+      }
+    },
+    "ranking": [
+      [
+        "B",
+        "C"
+      ],
+      [
+        "A"
+      ],
+      [
+        "D"
+      ]
+    ],
+    "notes": "All four submissions are functionally correct and numerically sound; differences are limited to vectorization style and documentation quality."
+  },
+  "transport": {
+    "latency_s": 16.133255004882812,
+    "model_requested": "zai-org/GLM-5.3",
+    "model_returned": "zai-org/GLM-5.3",
+    "litellm_model_name": "hosted_vllm/zai-org/GLM-5.3",
+    "usage": {
+      "completion_tokens": 1386,
+      "prompt_tokens": 2776,
+      "total_tokens": 4162,
+      "completion_tokens_details": {
+        "reasoning_tokens": 888
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 2752,
+        "created_cache_tokens": 0
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.00684752",
+      "x-litellm-response-cost-original": "0.00684752",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "3.359999999999995e-05",
+      "x-litellm-response-cost-output": "0.0060984",
+      "x-litellm-response-cost-cache-read": "0.00071552",
+      "x-litellm-response-cost-reasoning": "0.0039072",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "17",
+      "x-ratelimit-model_per_key-limit-requests": "20",
+      "x-ratelimit-model_per_key-remaining-tokens": "4773",
+      "x-ratelimit-model_per_key-limit-tokens": "6000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "1",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "4"
+    }
+  },
+  "raw_content": "{\"samples\":{\"A\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":8,\"overall\":90,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"Python-level loop over null rows instead of vectorized selection (still O(b*n_band))\",\"Ad-hoc raveling of singleton-dim P_obs is defensive but slightly obscures the assumed 1-D contract\"],\"summary\":\"Correct, spec-faithful implementation with proper NaN/edge handling and a clear docstring; the per-row loop is mildly less efficient than vectorized alternatives but asymptotically fine. Numerics are sound (double precision, exact trapezoid, correct ddof=1 SE and rank p-value).\",\"confidence\":0.95},\"B\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":10,\"overall\":93,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"Does not tolerate a 1-D P_null (spec implies 2-D, so out of scope)\"],\"summary\":\"Fully vectorized, spec-exact implementation with a clear docstring and correct edge-case returns. Custom trapezoid via ellipsis handles both 1-D and 2-D inputs correctly and stably.\"},\"C\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":10,\"overall\":93,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Clean vectorized solution using np.trapezoid with a np.trapz fallback, exact contract compliance, and correct SE/p formulas. atleast_2d gracefully handles a 1-D null input beyond the stated contract.\"},\"D\":{\"correctness\":10,\"numerics\":10,\"clarity\":7,\"efficiency\":10,\"overall\":88,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"No docstring or comments explaining the method, edge cases, or numerical behavior\"],\"summary\":\"Correct and efficient vectorized implementation matching the spec exactly, including all NaN edge cases. Clarity is the only weakness: the code is terse and undocumented.\"}},\"ranking\":[[\"B\",\"C\"],[\"A\"],[\"D\"]],\"notes\":\"All four submissions are functionally correct and numerically sound; differences are limited to vectorization style and documentation quality.\"}"
+}

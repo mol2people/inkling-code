@@ -1,0 +1,116 @@
+{
+  "judge": "glm",
+  "model": "zai-org/GLM-5.3",
+  "question_key": "coding-20/19",
+  "timestamp_utc": "2026-12-15T06:19:46.229550+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 10,
+        "overall": 90,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "Sparse comments/docstring; relies on reshape(-1) for point flattening"
+        ],
+        "summary": "Correct, fully vectorized implementation with explicit method='linear' for the type-7 percentile and proper NaN handling for excluded columns. Logic, shapes, and edge cases (no finite columns, fewer than two surviving rows) all match the spec.",
+        "confidence": null
+      },
+      "B": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 91,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "Percentile method relies on NumPy default rather than being explicit"
+        ],
+        "summary": "Correct and concise implementation matching the spec exactly, with a clear docstring and clean masking of columns and rows. Only nit is implicit reliance on the default linear percentile method.",
+        "confidence": null
+      },
+      "C": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 10,
+        "efficiency": 10,
+        "overall": 93,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct, well-documented implementation that faithfully follows the spec including column/row filtering, ddof=1 SDs, and type-7 95th percentile multiplier. Clean structure with accurate docstring describing behavior and edge cases.",
+        "confidence": null
+      },
+      "D": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 10,
+        "overall": 90,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "No docstring; percentile method implicit"
+        ],
+        "summary": "Correct implementation with proper edge-case handling and NaN placement for excluded columns. Lacks documentation but is numerically sound and efficient.",
+        "confidence": null
+      }
+    },
+    "ranking": [
+      [
+        "C"
+      ],
+      [
+        "B"
+      ],
+      [
+        "A",
+        "D"
+      ]
+    ],
+    "notes": "All four submissions are correct and numerically equivalent; differences are only in documentation quality and explicitness of the percentile method.",
+    "confidence": 0.95
+  },
+  "transport": {
+    "latency_s": 10.402474641799927,
+    "model_requested": "zai-org/GLM-5.3",
+    "model_returned": "zai-org/GLM-5.3",
+    "litellm_model_name": "hosted_vllm/zai-org/GLM-5.3",
+    "usage": {
+      "completion_tokens": 930,
+      "prompt_tokens": 2268,
+      "total_tokens": 3198,
+      "completion_tokens_details": {
+        "reasoning_tokens": 504
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 640,
+        "created_cache_tokens": 1600
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.0065376",
+      "x-litellm-response-cost-original": "0.0065376",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "0.0022792",
+      "x-litellm-response-cost-output": "0.004092",
+      "x-litellm-response-cost-cache-read": "0.0001664",
+      "x-litellm-response-cost-reasoning": "0.0022176",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "14",
+      "x-ratelimit-model_per_key-limit-requests": "20",
+      "x-ratelimit-model_per_key-remaining-tokens": "2977",
+      "x-ratelimit-model_per_key-limit-tokens": "6000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "1",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "4"
+    }
+  },
+  "raw_content": "{\"samples\":{\"A\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":10,\"overall\":90,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"Sparse comments/docstring; relies on reshape(-1) for point flattening\"],\"summary\":\"Correct, fully vectorized implementation with explicit method='linear' for the type-7 percentile and proper NaN handling for excluded columns. Logic, shapes, and edge cases (no finite columns, fewer than two surviving rows) all match the spec.\"},\"B\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":10,\"overall\":91,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"Percentile method relies on NumPy default rather than being explicit\"],\"summary\":\"Correct and concise implementation matching the spec exactly, with a clear docstring and clean masking of columns and rows. Only nit is implicit reliance on the default linear percentile method.\"},\"C\":{\"correctness\":10,\"numerics\":10,\"clarity\":10,\"efficiency\":10,\"overall\":93,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct, well-documented implementation that faithfully follows the spec including column/row filtering, ddof=1 SDs, and type-7 95th percentile multiplier. Clean structure with accurate docstring describing behavior and edge cases.\"},\"D\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":10,\"overall\":90,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"No docstring; percentile method implicit\"],\"summary\":\"Correct implementation with proper edge-case handling and NaN placement for excluded columns. Lacks documentation but is numerically sound and efficient.\"}},\"ranking\":[[\"C\"],[\"B\"],[\"A\",\"D\"]],\"notes\":\"All four submissions are correct and numerically equivalent; differences are only in documentation quality and explicitness of the percentile method.\",\"confidence\":0.95}"
+}

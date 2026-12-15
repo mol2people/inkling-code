@@ -1,0 +1,126 @@
+{
+  "judge": "deepseek",
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+  "question_key": "testset2/python/12",
+  "timestamp_utc": "2026-12-15T06:27:49.612973+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 6,
+        "numerics": 8,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 66,
+        "defect_level": "major",
+        "major_defects": [
+          "Does not align/truncate the three vectors; boolean-mask indexing fails when input lengths differ."
+        ],
+        "minor_defects": [
+          "Converts dates to float before differencing, losing exactness for very large integers.",
+          "Docstring claims alignment that the code does not perform."
+        ],
+        "summary": "Correct for equal-length inputs, but omits the required vector alignment and can fail on unequal lengths.",
+        "confidence": 0.8
+      },
+      "B": {
+        "correctness": 9,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 90,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Extra non-finite check on the ratio can return NaN instead of a clipped value in extreme overflow.",
+          "Docstring says all arithmetic is float64, though integer date differences are computed in integer dtype."
+        ],
+        "summary": "Robust, clear implementation that truncates to common length and computes the required covariance/variance ratio correctly.",
+        "confidence": 0.88
+      },
+      "C": {
+        "correctness": 9,
+        "numerics": 9,
+        "clarity": 7,
+        "efficiency": 9,
+        "overall": 86,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "No docstring.",
+          "Integer date differences are computed before casting to float, which can overflow for narrow integer dtypes."
+        ],
+        "summary": "Correct and efficient implementation with proper truncation alignment, but less documented than B.",
+        "confidence": 0.86
+      },
+      "D": {
+        "correctness": 7,
+        "numerics": 8,
+        "clarity": 9,
+        "efficiency": 8,
+        "overall": 74,
+        "defect_level": "major",
+        "major_defects": [
+          "Uses broadcasting rather than truncation to align vectors; raises for non-broadcastable unequal lengths and can silently broadcast length-1 inputs."
+        ],
+        "minor_defects": [
+          "Casts dates to float before differencing, losing exactness for very large integers."
+        ],
+        "summary": "Numerically sound and well documented, but its broadcast-based alignment does not match truncation-to-common-length alignment and can fail or silently change semantics on unequal lengths.",
+        "confidence": 0.8
+      }
+    },
+    "ranking": [
+      [
+        "B"
+      ],
+      [
+        "C"
+      ],
+      [
+        "D"
+      ],
+      [
+        "A"
+      ]
+    ],
+    "notes": "B and C correctly truncate to the shortest common length; D broadcasts, and A does not align at all."
+  },
+  "transport": {
+    "latency_s": 112.17258310317993,
+    "model_requested": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "model_returned": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "litellm_model_name": "hosted_vllm/deepseek-ai/DeepSeek-V4.1-Flash",
+    "usage": {
+      "completion_tokens": 18240,
+      "prompt_tokens": 2823,
+      "total_tokens": 21063,
+      "completion_tokens_details": {
+        "reasoning_tokens": 17723
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 704,
+        "created_cache_tokens": 2112
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.011263961999999999",
+      "x-litellm-response-cost-original": "0.011263961999999999",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "0.00031785",
+      "x-litellm-response-cost-output": "0.010943999999999999",
+      "x-litellm-response-cost-cache-read": "2.112e-06",
+      "x-litellm-response-cost-reasoning": "0.010633799999999999",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "57",
+      "x-ratelimit-model_per_key-limit-requests": "60",
+      "x-ratelimit-model_per_key-remaining-tokens": "42",
+      "x-ratelimit-model_per_key-limit-tokens": "20000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "2",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "6"
+    }
+  },
+  "raw_content": "{\"samples\":{\"A\":{\"correctness\":6,\"numerics\":8,\"clarity\":8,\"efficiency\":9,\"overall\":66,\"defect_level\":\"major\",\"major_defects\":[\"Does not align/truncate the three vectors; boolean-mask indexing fails when input lengths differ.\"],\"minor_defects\":[\"Converts dates to float before differencing, losing exactness for very large integers.\",\"Docstring claims alignment that the code does not perform.\"],\"summary\":\"Correct for equal-length inputs, but omits the required vector alignment and can fail on unequal lengths.\",\"confidence\":0.8},\"B\":{\"correctness\":9,\"numerics\":9,\"clarity\":9,\"efficiency\":9,\"overall\":90,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Extra non-finite check on the ratio can return NaN instead of a clipped value in extreme overflow.\",\"Docstring says all arithmetic is float64, though integer date differences are computed in integer dtype.\"],\"summary\":\"Robust, clear implementation that truncates to common length and computes the required covariance/variance ratio correctly.\",\"confidence\":0.88},\"C\":{\"correctness\":9,\"numerics\":9,\"clarity\":7,\"efficiency\":9,\"overall\":86,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"No docstring.\",\"Integer date differences are computed before casting to float, which can overflow for narrow integer dtypes.\"],\"summary\":\"Correct and efficient implementation with proper truncation alignment, but less documented than B.\",\"confidence\":0.86},\"D\":{\"correctness\":7,\"numerics\":8,\"clarity\":9,\"efficiency\":8,\"overall\":74,\"defect_level\":\"major\",\"major_defects\":[\"Uses broadcasting rather than truncation to align vectors; raises for non-broadcastable unequal lengths and can silently broadcast length-1 inputs.\"],\"minor_defects\":[\"Casts dates to float before differencing, losing exactness for very large integers.\"],\"summary\":\"Numerically sound and well documented, but its broadcast-based alignment does not match truncation-to-common-length alignment and can fail or silently change semantics on unequal lengths.\",\"confidence\":0.8}},\"ranking\":[[\"B\"],[\"C\"],[\"D\"],[\"A\"]],\"notes\":\"B and C correctly truncate to the shortest common length; D broadcasts, and A does not align at all.\"}"
+}

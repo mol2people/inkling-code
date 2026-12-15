@@ -1,0 +1,116 @@
+{
+  "judge": "deepseek",
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+  "question_key": "testset2/python/08",
+  "timestamp_utc": "2026-12-15T06:25:15.737331+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 10,
+        "efficiency": 10,
+        "overall": 95,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct, clear implementation with proper sort-order mapping, tie handling, non-contiguous support, and input preservation.",
+        "confidence": 0.98
+      },
+      "B": {
+        "correctness": 2,
+        "numerics": 5,
+        "clarity": 5,
+        "efficiency": 8,
+        "overall": 35,
+        "defect_level": "major",
+        "major_defects": [
+          "Sorted adjusted values are assigned to finite positions in original order rather than mapped back through the sort order, so results are wrong for unsorted inputs and tied Holm values can differ."
+        ],
+        "minor_defects": [
+          "No docstring/explanation of complexity or numerical guarantees."
+        ],
+        "summary": "Core sorted formulas are correct, but sorted adjusted values are assigned to finite positions in original order, so unsorted inputs produce wrong BH/Holm values and tied Holm values can differ.",
+        "confidence": 0.99
+      },
+      "C": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 88,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "No docstring/explanation of complexity or numerical guarantees.",
+          "Always copies the input via np.array, a minor unnecessary O(n) copy."
+        ],
+        "summary": "Correct implementation with proper sort-order mapping and tie behavior; lacks a docstring/explanation and makes an unnecessary full input copy.",
+        "confidence": 0.95
+      },
+      "D": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 10,
+        "efficiency": 10,
+        "overall": 95,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct, well-documented implementation with proper sort-order mapping, tie handling, non-contiguous support, and input preservation.",
+        "confidence": 0.98
+      }
+    },
+    "ranking": [
+      [
+        "A",
+        "D"
+      ],
+      [
+        "C"
+      ],
+      [
+        "B"
+      ]
+    ],
+    "notes": "A, C, and D implement the required BH/Holm formulas and correctly map sorted results back to original positions; B fails to map through the sort order."
+  },
+  "transport": {
+    "latency_s": 42.359609842300415,
+    "model_requested": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "model_returned": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "litellm_model_name": "hosted_vllm/deepseek-ai/DeepSeek-V4.1-Flash",
+    "usage": {
+      "completion_tokens": 13628,
+      "prompt_tokens": 2499,
+      "total_tokens": 16127,
+      "completion_tokens_details": {
+        "reasoning_tokens": 13169
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 704,
+        "created_cache_tokens": 1792
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.008448162",
+      "x-litellm-response-cost-original": "0.008448162",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "0.00026925",
+      "x-litellm-response-cost-output": "0.0081768",
+      "x-litellm-response-cost-cache-read": "2.112e-06",
+      "x-litellm-response-cost-reasoning": "0.0079014",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "57",
+      "x-ratelimit-model_per_key-limit-requests": "60",
+      "x-ratelimit-model_per_key-remaining-tokens": "4060",
+      "x-ratelimit-model_per_key-limit-tokens": "20000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "3",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "6"
+    }
+  },
+  "raw_content": "{\"samples\":{\"A\":{\"correctness\":10,\"numerics\":10,\"clarity\":10,\"efficiency\":10,\"overall\":95,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct, clear implementation with proper sort-order mapping, tie handling, non-contiguous support, and input preservation.\",\"confidence\":0.98},\"B\":{\"correctness\":2,\"numerics\":5,\"clarity\":5,\"efficiency\":8,\"overall\":35,\"defect_level\":\"major\",\"major_defects\":[\"Sorted adjusted values are assigned to finite positions in original order rather than mapped back through the sort order, so results are wrong for unsorted inputs and tied Holm values can differ.\"],\"minor_defects\":[\"No docstring/explanation of complexity or numerical guarantees.\"],\"summary\":\"Core sorted formulas are correct, but sorted adjusted values are assigned to finite positions in original order, so unsorted inputs produce wrong BH/Holm values and tied Holm values can differ.\",\"confidence\":0.99},\"C\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":9,\"overall\":88,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"No docstring/explanation of complexity or numerical guarantees.\",\"Always copies the input via np.array, a minor unnecessary O(n) copy.\"],\"summary\":\"Correct implementation with proper sort-order mapping and tie behavior; lacks a docstring/explanation and makes an unnecessary full input copy.\",\"confidence\":0.95},\"D\":{\"correctness\":10,\"numerics\":10,\"clarity\":10,\"efficiency\":10,\"overall\":95,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct, well-documented implementation with proper sort-order mapping, tie handling, non-contiguous support, and input preservation.\",\"confidence\":0.98}},\"ranking\":[[\"A\",\"D\"],[\"C\"],[\"B\"]],\"notes\":\"A, C, and D implement the required BH/Holm formulas and correctly map sorted results back to original positions; B fails to map through the sort order.\"}"
+}

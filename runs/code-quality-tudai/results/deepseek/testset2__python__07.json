@@ -1,0 +1,115 @@
+{
+  "judge": "deepseek",
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+  "question_key": "testset2/python/07",
+  "timestamp_utc": "2026-12-15T06:23:31.464799+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 9,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 90,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Casts input to np.int64, which can overflow for Python integers outside the int64 range."
+        ],
+        "summary": "Correct greedy implementation with exact half-open interval counting and proper handling of zero starts. Minor edge-case risk from the explicit int64 cast.",
+        "confidence": 0.9
+      },
+      "B": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 92,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct and clear implementation; preserves input and handles empty input and zero starts correctly. Uses exact searchsorted counts for all required intervals.",
+        "confidence": 0.92
+      },
+      "C": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 88,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Docstring claims O(1) extra space beyond the output tuple, but np.asarray may copy the input and the temporary out list uses O(k) space."
+        ],
+        "summary": "Correct greedy implementation with exact integer interval counts. The only issue is an inaccurate extra-space complexity claim in the docstring.",
+        "confidence": 0.9
+      },
+      "D": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 95,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct vectorized validity computation followed by the required greedy scan. Clear, exact, and more efficient than the per-candidate Python-loop variants.",
+        "confidence": 0.93
+      }
+    },
+    "ranking": [
+      [
+        "D"
+      ],
+      [
+        "B"
+      ],
+      [
+        "A"
+      ],
+      [
+        "C"
+      ]
+    ],
+    "notes": "All four submissions implement the required greedy semantics correctly. D is the most efficient; A has a minor int64 overflow edge case; C has a minor inaccurate space-complexity claim."
+  },
+  "transport": {
+    "latency_s": 32.11725115776062,
+    "model_requested": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "model_returned": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "litellm_model_name": "hosted_vllm/deepseek-ai/DeepSeek-V4.1-Flash",
+    "usage": {
+      "completion_tokens": 7903,
+      "prompt_tokens": 2079,
+      "total_tokens": 9982,
+      "completion_tokens_details": {
+        "reasoning_tokens": 7464
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 704,
+        "created_cache_tokens": 1344
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.004950161999999999",
+      "x-litellm-response-cost-original": "0.004950161999999999",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "0.00020625",
+      "x-litellm-response-cost-output": "0.004741799999999999",
+      "x-litellm-response-cost-cache-read": "2.112e-06",
+      "x-litellm-response-cost-reasoning": "0.0044784",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "58",
+      "x-ratelimit-model_per_key-limit-requests": "60",
+      "x-ratelimit-model_per_key-remaining-tokens": "4148",
+      "x-ratelimit-model_per_key-limit-tokens": "20000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "3",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "6"
+    }
+  },
+  "raw_content": "{\"samples\":{\"A\":{\"correctness\":9,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":90,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Casts input to np.int64, which can overflow for Python integers outside the int64 range.\"],\"summary\":\"Correct greedy implementation with exact half-open interval counting and proper handling of zero starts. Minor edge-case risk from the explicit int64 cast.\",\"confidence\":0.9},\"B\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":92,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct and clear implementation; preserves input and handles empty input and zero starts correctly. Uses exact searchsorted counts for all required intervals.\",\"confidence\":0.92},\"C\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":9,\"overall\":88,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Docstring claims O(1) extra space beyond the output tuple, but np.asarray may copy the input and the temporary out list uses O(k) space.\"],\"summary\":\"Correct greedy implementation with exact integer interval counts. The only issue is an inaccurate extra-space complexity claim in the docstring.\",\"confidence\":0.9},\"D\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":10,\"overall\":95,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct vectorized validity computation followed by the required greedy scan. Clear, exact, and more efficient than the per-candidate Python-loop variants.\",\"confidence\":0.93}},\"ranking\":[[\"D\"],[\"B\"],[\"A\"],[\"C\"]],\"notes\":\"All four submissions implement the required greedy semantics correctly. D is the most efficient; A has a minor int64 overflow edge case; C has a minor inaccurate space-complexity claim.\"}"
+}

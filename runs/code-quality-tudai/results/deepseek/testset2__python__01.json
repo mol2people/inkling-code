@@ -1,0 +1,115 @@
+{
+  "judge": "deepseek",
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+  "question_key": "testset2/python/01",
+  "timestamp_utc": "2026-12-15T06:21:41.419559+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 92,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct, reproducible implementation using lexsort and one choice call per cell; clear and efficient.",
+        "confidence": null
+      },
+      "B": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 88,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct and simple dict-based implementation; no docstring but behavior is clear.",
+        "confidence": null
+      },
+      "C": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 87,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Docstring says draw cost is 'in double precision'; indices are int64 and no real arithmetic is involved."
+        ],
+        "summary": "Correct implementation with extra validation; minor inaccurate docstring wording.",
+        "confidence": null
+      },
+      "D": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 7,
+        "efficiency": 8,
+        "overall": 82,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Docstring claims O(n log n) time and O(n) space, but output and draw cost are O(B*n)."
+        ],
+        "summary": "Correct implementation, but its complexity claim is inaccurate and tolist adds minor overhead.",
+        "confidence": null
+      }
+    },
+    "ranking": [
+      [
+        "A"
+      ],
+      [
+        "B"
+      ],
+      [
+        "C"
+      ],
+      [
+        "D"
+      ]
+    ],
+    "notes": "All four implement the required RNG protocol correctly; differences are documentation accuracy and minor efficiency."
+  },
+  "transport": {
+    "latency_s": 48.50539016723633,
+    "model_requested": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "model_returned": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "litellm_model_name": "hosted_vllm/deepseek-ai/DeepSeek-V4.1-Flash",
+    "usage": {
+      "completion_tokens": 12364,
+      "prompt_tokens": 2280,
+      "total_tokens": 14644,
+      "completion_tokens_details": {
+        "reasoning_tokens": 12017
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 2240,
+        "created_cache_tokens": 0
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.00743112",
+      "x-litellm-response-cost-original": "0.00743112",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "6e-06",
+      "x-litellm-response-cost-output": "0.0074184",
+      "x-litellm-response-cost-cache-read": "6.72e-06",
+      "x-litellm-response-cost-reasoning": "0.0072102",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "58",
+      "x-ratelimit-model_per_key-limit-requests": "60",
+      "x-ratelimit-model_per_key-remaining-tokens": "19998",
+      "x-ratelimit-model_per_key-limit-tokens": "20000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "4",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "6"
+    }
+  },
+  "raw_content": "{\"samples\":{\"A\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":92,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct, reproducible implementation using lexsort and one choice call per cell; clear and efficient.\"},\"B\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":9,\"overall\":88,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct and simple dict-based implementation; no docstring but behavior is clear.\"},\"C\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":9,\"overall\":87,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Docstring says draw cost is 'in double precision'; indices are int64 and no real arithmetic is involved.\"],\"summary\":\"Correct implementation with extra validation; minor inaccurate docstring wording.\"},\"D\":{\"correctness\":10,\"numerics\":10,\"clarity\":7,\"efficiency\":8,\"overall\":82,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Docstring claims O(n log n) time and O(n) space, but output and draw cost are O(B*n).\"],\"summary\":\"Correct implementation, but its complexity claim is inaccurate and tolist adds minor overhead.\"}},\"ranking\":[[\"A\"],[\"B\"],[\"C\"],[\"D\"]],\"notes\":\"All four implement the required RNG protocol correctly; differences are documentation accuracy and minor efficiency.\"}"
+}

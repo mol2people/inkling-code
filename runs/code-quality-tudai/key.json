@@ -1,0 +1,128 @@
+{
+  "coding-20/01": {
+    "A": "ud-14g-ck",
+    "B": "qwen4-12g-ck",
+    "C": "swift-qwen4-12g-ck",
+    "D": "apex-14g-ck"
+  },
+  "coding-20/05": {
+    "A": "swift-qwen4-12g-ck",
+    "B": "qwen4-12g-ck",
+    "C": "ud-14g-ck",
+    "D": "apex-14g-ck"
+  },
+  "coding-20/09": {
+    "A": "ud-14g-ck",
+    "B": "apex-14g-ck",
+    "C": "swift-qwen4-12g-ck",
+    "D": "qwen4-12g-ck"
+  },
+  "coding-20/12": {
+    "A": "ud-14g-ck",
+    "B": "qwen4-12g-ck",
+    "C": "swift-qwen4-12g-ck",
+    "D": "apex-14g-ck"
+  },
+  "coding-20/15": {
+    "A": "qwen4-12g-ck",
+    "B": "apex-14g-ck",
+    "C": "ud-14g-ck",
+    "D": "swift-qwen4-12g-ck"
+  },
+  "coding-20/19": {
+    "A": "apex-14g-ck",
+    "B": "swift-qwen4-12g-ck",
+    "C": "qwen4-12g-ck",
+    "D": "ud-14g-ck"
+  },
+  "testset2/python/01": {
+    "A": "swift-qwen4-12g-ck",
+    "B": "apex-14g-ck",
+    "C": "qwen4-12g-ck",
+    "D": "ud-14g-ck"
+  },
+  "testset2/python/02": {
+    "A": "qwen4-12g-ck",
+    "B": "ud-14g-ck",
+    "C": "apex-14g-ck",
+    "D": "swift-qwen4-12g-ck"
+  },
+  "testset2/python/03": {
+    "A": "swift-qwen4-12g-ck",
+    "B": "apex-14g-ck",
+    "C": "ud-14g-ck",
+    "D": "qwen4-12g-ck"
+  },
+  "testset2/python/04": {
+    "A": "qwen4-12g-ck",
+    "B": "swift-qwen4-12g-ck",
+    "C": "apex-14g-ck",
+    "D": "ud-14g-ck"
+  },
+  "testset2/python/05": {
+    "A": "apex-14g-ck",
+    "B": "swift-qwen4-12g-ck",
+    "C": "qwen4-12g-ck",
+    "D": "ud-14g-ck"
+  },
+  "testset2/python/06": {
+    "A": "qwen4-12g-ck",
+    "B": "swift-qwen4-12g-ck",
+    "C": "apex-14g-ck",
+    "D": "ud-14g-ck"
+  },
+  "testset2/python/07": {
+    "A": "ud-14g-ck",
+    "B": "swift-qwen4-12g-ck",
+    "C": "apex-14g-ck",
+    "D": "qwen4-12g-ck"
+  },
+  "testset2/python/08": {
+    "A": "apex-14g-ck",
+    "B": "swift-qwen4-12g-ck",
+    "C": "ud-14g-ck",
+    "D": "qwen4-12g-ck"
+  },
+  "testset2/python/09": {
+    "A": "swift-qwen4-12g-ck",
+    "B": "apex-14g-ck",
+    "C": "qwen4-12g-ck",
+    "D": "ud-14g-ck"
+  },
+  "testset2/python/10": {
+    "A": "ud-14g-ck",
+    "B": "qwen4-12g-ck",
+    "C": "apex-14g-ck",
+    "D": "swift-qwen4-12g-ck"
+  },
+  "testset2/python/11": {
+    "A": "apex-14g-ck",
+    "B": "qwen4-12g-ck",
+    "C": "ud-14g-ck",
+    "D": "swift-qwen4-12g-ck"
+  },
+  "testset2/python/12": {
+    "A": "qwen4-12g-ck",
+    "B": "swift-qwen4-12g-ck",
+    "C": "ud-14g-ck",
+    "D": "apex-14g-ck"
+  },
+  "testset2/python/13": {
+    "A": "ud-14g-ck",
+    "B": "qwen4-12g-ck",
+    "C": "swift-qwen4-12g-ck",
+    "D": "apex-14g-ck"
+  },
+  "testset2/python/14": {
+    "A": "ud-14g-ck",
+    "B": "swift-qwen4-12g-ck",
+    "C": "qwen4-12g-ck",
+    "D": "apex-14g-ck"
+  },
+  "testset2/python/15": {
+    "A": "qwen4-12g-ck",
+    "B": "apex-14g-ck",
+    "C": "swift-qwen4-12g-ck",
+    "D": "ud-14g-ck"
+  }
+}

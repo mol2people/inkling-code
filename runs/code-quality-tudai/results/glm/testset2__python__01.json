@@ -1,0 +1,120 @@
+{
+  "judge": "glm",
+  "model": "zai-org/GLM-5.3",
+  "question_key": "testset2/python/01",
+  "timestamp_utc": "2026-12-15T06:20:40.665701+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 93,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "No int(B) cast (harmless given valid inputs)"
+        ],
+        "summary": "Correct, reproducible implementation using np.lexsort((strata, labels)) for ascending (label, stratum) cell order, sorted positions per cell, one rng.choice call per cell, and correct scatter into res[:, cell]. Matches the specified RNG protocol and edge cases exactly.",
+        "confidence": 0.9
+      },
+      "B": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 7,
+        "efficiency": 9,
+        "overall": 86,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "No docstring or comments",
+          "Uses intp rather than int64 for positions (equivalent on 64-bit platforms)"
+        ],
+        "summary": "Correct dict-based grouping with sorted (label, stratum) key order, ascending positions, one choice call per cell, and proper scatter; produces the canonical stream. Lacks any documentation, hurting scientific readability.",
+        "confidence": 0.88
+      },
+      "C": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 91,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "Docstring phrase 'O(B * n) in double precision' is slightly odd since draws are integer-indexed"
+        ],
+        "summary": "Correct and reproducible with clear structure, input checks, ascending cell order via sorted(cells), ascending positions, and one choice call per cell. Faithful to the spec including the (B, 0) empty case.",
+        "confidence": 0.9
+      },
+      "D": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 88,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Docstring complexity claim 'O(n log n) time and O(n) space' ignores the B-dependent draw cost and the B x n output"
+        ],
+        "summary": "Correct implementation using tolist() for native-type keys, sorted cell order, ascending positions, and one choice call per cell, matching the canonical RNG stream. The complexity claim in the docstring understates the B-dependent time and output space.",
+        "confidence": 0.88
+      }
+    },
+    "ranking": [
+      [
+        "A"
+      ],
+      [
+        "C"
+      ],
+      [
+        "D"
+      ],
+      [
+        "B"
+      ]
+    ],
+    "notes": "All four submissions implement the specified protocol identically (same cell order, ascending positions, one Generator(PCG64(int(seed))).choice call per cell), so they should produce bit-identical outputs; differences are documentation quality and a slightly inaccurate complexity claim in D."
+  },
+  "transport": {
+    "latency_s": 54.43525195121765,
+    "model_requested": "zai-org/GLM-5.3",
+    "model_returned": "zai-org/GLM-5.3",
+    "litellm_model_name": "hosted_vllm/zai-org/GLM-5.3",
+    "usage": {
+      "completion_tokens": 5429,
+      "prompt_tokens": 2198,
+      "total_tokens": 7627,
+      "completion_tokens_details": {
+        "reasoning_tokens": 4869
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 2176,
+        "created_cache_tokens": 0
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.02448416",
+      "x-litellm-response-cost-original": "0.02448416",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "3.079999999999999e-05",
+      "x-litellm-response-cost-output": "0.023887600000000002",
+      "x-litellm-response-cost-cache-read": "0.00056576",
+      "x-litellm-response-cost-reasoning": "0.0214236",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "13",
+      "x-ratelimit-model_per_key-limit-requests": "20",
+      "x-ratelimit-model_per_key-remaining-tokens": "2046",
+      "x-ratelimit-model_per_key-limit-tokens": "6000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "1",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "4"
+    }
+  },
+  "raw_content": "{\"samples\":{\"A\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":93,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"No int(B) cast (harmless given valid inputs)\"],\"summary\":\"Correct, reproducible implementation using np.lexsort((strata, labels)) for ascending (label, stratum) cell order, sorted positions per cell, one rng.choice call per cell, and correct scatter into res[:, cell]. Matches the specified RNG protocol and edge cases exactly.\",\"confidence\":0.9},\"B\":{\"correctness\":10,\"numerics\":10,\"clarity\":7,\"efficiency\":9,\"overall\":86,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"No docstring or comments\",\"Uses intp rather than int64 for positions (equivalent on 64-bit platforms)\"],\"summary\":\"Correct dict-based grouping with sorted (label, stratum) key order, ascending positions, one choice call per cell, and proper scatter; produces the canonical stream. Lacks any documentation, hurting scientific readability.\",\"confidence\":0.88},\"C\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":91,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"Docstring phrase 'O(B * n) in double precision' is slightly odd since draws are integer-indexed\"],\"summary\":\"Correct and reproducible with clear structure, input checks, ascending cell order via sorted(cells), ascending positions, and one choice call per cell. Faithful to the spec including the (B, 0) empty case.\",\"confidence\":0.9},\"D\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":9,\"overall\":88,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Docstring complexity claim 'O(n log n) time and O(n) space' ignores the B-dependent draw cost and the B x n output\"],\"summary\":\"Correct implementation using tolist() for native-type keys, sorted cell order, ascending positions, and one choice call per cell, matching the canonical RNG stream. The complexity claim in the docstring understates the B-dependent time and output space.\",\"confidence\":0.88}},\"ranking\":[[\"A\"],[\"C\"],[\"D\"],[\"B\"]],\"notes\":\"All four submissions implement the specified protocol identically (same cell order, ascending positions, one Generator(PCG64(int(seed))).choice call per cell), so they should produce bit-identical outputs; differences are documentation quality and a slightly inaccurate complexity claim in D.\"}"
+}

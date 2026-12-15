@@ -1,0 +1,115 @@
+{
+  "judge": "glm",
+  "model": "zai-org/GLM-5.3",
+  "question_key": "testset2/python/05",
+  "timestamp_utc": "2026-12-15T06:22:25.361857+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 8,
+        "overall": 90,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct implementation with explicit n=0/n=1 handling, shape-preserving output, and a dict-based O(nL) lag lookup that respects all constraints. Lag accumulation uses pure-Python loops rather than vectorized search, a mild inefficiency only.",
+        "confidence": 0.9
+      },
+      "B": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 91,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Docstring claims O(nL) work but searchsorted per lag is O(nL log n)",
+          "Output is flattened to shape (m,) rather than preserving a multi-dimensional freqs shape; no guard against a negative max_lag producing L=-1 (IndexError on g[0])"
+        ],
+        "summary": "Correct, vectorized implementation using searchsorted per lag with proper validity checks; the n=1 case falls through the general path correctly. Only minor documentation/edge warts.",
+        "confidence": 0.88
+      },
+      "C": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 91,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct, vectorized implementation with clean edge handling (n=0 NaN, L<=0 returns g0) and accurate docstring. Matches the spec exactly for 1-D freqs; only nit is output flattening for non-1-D freqs, which the spec does not require.",
+        "confidence": 0.9
+      },
+      "D": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 8,
+        "overall": 88,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Docstring sentence 'g0 is returned second term outside the lag loop' is garbled/misleading",
+          "Lag accumulation uses pure-Python dict loops rather than vectorized search (still within constraints)"
+        ],
+        "summary": "Correct implementation that preserves freqs shape, guards L, and skips zero g_k terms harmlessly. Slightly weaker clarity and efficiency than the vectorized variants.",
+        "confidence": 0.88
+      }
+    },
+    "ranking": [
+      [
+        "B",
+        "C"
+      ],
+      [
+        "A"
+      ],
+      [
+        "D"
+      ]
+    ],
+    "notes": "All four submissions are correct on the stated contract (g0, lag-conditioned means, Bartlett weights, n=0 NaN, n=1 e[0]^2, no n-by-n allocation). B and C are vectorized via searchsorted; A and D use dict loops that remain within the O(nL) budget for n=6000, L=20. Differences are minor documentation and shape-preservation details."
+  },
+  "transport": {
+    "latency_s": 67.01212477684021,
+    "model_requested": "zai-org/GLM-5.3",
+    "model_returned": "zai-org/GLM-5.3",
+    "litellm_model_name": "hosted_vllm/zai-org/GLM-5.3",
+    "usage": {
+      "completion_tokens": 5661,
+      "prompt_tokens": 2992,
+      "total_tokens": 8653,
+      "completion_tokens_details": {
+        "reasoning_tokens": 5069
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 640,
+        "created_cache_tokens": 2304
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.0283676",
+      "x-litellm-response-cost-original": "0.0283676",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "0.0032928",
+      "x-litellm-response-cost-output": "0.0249084",
+      "x-litellm-response-cost-cache-read": "0.0001664",
+      "x-litellm-response-cost-reasoning": "0.0223036",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "16",
+      "x-ratelimit-model_per_key-limit-requests": "20",
+      "x-ratelimit-model_per_key-remaining-tokens": "2435",
+      "x-ratelimit-model_per_key-limit-tokens": "6000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "1",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "4"
+    }
+  },
+  "raw_content": "{\"samples\":{\"A\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":8,\"overall\":90,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct implementation with explicit n=0/n=1 handling, shape-preserving output, and a dict-based O(nL) lag lookup that respects all constraints. Lag accumulation uses pure-Python loops rather than vectorized search, a mild inefficiency only.\",\"confidence\":0.9},\"B\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":91,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Docstring claims O(nL) work but searchsorted per lag is O(nL log n)\",\"Output is flattened to shape (m,) rather than preserving a multi-dimensional freqs shape; no guard against a negative max_lag producing L=-1 (IndexError on g[0])\"],\"summary\":\"Correct, vectorized implementation using searchsorted per lag with proper validity checks; the n=1 case falls through the general path correctly. Only minor documentation/edge warts.\",\"confidence\":0.88},\"C\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":91,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct, vectorized implementation with clean edge handling (n=0 NaN, L<=0 returns g0) and accurate docstring. Matches the spec exactly for 1-D freqs; only nit is output flattening for non-1-D freqs, which the spec does not require.\",\"confidence\":0.9},\"D\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":8,\"overall\":88,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Docstring sentence 'g0 is returned second term outside the lag loop' is garbled/misleading\",\"Lag accumulation uses pure-Python dict loops rather than vectorized search (still within constraints)\"],\"summary\":\"Correct implementation that preserves freqs shape, guards L, and skips zero g_k terms harmlessly. Slightly weaker clarity and efficiency than the vectorized variants.\",\"confidence\":0.88}},\"ranking\":[[\"B\",\"C\"],[\"A\"],[\"D\"]],\"notes\":\"All four submissions are correct on the stated contract (g0, lag-conditioned means, Bartlett weights, n=0 NaN, n=1 e[0]^2, no n-by-n allocation). B and C are vectorized via searchsorted; A and D use dict loops that remain within the O(nL) budget for n=6000, L=20. Differences are minor documentation and shape-preservation details.\"}"
+}

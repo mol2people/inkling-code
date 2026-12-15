@@ -1,0 +1,15 @@
+{
+  "usage": {
+    "completion_tokens": 7981,
+    "prompt_tokens": 2280,
+    "total_tokens": 10261,
+    "completion_tokens_details": {
+      "reasoning_tokens": 7608
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "created_cache_tokens": 2240
+    }
+  },
+  "raw": "{\"samples\":{\"A\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":92,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct, efficient implementation using lexsort and one choice call per cell; matches the RNG protocol and output contract.\",\"confidence\":0.97},\"B\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":9,\"overall\":88,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct and straightforward dict-based implementation with no substantive issues.\",\"confidence\":0.96},\"C\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":9,\"overall\":86,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Docstring says draw cost is 'in double precision' and omits sorting cost.\"],\"summary\":\"Correct implementation with extra validation; minor inaccurate docstring wording.\",\"confidence\":0.95},\"D\":{\"correctness\":10,\"numerics\":10,\"clarity\":7,\"efficiency\":7,\"overall\":80,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Docstring complexity O(n log n) time and O(n) space ignores O(B*n) draws and result storage.\",\"tolist conversion adds Python-object overhead.\"],\"summary\":\"Correct implementation, but complexity claims are inaccurate and tolist is less efficient.\",\"confidence\":0.94}},\"ranking\":[[\"A\"],[\"B\"],[\"C\"],[\"D\"]],\"notes\":\"All four satisfy the core RNG and scattering contract; differences are documentation accuracy and efficiency.\"}"
+}

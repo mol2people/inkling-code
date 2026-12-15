@@ -1,0 +1,56 @@
+deepseek: 21 questions to run, parallel=4
+[1/21] deepseek coding-20/01: calling deepseek-ai/DeepSeek-V4.1-Flash
+[2/21] deepseek coding-20/05: calling deepseek-ai/DeepSeek-V4.1-Flash
+[3/21] deepseek coding-20/09: calling deepseek-ai/DeepSeek-V4.1-Flash
+[4/21] deepseek coding-20/12: calling deepseek-ai/DeepSeek-V4.1-Flash
+[2/21] deepseek coding-20/05: ok in 11.4s; ranking=[['D'], ['B'], ['C'], ['A']]; scores={'A': 72, 'B': 93, 'C': 88, 'D': 95}
+[5/21] deepseek coding-20/15: calling deepseek-ai/DeepSeek-V4.1-Flash
+[1/21] deepseek coding-20/01: ok in 35.6s; ranking=[['C'], ['B'], ['A'], ['D']]; scores={'A': 90, 'B': 92, 'C': 94, 'D': 89}
+[6/21] deepseek coding-20/19: calling deepseek-ai/DeepSeek-V4.1-Flash
+[3/21] deepseek coding-20/09: ok in 47.1s; ranking=[['C'], ['D'], ['A'], ['B']]; scores={'A': 90, 'B': 89, 'C': 95, 'D': 93}
+[7/21] deepseek testset2/python/01: calling deepseek-ai/DeepSeek-V4.1-Flash
+  [deepseek] attempt 1 HTTP 429; waiting 60.9s
+[6/21] deepseek coding-20/19: ok in 15.1s; ranking=[['C'], ['B'], ['A', 'D']]; scores={'A': 94, 'B': 95, 'C': 96, 'D': 94}
+[8/21] deepseek testset2/python/02: calling deepseek-ai/DeepSeek-V4.1-Flash
+  [deepseek] attempt 1 HTTP 429; waiting 60.9s
+[5/21] deepseek coding-20/15: ok in 40.0s; ranking=[['A'], ['C'], ['D'], ['B']]; scores={'A': 94, 'B': 85, 'C': 91, 'D': 89}
+[9/21] deepseek testset2/python/03: calling deepseek-ai/DeepSeek-V4.1-Flash
+  [deepseek] attempt 1 HTTP 429; waiting 60.0s
+[4/21] deepseek coding-20/12: ok in 59.3s; ranking=[['D'], ['B'], ['A'], ['C']]; scores={'A': 88, 'B': 91, 'C': 87, 'D': 92}
+[10/21] deepseek testset2/python/04: calling deepseek-ai/DeepSeek-V4.1-Flash
+[7/21] deepseek testset2/python/01: ok in 48.5s; ranking=[['A'], ['B'], ['C'], ['D']]; scores={'A': 92, 'B': 88, 'C': 87, 'D': 82}
+[11/21] deepseek testset2/python/05: calling deepseek-ai/DeepSeek-V4.1-Flash
+  [deepseek] attempt 1 empty content; retrying with max_tokens=60000
+  [deepseek] attempt 2 HTTP 429; waiting 60.9s
+[9/21] deepseek testset2/python/03: ok in 109.1s; ranking=[['A'], ['C', 'D'], ['B']]; scores={'A': 92, 'B': 72, 'C': 84, 'D': 84}
+[12/21] deepseek testset2/python/06: calling deepseek-ai/DeepSeek-V4.1-Flash
+[11/21] deepseek testset2/python/05: ok in 77.9s; ranking=[['A'], ['D'], ['B', 'C']]; scores={'A': 92, 'B': 88, 'C': 88, 'D': 91}
+[13/21] deepseek testset2/python/07: calling deepseek-ai/DeepSeek-V4.1-Flash
+[13/21] deepseek testset2/python/07: ok in 32.1s; ranking=[['D'], ['B'], ['A'], ['C']]; scores={'A': 90, 'B': 92, 'C': 88, 'D': 95}
+[14/21] deepseek testset2/python/08: calling deepseek-ai/DeepSeek-V4.1-Flash
+  [deepseek] attempt 1 HTTP 429; waiting 60.6s
+  [deepseek] attempt 3 HTTP 429; waiting 61.1s
+  [deepseek] attempt 2 empty content; retrying with max_tokens=60000
+[12/21] deepseek testset2/python/06: ok in 89.6s; ranking=[['B'], ['C'], ['A'], ['D']]; scores={'A': 87, 'B': 92, 'C': 89, 'D': 80}
+[15/21] deepseek testset2/python/09: calling deepseek-ai/DeepSeek-V4.1-Flash
+[14/21] deepseek testset2/python/08: ok in 42.4s; ranking=[['A', 'D'], ['C'], ['B']]; scores={'A': 95, 'B': 35, 'C': 88, 'D': 95}
+[16/21] deepseek testset2/python/10: calling deepseek-ai/DeepSeek-V4.1-Flash
+[16/21] deepseek testset2/python/10: ok in 26.2s; ranking=[['A'], ['B'], ['C'], ['D']]; scores={'A': 94, 'B': 90, 'C': 89, 'D': 35}
+[17/21] deepseek testset2/python/11: calling deepseek-ai/DeepSeek-V4.1-Flash
+[15/21] deepseek testset2/python/09: ok in 102.5s; ranking=[['D'], ['C'], ['A'], ['B']]; scores={'A': 62, 'B': 38, 'C': 68, 'D': 92}
+[18/21] deepseek testset2/python/12: calling deepseek-ai/DeepSeek-V4.1-Flash
+[8/21] deepseek testset2/python/02: ok in 222.4s; ranking=[['A'], ['B'], ['C'], ['D']]; scores={'A': 94, 'B': 80, 'C': 62, 'D': 60}
+[19/21] deepseek testset2/python/13: calling deepseek-ai/DeepSeek-V4.1-Flash
+[18/21] deepseek testset2/python/12: ok in 112.2s; ranking=[['B'], ['C'], ['D'], ['A']]; scores={'A': 66, 'B': 90, 'C': 86, 'D': 74}
+[20/21] deepseek testset2/python/14: calling deepseek-ai/DeepSeek-V4.1-Flash
+  [deepseek] attempt 1 empty content; retrying with max_tokens=60000
+  [deepseek] attempt 2 HTTP 429; waiting 60.6s
+[19/21] deepseek testset2/python/13: ok in 40.5s; ranking=[['B', 'C'], ['A'], ['D']]; scores={'A': 88, 'B': 93, 'C': 93, 'D': 86}
+[21/21] deepseek testset2/python/15: calling deepseek-ai/DeepSeek-V4.1-Flash
+  [deepseek] attempt 1 HTTP 429; waiting 60.1s
+  [deepseek] attempt 4 empty content; retrying with max_tokens=120000
+[20/21] deepseek testset2/python/14: ok in 78.6s; ranking=[['C'], ['D'], ['B'], ['A']]; scores={'A': 68, 'B': 84, 'C': 94, 'D': 89}
+[21/21] deepseek testset2/python/15: ok in 45.0s; ranking=[['D'], ['A'], ['C'], ['B']]; scores={'A': 90, 'B': 78, 'C': 85, 'D': 93}
+[10/21] deepseek testset2/python/04: ok in 95.2s; ranking=[['B'], ['D'], ['C'], ['A']]; scores={'A': 0, 'B': 90, 'C': 88, 'D': 89}
+[17/21] deepseek testset2/python/11: ok in 250.0s; ranking=[['A'], ['D'], ['C'], ['B']]; scores={'A': 88, 'B': 75, 'C': 78, 'D': 87}
+done deepseek

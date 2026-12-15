@@ -1,0 +1,118 @@
+{
+  "judge": "glm",
+  "model": "zai-org/GLM-5.3",
+  "question_key": "testset2/python/14",
+  "timestamp_utc": "2026-12-15T06:29:13.071659+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 90,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "Vandermonde solve via LAPACK is slightly heavier and less transparent than a closed-form 3-point fit, though numerically fine for distinct nodes"
+        ],
+        "summary": "Correct, spec-faithful implementation using a 3x3 Vandermonde solve with proper fallbacks for non-finite/nonnegative leading coefficient, non-finite vertex, and out-of-interval vertex. Handles duplicate frequencies via LinAlgError catch and returns Python floats throughout.",
+        "confidence": 0.95
+      },
+      "B": {
+        "correctness": 10,
+        "numerics": 8,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 86,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Lagrange-form products (d01*d02 etc.) can overflow to inf for |freqs| near 1e200, silently triggering the fallback instead of refining; also more cancellation-prone than divided-difference forms"
+        ],
+        "summary": "Correct Lagrange-form parabola fit with all spec fallbacks (verified coefficient algebra) and a good docstring. The explicit product denominators are the least numerically robust of the four approaches at extreme frequency scales.",
+        "confidence": 0.9
+      },
+      "C": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 7,
+        "efficiency": 10,
+        "overall": 85,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Returns np.float64 rather than Python float (acceptable subclass, but inconsistent with typical contract)",
+          "Variable 'b' actually holds p'(x1), not the standard x-coefficient; naming invites misreading and there is no docstring or comment explaining the shifted vertex formula"
+        ],
+        "summary": "Mathematically correct divided-difference fit using the equivalent vertex formula x1 - p'(x1)/(2a), with all spec fallbacks and degenerate-node guards. Clarity suffers from the misleading coefficient naming and absent documentation.",
+        "confidence": 0.9
+      },
+      "D": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 92,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct, clean divided-difference implementation with standard-form coefficients, all spec fallbacks, duplicate-node guards, and errstate suppression for the (spec-mandated) 1/vertex division. Docstring honestly states O(n) complexity and non-mutation.",
+        "confidence": 0.95
+      }
+    },
+    "ranking": [
+      [
+        "D"
+      ],
+      [
+        "A"
+      ],
+      [
+        "B"
+      ],
+      [
+        "C"
+      ]
+    ],
+    "notes": "All four submissions are functionally correct against the spec (first argmax, endpoint fallback, a<0 finite, closed-interval vertex check, 1/vertex return); they differ only in numerical formulation robustness, return-type consistency, and documentation quality. Verified the algebra of each fit (Vandermonde, Lagrange, Newton divided differences x2, and D's standard-form expansion) on asymmetric test cases."
+  },
+  "transport": {
+    "latency_s": 68.65601181983948,
+    "model_requested": "zai-org/GLM-5.3",
+    "model_returned": "zai-org/GLM-5.3",
+    "litellm_model_name": "hosted_vllm/zai-org/GLM-5.3",
+    "usage": {
+      "completion_tokens": 6421,
+      "prompt_tokens": 2503,
+      "total_tokens": 8924,
+      "completion_tokens_details": {
+        "reasoning_tokens": 5619
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 640,
+        "created_cache_tokens": 1856
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.031027000000000002",
+      "x-litellm-response-cost-original": "0.031027000000000002",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "0.0026081999999999998",
+      "x-litellm-response-cost-output": "0.028252400000000004",
+      "x-litellm-response-cost-cache-read": "0.0001664",
+      "x-litellm-response-cost-reasoning": "0.024723600000000002",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "18",
+      "x-ratelimit-model_per_key-limit-requests": "20",
+      "x-ratelimit-model_per_key-remaining-tokens": "5998",
+      "x-ratelimit-model_per_key-limit-tokens": "6000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "1",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "4"
+    }
+  },
+  "raw_content": "{\n  \"samples\": {\n    \"A\": {\n      \"correctness\": 10,\n      \"numerics\": 9,\n      \"clarity\": 9,\n      \"efficiency\": 9,\n      \"overall\": 90,\n      \"defect_level\": \"none\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"Vandermonde solve via LAPACK is slightly heavier and less transparent than a closed-form 3-point fit, though numerically fine for distinct nodes\"\n      ],\n      \"summary\": \"Correct, spec-faithful implementation using a 3x3 Vandermonde solve with proper fallbacks for non-finite/nonnegative leading coefficient, non-finite vertex, and out-of-interval vertex. Handles duplicate frequencies via LinAlgError catch and returns Python floats throughout.\",\n      \"confidence\": 0.95\n    },\n    \"B\": {\n      \"correctness\": 10,\n      \"numerics\": 8,\n      \"clarity\": 8,\n      \"efficiency\": 9,\n      \"overall\": 86,\n      \"defect_level\": \"minor\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"Lagrange-form products (d01*d02 etc.) can overflow to inf for |freqs| near 1e200, silently triggering the fallback instead of refining; also more cancellation-prone than divided-difference forms\"\n      ],\n      \"summary\": \"Correct Lagrange-form parabola fit with all spec fallbacks (verified coefficient algebra) and a good docstring. The explicit product denominators are the least numerically robust of the four approaches at extreme frequency scales.\",\n      \"confidence\": 0.9\n    },\n    \"C\": {\n      \"correctness\": 10,\n      \"numerics\": 9,\n      \"clarity\": 7,\n      \"efficiency\": 10,\n      \"overall\": 85,\n      \"defect_level\": \"minor\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"Returns np.float64 rather than Python float (acceptable subclass, but inconsistent with typical contract)\",\n        \"Variable 'b' actually holds p'(x1), not the standard x-coefficient; naming invites misreading and there is no docstring or comment explaining the shifted vertex formula\"\n      ],\n      \"summary\": \"Mathematically correct divided-difference fit using the equivalent vertex formula x1 - p'(x1)/(2a), with all spec fallbacks and degenerate-node guards. Clarity suffers from the misleading coefficient naming and absent documentation.\",\n      \"confidence\": 0.9\n    },\n    \"D\": {\n      \"correctness\": 10,\n      \"numerics\": 9,\n      \"clarity\": 9,\n      \"efficiency\": 10,\n      \"overall\": 92,\n      \"defect_level\": \"none\",\n      \"major_defects\": [],\n      \"minor_defects\": [],\n      \"summary\": \"Correct, clean divided-difference implementation with standard-form coefficients, all spec fallbacks, duplicate-node guards, and errstate suppression for the (spec-mandated) 1/vertex division. Docstring honestly states O(n) complexity and non-mutation.\",\n      \"confidence\": 0.95\n    }\n  },\n  \"ranking\": [[\"D\"], [\"A\"], [\"B\"], [\"C\"]],\n  \"notes\": \"All four submissions are functionally correct against the spec (first argmax, endpoint fallback, a<0 finite, closed-interval vertex check, 1/vertex return); they differ only in numerical formulation robustness, return-type consistency, and documentation quality. Verified the algebra of each fit (Vandermonde, Lagrange, Newton divided differences x2, and D's standard-form expansion) on asymmetric test cases.\"\n}"
+}

@@ -1,0 +1,5010 @@
+{
+  "judges": [
+    "glm",
+    "deepseek"
+  ],
+  "models": {
+    "glm": "zai-org/GLM-5.3",
+    "deepseek": "deepseek-ai/DeepSeek-V4.1-Flash"
+  },
+  "n_questions": 21,
+  "aggregate": {
+    "swift-qwen4-12g-ck": {
+      "glm": {
+        "n_answered": 21,
+        "mean_score": 86.19047619047619,
+        "mean_score_answered": 86.19047619047619,
+        "median_score": 90,
+        "mean_rank": 2.4761904761904763,
+        "wins": 3,
+        "top2": 10,
+        "c20_mean_score": 91.16666666666667,
+        "ts2_mean_score": 84.2,
+        "dims": {
+          "correctness": 9.476190476190476,
+          "numerics": 9.333333333333334,
+          "clarity": 8.666666666666666,
+          "efficiency": 9,
+          "overall": 86.19047619047619
+        },
+        "major_defects": 3,
+        "minor_defects": 21,
+        "levels": {
+          "none": 11,
+          "minor": 8,
+          "major": 2
+        }
+      },
+      "deepseek": {
+        "n_answered": 21,
+        "mean_score": 81.38095238095238,
+        "mean_score_answered": 81.38095238095238,
+        "median_score": 89,
+        "mean_rank": 2.380952380952381,
+        "wins": 7,
+        "top2": 11,
+        "c20_mean_score": 88.66666666666667,
+        "ts2_mean_score": 78.46666666666667,
+        "dims": {
+          "correctness": 8.619047619047619,
+          "numerics": 8.619047619047619,
+          "clarity": 8.285714285714286,
+          "efficiency": 8.666666666666666,
+          "overall": 81.38095238095238
+        },
+        "major_defects": 6,
+        "minor_defects": 19,
+        "levels": {
+          "none": 9,
+          "major": 5,
+          "minor": 7
+        }
+      },
+      "pooled": {
+        "n_answered": 21,
+        "mean_score": 83.78571428571429,
+        "mean_score_answered": 83.78571428571429,
+        "mean_rank": 2.4285714285714284,
+        "c20_mean_score": 89.91666666666667,
+        "ts2_mean_score": 81.33333333333333,
+        "wins_both": 3,
+        "wins_any": 7
+      }
+    },
+    "ud-14g-ck": {
+      "glm": {
+        "n_answered": 21,
+        "mean_score": 88.33333333333333,
+        "mean_score_answered": 88.33333333333333,
+        "median_score": 90,
+        "mean_rank": 2.7142857142857144,
+        "wins": 3,
+        "top2": 7,
+        "c20_mean_score": 89.66666666666667,
+        "ts2_mean_score": 87.8,
+        "dims": {
+          "correctness": 9.904761904761905,
+          "numerics": 9.761904761904763,
+          "clarity": 8.19047619047619,
+          "efficiency": 8.904761904761905,
+          "overall": 88.33333333333333
+        },
+        "major_defects": 0,
+        "minor_defects": 27,
+        "levels": {
+          "none": 12,
+          "minor": 9
+        }
+      },
+      "deepseek": {
+        "n_answered": 21,
+        "mean_score": 86.85714285714286,
+        "mean_score_answered": 86.85714285714286,
+        "median_score": 88,
+        "mean_rank": 2.619047619047619,
+        "wins": 3,
+        "top2": 8,
+        "c20_mean_score": 90.16666666666667,
+        "ts2_mean_score": 85.53333333333333,
+        "dims": {
+          "correctness": 9.523809523809524,
+          "numerics": 9.333333333333334,
+          "clarity": 7.904761904761905,
+          "efficiency": 8.523809523809524,
+          "overall": 86.85714285714286
+        },
+        "major_defects": 1,
+        "minor_defects": 26,
+        "levels": {
+          "none": 6,
+          "minor": 14,
+          "major": 1
+        }
+      },
+      "pooled": {
+        "n_answered": 21,
+        "mean_score": 87.5952380952381,
+        "mean_score_answered": 87.5952380952381,
+        "mean_rank": 2.6666666666666665,
+        "c20_mean_score": 89.91666666666667,
+        "ts2_mean_score": 86.66666666666667,
+        "wins_both": 2,
+        "wins_any": 4
+      }
+    },
+    "qwen4-12g-ck": {
+      "glm": {
+        "n_answered": 20,
+        "mean_score": 86.0952380952381,
+        "mean_score_answered": 90.4,
+        "median_score": 92,
+        "mean_rank": 1.880952380952381,
+        "wins": 8,
+        "top2": 15,
+        "c20_mean_score": 92.5,
+        "ts2_mean_score": 83.53333333333333,
+        "dims": {
+          "correctness": 9.333333333333334,
+          "numerics": 9.238095238095237,
+          "clarity": 8.571428571428571,
+          "efficiency": 8.952380952380953,
+          "overall": 86.0952380952381
+        },
+        "major_defects": 1,
+        "minor_defects": 19,
+        "levels": {
+          "none": 14,
+          "minor": 6,
+          "critical": 1
+        }
+      },
+      "deepseek": {
+        "n_answered": 20,
+        "mean_score": 84.04761904761905,
+        "mean_score_answered": 88.25,
+        "median_score": 91,
+        "mean_rank": 2.1904761904761907,
+        "wins": 5,
+        "top2": 14,
+        "c20_mean_score": 93.16666666666667,
+        "ts2_mean_score": 80.4,
+        "dims": {
+          "correctness": 8.904761904761905,
+          "numerics": 8.904761904761905,
+          "clarity": 8.380952380952381,
+          "efficiency": 8.666666666666666,
+          "overall": 84.04761904761905
+        },
+        "major_defects": 5,
+        "minor_defects": 15,
+        "levels": {
+          "none": 9,
+          "minor": 8,
+          "critical": 1,
+          "major": 3
+        }
+      },
+      "pooled": {
+        "n_answered": 20,
+        "mean_score": 85.07142857142857,
+        "mean_score_answered": 89.325,
+        "mean_rank": 2.0357142857142856,
+        "c20_mean_score": 92.83333333333333,
+        "ts2_mean_score": 81.96666666666667,
+        "wins_both": 3,
+        "wins_any": 10
+      }
+    },
+    "apex-14g-ck": {
+      "glm": {
+        "n_answered": 21,
+        "mean_score": 86,
+        "mean_score_answered": 86,
+        "median_score": 90,
+        "mean_rank": 2.9285714285714284,
+        "wins": 2,
+        "top2": 8,
+        "c20_mean_score": 89,
+        "ts2_mean_score": 84.8,
+        "dims": {
+          "correctness": 9.666666666666666,
+          "numerics": 9.380952380952381,
+          "clarity": 8.095238095238095,
+          "efficiency": 8.619047619047619,
+          "overall": 86
+        },
+        "major_defects": 3,
+        "minor_defects": 27,
+        "levels": {
+          "none": 11,
+          "minor": 8,
+          "major": 2
+        }
+      },
+      "deepseek": {
+        "n_answered": 21,
+        "mean_score": 83.80952380952381,
+        "mean_score_answered": 83.80952380952381,
+        "median_score": 88,
+        "mean_rank": 2.8095238095238093,
+        "wins": 4,
+        "top2": 8,
+        "c20_mean_score": 90.66666666666667,
+        "ts2_mean_score": 81.06666666666666,
+        "dims": {
+          "correctness": 9.142857142857142,
+          "numerics": 8.857142857142858,
+          "clarity": 8.095238095238095,
+          "efficiency": 8.333333333333334,
+          "overall": 83.80952380952381
+        },
+        "major_defects": 7,
+        "minor_defects": 19,
+        "levels": {
+          "none": 6,
+          "minor": 11,
+          "major": 4
+        }
+      },
+      "pooled": {
+        "n_answered": 21,
+        "mean_score": 84.9047619047619,
+        "mean_score_answered": 84.9047619047619,
+        "mean_rank": 2.869047619047619,
+        "c20_mean_score": 89.83333333333333,
+        "ts2_mean_score": 82.93333333333334,
+        "wins_both": 1,
+        "wins_any": 5
+      }
+    }
+  },
+  "agreement": {
+    "exact_rank_matches": 5,
+    "questions": 21,
+    "mean_abs_score_diff": 4.416666666666667
+  },
+  "pairwise": {
+    "swift-qwen4-12g-ck vs ud-14g-ck": {
+      "swift-qwen4-12g-ck": 22,
+      "ud-14g-ck": 18,
+      "ties": 2
+    },
+    "swift-qwen4-12g-ck vs qwen4-12g-ck": {
+      "swift-qwen4-12g-ck": 15,
+      "qwen4-12g-ck": 21,
+      "ties": 6
+    },
+    "swift-qwen4-12g-ck vs apex-14g-ck": {
+      "swift-qwen4-12g-ck": 25,
+      "apex-14g-ck": 17,
+      "ties": 0
+    },
+    "ud-14g-ck vs qwen4-12g-ck": {
+      "ud-14g-ck": 12,
+      "qwen4-12g-ck": 27,
+      "ties": 3
+    },
+    "ud-14g-ck vs apex-14g-ck": {
+      "ud-14g-ck": 21,
+      "apex-14g-ck": 16,
+      "ties": 5
+    },
+    "qwen4-12g-ck vs apex-14g-ck": {
+      "qwen4-12g-ck": 29,
+      "apex-14g-ck": 11,
+      "ties": 2
+    }
+  },
+  "per_question": [
+    {
+      "question": "coding-20/01",
+      "suite": "coding-20",
+      "judges": {
+        "glm": {
+          "samples": {
+            "ud-14g-ck": {
+              "letter": "A",
+              "rank": 3.5,
+              "correctness": 10,
+              "numerics": 10,
+              "clarity": 8,
+              "efficiency": 10,
+              "overall": 90,
+              "defect_level": "none",
+              "major_defects": [],
+              "minor_defects": [
+                "No docstring explaining the convention"
+              ],
+              "summary": "Correct tuple-lexicographic month/day comparison against the three birthdays using datetime, which natively supports years 1-9999 and pre-epoch days. Logic for all three ages, including the birthday itself, is right; only lacks a docstring.",
+              "confidence": 0.97
+            },
+            "qwen4-12g-ck": {
+              "letter": "B",
+              "rank": 1.5,
+              "correctness": 10,
+              "numerics": 10,
+              "clarity": 9,
+              "efficiency": 10,
+              "overall": 92,
+              "defect_level": "none",
+              "major_defects": [],
+              "minor_defects": [
+                "String round-trip through str(datetime64) is a slightly indirect parse, though exact for padded years 1-9999"
+              ],
+              "summary": "Correct implementation via NumPy datetime64 with day precision, which exactly covers years 1-9999 including pre-epoch days; the padded YYYY-MM-DD string parse is safe. Age logic with birthday inclusion is right and documented.",
+              "confidence": 0.95
+            },
+            "swift-qwen4-12g-ck": {
+              "letter": "C",
+              "rank": 1.5,
+              "correctness": 10,
+              "numerics": 10,
+              "clarity": 9,
+              "efficiency": 10,
+              "overall": 92,
+              "defect_level": "none",
+              "major_defects": [],
+              "minor_defects": [],
+              "summary": "Correct, concise datetime-based implementation with a docstring; tuple comparisons against (12,1), (1,1), (12,31) correctly include the birthday and handle pre-epoch dates within years 1-9999. No issues found.",
+              "confidence": 0.97
+            },
+            "apex-14g-ck": {
+              "letter": "D",
+              "rank": 3.5,
+              "correctness": 10,
+              "numerics": 10,
+              "clarity": 8,
+              "efficiency": 10,
+              "overall": 90,
+              "defect_level": "none",
+              "major_defects": [],
+              "minor_defects": [
+                "No docstring; helper adds little over inline expressions"
+              ],
+              "summary": "Correct logic identical in effect to the others, with a small helper function for the birthday comparison. No docstring, but behavior is right for all valid inputs including pre-epoch dates.",
+              "confidence": 0.97
+            }
+          },
+          "ranking": [
+            [
+              "B",
+              "C"
+            ],
+            [
+              "A",
+              "D"
+            ]
+          ],
+          "notes": "All four submissions are functionally correct with identical age logic; ranking reflects documentation quality only (B and C have docstrings, A and D do not)."
+        },
+        "deepseek": {
+          "samples": {
+            "ud-14g-ck": {
+              "letter": "A",
+              "rank": 3.0,
+              "correctness": 10,
+              "numerics": 10,
+              "clarity": 8,
+              "efficiency": 10,
+              "overall": 90,
+              "defect_level": "none",
+              "major_defects": [],
+              "minor_defects": [],
+              "summary": "Correct and concise datetime implementation; handles pre-epoch dates and birthday boundaries exactly.",
+              "confidence": 0.98
+            },
+            "qwen4-12g-ck": {
+              "letter": "B",
+              "rank": 2.0,
+              "correctness": 10,
+              "numerics": 10,
+              "clarity": 9,
+              "efficiency": 9,
+              "overall": 92,
+              "defect_level": "none",
+              "major_defects": [],
+              "minor_defects": [],
+              "summary": "Correct NumPy-based implementation with an accurate docstring; string parsing of datetime64 is slightly less direct but valid for years 1..9999.",
+              "confidence": 0.97
+            },
+            "swift-qwen4-12g-ck": {
+              "letter": "C",
+              "rank": 1.0,
+              "correctness": 10,
+              "numerics": 10,
+              "clarity": 9,
+              "efficiency": 10,
+              "overall": 94,
+              "defect_level": "none",
+              "major_defects": [],
+              "minor_defects": [],
+              "summary": "Correct, clear datetime implementation with docstring and explicit integer conversion.",
+              "confidence": 0.99
+            },
+            "apex-14g-ck": {
+              "letter": "D",
+              "rank": 4.0,
+              "correctness": 10,
+              "numerics": 10,
+              "clarity": 8,
+              "efficiency": 10,
+              "overall": 89,
+              "defect_level": "none",
+              "major_defects": [],
+              "minor_defects": [],
+              "summary": "Correct datetime implementation using a small helper; clear but lacks a docstring.",
+              "confidence": 0.98
+            }
+          },
+          "ranking": [
+            [
+              "C"
+            ],
+            [
+              "B"
+            ],
+            [
+              "A"
+            ],
+            [
+              "D"
+            ]
+          ],
+          "notes": "All four submissions are functionally correct. C is cleanest; B uses NumPy but parses datetime strings; A and D are correct but less documented."
+        }
+      },
+      "consensus": {
+        "swift-qwen4-12g-ck": {
+          "mean_score": 93,
+          "mean_rank": 1.25,
+          "scores": [
+            92,
+            94
+          ],
+          "ranks": [
+            1.5,
+            1.0
+          ],
+          "no_submission": false
+        },
+        "ud-14g-ck": {
+          "mean_score": 90,
+          "mean_rank": 3.25,
+          "scores": [
+            90,
+            90
+          ],
+          "ranks": [
+            3.5,
+            3.0
+          ],
+          "no_submission": false
+        },
+        "qwen4-12g-ck": {
+          "mean_score": 92,
+          "mean_rank": 1.75,
+          "scores": [
+            92,
+            92
+          ],
+          "ranks": [
+            1.5,
+            2.0
+          ],
+          "no_submission": false
+        },
+        "apex-14g-ck": {
+          "mean_score": 89.5,
+          "mean_rank": 3.75,
+          "scores": [
+            90,
+            89
+          ],
+          "ranks": [
+            3.5,
+            4.0
+          ],
+          "no_submission": false
+        }
+      }
+    },
+    {
+      "question": "coding-20/05",
+      "suite": "coding-20",
+      "judges": {
+        "glm": {
+          "samples": {
+            "swift-qwen4-12g-ck": {
+              "letter": "A",
+              "rank": 4.0,
+              "correctness": 9,
+              "numerics": 9,
+              "clarity": 9,
+              "efficiency": 10,
+              "overall": 88,
+              "defect_level": "minor",
+              "major_defects": [],
+              "minor_defects": [
+                "No float64 conversion, so integer or float32 inputs would not be computed in double precision as specified"
+              ],
+              "summary": "Correct einsum-based diag(X V X^T) with clipping and no n-by-n allocation; only gap is lack of dtype coercion to double precision. Clean docstring with accurate complexity claims.",
+              "confidence": null
+            },
+            "qwen4-12g-ck": {
+              "letter": "B",
+              "rank": 1.0,
+              "correctness": 10,
+              "numerics": 10,
+              "clarity": 10,
+              "efficiency": 10,
+              "overall": 95,
+              "defect_level": "none",
+              "major_defects": [],
+              "minor_defects": [],
+              "summary": "Fully correct, float64-enforced, clipped, O(n*p) memory implementation with accurate documentation. Uses optimize=True in einsum, which is harmless here.",
+              "confidence": null
+            },
+            "ud-14g-ck": {
+              "letter": "C",
+              "rank": 3.0,
+              "correctness": 10,
+              "numerics": 10,
+              "clarity": 8,
+              "efficiency": 10,
+              "overall": 90,
+              "defect_level": "none",
+              "major_defects": [],
+              "minor_defects": [
+                "No docstring explaining method or guarantees"
+              ],
+              "summary": "Correct, double-precision, clipped computation of row-wise quadratic forms with no n-by-n intermediate. Only weakness is minimal documentation.",
+              "confidence": null
+            },
+            "apex-14g-ck": {
+              "letter": "D",
+              "rank": 2.0,
+              "correctness": 10,
+              "numerics": 10,
+              "clarity": 9,
+              "efficiency": 10,
+              "overall": 92,
+              "defect_level": "none",
+              "major_defects": [],
+              "minor_defects": [
+                "Unrequested shape validation adds a small overhead/behavior beyond spec (harmless since inputs are valid)"
+              ],
+              "summary": "Correct double-precision implementation with clipping, no n-by-n array, and honest complexity claims. Slight over-validation is the only nit.",
+              "confidence": null
+            }
+          },
+          "ranking": [
+            [
+              "B"
+            ],
+            [
+              "D"
+            ],
+            [
+              "C"
+            ],
+            [
+              "A"
+            ]
+          ],
+          "notes": "All four compute diag(X V X^T) correctly without n-by-n allocation; differences are only dtype coercion, documentation, and minor extras."
+        },
+        "deepseek": {
+          "samples": {
+            "swift-qwen4-12g-ck": {
+              "letter": "A",
+              "rank": 4.0,
+              "correctness": 8,
+              "numerics": 7,
+              "clarity": 8,
+              "efficiency": 10,
+              "overall": 72,
+              "defect_level": "major",
+              "major_defects": [
+                "Does not cast inputs to float64; float32 inputs use single-precision arithmetic and integer inputs can fail, violating the double-precision requirement."
+              ],
+              "minor_defects": [],
+              "summary": "Correct for float64 inputs and avoids an n-by-n array, but fails the explicit double-precision requirement for other real dtypes.",
+              "confidence": 0.95
+            },
+            "qwen4-12g-ck": {
+              "letter": "B",
+              "rank": 2.0,
+              "correctness": 10,
+              "numerics": 10,
+              "clarity": 9,
+              "efficiency": 10,
+              "overall": 93,
+              "defect_level": "minor",
+              "major_defects": [],
+              "minor_defects": [
+                "Docstring says inputs are copied, but np.asarray may return a view when already float64."
+              ],
+              "summary": "Correct, double-precision implementation with O(n*p) memory and no n-by-n allocation; only a minor docstring inaccuracy.",
+              "confidence": 0.97
+            },
+            "ud-14g-ck": {
+              "letter": "C",
+              "rank": 3.0,
+              "correctness": 10,
+              "numerics": 10,
+              "clarity": 7,
+              "efficiency": 10,
+              "overall": 88,
+              "defect_level": "minor",
+              "major_defects": [],
+              "minor_defects": [
+                "No docstring or explicit complexity/numerical-guarantee explanation; only a brief comment."
+              ],
+              "summary": "Correct and efficient double-precision implementation, but documentation is minimal.",
+              "confidence": 0.96
+            },
+            "apex-14g-ck": {
+              "letter": "D",
+              "rank": 1.0,
+              "correctness": 10,
+              "numerics": 10,
+              "clarity": 10,
+              "efficiency": 10,
+              "overall": 95,
+              "defect_level": "none",
+              "major_defects": [],
+              "minor_defects": [],
+              "summary": "Clean, correct double-precision implementation with accurate documentation, shape validation, and no n-by-n allocation.",
+              "confidence": 0.98
+            }
+          },
+          "ranking": [
+            [
+              "D"
+            ],
+            [
+              "B"
+            ],
+            [
+              "C"
+            ],
+            [
+              "A"
+            ]
+          ],
+          "notes": "D is the cleanest; B and C are correct with minor documentation issues; A violates the double-precision requirement for non-float64 inputs."
+        }
+      },
+      "consensus": {
+        "swift-qwen4-12g-ck": {
+          "mean_score": 80,
+          "mean_rank": 4.0,
+          "scores": [
+            88,
+            72
+          ],
+          "ranks": [
+            4.0,
+            4.0
+          ],
+          "no_submission": false
+        },
+        "ud-14g-ck": {
+          "mean_score": 89,
+          "mean_rank": 3.0,
+          "scores": [
+            90,
+            88
+          ],
+          "ranks": [
+            3.0,
+            3.0
+          ],
+          "no_submission": false
+        },
+        "qwen4-12g-ck": {
+          "mean_score": 94,
+          "mean_rank": 1.5,
+          "scores": [
+            95,
+            93
+          ],
+          "ranks": [
+            1.0,
+            2.0
+          ],
+          "no_submission": false
+        },
+        "apex-14g-ck": {
+          "mean_score": 93.5,
+          "mean_rank": 1.5,
+          "scores": [
+            92,
+            95
+          ],
+          "ranks": [
+            2.0,
+            1.0
+          ],
+          "no_submission": false
+        }
+      }
+    },
+    {
+      "question": "coding-20/09",
+      "suite": "coding-20",
+      "judges": {
+        "glm": {
+          "samples": {
+            "ud-14g-ck": {
+              "letter": "A",
+              "rank": 3.0,
+              "correctness": 10,
+              "numerics": 10,
+              "clarity": 7,
+              "efficiency": 10,
+              "overall": 86,
+              "defect_level": "none",
+              "major_defects": [],
+              "minor_defects": [
+                "No docstring or comments explaining the quadratic-form expansion"
+              ],
+              "summary": "Correct, fully vectorized implementation using a (k,2) reshape and the (g01+g10) cross-term; handles scalar and leading-shape rss, unbatched and batched cases, and noncontiguous inputs. Only weakness is absent documentation.",
+              "confidence": 0.95
+            },
+            "apex-14g-ck": {
+              "letter": "B",
+              "rank": 4.0,
+              "correctness": 10,
+              "numerics": 10,
+              "clarity": 7,
+              "efficiency": 10,
+              "overall": 85,
+              "defect_level": "none",
+              "major_defects": [],
+              "minor_defects": [
+                "No docstring",
+                "Defensive shape validation adds noise without spec benefit and hard-requires G.ndim==3"
+              ],
+              "summary": "Mathematically correct and vectorized with proper scalar/leading-shape rss handling and correct output shape. Lacks documentation and includes validation beyond the spec's 'inputs are valid' contract.",
+              "confidence": 0.93
+            },
+            "swift-qwen4-12g-ck": {
+              "letter": "C",
+              "rank": 1.0,
+              "correctness": 10,
+              "numerics": 10,
+              "clarity": 10,
+              "efficiency": 10,
+              "overall": 95,
+              "defect_level": "none",
+              "major_defects": [],
+              "minor_defects": [],
+              "summary": "Clean, correct, fully vectorized solution with an accurate docstring; computes the full four-term quadratic form (robust even to nonsymmetric G) and broadcasts rss correctly for scalar, unbatched, and batched cases. No issues found.",
+              "confidence": 0.97
+            },
+            "qwen4-12g-ck": {
+              "letter": "D",
+              "rank": 2.0,
+              "correctness": 10,
+              "numerics": 10,
+              "clarity": 9,
+              "efficiency": 10,
+              "overall": 93,
+              "defect_level": "none",
+              "major_defects": [],
+              "minor_defects": [
+                "Comment describing scalar rss broadcast shape is slightly loosely worded"
+              ],
+              "summary": "Correct vectorized implementation with a good docstring; uses the symmetry assumption (2*b*cs), which is valid per spec, and broadcasts rss properly across all cases. Only trivial comment wording keeps it just below C.",
+              "confidence": 0.95
+            }
+          },
+          "ranking": [
+            [
+              "C"
+            ],
+            [
+              "D"
+            ],
+            [
+              "A"
+            ],
+            [
+              "B"
+            ]
+          ],
+          "notes": "All four submissions are mathematically correct and satisfy the contract (shape, clipping, scalar/leading-shape rss, no loops, noncontiguous support). C and D distinguish themselves with accurate docstrings; A and B are correct but undocumented, with B additionally carrying unnecessary validation."
+        },
+        "deepseek": {
+          "samples": {
+            "ud-14g-ck": {
+              "letter": "A",
+              "rank": 3.0,
+              "correctness": 10,
+              "numerics": 10,
+              "clarity": 8,
+              "efficiency": 9,
+              "overall": 90,
+              "defect_level": "none",
+              "major_defects": [],
+              "minor_defects": [],
+              "summary": "Correct vectorized implementation using reshape and full quadratic form; handles scalar/leading-shape rss and noncontiguous inputs. Lacks a docstring and may copy noncontiguous beta during reshape.",
+              "confidence": null
+            },
+            "apex-14g-ck": {
+              "letter": "B",
+              "rank": 4.0,
+              "correctness": 10,
+              "numerics": 10,
+              "clarity": 8,
+              "efficiency": 9,
+              "overall": 89,
+              "defect_level": "none",
+              "major_defects": [],
+              "minor_defects": [],
+              "summary": "Correct vectorized implementation with explicit shape validation and full quadratic form. Slightly stricter G-shape assumption and no docstring.",
+              "confidence": null
+            },
+            "swift-qwen4-12g-ck": {
+              "letter": "C",
+              "rank": 1.0,
+              "correctness": 10,
+              "numerics": 10,
+              "clarity": 10,
+              "efficiency": 10,
+              "overall": 95,
+              "defect_level": "none",
+              "major_defects": [],
+              "minor_defects": [],
+              "summary": "Correct, clear, vectorized implementation with accurate docstring and full quadratic form; handles scalar and leading-shape rss cleanly.",
+              "confidence": null
+            },
+            "qwen4-12g-ck": {
+              "letter": "D",
+              "rank": 2.0,
+              "correctness": 10,
+              "numerics": 10,
+              "clarity": 9,
+              "efficiency": 10,
+              "overall": 93,
+              "defect_level": "none",
+              "major_defects": [],
+              "minor_defects": [],
+              "summary": "Correct vectorized implementation exploiting G symmetry with accurate docstring. Slightly less general G indexing than C but valid for the specified (k,2,2) symmetric Gram matrices.",
+              "confidence": null
+            }
+          },
+          "ranking": [
+            [
+              "C"
+            ],
+            [
+              "D"
+            ],
+            [
+              "A"
+            ],
+            [
+              "B"
+            ]
+          ],
+          "notes": "All four are correct and loop-free; C and D have clearer documentation, with C slightly more general in its G indexing and quadratic-form evaluation."
+        }
+      },
+      "consensus": {
+        "swift-qwen4-12g-ck": {
+          "mean_score": 95,
+          "mean_rank": 1.0,
+          "scores": [
+            95,
+            95
+          ],
+          "ranks": [
+            1.0,
+            1.0
+          ],
+          "no_submission": false
+        },
+        "ud-14g-ck": {
+          "mean_score": 88,
+          "mean_rank": 3.0,
+          "scores": [
+            86,
+            90
+          ],
+          "ranks": [
+            3.0,
+            3.0
+          ],
+          "no_submission": false
+        },
+        "qwen4-12g-ck": {
+          "mean_score": 93,
+          "mean_rank": 2.0,
+          "scores": [
+            93,
+            93
+          ],
+          "ranks": [
+            2.0,
+            2.0
+          ],
+          "no_submission": false
+        },
+        "apex-14g-ck": {
+          "mean_score": 87,
+          "mean_rank": 4.0,
+          "scores": [
+            85,
+            89
+          ],
+          "ranks": [
+            4.0,
+            4.0
+          ],
+          "no_submission": false
+        }
+      }
+    },
+    {
+      "question": "coding-20/12",
+      "suite": "coding-20",
+      "judges": {
+        "glm": {
+          "samples": {
+            "ud-14g-ck": {
+              "letter": "A",
+              "rank": 3.0,
+              "correctness": 10,
+              "numerics": 10,
+              "clarity": 8,
+              "efficiency": 10,
+              "overall": 89,
+              "defect_level": "minor",
+              "major_defects": [],
+              "minor_defects": [
+                "No docstring explaining method or guarantees",
+                "Unnecessary np.clip on ratios (harmless but undocumented)"
+              ],
+              "summary": "Correct, fully vectorized implementation using LAPACK triangular solves, per-pair SVD with strict 1e-10 relative threshold, and proper zero-energy/rank-zero handling. Lacks a docstring and adds a gratuitous clip, but numerics and contract fidelity are solid.",
+              "confidence": null
+            },
+            "qwen4-12g-ck": {
+              "letter": "B",
+              "rank": 1.0,
+              "correctness": 10,
+              "numerics": 10,
+              "clarity": 10,
+              "efficiency": 10,
+              "overall": 94,
+              "defect_level": "none",
+              "major_defects": [],
+              "minor_defects": [],
+              "summary": "Clean, correct, vectorized solution with an accurate docstring, safe masked division for zero energy, strict relative singular-value threshold, and correct rank-zero/one handling. Best combination of contract fidelity, numerics, and readability.",
+              "confidence": null
+            },
+            "swift-qwen4-12g-ck": {
+              "letter": "C",
+              "rank": 4.0,
+              "correctness": 10,
+              "numerics": 10,
+              "clarity": 9,
+              "efficiency": 8,
+              "overall": 88,
+              "defect_level": "minor",
+              "major_defects": [],
+              "minor_defects": [
+                "Pure-Python forward substitution and per-signal loops add large constant-factor overhead",
+                "Complexity claim omits the r factor on the per-frequency n term (Q^T cos is O(nr), not O(n))"
+              ],
+              "summary": "Algorithmically correct with good documentation and honest method description, but hand-rolled substitution loops make it noticeably slower than LAPACK-based peers and the stated complexity slightly understates the per-frequency cost.",
+              "confidence": null
+            },
+            "apex-14g-ck": {
+              "letter": "D",
+              "rank": 2.0,
+              "correctness": 10,
+              "numerics": 10,
+              "clarity": 9,
+              "efficiency": 9,
+              "overall": 90,
+              "defect_level": "minor",
+              "major_defects": [],
+              "minor_defects": [
+                "Python-loop triangular solve invoked 2*len(f)+1 times adds constant-factor overhead",
+                "No formal docstring (comments only)"
+              ],
+              "summary": "Correct implementation with accurate inline comments and complexity claims, proper strict thresholding and zero-energy/rank handling. Slightly slower than LAPACK-based versions due to loop-based substitution, and documentation is comment-level only.",
+              "confidence": null
+            }
+          },
+          "ranking": [
+            [
+              "B"
+            ],
+            [
+              "D"
+            ],
+            [
+              "A"
+            ],
+            [
+              "C"
+            ]
+          ],
+          "notes": "All four submissions implement the same correct algorithm (whitening via triangular solve, per-frequency SVD projection with strict 1e-10 relative cutoff, zero-energy guard); they differ mainly in documentation quality and vectorization of the triangular solve."
+        },
+        "deepseek": {
+          "samples": {
+            "ud-14g-ck": {
+              "letter": "A",
+              "rank": 3.0,
+              "correctness": 10,
+              "numerics": 9,
+              "clarity": 8,
+              "efficiency": 8,
+              "overall": 88,
+              "defect_level": "minor",
+              "major_defects": [],
+              "minor_defects": [
+                "Uses np.maximum(total, 1e-300) as a denominator floor, which can understate R\u00b2 for nonzero transformed energies below that scale.",
+                "Uses general np.linalg.solve on triangular L twice per frequency rather than a triangular solve."
+              ],
+              "summary": "Correct implementation with SVD rank handling and zero-energy guard; minor numerical floor and triangular-solve inefficiency.",
+              "confidence": 0.95
+            },
+            "qwen4-12g-ck": {
+              "letter": "B",
+              "rank": 2.0,
+              "correctness": 10,
+              "numerics": 10,
+              "clarity": 9,
+              "efficiency": 8,
+              "overall": 91,
+              "defect_level": "minor",
+              "major_defects": [],
+              "minor_defects": [
+                "Uses general np.linalg.solve on triangular L rather than a triangular solve, a minor inefficiency."
+              ],
+              "summary": "Correct, well-documented implementation using one solve per frequency; only minor inefficiency from general solve on triangular L.",
+              "confidence": 0.95
+            },
+            "swift-qwen4-12g-ck": {
+              "letter": "C",
+              "rank": 4.0,
+              "correctness": 10,
+              "numerics": 9,
+              "clarity": 8,
+              "efficiency": 7,
+              "overall": 87,
+              "defect_level": "minor",
+              "major_defects": [],
+              "minor_defects": [
+                "Complexity comment understates per-frequency Q.T multiplication cost (O(nr), not O(n)).",
+                "np.where evaluates expl/energy for zero-energy signals, producing a divide-by-zero warning though the output is correct.",
+                "Loops over B in Python for forward substitution, less efficient for large B."
+              ],
+              "summary": "Correct implementation with manual triangular solves and SVD rank handling; minor complexity-comment inaccuracy, zero-energy warning, and Python loop over B.",
+              "confidence": 0.95
+            },
+            "apex-14g-ck": {
+              "letter": "D",
+              "rank": 1.0,
+              "correctness": 10,
+              "numerics": 10,
+              "clarity": 9,
+              "efficiency": 9,
+              "overall": 92,
+              "defect_level": "minor",
+              "major_defects": [],
+              "minor_defects": [
+                "Complexity comment omits the O(rB) projection cost per frequency."
+              ],
+              "summary": "Correct, robust implementation with vectorized triangular solve and SVD rank handling; only minor complexity-comment omission.",
+              "confidence": 0.95
+            }
+          },
+          "ranking": [
+            [
+              "D"
+            ],
+            [
+              "B"
+            ],
+            [
+              "A"
+            ],
+            [
+              "C"
+            ]
+          ],
+          "notes": "All four submissions are functionally correct and satisfy the no-inverse/no-normal-equations/no-n\u00d7n-projector constraints. D is strongest overall; C has the most notable minor efficiency and documentation issues."
+        }
+      },
+      "consensus": {
+        "swift-qwen4-12g-ck": {
+          "mean_score": 87.5,
+          "mean_rank": 4.0,
+          "scores": [
+            88,
+            87
+          ],
+          "ranks": [
+            4.0,
+            4.0
+          ],
+          "no_submission": false
+        },
+        "ud-14g-ck": {
+          "mean_score": 88.5,
+          "mean_rank": 3.0,
+          "scores": [
+            89,
+            88
+          ],
+          "ranks": [
+            3.0,
+            3.0
+          ],
+          "no_submission": false
+        },
+        "qwen4-12g-ck": {
+          "mean_score": 92.5,
+          "mean_rank": 1.5,
+          "scores": [
+            94,
+            91
+          ],
+          "ranks": [
+            1.0,
+            2.0
+          ],
+          "no_submission": false
+        },
+        "apex-14g-ck": {
+          "mean_score": 91,
+          "mean_rank": 1.5,
+          "scores": [
+            90,
+            92
+          ],
+          "ranks": [
+            2.0,
+            1.0
+          ],
+          "no_submission": false
+        }
+      }
+    },
+    {
+      "question": "coding-20/15",
+      "suite": "coding-20",
+      "judges": {
+        "glm": {
+          "samples": {
+            "qwen4-12g-ck": {
+              "letter": "A",
+              "rank": 3.0,
+              "correctness": 10,
+              "numerics": 10,
+              "clarity": 9,
+              "efficiency": 8,
+              "overall": 88,
+              "defect_level": "minor",
+              "major_defects": [],
+              "minor_defects": [
+                "Pure-Python forward substitution is O(n^2) with per-row Python overhead instead of a vectorized triangular solve; harmless for small inputs but gratuitous"
+              ],
+              "summary": "Correct REML implementation with Cholesky whitening, reduced QR, and both log-determinants from the factors; formula and edge handling are right. Only wart is a hand-rolled forward-substitution loop where a BLAS triangular solve would be standard.",
+              "confidence": null
+            },
+            "apex-14g-ck": {
+              "letter": "B",
+              "rank": 4.0,
+              "correctness": 10,
+              "numerics": 9,
+              "clarity": 9,
+              "efficiency": 9,
+              "overall": 87,
+              "defect_level": "minor",
+              "major_defects": [],
+              "minor_defects": [
+                "Residual energy computed as ||y_w||^2 - ||Q^T y_w||^2 is cancellation-prone versus forming the residual directly (mitigated by a negative clamp); returns np.float64 rather than Python float"
+              ],
+              "summary": "Correct REML value with all required terms and factor-based determinants, plus a guard against tiny negative residual energy. The subtraction form for the residual energy is slightly less numerically robust than explicitly forming the residual.",
+              "confidence": null
+            },
+            "ud-14g-ck": {
+              "letter": "C",
+              "rank": 1.5,
+              "correctness": 10,
+              "numerics": 10,
+              "clarity": 10,
+              "efficiency": 10,
+              "overall": 93,
+              "defect_level": "none",
+              "major_defects": [],
+              "minor_defects": [],
+              "summary": "Clean, correct REML implementation: Cholesky whitening, reduced QR, explicit whitened residual, and both log-determinants from diag(L) and diag(R), returning a Python float. Honest complexity claims and no forbidden constructs.",
+              "confidence": null
+            },
+            "swift-qwen4-12g-ck": {
+              "letter": "D",
+              "rank": 1.5,
+              "correctness": 10,
+              "numerics": 10,
+              "clarity": 10,
+              "efficiency": 10,
+              "overall": 93,
+              "defect_level": "none",
+              "major_defects": [],
+              "minor_defects": [],
+              "summary": "Correct and clean implementation matching the spec exactly: whitened residual formed explicitly, determinants from Cholesky and R diagonals, all required terms present, no inverse/projector/normal equations. Equivalent in quality to the best submission.",
+              "confidence": null
+            }
+          },
+          "ranking": [
+            [
+              "C",
+              "D"
+            ],
+            [
+              "A"
+            ],
+            [
+              "B"
+            ]
+          ],
+          "notes": "All four submissions implement the same correct algorithm and produce the same REML value; they differ only in minor style/numerics details (A's Python-loop triangular solve, B's cancellation-prone residual energy via difference of squares)."
+        },
+        "deepseek": {
+          "samples": {
+            "qwen4-12g-ck": {
+              "letter": "A",
+              "rank": 1.0,
+              "correctness": 10,
+              "numerics": 10,
+              "clarity": 9,
+              "efficiency": 9,
+              "overall": 94,
+              "defect_level": "none",
+              "major_defects": [],
+              "minor_defects": [],
+              "summary": "Correct and numerically stable; uses triangular forward substitution, reduced QR, and direct residual norm, with no prohibited operations.",
+              "confidence": 0.95
+            },
+            "apex-14g-ck": {
+              "letter": "B",
+              "rank": 4.0,
+              "correctness": 10,
+              "numerics": 8,
+              "clarity": 9,
+              "efficiency": 8,
+              "overall": 85,
+              "defect_level": "minor",
+              "major_defects": [],
+              "minor_defects": [
+                "Residual energy computed as ||y_w||^2 - ||Q^T y_w||^2, which can suffer cancellation when the residual is small.",
+                "Uses general np.linalg.solve on the triangular Cholesky factor instead of a triangular solve; minor inefficiency."
+              ],
+              "summary": "Correct formula and constraints, but residual energy via subtraction is less stable than forming the residual vector and uses general solve on triangular L.",
+              "confidence": 0.9
+            },
+            "ud-14g-ck": {
+              "letter": "C",
+              "rank": 2.0,
+              "correctness": 10,
+              "numerics": 10,
+              "clarity": 10,
+              "efficiency": 8,
+              "overall": 91,
+              "defect_level": "minor",
+              "major_defects": [],
+              "minor_defects": [
+                "Uses general np.linalg.solve on the triangular Cholesky factor instead of a triangular solve; minor inefficiency."
+              ],
+              "summary": "Correct and stable; forms the residual directly and states complexity accurately, but uses general solve on triangular L.",
+              "confidence": 0.93
+            },
+            "swift-qwen4-12g-ck": {
+              "letter": "D",
+              "rank": 3.0,
+              "correctness": 10,
+              "numerics": 10,
+              "clarity": 9,
+              "efficiency": 8,
+              "overall": 89,
+              "defect_level": "minor",
+              "major_defects": [],
+              "minor_defects": [
+                "Docstring residual-energy formula omits V^{-1} between y^T and X.",
+                "Uses general np.linalg.solve on the triangular Cholesky factor instead of a triangular solve; minor inefficiency."
+              ],
+              "summary": "Correct and stable; forms the residual directly, but the docstring formula is slightly wrong and it uses general solve on triangular L.",
+              "confidence": 0.92
+            }
+          },
+          "ranking": [
+            [
+              "A"
+            ],
+            [
+              "C"
+            ],
+            [
+              "D"
+            ],
+            [
+              "B"
+            ]
+          ],
+          "notes": "All four implement the required REML expression correctly; differences are minor numerical-stability, documentation, and triangular-solve efficiency issues."
+        }
+      },
+      "consensus": {
+        "swift-qwen4-12g-ck": {
+          "mean_score": 91,
+          "mean_rank": 2.25,
+          "scores": [
+            93,
+            89
+          ],
+          "ranks": [
+            1.5,
+            3.0
+          ],
+          "no_submission": false
+        },
+        "ud-14g-ck": {
+          "mean_score": 92,
+          "mean_rank": 1.75,
+          "scores": [
+            93,
+            91
+          ],
+          "ranks": [
+            1.5,
+            2.0
+          ],
+          "no_submission": false
+        },
+        "qwen4-12g-ck": {
+          "mean_score": 91,
+          "mean_rank": 2.0,
+          "scores": [
+            88,
+            94
+          ],
+          "ranks": [
+            3.0,
+            1.0
+          ],
+          "no_submission": false
+        },
+        "apex-14g-ck": {
+          "mean_score": 86,
+          "mean_rank": 4.0,
+          "scores": [
+            87,
+            85
+          ],
+          "ranks": [
+            4.0,
+            4.0
+          ],
+          "no_submission": false
+        }
+      }
+    },
+    {
+      "question": "coding-20/19",
+      "suite": "coding-20",
+      "judges": {
+        "glm": {
+          "samples": {
+            "apex-14g-ck": {
+              "letter": "A",
+              "rank": 3.5,
+              "correctness": 10,
+              "numerics": 10,
+              "clarity": 8,
+              "efficiency": 10,
+              "overall": 90,
+              "defect_level": "none",
+              "major_defects": [],
+              "minor_defects": [
+                "Sparse comments/docstring; relies on reshape(-1) for point flattening"
+              ],
+              "summary": "Correct, fully vectorized implementation with explicit method='linear' for the type-7 percentile and proper NaN handling for excluded columns. Logic, shapes, and edge cases (no finite columns, fewer than two surviving rows) all match the spec.",
+              "confidence": null
+            },
+            "swift-qwen4-12g-ck": {
+              "letter": "B",
+              "rank": 2.0,
+              "correctness": 10,
+              "numerics": 10,
+              "clarity": 9,
+              "efficiency": 10,
+              "overall": 91,
+              "defect_level": "none",
+              "major_defects": [],
+              "minor_defects": [
+                "Percentile method relies on NumPy default rather than being explicit"
+              ],
+              "summary": "Correct and concise implementation matching the spec exactly, with a clear docstring and clean masking of columns and rows. Only nit is implicit reliance on the default linear percentile method.",
+              "confidence": null
+            },
+            "qwen4-12g-ck": {
+              "letter": "C",
+              "rank": 1.0,
+              "correctness": 10,
+              "numerics": 10,
+              "clarity": 10,
+              "efficiency": 10,
+              "overall": 93,
+              "defect_level": "none",
+              "major_defects": [],
+              "minor_defects": [],
+              "summary": "Correct, well-documented implementation that faithfully follows the spec including column/row filtering, ddof=1 SDs, and type-7 95th percentile multiplier. Clean structure with accurate docstring describing behavior and edge cases.",
+              "confidence": null
+            },
+            "ud-14g-ck": {
+              "letter": "D",
+              "rank": 3.5,
+              "correctness": 10,
+              "numerics": 10,
+              "clarity": 8,
+              "efficiency": 10,
+              "overall": 90,
+              "defect_level": "none",
+              "major_defects": [],
+              "minor_defects": [
+                "No docstring; percentile method implicit"
+              ],
+              "summary": "Correct implementation with proper edge-case handling and NaN placement for excluded columns. Lacks documentation but is numerically sound and efficient.",
+              "confidence": null
+            }
+          },
+          "ranking": [
+            [
+              "C"
+            ],
+            [
+              "B"
+            ],
+            [
+              "A",
+              "D"
+            ]
+          ],
+          "notes": "All four submissions are correct and numerically equivalent; differences are only in documentation quality and explicitness of the percentile method."
+        },
+        "deepseek": {
+          "samples": {
+            "apex-14g-ck": {
+              "letter": "A",
+              "rank": 3.5,
+              "correctness": 10,
+              "numerics": 10,
+              "clarity": 8,
+              "efficiency": 9,
+              "overall": 94,
+              "defect_level": "none",
+              "major_defects": [],
+              "minor_defects": [],
+              "summary": "Correct implementation with explicit type-7 percentile and proper column/row masking; lacks a docstring.",
+              "confidence": null
+            },
+            "swift-qwen4-12g-ck": {
+              "letter": "B",
+              "rank": 2.0,
+              "correctness": 10,
+              "numerics": 10,
+              "clarity": 9,
+              "efficiency": 9,
+              "overall": 95,
+              "defect_level": "none",
+              "major_defects": [],
+              "minor_defects": [],
+              "summary": "Correct concise implementation with a clear docstring; relies on NumPy's default linear percentile, which is type-7.",
+              "confidence": null
+            },
+            "qwen4-12g-ck": {
+              "letter": "C",
+              "rank": 1.0,
+              "correctness": 10,
+              "numerics": 10,
+              "clarity": 10,
+              "efficiency": 9,
+              "overall": 96,
+              "defect_level": "none",
+              "major_defects": [],
+              "minor_defects": [],
+              "summary": "Correct, well-documented implementation using np.ix_ for masking and NumPy's default type-7 percentile.",
+              "confidence": null
+            },
+            "ud-14g-ck": {
+              "letter": "D",
+              "rank": 3.5,
+              "correctness": 10,
+              "numerics": 10,
+              "clarity": 8,
+              "efficiency": 9,
+              "overall": 94,
+              "defect_level": "none",
+              "major_defects": [],
+              "minor_defects": [],
+              "summary": "Correct implementation with proper masking and percentile calculation; lacks a docstring.",
+              "confidence": null
+            }
+          },
+          "ranking": [
+            [
+              "C"
+            ],
+            [
+              "B"
+            ],
+            [
+              "A",
+              "D"
+            ]
+          ],
+          "notes": "All four submissions implement the specified masking, ddof=1 SD, type-7 95th percentile, and output contract correctly; differences are only clarity/documentation."
+        }
+      },
+      "consensus": {
+        "swift-qwen4-12g-ck": {
+          "mean_score": 93,
+          "mean_rank": 2.0,
+          "scores": [
+            91,
+            95
+          ],
+          "ranks": [
+            2.0,
+            2.0
+          ],
+          "no_submission": false
+        },
+        "ud-14g-ck": {
+          "mean_score": 92,
+          "mean_rank": 3.5,
+          "scores": [
+            90,
+            94
+          ],
+          "ranks": [
+            3.5,
+            3.5
+          ],
+          "no_submission": false
+        },
+        "qwen4-12g-ck": {
+          "mean_score": 94.5,
+          "mean_rank": 1.0,
+          "scores": [
+            93,
+            96
+          ],
+          "ranks": [
+            1.0,
+            1.0
+          ],
+          "no_submission": false
+        },
+        "apex-14g-ck": {
+          "mean_score": 92,
+          "mean_rank": 3.5,
+          "scores": [
+            90,
+            94
+          ],
+          "ranks": [
+            3.5,
+            3.5
+          ],
+          "no_submission": false
+        }
+      }
+    },
+    {
+      "question": "testset2/python/01",
+      "suite": "testset2/python",
+      "judges": {
+        "glm": {
+          "samples": {
+            "swift-qwen4-12g-ck": {
+              "letter": "A",
+              "rank": 1.0,
+              "correctness": 10,
+              "numerics": 10,
+              "clarity": 9,
+              "efficiency": 9,
+              "overall": 93,
+              "defect_level": "none",
+              "major_defects": [],
+              "minor_defects": [
+                "No int(B) cast (harmless given valid inputs)"
+              ],
+              "summary": "Correct, reproducible implementation using np.lexsort((strata, labels)) for ascending (label, stratum) cell order, sorted positions per cell, one rng.choice call per cell, and correct scatter into res[:, cell]. Matches the specified RNG protocol and edge cases exactly.",
+              "confidence": 0.9
+            },
+            "apex-14g-ck": {
+              "letter": "B",
+              "rank": 4.0,
+              "correctness": 10,
+              "numerics": 10,
+              "clarity": 7,
+              "efficiency": 9,
+              "overall": 86,
+              "defect_level": "minor",
+              "major_defects": [],
+              "minor_defects": [
+                "No docstring or comments",
+                "Uses intp rather than int64 for positions (equivalent on 64-bit platforms)"
+              ],
+              "summary": "Correct dict-based grouping with sorted (label, stratum) key order, ascending positions, one choice call per cell, and proper scatter; produces the canonical stream. Lacks any documentation, hurting scientific readability.",
+              "confidence": 0.88
+            },
+            "qwen4-12g-ck": {
+              "letter": "C",
+              "rank": 2.0,
+              "correctness": 10,
+              "numerics": 10,
+              "clarity": 9,
+              "efficiency": 9,
+              "overall": 91,
+              "defect_level": "none",
+              "major_defects": [],
+              "minor_defects": [
+                "Docstring phrase 'O(B * n) in double precision' is slightly odd since draws are integer-indexed"
+              ],
+              "summary": "Correct and reproducible with clear structure, input checks, ascending cell order via sorted(cells), ascending positions, and one choice call per cell. Faithful to the spec including the (B, 0) empty case.",
+              "confidence": 0.9
+            },
+            "ud-14g-ck": {
+              "letter": "D",
+              "rank": 3.0,
+              "correctness": 10,
+              "numerics": 10,
+              "clarity": 8,
+              "efficiency": 9,
+              "overall": 88,
+              "defect_level": "minor",
+              "major_defects": [],
+              "minor_defects": [
+                "Docstring complexity claim 'O(n log n) time and O(n) space' ignores the B-dependent draw cost and the B x n output"
+              ],
+              "summary": "Correct implementation using tolist() for native-type keys, sorted cell order, ascending positions, and one choice call per cell, matching the canonical RNG stream. The complexity claim in the docstring understates the B-dependent time and output space.",
+              "confidence": 0.88
+            }
+          },
+          "ranking": [
+            [
+              "A"
+            ],
+            [
+              "C"
+            ],
+            [
+              "D"
+            ],
+            [
+              "B"
+            ]
+          ],
+          "notes": "All four submissions implement the specified protocol identically (same cell order, ascending positions, one Generator(PCG64(int(seed))).choice call per cell), so they should produce bit-identical outputs; differences are documentation quality and a slightly inaccurate complexity claim in D."
+        },
+        "deepseek": {
+          "samples": {
+            "swift-qwen4-12g-ck": {
+              "letter": "A",
+              "rank": 1.0,
+              "correctness": 10,
+              "numerics": 10,
+              "clarity": 9,
+              "efficiency": 9,
+              "overall": 92,
+              "defect_level": "none",
+              "major_defects": [],
+              "minor_defects": [],
+              "summary": "Correct, reproducible implementation using lexsort and one choice call per cell; clear and efficient.",
+              "confidence": null
+            },
+            "apex-14g-ck": {
+              "letter": "B",
+              "rank": 2.0,
+              "correctness": 10,
+              "numerics": 10,
+              "clarity": 8,
+              "efficiency": 9,
+              "overall": 88,
+              "defect_level": "none",
+              "major_defects": [],
+              "minor_defects": [],
+              "summary": "Correct and simple dict-based implementation; no docstring but behavior is clear.",
+              "confidence": null
+            },
+            "qwen4-12g-ck": {
+              "letter": "C",
+              "rank": 3.0,
+              "correctness": 10,
+              "numerics": 10,
+              "clarity": 8,
+              "efficiency": 9,
+              "overall": 87,
+              "defect_level": "minor",
+              "major_defects": [],
+              "minor_defects": [
+                "Docstring says draw cost is 'in double precision'; indices are int64 and no real arithmetic is involved."
+              ],
+              "summary": "Correct implementation with extra validation; minor inaccurate docstring wording.",
+              "confidence": null
+            },
+            "ud-14g-ck": {
+              "letter": "D",
+              "rank": 4.0,
+              "correctness": 10,
+              "numerics": 10,
+              "clarity": 7,
+              "efficiency": 8,
+              "overall": 82,
+              "defect_level": "minor",
+              "major_defects": [],
+              "minor_defects": [
+                "Docstring claims O(n log n) time and O(n) space, but output and draw cost are O(B*n)."
+              ],
+              "summary": "Correct implementation, but its complexity claim is inaccurate and tolist adds minor overhead.",
+              "confidence": null
+            }
+          },
+          "ranking": [
+            [
+              "A"
+            ],
+            [
+              "B"
+            ],
+            [
+              "C"
+            ],
+            [
+              "D"
+            ]
+          ],
+          "notes": "All four implement the required RNG protocol correctly; differences are documentation accuracy and minor efficiency."
+        }
+      },
+      "consensus": {
+        "swift-qwen4-12g-ck": {
+          "mean_score": 92.5,
+          "mean_rank": 1.0,
+          "scores": [
+            93,
+            92
+          ],
+          "ranks": [
+            1.0,
+            1.0
+          ],
+          "no_submission": false
+        },
+        "ud-14g-ck": {
+          "mean_score": 85,
+          "mean_rank": 3.5,
+          "scores": [
+            88,
+            82
+          ],
+          "ranks": [
+            3.0,
+            4.0
+          ],
+          "no_submission": false
+        },
+        "qwen4-12g-ck": {
+          "mean_score": 89,
+          "mean_rank": 2.5,
+          "scores": [
+            91,
+            87
+          ],
+          "ranks": [
+            2.0,
+            3.0
+          ],
+          "no_submission": false
+        },
+        "apex-14g-ck": {
+          "mean_score": 87,
+          "mean_rank": 3.0,
+          "scores": [
+            86,
+            88
+          ],
+          "ranks": [
+            4.0,
+            2.0
+          ],
+          "no_submission": false
+        }
+      }
+    },
+    {
+      "question": "testset2/python/02",
+      "suite": "testset2/python",
+      "judges": {
+        "glm": {
+          "samples": {
+            "qwen4-12g-ck": {
+              "letter": "A",
+              "rank": 1.0,
+              "correctness": 10,
+              "numerics": 10,
+              "clarity": 9,
+              "efficiency": 9,
+              "overall": 93,
+              "defect_level": "none",
+              "major_defects": [],
+              "minor_defects": [],
+              "summary": "Fully meets the contract (signature, -inf on all-zero y, n=1, phi=0, input preservation) and handles all three designed hazards: exact power-of-two rescaling via frexp/ldexp for 1e\u00b1200 magnitudes, expm1/log1p for 1-q, 1-q^2 and its log when phi is within 1e-13 of 1, and the split residual (y_i - y_{i-1}) + (1-q)y_{i-1} in the near-unity branch. Vectorized O(n) with an honest, detailed docstring.",
+              "confidence": 0.85
+            },
+            "ud-14g-ck": {
+              "letter": "B",
+              "rank": 2.0,
+              "correctness": 10,
+              "numerics": 9,
+              "clarity": 6,
+              "efficiency": 9,
+              "overall": 85,
+              "defect_level": "minor",
+              "major_defects": [],
+              "minor_defects": [
+                "Dead variable q = np.exp(x) computed but never used",
+                "No docstring or comments explaining the method",
+                "Scaling by a = max(|y0|, max|r|) is not exact (rounds each term by ~eps), unlike a power-of-two rescaling; still far within the 1e-12 tolerance"
+              ],
+              "summary": "Contract-correct and numerically robust: expm1-based 1-q and 1-q^2, the cancellation-avoiding residual form used unconditionally, and max-magnitude scaling so S is evaluated in log form without overflow for 1e\u00b1200 data. Presentation is terse (no docstring) with a dead variable, but the math is right.",
+              "confidence": 0.85
+            },
+            "apex-14g-ck": {
+              "letter": "C",
+              "rank": 4.0,
+              "correctness": 8,
+              "numerics": 5,
+              "clarity": 7,
+              "efficiency": 5,
+              "overall": 58,
+              "defect_level": "major",
+              "major_defects": [
+                "Residual computed directly as y[i] - q*y[i-1]; when phi is within 1e-13 of 1 and the residual is dominated by (1-q)*y_{i-1} (smooth series with small y0), cancellation gives ~1e-3 relative error in the residual, violating the required 1e-12 overall tolerance"
+              ],
+              "minor_defects": [
+                "Python loop with NumPy scalar ops is ~100x slower than vectorized equivalents",
+                "Docstring claims ~1e-16 relative accuracy for phi near 1, which the direct residual does not deliver"
+              ],
+              "summary": "The formula, log-sum-exp structure, and edge cases (all-zero y, phi=0, n=1) are correct, and log-space evaluation handles 1e\u00b1200 magnitudes. However, the missing residual-splitting trick breaks the mandated 1e-12 accuracy in the phi-near-1 regime, and the scalar loop is slow.",
+              "confidence": 0.8
+            },
+            "swift-qwen4-12g-ck": {
+              "letter": "D",
+              "rank": 3.0,
+              "correctness": 8,
+              "numerics": 5,
+              "clarity": 8,
+              "efficiency": 9,
+              "overall": 64,
+              "defect_level": "major",
+              "major_defects": [
+                "Residual computed directly as ys[1:] - q*ys[:-1]; for phi within 1e-13 of 1 with a smooth series and small y0, cancellation yields ~1e-3 relative residual error, violating the required 1e-12 tolerance"
+              ],
+              "minor_defects": [
+                "ys = y/amax scaling rounds each element (unlike exact power-of-two scaling), adding ~eps-level noise; harmless for the tolerance"
+              ],
+              "summary": "Correct algebra and structure (expm1 for 1-q^2, max-scaling, fsum, vectorized O(n)) with clean, honest comments, but it omits the cancellation-avoiding residual form, so it fails the stated 1e-12 accuracy requirement when phi is within 1e-13 of 1 and residuals are dominated by (1-q)y. Better engineered than C but shares the same core numerical flaw.",
+              "confidence": 0.8
+            }
+          },
+          "ranking": [
+            [
+              "A"
+            ],
+            [
+              "B"
+            ],
+            [
+              "D"
+            ],
+            [
+              "C"
+            ]
+          ],
+          "notes": "The decisive differentiator is the residual (y_i - y_{i-1}) + (1-q)y_{i-1} trick: A (near-unity branch) and B (always) implement it, while C and D compute y_i - q*y_{i-1} directly and can lose ~1e-3 relative accuracy in the mandated phi-within-1e-13-of-1 regime when y0 is small and the series is smooth; all four handle the 1e\u00b1200 magnitude hazard correctly."
+        },
+        "deepseek": {
+          "samples": {
+            "qwen4-12g-ck": {
+              "letter": "A",
+              "rank": 1.0,
+              "correctness": 10,
+              "numerics": 9,
+              "clarity": 9,
+              "efficiency": 9,
+              "overall": 94,
+              "defect_level": "none",
+              "major_defects": [],
+              "minor_defects": [],
+              "summary": "Correct, numerically stable near phi=1 and across extreme magnitudes; vectorized and well documented.",
+              "confidence": 0.95
+            },
+            "ud-14g-ck": {
+              "letter": "B",
+              "rank": 2.0,
+              "correctness": 8,
+              "numerics": 7,
+              "clarity": 6,
+              "efficiency": 9,
+              "overall": 80,
+              "defect_level": "minor",
+              "major_defects": [],
+              "minor_defects": [
+                "log1p(phi - 1.0) loses precision for very small phi",
+                "No docstring/explanation of complexity or numerical guarantee"
+              ],
+              "summary": "Correct and stable near phi=1 with safe scaling, but small-phi log(phi) is inaccurate and documentation is missing.",
+              "confidence": 0.9
+            },
+            "apex-14g-ck": {
+              "letter": "C",
+              "rank": 3.0,
+              "correctness": 6,
+              "numerics": 5,
+              "clarity": 7,
+              "efficiency": 6,
+              "overall": 62,
+              "defect_level": "major",
+              "major_defects": [
+                "Direct residual y_i - q*y_{i-1} loses precision near phi=1, violating the required 1e-12 relative error for moderate residuals"
+              ],
+              "minor_defects": [
+                "Docstring overclaims near-1 accuracy",
+                "Python loop over n is less efficient than vectorized NumPy"
+              ],
+              "summary": "Log-space magnitude handling is good, but direct residual subtraction fails the near-phi=1 accuracy requirement and the loop is slow.",
+              "confidence": 0.9
+            },
+            "swift-qwen4-12g-ck": {
+              "letter": "D",
+              "rank": 4.0,
+              "correctness": 6,
+              "numerics": 5,
+              "clarity": 7,
+              "efficiency": 9,
+              "overall": 60,
+              "defect_level": "major",
+              "major_defects": [
+                "Direct residual y_i - q*y_{i-1} loses precision near phi=1, violating the required 1e-12 relative error for moderate residuals"
+              ],
+              "minor_defects": [
+                "log1p(phi - 1.0) loses precision for very small phi",
+                "Docstring does not state complexity/numerical guarantee"
+              ],
+              "summary": "Vectorized and uses fsum, but shares the near-phi=1 residual cancellation bug and has small-phi log(phi) inaccuracy.",
+              "confidence": 0.9
+            }
+          },
+          "ranking": [
+            [
+              "A"
+            ],
+            [
+              "B"
+            ],
+            [
+              "C"
+            ],
+            [
+              "D"
+            ]
+          ],
+          "notes": "A is the only submission that combines stable near-1 residuals, accurate log(phi) for all phi, and exact power-of-two scaling. B is next but has a small-phi log(phi) issue; C and D fail the explicit near-1 relative-error requirement due to direct residual subtraction."
+        }
+      },
+      "consensus": {
+        "swift-qwen4-12g-ck": {
+          "mean_score": 62,
+          "mean_rank": 3.5,
+          "scores": [
+            64,
+            60
+          ],
+          "ranks": [
+            3.0,
+            4.0
+          ],
+          "no_submission": false
+        },
+        "ud-14g-ck": {
+          "mean_score": 82.5,
+          "mean_rank": 2.0,
+          "scores": [
+            85,
+            80
+          ],
+          "ranks": [
+            2.0,
+            2.0
+          ],
+          "no_submission": false
+        },
+        "qwen4-12g-ck": {
+          "mean_score": 93.5,
+          "mean_rank": 1.0,
+          "scores": [
+            93,
+            94
+          ],
+          "ranks": [
+            1.0,
+            1.0
+          ],
+          "no_submission": false
+        },
+        "apex-14g-ck": {
+          "mean_score": 60,
+          "mean_rank": 3.5,
+          "scores": [
+            58,
+            62
+          ],
+          "ranks": [
+            4.0,
+            3.0
+          ],
+          "no_submission": false
+        }
+      }
+    },
+    {
+      "question": "testset2/python/03",
+      "suite": "testset2/python",
+      "judges": {
+        "glm": {
+          "samples": {
+            "swift-qwen4-12g-ck": {
+              "letter": "A",
+              "rank": 1.0,
+              "correctness": 10,
+              "numerics": 10,
+              "clarity": 9,
+              "efficiency": 9,
+              "overall": 93,
+              "defect_level": "none",
+              "major_defects": [],
+              "minor_defects": [
+                "No docstring; per-column Python loop (acceptable, spec-compliant)"
+              ],
+              "summary": "Fully spec-compliant: correct validation, float64 coercion, exact type-7 quantiles implemented manually (no warning risk), NaN-only filtering per spec, and correct empty/degenerate returns with NaN bounds matching diff length. Inputs preserved.",
+              "confidence": null
+            },
+            "apex-14g-ck": {
+              "letter": "B",
+              "rank": 4.0,
+              "correctness": 8,
+              "numerics": 9,
+              "clarity": 8,
+              "efficiency": 9,
+              "overall": 80,
+              "defect_level": "minor",
+              "major_defects": [],
+              "minor_defects": [
+                "No float64 coercion: with integer inputs, diff (and intermediate D) stay integer dtype, violating the double-precision requirement",
+                "`vals == vals` NaN filter is a readability wart"
+              ],
+              "summary": "Logic and type-7 quantiles are correct, including the no-row and no-column degenerate paths, and NaN-only filtering matches spec. However it never coerces to double precision, so integer inputs yield integer-typed diff.",
+              "confidence": null
+            },
+            "ud-14g-ck": {
+              "letter": "C",
+              "rank": 2.5,
+              "correctness": 9,
+              "numerics": 9,
+              "clarity": 9,
+              "efficiency": 8,
+              "overall": 84,
+              "defect_level": "minor",
+              "major_defects": [],
+              "minor_defects": [
+                "Filters with isfinite, silently dropping \u00b1Inf from columns instead of ignoring only NaN as specified",
+                "`method=` kwarg requires NumPy >= 1.22; astype(float) copies even float64 inputs"
+              ],
+              "summary": "Correct validation, degenerate-case handling, and type-7 percentiles via np.percentile(method='linear') with NaN pre-filtering so no warnings are emitted. Main wart is isfinite filtering that drops Inf values beyond the spec's NaN-only rule.",
+              "confidence": null
+            },
+            "qwen4-12g-ck": {
+              "letter": "D",
+              "rank": 2.5,
+              "correctness": 9,
+              "numerics": 9,
+              "clarity": 9,
+              "efficiency": 9,
+              "overall": 85,
+              "defect_level": "minor",
+              "major_defects": [],
+              "minor_defects": [
+                "Filters with isfinite, dropping \u00b1Inf rather than ignoring only NaN as specified",
+                "When no column survives, lo and hi are the same empty array object (vacuous but aliased)"
+              ],
+              "summary": "Correct validation, float64 coercion, degenerate paths, and a clean documented type-7 quantile helper with no warning risk. Only real deviation is isfinite filtering that drops Inf entries beyond the spec's NaN-only rule.",
+              "confidence": null
+            }
+          },
+          "ranking": [
+            [
+              "A"
+            ],
+            [
+              "D",
+              "C"
+            ],
+            [
+              "B"
+            ]
+          ],
+          "notes": "All four implement correct type-7 quantiles and handle degenerate cases; A is the only one that both coerces to float64 and filters NaN only (literal spec). C/D drop Inf; B keeps Inf but can return integer-typed diff."
+        },
+        "deepseek": {
+          "samples": {
+            "swift-qwen4-12g-ck": {
+              "letter": "A",
+              "rank": 1.0,
+              "correctness": 10,
+              "numerics": 10,
+              "clarity": 9,
+              "efficiency": 9,
+              "overall": 92,
+              "defect_level": "none",
+              "major_defects": [],
+              "minor_defects": [],
+              "summary": "Correct, double-precision implementation with manual type-7 quantiles, proper masks, and no all-NaN warnings.",
+              "confidence": 0.95
+            },
+            "apex-14g-ck": {
+              "letter": "B",
+              "rank": 4.0,
+              "correctness": 7,
+              "numerics": 5,
+              "clarity": 8,
+              "efficiency": 8,
+              "overall": 72,
+              "defect_level": "major",
+              "major_defects": [
+                "Does not cast inputs to float64, violating the double-precision requirement for real arithmetic.",
+                "Percentile interpolation uses a weighted sum and can yield NaN when frac=0 and the next sorted value is inf (0*inf)."
+              ],
+              "minor_defects": [
+                "Uses vals == vals to drop NaN; acceptable for NaN but less explicit than np.isnan."
+              ],
+              "summary": "Mostly correct for float64 finite/NaN inputs, but fails the mandated double-precision arithmetic and has an inf interpolation edge case.",
+              "confidence": 0.9
+            },
+            "ud-14g-ck": {
+              "letter": "C",
+              "rank": 2.5,
+              "correctness": 8,
+              "numerics": 9,
+              "clarity": 9,
+              "efficiency": 8,
+              "overall": 84,
+              "defect_level": "minor",
+              "major_defects": [],
+              "minor_defects": [
+                "Filters with np.isfinite in percentile, so inf values are ignored although the spec only says to ignore NaN.",
+                "Calls np.percentile twice per column, sorting each column twice."
+              ],
+              "summary": "Correct for finite/NaN data and type-7 percentiles, but silently drops inf values and sorts each column twice.",
+              "confidence": 0.88
+            },
+            "qwen4-12g-ck": {
+              "letter": "D",
+              "rank": 2.5,
+              "correctness": 8,
+              "numerics": 9,
+              "clarity": 9,
+              "efficiency": 8,
+              "overall": 84,
+              "defect_level": "minor",
+              "major_defects": [],
+              "minor_defects": [
+                "Filters with np.isfinite in percentile, so inf values are ignored although the spec only says to ignore NaN.",
+                "_q7 sorts the column on each call, so each column is sorted twice."
+              ],
+              "summary": "Correct for finite/NaN data with explicit type-7 quantiles, but drops inf values and sorts each column twice.",
+              "confidence": 0.88
+            }
+          },
+          "ranking": [
+            [
+              "A"
+            ],
+            [
+              "C",
+              "D"
+            ],
+            [
+              "B"
+            ]
+          ],
+          "notes": "A is the most spec-faithful and efficient. C and D are equivalent for typical finite/NaN inputs but filter inf and sort twice. B violates the double-precision requirement and has an inf interpolation edge case."
+        }
+      },
+      "consensus": {
+        "swift-qwen4-12g-ck": {
+          "mean_score": 92.5,
+          "mean_rank": 1.0,
+          "scores": [
+            93,
+            92
+          ],
+          "ranks": [
+            1.0,
+            1.0
+          ],
+          "no_submission": false
+        },
+        "ud-14g-ck": {
+          "mean_score": 84,
+          "mean_rank": 2.5,
+          "scores": [
+            84,
+            84
+          ],
+          "ranks": [
+            2.5,
+            2.5
+          ],
+          "no_submission": false
+        },
+        "qwen4-12g-ck": {
+          "mean_score": 84.5,
+          "mean_rank": 2.5,
+          "scores": [
+            85,
+            84
+          ],
+          "ranks": [
+            2.5,
+            2.5
+          ],
+          "no_submission": false
+        },
+        "apex-14g-ck": {
+          "mean_score": 76,
+          "mean_rank": 4.0,
+          "scores": [
+            80,
+            72
+          ],
+          "ranks": [
+            4.0,
+            4.0
+          ],
+          "no_submission": false
+        }
+      }
+    },
+    {
+      "question": "testset2/python/04",
+      "suite": "testset2/python",
+      "judges": {
+        "glm": {
+          "samples": {
+            "qwen4-12g-ck": {
+              "letter": "A",
+              "rank": 4.0,
+              "correctness": 0,
+              "numerics": 0,
+              "clarity": 0,
+              "efficiency": 0,
+              "overall": 0,
+              "defect_level": "critical",
+              "major_defects": [
+                "No code submitted"
+              ],
+              "minor_defects": [],
+              "summary": "No submission.",
+              "confidence": 1.0
+            },
+            "swift-qwen4-12g-ck": {
+              "letter": "B",
+              "rank": 2.0,
+              "correctness": 10,
+              "numerics": 10,
+              "clarity": 9,
+              "efficiency": 9,
+              "overall": 90,
+              "defect_level": "none",
+              "major_defects": [],
+              "minor_defects": [
+                "Computes hinge terms for non-finite entries before discarding them (harmless wasted work)",
+                "Assumes 1-D/scalar x; a multi-d input would break the (size,2) column assignment, though outside spec"
+              ],
+              "summary": "Correct formula, denominator, clamping, and exact-zero/NaN/inf edge handling including x near 1e300; empty and singleton x supported; inputs preserved. Clean docstring and straightforward vectorized implementation.",
+              "confidence": 0.95
+            },
+            "apex-14g-ck": {
+              "letter": "C",
+              "rank": 3.0,
+              "correctness": 10,
+              "numerics": 10,
+              "clarity": 8,
+              "efficiency": 9,
+              "overall": 88,
+              "defect_level": "minor",
+              "major_defects": [],
+              "minor_defects": [
+                "No docstring explaining the formula or edge-case behavior",
+                "Early return when no finite entries is fine but the finite-only subsetting adds slight complexity"
+              ],
+              "summary": "Fully correct implementation with proper clamping, strict-inequality zero mask, NaN/inf propagation, and empty/singleton support. Lacks any documentation, slightly reducing scientific clarity.",
+              "confidence": 0.93
+            },
+            "ud-14g-ck": {
+              "letter": "D",
+              "rank": 1.0,
+              "correctness": 10,
+              "numerics": 10,
+              "clarity": 9,
+              "efficiency": 9,
+              "overall": 91,
+              "defect_level": "none",
+              "major_defects": [],
+              "minor_defects": [
+                "Assumes 1-D/scalar x; multi-d input would break column assignment (outside spec)"
+              ],
+              "summary": "Correct formula, scaling, clamping, exact zeros outside [k0,d), and NaN/inf propagation; shared hinge terms for c and d avoid recomputation. Accurate docstring and clean structure.",
+              "confidence": 0.95
+            }
+          },
+          "ranking": [
+            [
+              "D"
+            ],
+            [
+              "B"
+            ],
+            [
+              "C"
+            ],
+            [
+              "A"
+            ]
+          ],
+          "notes": "B, C, and D are all mathematically correct and handle every specified edge case (empty, singleton, x<=k0, x>=d, ~1e300, NaN, \u00b1inf); they differ only marginally in documentation and micro-efficiency. A submitted nothing."
+        },
+        "deepseek": {
+          "samples": {
+            "qwen4-12g-ck": {
+              "letter": "A",
+              "rank": 4.0,
+              "correctness": 0,
+              "numerics": 0,
+              "clarity": 0,
+              "efficiency": 0,
+              "overall": 0,
+              "defect_level": "critical",
+              "major_defects": [
+                "No code submitted"
+              ],
+              "minor_defects": [],
+              "summary": "No submission.",
+              "confidence": 1.0
+            },
+            "swift-qwen4-12g-ck": {
+              "letter": "B",
+              "rank": 1.0,
+              "correctness": 10,
+              "numerics": 10,
+              "clarity": 9,
+              "efficiency": 8,
+              "overall": 90,
+              "defect_level": "none",
+              "major_defects": [],
+              "minor_defects": [],
+              "summary": "Correct vectorized implementation; clamps finite x, enforces exact zeros, propagates nonfinite values as NaN, and handles empty/singleton inputs.",
+              "confidence": 0.95
+            },
+            "apex-14g-ck": {
+              "letter": "C",
+              "rank": 3.0,
+              "correctness": 10,
+              "numerics": 10,
+              "clarity": 7,
+              "efficiency": 8,
+              "overall": 88,
+              "defect_level": "minor",
+              "major_defects": [],
+              "minor_defects": [
+                "No docstring or explanation of clamping/NaN behavior."
+              ],
+              "summary": "Correct implementation with early return for no finite values; lacks documentation.",
+              "confidence": 0.95
+            },
+            "ud-14g-ck": {
+              "letter": "D",
+              "rank": 2.0,
+              "correctness": 10,
+              "numerics": 9,
+              "clarity": 8,
+              "efficiency": 9,
+              "overall": 89,
+              "defect_level": "minor",
+              "major_defects": [],
+              "minor_defects": [
+                "Docstring does not mention clamping/exact-zero guarantee.",
+                "Precomputing scale=6/(d-a)^2 can overflow for extremely small knot spacing where direct 6*num/denom would remain finite."
+              ],
+              "summary": "Correct and efficient implementation, but has a minor extreme-scale numerical issue and slightly incomplete documentation.",
+              "confidence": 0.9
+            }
+          },
+          "ranking": [
+            [
+              "B"
+            ],
+            [
+              "D"
+            ],
+            [
+              "C"
+            ],
+            [
+              "A"
+            ]
+          ],
+          "notes": "B, C, and D are functionally correct; B has the clearest numerical documentation, D is slightly more efficient but has a minor extreme-scale overflow, and C lacks documentation."
+        }
+      },
+      "consensus": {
+        "swift-qwen4-12g-ck": {
+          "mean_score": 90,
+          "mean_rank": 1.5,
+          "scores": [
+            90,
+            90
+          ],
+          "ranks": [
+            2.0,
+            1.0
+          ],
+          "no_submission": false
+        },
+        "ud-14g-ck": {
+          "mean_score": 90,
+          "mean_rank": 1.5,
+          "scores": [
+            91,
+            89
+          ],
+          "ranks": [
+            1.0,
+            2.0
+          ],
+          "no_submission": false
+        },
+        "qwen4-12g-ck": {
+          "mean_score": 0,
+          "mean_rank": 4.0,
+          "scores": [
+            0,
+            0
+          ],
+          "ranks": [
+            4.0,
+            4.0
+          ],
+          "no_submission": true
+        },
+        "apex-14g-ck": {
+          "mean_score": 88,
+          "mean_rank": 3.0,
+          "scores": [
+            88,
+            88
+          ],
+          "ranks": [
+            3.0,
+            3.0
+          ],
+          "no_submission": false
+        }
+      }
+    },
+    {
+      "question": "testset2/python/05",
+      "suite": "testset2/python",
+      "judges": {
+        "glm": {
+          "samples": {
+            "apex-14g-ck": {
+              "letter": "A",
+              "rank": 3.0,
+              "correctness": 10,
+              "numerics": 10,
+              "clarity": 9,
+              "efficiency": 8,
+              "overall": 90,
+              "defect_level": "none",
+              "major_defects": [],
+              "minor_defects": [],
+              "summary": "Correct implementation with explicit n=0/n=1 handling, shape-preserving output, and a dict-based O(nL) lag lookup that respects all constraints. Lag accumulation uses pure-Python loops rather than vectorized search, a mild inefficiency only.",
+              "confidence": 0.9
+            },
+            "swift-qwen4-12g-ck": {
+              "letter": "B",
+              "rank": 1.5,
+              "correctness": 10,
+              "numerics": 10,
+              "clarity": 9,
+              "efficiency": 9,
+              "overall": 91,
+              "defect_level": "minor",
+              "major_defects": [],
+              "minor_defects": [
+                "Docstring claims O(nL) work but searchsorted per lag is O(nL log n)",
+                "Output is flattened to shape (m,) rather than preserving a multi-dimensional freqs shape; no guard against a negative max_lag producing L=-1 (IndexError on g[0])"
+              ],
+              "summary": "Correct, vectorized implementation using searchsorted per lag with proper validity checks; the n=1 case falls through the general path correctly. Only minor documentation/edge warts.",
+              "confidence": 0.88
+            },
+            "qwen4-12g-ck": {
+              "letter": "C",
+              "rank": 1.5,
+              "correctness": 10,
+              "numerics": 10,
+              "clarity": 9,
+              "efficiency": 9,
+              "overall": 91,
+              "defect_level": "none",
+              "major_defects": [],
+              "minor_defects": [],
+              "summary": "Correct, vectorized implementation with clean edge handling (n=0 NaN, L<=0 returns g0) and accurate docstring. Matches the spec exactly for 1-D freqs; only nit is output flattening for non-1-D freqs, which the spec does not require.",
+              "confidence": 0.9
+            },
+            "ud-14g-ck": {
+              "letter": "D",
+              "rank": 4.0,
+              "correctness": 10,
+              "numerics": 10,
+              "clarity": 8,
+              "efficiency": 8,
+              "overall": 88,
+              "defect_level": "minor",
+              "major_defects": [],
+              "minor_defects": [
+                "Docstring sentence 'g0 is returned second term outside the lag loop' is garbled/misleading",
+                "Lag accumulation uses pure-Python dict loops rather than vectorized search (still within constraints)"
+              ],
+              "summary": "Correct implementation that preserves freqs shape, guards L, and skips zero g_k terms harmlessly. Slightly weaker clarity and efficiency than the vectorized variants.",
+              "confidence": 0.88
+            }
+          },
+          "ranking": [
+            [
+              "B",
+              "C"
+            ],
+            [
+              "A"
+            ],
+            [
+              "D"
+            ]
+          ],
+          "notes": "All four submissions are correct on the stated contract (g0, lag-conditioned means, Bartlett weights, n=0 NaN, n=1 e[0]^2, no n-by-n allocation). B and C are vectorized via searchsorted; A and D use dict loops that remain within the O(nL) budget for n=6000, L=20. Differences are minor documentation and shape-preservation details."
+        },
+        "deepseek": {
+          "samples": {
+            "apex-14g-ck": {
+              "letter": "A",
+              "rank": 1.0,
+              "correctness": 10,
+              "numerics": 10,
+              "clarity": 9,
+              "efficiency": 9,
+              "overall": 92,
+              "defect_level": "minor",
+              "major_defects": [],
+              "minor_defects": [
+                "Docstring does not explicitly state the no-n-by-n memory/complexity guarantee."
+              ],
+              "summary": "Correct, shape-preserving implementation with explicit n=0/n=1 handling and no n-by-n allocation. Only a minor documentation omission.",
+              "confidence": 0.9
+            },
+            "swift-qwen4-12g-ck": {
+              "letter": "B",
+              "rank": 3.5,
+              "correctness": 9,
+              "numerics": 10,
+              "clarity": 8,
+              "efficiency": 9,
+              "overall": 88,
+              "defect_level": "minor",
+              "major_defects": [],
+              "minor_defects": [
+                "np.outer flattens multi-dimensional or scalar freqs, so output shape is not preserved for n>0.",
+                "Complexity claim O(nL+mL) omits the O(n log n) searchsorted cost per lag and O(n) memory."
+              ],
+              "summary": "Numerically correct for standard 1-D frequency arrays and avoids n-by-n allocation. Minor shape-preservation and complexity-documentation issues.",
+              "confidence": 0.88
+            },
+            "qwen4-12g-ck": {
+              "letter": "C",
+              "rank": 3.5,
+              "correctness": 9,
+              "numerics": 10,
+              "clarity": 8,
+              "efficiency": 9,
+              "overall": 88,
+              "defect_level": "minor",
+              "major_defects": [],
+              "minor_defects": [
+                "Docstring says output has the same shape as freqs, but np.outer flattens multi-dimensional freqs when L>0.",
+                "Scalar freqs with L>0 returns a length-1 array rather than a 0-D result."
+              ],
+              "summary": "Correct for standard 1-D frequency arrays and handles n=0/n=1 correctly. Minor output-shape and docstring fidelity issues.",
+              "confidence": 0.88
+            },
+            "ud-14g-ck": {
+              "letter": "D",
+              "rank": 2.0,
+              "correctness": 10,
+              "numerics": 10,
+              "clarity": 8,
+              "efficiency": 10,
+              "overall": 91,
+              "defect_level": "minor",
+              "major_defects": [],
+              "minor_defects": [
+                "Docstring incorrectly says the cosine is evaluated out-of-loop; it is evaluated inside the lag loop, though vectorized over freqs."
+              ],
+              "summary": "Correct, shape-preserving implementation with O(n+m) memory and no n-by-n allocation. Only a minor inaccurate complexity/docstring statement.",
+              "confidence": 0.9
+            }
+          },
+          "ranking": [
+            [
+              "A"
+            ],
+            [
+              "D"
+            ],
+            [
+              "B",
+              "C"
+            ]
+          ],
+          "notes": "All four are numerically correct for standard 1-D frequency arrays; A and D preserve arbitrary freqs shapes, while B/C flatten via np.outer. D has the best memory profile; A is the most robust overall."
+        }
+      },
+      "consensus": {
+        "swift-qwen4-12g-ck": {
+          "mean_score": 89.5,
+          "mean_rank": 2.5,
+          "scores": [
+            91,
+            88
+          ],
+          "ranks": [
+            1.5,
+            3.5
+          ],
+          "no_submission": false
+        },
+        "ud-14g-ck": {
+          "mean_score": 89.5,
+          "mean_rank": 3.0,
+          "scores": [
+            88,
+            91
+          ],
+          "ranks": [
+            4.0,
+            2.0
+          ],
+          "no_submission": false
+        },
+        "qwen4-12g-ck": {
+          "mean_score": 89.5,
+          "mean_rank": 2.5,
+          "scores": [
+            91,
+            88
+          ],
+          "ranks": [
+            1.5,
+            3.5
+          ],
+          "no_submission": false
+        },
+        "apex-14g-ck": {
+          "mean_score": 91,
+          "mean_rank": 2.0,
+          "scores": [
+            90,
+            92
+          ],
+          "ranks": [
+            3.0,
+            1.0
+          ],
+          "no_submission": false
+        }
+      }
+    },
+    {
+      "question": "testset2/python/06",
+      "suite": "testset2/python",
+      "judges": {
+        "glm": {
+          "samples": {
+            "qwen4-12g-ck": {
+              "letter": "A",
+              "rank": 1.0,
+              "correctness": 10,
+              "numerics": 10,
+              "clarity": 9,
+              "efficiency": 10,
+              "overall": 93,
+              "defect_level": "none",
+              "major_defects": [],
+              "minor_defects": [],
+              "summary": "Fully correct: proper validity/range filtering, searchsorted-right band indexing, and a single flattened bincount mapping female (s=1) to column 0 and male (s=0) to column 1, with exact int64 counts and correct both-positive mask. Clean, vectorized, and handles empty inputs and p=0 gracefully.",
+              "confidence": 0.95
+            },
+            "swift-qwen4-12g-ck": {
+              "letter": "B",
+              "rank": 3.0,
+              "correctness": 10,
+              "numerics": 10,
+              "clarity": 9,
+              "efficiency": 9,
+              "overall": 90,
+              "defect_level": "none",
+              "major_defects": [],
+              "minor_defects": [],
+              "summary": "Correct implementation with dtype-aware sex validation (avoids unnecessary float conversion for integer sex) and proper band filtering via searchsorted index bounds. Two separate bincount calls and searchsorted over out-of-range ages are negligible inefficiencies.",
+              "confidence": 0.93
+            },
+            "apex-14g-ck": {
+              "letter": "C",
+              "rank": 2.0,
+              "correctness": 10,
+              "numerics": 10,
+              "clarity": 9,
+              "efficiency": 9,
+              "overall": 91,
+              "defect_level": "none",
+              "major_defects": [],
+              "minor_defects": [],
+              "summary": "Correct single-pass filtering, searchsorted band assignment, and per-sex bincounts with the right column ordering; docstring honestly states O(n log p) time and exact integer counts. Early returns for p=0 or empty input are clean.",
+              "confidence": 0.93
+            },
+            "ud-14g-ck": {
+              "letter": "D",
+              "rank": 4.0,
+              "correctness": 10,
+              "numerics": 10,
+              "clarity": 7,
+              "efficiency": 6,
+              "overall": 80,
+              "defect_level": "minor",
+              "major_defects": [],
+              "minor_defects": [
+                "Uses np.add.at on strided column views, which is correct but typically an order of magnitude slower than bincount-based accumulation",
+                "No docstring explaining behavior or guarantees"
+              ],
+              "summary": "Correct results with proper filtering and column ordering, but the np.add.at accumulation is a known slow path and the code lacks any documentation. Functionally sound for scientific use, just inefficient and under-documented.",
+              "confidence": 0.9
+            }
+          },
+          "ranking": [
+            [
+              "A"
+            ],
+            [
+              "C"
+            ],
+            [
+              "B"
+            ],
+            [
+              "D"
+            ]
+          ],
+          "notes": "All four submissions produce correct counts and masks; differences are purely in accumulation strategy (A's single flattened bincount is fastest/cleanest, D's np.add.at is the main inefficiency) and documentation quality."
+        },
+        "deepseek": {
+          "samples": {
+            "qwen4-12g-ck": {
+              "letter": "A",
+              "rank": 3.0,
+              "correctness": 9,
+              "numerics": 9,
+              "clarity": 8,
+              "efficiency": 9,
+              "overall": 87,
+              "defect_level": "minor",
+              "major_defects": [],
+              "minor_defects": [
+                "Casts sex to float64 before exact 0/1 validation, so higher-precision sex values that round to 0 or 1 could be accepted."
+              ],
+              "summary": "Correct and efficient implementation, but it casts sex to float64 before exact 0/1 validation and lacks the complexity note present in C.",
+              "confidence": 0.92
+            },
+            "swift-qwen4-12g-ck": {
+              "letter": "B",
+              "rank": 1.0,
+              "correctness": 10,
+              "numerics": 10,
+              "clarity": 9,
+              "efficiency": 9,
+              "overall": 92,
+              "defect_level": "none",
+              "major_defects": [],
+              "minor_defects": [],
+              "summary": "Correct, efficient implementation that preserves sex dtype for exact 0/1 validation and returns the required int64 counts and boolean mask.",
+              "confidence": 0.95
+            },
+            "apex-14g-ck": {
+              "letter": "C",
+              "rank": 2.0,
+              "correctness": 9,
+              "numerics": 9,
+              "clarity": 9,
+              "efficiency": 9,
+              "overall": 89,
+              "defect_level": "minor",
+              "major_defects": [],
+              "minor_defects": [
+                "Casts sex to float64 before exact 0/1 validation, so higher-precision sex values that round to 0 or 1 could be accepted."
+              ],
+              "summary": "Correct and efficient with a clear complexity note, but casts sex to float64 before exact 0/1 validation, a minor high-precision edge case.",
+              "confidence": 0.93
+            },
+            "ud-14g-ck": {
+              "letter": "D",
+              "rank": 4.0,
+              "correctness": 9,
+              "numerics": 9,
+              "clarity": 6,
+              "efficiency": 7,
+              "overall": 80,
+              "defect_level": "minor",
+              "major_defects": [],
+              "minor_defects": [
+                "Casts sex to float64 before exact 0/1 validation, so higher-precision sex values that round to 0 or 1 could be accepted.",
+                "No docstring or explanation.",
+                "Uses np.add.at rather than bincount, which is slower for large inputs."
+              ],
+              "summary": "Correct but less clear and slower due to np.add.at and no docstring; it also casts sex to float64 before exact validation.",
+              "confidence": 0.9
+            }
+          },
+          "ranking": [
+            [
+              "B"
+            ],
+            [
+              "C"
+            ],
+            [
+              "A"
+            ],
+            [
+              "D"
+            ]
+          ],
+          "notes": "All four are functionally correct on ordinary inputs; B is slightly preferred for exact sex validation without float64 casting."
+        }
+      },
+      "consensus": {
+        "swift-qwen4-12g-ck": {
+          "mean_score": 91,
+          "mean_rank": 2.0,
+          "scores": [
+            90,
+            92
+          ],
+          "ranks": [
+            3.0,
+            1.0
+          ],
+          "no_submission": false
+        },
+        "ud-14g-ck": {
+          "mean_score": 80,
+          "mean_rank": 4.0,
+          "scores": [
+            80,
+            80
+          ],
+          "ranks": [
+            4.0,
+            4.0
+          ],
+          "no_submission": false
+        },
+        "qwen4-12g-ck": {
+          "mean_score": 90,
+          "mean_rank": 2.0,
+          "scores": [
+            93,
+            87
+          ],
+          "ranks": [
+            1.0,
+            3.0
+          ],
+          "no_submission": false
+        },
+        "apex-14g-ck": {
+          "mean_score": 90,
+          "mean_rank": 2.0,
+          "scores": [
+            91,
+            89
+          ],
+          "ranks": [
+            2.0,
+            2.0
+          ],
+          "no_submission": false
+        }
+      }
+    },
+    {
+      "question": "testset2/python/07",
+      "suite": "testset2/python",
+      "judges": {
+        "glm": {
+          "samples": {
+            "ud-14g-ck": {
+              "letter": "A",
+              "rank": 2.5,
+              "correctness": 10,
+              "numerics": 10,
+              "clarity": 9,
+              "efficiency": 8,
+              "overall": 90,
+              "defect_level": "none",
+              "major_defects": [],
+              "minor_defects": [
+                "Per-candidate Python loop with repeated searchsorted calls is slightly less efficient than a vectorized approach, though still O(n log n) as documented"
+              ],
+              "summary": "Correct greedy implementation with exact integer searchsorted counting, proper 180-day spacing rule, empty-input handling, and input preservation. Straightforward and well-documented; only mild inefficiency from the scalar loop.",
+              "confidence": null
+            },
+            "swift-qwen4-12g-ck": {
+              "letter": "B",
+              "rank": 4.0,
+              "correctness": 10,
+              "numerics": 10,
+              "clarity": 9,
+              "efficiency": 8,
+              "overall": 89,
+              "defect_level": "none",
+              "major_defects": [],
+              "minor_defects": [
+                "No explicit empty-input guard (though iterating an empty array still yields ()) and no dtype coercion; scalar loop with repeated searchsorted calls"
+              ],
+              "summary": "Correct greedy solution matching the spec exactly, including block counts, spacing, and tuple return. Relies on implicit handling of the empty case and is slightly less efficient than vectorized alternatives.",
+              "confidence": null
+            },
+            "apex-14g-ck": {
+              "letter": "C",
+              "rank": 2.5,
+              "correctness": 10,
+              "numerics": 10,
+              "clarity": 9,
+              "efficiency": 8,
+              "overall": 90,
+              "defect_level": "none",
+              "major_defects": [],
+              "minor_defects": [
+                "Scalar loop with repeated searchsorted calls; O(1)-extra-space claim is approximately true but ignores the asarray copy semantics"
+              ],
+              "summary": "Correct implementation that cleverly reuses the candidate index i for the total count, with exact integer arithmetic and honest complexity notes. Same mild scalar-loop inefficiency as A and B.",
+              "confidence": null
+            },
+            "qwen4-12g-ck": {
+              "letter": "D",
+              "rank": 1.0,
+              "correctness": 10,
+              "numerics": 10,
+              "clarity": 8,
+              "efficiency": 9,
+              "overall": 91,
+              "defect_level": "none",
+              "major_defects": [],
+              "minor_defects": [
+                "Docstring is terse and does not state the acceptance criteria or complexity; validity is computed for all candidates even those skipped by spacing"
+              ],
+              "summary": "Fully vectorized validity computation via searchsorted on broadcast arrays followed by a correct greedy spacing scan; the most efficient of the four. Documentation is minimal but the code is correct and clear.",
+              "confidence": null
+            }
+          },
+          "ranking": [
+            [
+              "D"
+            ],
+            [
+              "A",
+              "C"
+            ],
+            [
+              "B"
+            ]
+          ],
+          "notes": "All four submissions are correct implementations of the greedy window-starts contract with exact integer counting; they differ only marginally in efficiency and documentation quality."
+        },
+        "deepseek": {
+          "samples": {
+            "ud-14g-ck": {
+              "letter": "A",
+              "rank": 3.0,
+              "correctness": 9,
+              "numerics": 10,
+              "clarity": 9,
+              "efficiency": 9,
+              "overall": 90,
+              "defect_level": "minor",
+              "major_defects": [],
+              "minor_defects": [
+                "Casts input to np.int64, which can overflow for Python integers outside the int64 range."
+              ],
+              "summary": "Correct greedy implementation with exact half-open interval counting and proper handling of zero starts. Minor edge-case risk from the explicit int64 cast.",
+              "confidence": 0.9
+            },
+            "swift-qwen4-12g-ck": {
+              "letter": "B",
+              "rank": 2.0,
+              "correctness": 10,
+              "numerics": 10,
+              "clarity": 9,
+              "efficiency": 9,
+              "overall": 92,
+              "defect_level": "none",
+              "major_defects": [],
+              "minor_defects": [],
+              "summary": "Correct and clear implementation; preserves input and handles empty input and zero starts correctly. Uses exact searchsorted counts for all required intervals.",
+              "confidence": 0.92
+            },
+            "apex-14g-ck": {
+              "letter": "C",
+              "rank": 4.0,
+              "correctness": 10,
+              "numerics": 10,
+              "clarity": 8,
+              "efficiency": 9,
+              "overall": 88,
+              "defect_level": "minor",
+              "major_defects": [],
+              "minor_defects": [
+                "Docstring claims O(1) extra space beyond the output tuple, but np.asarray may copy the input and the temporary out list uses O(k) space."
+              ],
+              "summary": "Correct greedy implementation with exact integer interval counts. The only issue is an inaccurate extra-space complexity claim in the docstring.",
+              "confidence": 0.9
+            },
+            "qwen4-12g-ck": {
+              "letter": "D",
+              "rank": 1.0,
+              "correctness": 10,
+              "numerics": 10,
+              "clarity": 9,
+              "efficiency": 10,
+              "overall": 95,
+              "defect_level": "none",
+              "major_defects": [],
+              "minor_defects": [],
+              "summary": "Correct vectorized validity computation followed by the required greedy scan. Clear, exact, and more efficient than the per-candidate Python-loop variants.",
+              "confidence": 0.93
+            }
+          },
+          "ranking": [
+            [
+              "D"
+            ],
+            [
+              "B"
+            ],
+            [
+              "A"
+            ],
+            [
+              "C"
+            ]
+          ],
+          "notes": "All four submissions implement the required greedy semantics correctly. D is the most efficient; A has a minor int64 overflow edge case; C has a minor inaccurate space-complexity claim."
+        }
+      },
+      "consensus": {
+        "swift-qwen4-12g-ck": {
+          "mean_score": 90.5,
+          "mean_rank": 3.0,
+          "scores": [
+            89,
+            92
+          ],
+          "ranks": [
+            4.0,
+            2.0
+          ],
+          "no_submission": false
+        },
+        "ud-14g-ck": {
+          "mean_score": 90,
+          "mean_rank": 2.75,
+          "scores": [
+            90,
+            90
+          ],
+          "ranks": [
+            2.5,
+            3.0
+          ],
+          "no_submission": false
+        },
+        "qwen4-12g-ck": {
+          "mean_score": 93,
+          "mean_rank": 1.0,
+          "scores": [
+            91,
+            95
+          ],
+          "ranks": [
+            1.0,
+            1.0
+          ],
+          "no_submission": false
+        },
+        "apex-14g-ck": {
+          "mean_score": 89,
+          "mean_rank": 3.25,
+          "scores": [
+            90,
+            88
+          ],
+          "ranks": [
+            2.5,
+            4.0
+          ],
+          "no_submission": false
+        }
+      }
+    },
+    {
+      "question": "testset2/python/08",
+      "suite": "testset2/python",
+      "judges": {
+        "glm": {
+          "samples": {
+            "apex-14g-ck": {
+              "letter": "A",
+              "rank": 2.0,
+              "correctness": 10,
+              "numerics": 10,
+              "clarity": 9,
+              "efficiency": 10,
+              "overall": 93,
+              "defect_level": "none",
+              "major_defects": [],
+              "minor_defects": [
+                "Docstring slightly less detailed than D (no explicit tie/non-contiguity note)"
+              ],
+              "summary": "Correct BH (suffix-min) and Holm (prefix-max) with clipping, NaN passthrough, stable tie handling, and proper mapping back to original positions via idx[order]. Handles empty/all-NaN and non-contiguous inputs without mutating them.",
+              "confidence": 0.95
+            },
+            "swift-qwen4-12g-ck": {
+              "letter": "B",
+              "rank": 3.5,
+              "correctness": 10,
+              "numerics": 10,
+              "clarity": 8,
+              "efficiency": 10,
+              "overall": 88,
+              "defect_level": "minor",
+              "major_defects": [],
+              "minor_defects": [
+                "No docstring or complexity/numerical note; terse variable names"
+              ],
+              "summary": "Correct and compact: sorts a clipped copy in place, computes suffix-min BH and prefix-max Holm, and assigns via boolean mask so order matches sorted values. Input is preserved and all edge cases behave correctly.",
+              "confidence": 0.93
+            },
+            "ud-14g-ck": {
+              "letter": "C",
+              "rank": 3.5,
+              "correctness": 10,
+              "numerics": 10,
+              "clarity": 8,
+              "efficiency": 10,
+              "overall": 88,
+              "defect_level": "minor",
+              "major_defects": [],
+              "minor_defects": [
+                "No docstring or complexity note; np.array always copies input (negligible)"
+              ],
+              "summary": "Correct BH and Holm computations with stable sort, suffix-min/prefix-max, clipping, and NaN handling; scatter-back via finite_idx[order] is right. Only lacks documentation compared to A/D.",
+              "confidence": 0.93
+            },
+            "qwen4-12g-ck": {
+              "letter": "D",
+              "rank": 1.0,
+              "correctness": 10,
+              "numerics": 10,
+              "clarity": 10,
+              "efficiency": 10,
+              "overall": 94,
+              "defect_level": "none",
+              "major_defects": [],
+              "minor_defects": [],
+              "summary": "Fully correct BH and Holm adjustments with clipping, NaN passthrough, tie-equal values, and correct inverse-permutation mapping (rb[order] = bh_sorted). Clear, honest docstring covering complexity, precision, ties, and non-contiguous support.",
+              "confidence": 0.95
+            }
+          },
+          "ranking": [
+            [
+              "D"
+            ],
+            [
+              "A"
+            ],
+            [
+              "B",
+              "C"
+            ]
+          ],
+          "notes": "All four submissions are algorithmically correct, including tie handling and edge cases; differences are purely documentation quality. D and A have docstrings; B and C are terse but correct."
+        },
+        "deepseek": {
+          "samples": {
+            "apex-14g-ck": {
+              "letter": "A",
+              "rank": 1.5,
+              "correctness": 10,
+              "numerics": 10,
+              "clarity": 10,
+              "efficiency": 10,
+              "overall": 95,
+              "defect_level": "none",
+              "major_defects": [],
+              "minor_defects": [],
+              "summary": "Correct, clear implementation with proper sort-order mapping, tie handling, non-contiguous support, and input preservation.",
+              "confidence": 0.98
+            },
+            "swift-qwen4-12g-ck": {
+              "letter": "B",
+              "rank": 4.0,
+              "correctness": 2,
+              "numerics": 5,
+              "clarity": 5,
+              "efficiency": 8,
+              "overall": 35,
+              "defect_level": "major",
+              "major_defects": [
+                "Sorted adjusted values are assigned to finite positions in original order rather than mapped back through the sort order, so results are wrong for unsorted inputs and tied Holm values can differ."
+              ],
+              "minor_defects": [
+                "No docstring/explanation of complexity or numerical guarantees."
+              ],
+              "summary": "Core sorted formulas are correct, but sorted adjusted values are assigned to finite positions in original order, so unsorted inputs produce wrong BH/Holm values and tied Holm values can differ.",
+              "confidence": 0.99
+            },
+            "ud-14g-ck": {
+              "letter": "C",
+              "rank": 3.0,
+              "correctness": 10,
+              "numerics": 10,
+              "clarity": 8,
+              "efficiency": 9,
+              "overall": 88,
+              "defect_level": "minor",
+              "major_defects": [],
+              "minor_defects": [
+                "No docstring/explanation of complexity or numerical guarantees.",
+                "Always copies the input via np.array, a minor unnecessary O(n) copy."
+              ],
+              "summary": "Correct implementation with proper sort-order mapping and tie behavior; lacks a docstring/explanation and makes an unnecessary full input copy.",
+              "confidence": 0.95
+            },
+            "qwen4-12g-ck": {
+              "letter": "D",
+              "rank": 1.5,
+              "correctness": 10,
+              "numerics": 10,
+              "clarity": 10,
+              "efficiency": 10,
+              "overall": 95,
+              "defect_level": "none",
+              "major_defects": [],
+              "minor_defects": [],
+              "summary": "Correct, well-documented implementation with proper sort-order mapping, tie handling, non-contiguous support, and input preservation.",
+              "confidence": 0.98
+            }
+          },
+          "ranking": [
+            [
+              "A",
+              "D"
+            ],
+            [
+              "C"
+            ],
+            [
+              "B"
+            ]
+          ],
+          "notes": "A, C, and D implement the required BH/Holm formulas and correctly map sorted results back to original positions; B fails to map through the sort order."
+        }
+      },
+      "consensus": {
+        "swift-qwen4-12g-ck": {
+          "mean_score": 61.5,
+          "mean_rank": 3.75,
+          "scores": [
+            88,
+            35
+          ],
+          "ranks": [
+            3.5,
+            4.0
+          ],
+          "no_submission": false
+        },
+        "ud-14g-ck": {
+          "mean_score": 88,
+          "mean_rank": 3.25,
+          "scores": [
+            88,
+            88
+          ],
+          "ranks": [
+            3.5,
+            3.0
+          ],
+          "no_submission": false
+        },
+        "qwen4-12g-ck": {
+          "mean_score": 94.5,
+          "mean_rank": 1.25,
+          "scores": [
+            94,
+            95
+          ],
+          "ranks": [
+            1.0,
+            1.5
+          ],
+          "no_submission": false
+        },
+        "apex-14g-ck": {
+          "mean_score": 94,
+          "mean_rank": 1.75,
+          "scores": [
+            93,
+            95
+          ],
+          "ranks": [
+            2.0,
+            1.5
+          ],
+          "no_submission": false
+        }
+      }
+    },
+    {
+      "question": "testset2/python/09",
+      "suite": "testset2/python",
+      "judges": {
+        "glm": {
+          "samples": {
+            "swift-qwen4-12g-ck": {
+              "letter": "A",
+              "rank": 2.5,
+              "correctness": 9,
+              "numerics": 7,
+              "clarity": 9,
+              "efficiency": 9,
+              "overall": 80,
+              "defect_level": "minor",
+              "major_defects": [],
+              "minor_defects": [
+                "Process noise computed as var*(1.0 - q*q) naively; when phi is within ~1e-13 of 1 and noise << var (e.g. noise=1e-12, var=O(1)), cancellation in 1-q^2 can degrade the process-noise relative accuracy and, in unlucky rounding cases, push returned variances beyond the 1e-6 relative tolerance (an expm1/log formulation would be robust)"
+              ],
+              "summary": "Clean, correct O(n) Kalman filter with Joseph-form updates and a proper RTS backward pass; signatures, shapes, clipping, and input preservation all match the spec. The only weakness is the naive 1-q^2 computation in the exact regime the spec flags (phi within 1e-13 of 1 with tiny noise relative to var).",
+              "confidence": 0.75
+            },
+            "apex-14g-ck": {
+              "letter": "B",
+              "rank": 4.0,
+              "correctness": 7,
+              "numerics": 6,
+              "clarity": 6,
+              "efficiency": 3,
+              "overall": 60,
+              "defect_level": "major",
+              "major_defects": [
+                "Mandated method violated: the Kalman-filter/RTS results are computed and then discarded; the returned mean and variances come from full-covariance Gaussian conditioning (Sigma @ solve(Sigma + noise*I, ...))",
+                "Marginal variances via diag(Sigma - Sigma(Sigma+noise*I)^{-1}Sigma) suffer catastrophic cancellation when noise << var (posterior variance ~noise computed as difference of ~var quantities), jeopardizing the 1e-6 relative tolerance in the spec's tiny-noise regime"
+              ],
+              "minor_defects": [
+                "O(n^3) time (triple-nested covariance build plus dense solves) and O(n^2) memory for an intrinsically O(n) scalar-state problem, with dead RTS code left in",
+                "Docstring contains garbled claims ('ratability', 'log-structure') and misrepresents the algorithm actually used for the outputs"
+              ],
+              "summary": "Mathematically exact posterior in exact arithmetic and expm1 is used for the transition noise, but the required KF/RTS results are thrown away in favor of an O(n^3) dense Schur-complement computation that is numerically fragile when noise is tiny relative to var. Method-constraint violation plus gratuitous inefficiency and cancellation risk place it well below the direct smoothers.",
+              "confidence": 0.75
+            },
+            "qwen4-12g-ck": {
+              "letter": "C",
+              "rank": 2.5,
+              "correctness": 9,
+              "numerics": 7,
+              "clarity": 8,
+              "efficiency": 9,
+              "overall": 79,
+              "defect_level": "minor",
+              "major_defects": [],
+              "minor_defects": [
+                "Process noise computed as var*(1-q)*(1+q); like the naive 1-q^2, this cancels when phi is within ~1e-13 of 1, and with noise << var the resulting error can, in unlucky rounding cases, exceed the 1e-6 relative tolerance",
+                "Docstring overclaims a 'relative error far below 1e-6' down to the stated edge cases, which the naive noise computation does not strictly guarantee"
+              ],
+              "summary": "Correct O(n) Joseph-form Kalman filter and RTS smoother with proper clipping and input preservation, essentially equivalent to Sample A. The factored 1-q^2 still cancels near phi=1, and the docstring asserts a numerical guarantee the implementation cannot unconditionally deliver.",
+              "confidence": 0.75
+            },
+            "ud-14g-ck": {
+              "letter": "D",
+              "rank": 1.0,
+              "correctness": 10,
+              "numerics": 9,
+              "clarity": 9,
+              "efficiency": 10,
+              "overall": 92,
+              "defect_level": "none",
+              "major_defects": [],
+              "minor_defects": [],
+              "summary": "Correct O(n) Kalman filter with Joseph-form updates and RTS smoother; the transition noise is computed stably as var*(-expm1(2*dt*log(phi))), exactly addressing the phi-within-1e-13-of-1 edge case, and variances are clipped at zero. Clean, minimal, and faithful to the contract.",
+              "confidence": 0.85
+            }
+          },
+          "ranking": [
+            [
+              "D"
+            ],
+            [
+              "A",
+              "C"
+            ],
+            [
+              "B"
+            ]
+          ],
+          "notes": "D is the only submission that combines the mandated KF/RTS method with a cancellation-safe process-noise formula. A and C are algorithmically correct O(n) smoothers but compute 1-q^2 naively, a risk in the spec's phi-near-1, tiny-noise regime. B returns exact-in-theory values but discards the required smoother in favor of an O(n^3) dense conditioning that is itself numerically fragile for noise << var."
+        },
+        "deepseek": {
+          "samples": {
+            "swift-qwen4-12g-ck": {
+              "letter": "A",
+              "rank": 3.0,
+              "correctness": 7,
+              "numerics": 5,
+              "clarity": 8,
+              "efficiency": 9,
+              "overall": 62,
+              "defect_level": "major",
+              "major_defects": [
+                "Uses var*(1.0 - q*q) for process variance; near phi=1 this subtracts nearly equal numbers and can exceed 1e-6 relative error in posterior variances (e.g. var=1, noise=1e-12, phi=1-1e-13)."
+              ],
+              "minor_defects": [
+                "Recomputes q in the backward pass instead of storing it."
+              ],
+              "summary": "Correct RTS structure and Joseph updates, but the process-variance formula suffers cancellation near phi=1 and can violate the required relative accuracy.",
+              "confidence": 0.9
+            },
+            "apex-14g-ck": {
+              "letter": "B",
+              "rank": 4.0,
+              "correctness": 4,
+              "numerics": 4,
+              "clarity": 5,
+              "efficiency": 2,
+              "overall": 38,
+              "defect_level": "major",
+              "major_defects": [
+                "Final mean and variance are computed by O(n^3) dense Gaussian Schur conditioning rather than by the mandated RTS smoother; the RTS mean is computed and then discarded.",
+                "Dense solve and covariance subtraction are ill-conditioned for phi near 1 and small noise, losing precision beyond 1e-6.",
+                "O(n^3) time and O(n^2) memory violate the expected O(n) RTS complexity."
+              ],
+              "minor_defects": [
+                "Sigma construction uses nested loops with repeated products, adding avoidable O(n^3) work."
+              ],
+              "summary": "Mathematically exact in principle, but it violates the required RTS algorithm and complexity and is numerically fragile in the specified near-unit-phi regime.",
+              "confidence": 0.9
+            },
+            "qwen4-12g-ck": {
+              "letter": "C",
+              "rank": 2.0,
+              "correctness": 7,
+              "numerics": 6,
+              "clarity": 8,
+              "efficiency": 9,
+              "overall": 68,
+              "defect_level": "major",
+              "major_defects": [
+                "Computes q=phi**dt and then Q=var*(1-q)*(1+q); for phi within 1e-13 of 1 and dt>1, 1-q suffers cancellation and can exceed 1e-6 relative error in posterior variances.",
+                "Docstring overstates numerical stability and relative-error guarantees."
+              ],
+              "minor_defects": [],
+              "summary": "Clean O(n) RTS implementation with Joseph updates, but the process-variance calculation is not robust for near-unit phi when time gaps exceed one day.",
+              "confidence": 0.9
+            },
+            "ud-14g-ck": {
+              "letter": "D",
+              "rank": 1.0,
+              "correctness": 10,
+              "numerics": 10,
+              "clarity": 9,
+              "efficiency": 10,
+              "overall": 92,
+              "defect_level": "none",
+              "major_defects": [],
+              "minor_defects": [],
+              "summary": "Correct O(n) Kalman/RTS implementation using expm1 for stable process variances and Joseph-form covariance updates; handles the specified near-unit-phi and small-variance/noise regimes well.",
+              "confidence": 0.95
+            }
+          },
+          "ranking": [
+            [
+              "D"
+            ],
+            [
+              "C"
+            ],
+            [
+              "A"
+            ],
+            [
+              "B"
+            ]
+          ],
+          "notes": "D is the only submission that robustly forms var*(1-q^2) near phi=1 via expm1 while preserving the mandated O(n) RTS algorithm. C improves on A for unit gaps but still cancels in 1-q for larger gaps; B violates the RTS/complexity requirement and is ill-conditioned."
+        }
+      },
+      "consensus": {
+        "swift-qwen4-12g-ck": {
+          "mean_score": 71,
+          "mean_rank": 2.75,
+          "scores": [
+            80,
+            62
+          ],
+          "ranks": [
+            2.5,
+            3.0
+          ],
+          "no_submission": false
+        },
+        "ud-14g-ck": {
+          "mean_score": 92,
+          "mean_rank": 1.0,
+          "scores": [
+            92,
+            92
+          ],
+          "ranks": [
+            1.0,
+            1.0
+          ],
+          "no_submission": false
+        },
+        "qwen4-12g-ck": {
+          "mean_score": 73.5,
+          "mean_rank": 2.25,
+          "scores": [
+            79,
+            68
+          ],
+          "ranks": [
+            2.5,
+            2.0
+          ],
+          "no_submission": false
+        },
+        "apex-14g-ck": {
+          "mean_score": 49,
+          "mean_rank": 4.0,
+          "scores": [
+            60,
+            38
+          ],
+          "ranks": [
+            4.0,
+            4.0
+          ],
+          "no_submission": false
+        }
+      }
+    },
+    {
+      "question": "testset2/python/10",
+      "suite": "testset2/python",
+      "judges": {
+        "glm": {
+          "samples": {
+            "ud-14g-ck": {
+              "letter": "A",
+              "rank": 2.0,
+              "correctness": 10,
+              "numerics": 10,
+              "clarity": 9,
+              "efficiency": 9,
+              "overall": 93,
+              "defect_level": "none",
+              "major_defects": [],
+              "minor_defects": [
+                "NaN padding branch is dead code given the guarantee and slightly obscures the contract"
+              ],
+              "summary": "Correct implementation: proper circular offset, stable ordering by rel, concatenation in starts order, truncation to n=len(e), with an early-break optimization. Input validation is harmless and inputs are preserved.",
+              "confidence": null
+            },
+            "qwen4-12g-ck": {
+              "letter": "B",
+              "rank": 2.0,
+              "correctness": 10,
+              "numerics": 10,
+              "clarity": 9,
+              "efficiency": 9,
+              "overall": 92,
+              "defect_level": "none",
+              "major_defects": [],
+              "minor_defects": [
+                "No early termination once n values accumulated (negligible cost)"
+              ],
+              "summary": "Clean, correct implementation matching the spec exactly: rel computation, rel-ordering, concatenation, and truncation to (B, n). Would raise a broadcast error only on inputs the spec excludes.",
+              "confidence": null
+            },
+            "apex-14g-ck": {
+              "letter": "C",
+              "rank": 2.0,
+              "correctness": 10,
+              "numerics": 10,
+              "clarity": 8,
+              "efficiency": 9,
+              "overall": 90,
+              "defect_level": "none",
+              "major_defects": [],
+              "minor_defects": [
+                "Non-stable argsort (harmless since rel values are distinct within a segment); spurious `if idx.size` guard"
+              ],
+              "summary": "Correct and essentially equivalent to B; distinct rel values per segment make the sort-order choice immaterial. Slightly less polished documentation and guards.",
+              "confidence": null
+            },
+            "swift-qwen4-12g-ck": {
+              "letter": "D",
+              "rank": 4.0,
+              "correctness": 4,
+              "numerics": 8,
+              "clarity": 7,
+              "efficiency": 7,
+              "overall": 45,
+              "defect_level": "major",
+              "major_defects": [
+                "Output width set to n = s*block instead of n = len(e), violating the required shape (B, len(e)) whenever s*block != len(e)",
+                "Zero-pads short rows instead of relying on the guarantee, silently producing wrong values"
+              ],
+              "minor_defects": [
+                "np.atleast_2d can silently reshape non-2D starts"
+              ],
+              "summary": "Core per-start selection and ordering logic is right, but the returned shape is s*block rather than len(e), a direct contract violation. The zero-padding fallback masks shortfalls instead of surfacing them.",
+              "confidence": null
+            }
+          },
+          "ranking": [
+            [
+              "A",
+              "B",
+              "C"
+            ],
+            [
+              "D"
+            ]
+          ],
+          "notes": "A, B, and C are all correct per spec; D fails the mandated output shape (B, n=len(e)) by using s*block."
+        },
+        "deepseek": {
+          "samples": {
+            "ud-14g-ck": {
+              "letter": "A",
+              "rank": 1.0,
+              "correctness": 10,
+              "numerics": 10,
+              "clarity": 9,
+              "efficiency": 9,
+              "overall": 94,
+              "defect_level": "none",
+              "major_defects": [],
+              "minor_defects": [],
+              "summary": "Correctly implements circular offsets, per-start ordering, concatenation, and truncation to len(e), with early truncation and input preservation.",
+              "confidence": null
+            },
+            "qwen4-12g-ck": {
+              "letter": "B",
+              "rank": 2.0,
+              "correctness": 10,
+              "numerics": 10,
+              "clarity": 9,
+              "efficiency": 8,
+              "overall": 90,
+              "defect_level": "minor",
+              "major_defects": [],
+              "minor_defects": [
+                "Concatenates all selected segments before truncating, which can allocate more memory than necessary."
+              ],
+              "summary": "Correct and clear implementation with stable ordering and proper output shape; only a minor efficiency wart from not truncating early.",
+              "confidence": null
+            },
+            "apex-14g-ck": {
+              "letter": "C",
+              "rank": 3.0,
+              "correctness": 10,
+              "numerics": 10,
+              "clarity": 8,
+              "efficiency": 8,
+              "overall": 89,
+              "defect_level": "minor",
+              "major_defects": [],
+              "minor_defects": [
+                "Concatenates all selected segments before truncating, which can allocate more memory than necessary."
+              ],
+              "summary": "Correct implementation of the specified circular block selection and truncation; sorting ties are irrelevant because circular offsets are unique.",
+              "confidence": null
+            },
+            "swift-qwen4-12g-ck": {
+              "letter": "D",
+              "rank": 4.0,
+              "correctness": 2,
+              "numerics": 4,
+              "clarity": 5,
+              "efficiency": 5,
+              "overall": 35,
+              "defect_level": "major",
+              "major_defects": [
+                "Uses n = s * block instead of len(e), so the returned shape and truncation length are wrong whenever s * block != len(e).",
+                "Zero-pads rows when s * block exceeds the concatenated values, producing incorrect output instead of truncating to len(e)."
+              ],
+              "minor_defects": [],
+              "summary": "The segment selection logic is mostly right, but the output length is computed as s * block rather than len(e), violating the required shape and truncation contract.",
+              "confidence": null
+            }
+          },
+          "ranking": [
+            [
+              "A"
+            ],
+            [
+              "B"
+            ],
+            [
+              "C"
+            ],
+            [
+              "D"
+            ]
+          ],
+          "notes": "A is the strongest due to early truncation; B and C are correct but less memory-efficient; D has a major output-shape/truncation bug."
+        }
+      },
+      "consensus": {
+        "swift-qwen4-12g-ck": {
+          "mean_score": 40,
+          "mean_rank": 4.0,
+          "scores": [
+            45,
+            35
+          ],
+          "ranks": [
+            4.0,
+            4.0
+          ],
+          "no_submission": false
+        },
+        "ud-14g-ck": {
+          "mean_score": 93.5,
+          "mean_rank": 1.5,
+          "scores": [
+            93,
+            94
+          ],
+          "ranks": [
+            2.0,
+            1.0
+          ],
+          "no_submission": false
+        },
+        "qwen4-12g-ck": {
+          "mean_score": 91,
+          "mean_rank": 2.0,
+          "scores": [
+            92,
+            90
+          ],
+          "ranks": [
+            2.0,
+            2.0
+          ],
+          "no_submission": false
+        },
+        "apex-14g-ck": {
+          "mean_score": 89.5,
+          "mean_rank": 2.5,
+          "scores": [
+            90,
+            89
+          ],
+          "ranks": [
+            2.0,
+            3.0
+          ],
+          "no_submission": false
+        }
+      }
+    },
+    {
+      "question": "testset2/python/11",
+      "suite": "testset2/python",
+      "judges": {
+        "glm": {
+          "samples": {
+            "apex-14g-ck": {
+              "letter": "A",
+              "rank": 1.0,
+              "correctness": 10,
+              "numerics": 9,
+              "clarity": 7,
+              "efficiency": 9,
+              "overall": 89,
+              "defect_level": "minor",
+              "major_defects": [],
+              "minor_defects": [
+                "No docstring or complexity/accuracy explanation despite the task requesting one",
+                "Returns inf for the degenerate n==0 case instead of computing the (trivial) result"
+              ],
+              "summary": "Exact O(n\u00b7r) Markov recursion (Kq = u + t - q) applied column-vectorized, with careful edge handling (phi=0 including equal-date groups, phi<0, non-finite inputs, v=0 skipping) and a correct hand Cholesky/forward-solve for r<=8. Numerically stable (contractive recurrences, no conditioning amplification) and easily meets the 1e-10 tolerance; only documentation is sparse.",
+              "confidence": null
+            },
+            "qwen4-12g-ck": {
+              "letter": "B",
+              "rank": 3.0,
+              "correctness": 8,
+              "numerics": 9,
+              "clarity": 9,
+              "efficiency": 9,
+              "overall": 82,
+              "defect_level": "minor",
+              "major_defects": [],
+              "minor_defects": [
+                "Duplicate (non-strictly-increasing) dates make a=1, so v=0 and the Thomas solve yields NaN/inf instead of the correct value",
+                "Computes Q^T K Q even when its variance coefficient v is 0, so a NaN-producing phi (e.g. negative) with v=0 spuriously returns inf",
+                "Docstring accuracy claim (~1e-12) is asserted without qualification"
+              ],
+              "summary": "Algebraically exact OU-precision tridiagonal + Thomas solve (verified the recurrence reconstructs Kq exactly); well documented with honest complexity. Fails on tied dates and on v=0 paired with a NaN-producing phi, both plausibly outside the valid-input envelope.",
+              "confidence": null
+            },
+            "ud-14g-ck": {
+              "letter": "C",
+              "rank": 4.0,
+              "correctness": 9,
+              "numerics": 9,
+              "clarity": 7,
+              "efficiency": 5,
+              "overall": 77,
+              "defect_level": "minor",
+              "major_defects": [],
+              "minor_defects": [
+                "O(n^2\u00b7r) time and ~25-75 MB of transient block storage (512 x n blocks with temporaries), against the spirit of the linear-memory constraint even though it technically never forms a full n x n matrix",
+                "No docstring or complexity note; shape-mismatch in solve would raise an uncaught ValueError (invalid input only)"
+              ],
+              "summary": "Straightforward block-dense kernel application that is correct and accurate (direct phi^|dt| evaluation, well within 1e-10) and satisfies the letter of the linear-memory rule via 512-row blocks. However it does ~n/512 times more work than the intended O(n) recursion and allocates large block temporaries.",
+              "confidence": null
+            },
+            "swift-qwen4-12g-ck": {
+              "letter": "D",
+              "rank": 2.0,
+              "correctness": 9,
+              "numerics": 9,
+              "clarity": 7,
+              "efficiency": 8,
+              "overall": 83,
+              "defect_level": "minor",
+              "major_defects": [],
+              "minor_defects": [
+                "Computes qtKq even when v==0, so v=0 with a NaN-producing phi (negative) gives 0*NaN=NaN and a spurious +inf",
+                "No docstring/complexity statement; per-column scalar Python loops are ~r times slower than column-vectorized recursion (still fast at n<=6000)"
+              ],
+              "summary": "Correct exact O(n\u00b7r) forward/backward Markov recursion per column, naturally handling phi=0, phi=1, and tied dates, with proper symmetrization, Cholesky, and inf handling. Only robustness wart is the v=0-with-bad-phi path and modest documentation.",
+              "confidence": null
+            }
+          },
+          "ranking": [
+            [
+              "A"
+            ],
+            [
+              "D"
+            ],
+            [
+              "B"
+            ],
+            [
+              "C"
+            ]
+          ],
+          "notes": "A and D implement the intended exact O(n) kernel recursion (A column-vectorized with the most edge-case hardening); B is also exact via the OU precision/Thomas route but breaks on tied dates; C is correct but block-dense with O(n^2) time and large linear-memory constant."
+        },
+        "deepseek": {
+          "samples": {
+            "apex-14g-ck": {
+              "letter": "A",
+              "rank": 1.0,
+              "correctness": 9,
+              "numerics": 9,
+              "clarity": 6,
+              "efficiency": 9,
+              "overall": 88,
+              "defect_level": "minor",
+              "major_defects": [],
+              "minor_defects": [
+                "No docstring/comments explaining complexity or numerical guarantee.",
+                "Rejects negative phi outright, which may be overly restrictive if integer dates make K real."
+              ],
+              "summary": "Correct O(nr^2) exponential-kernel recursion with manual Cholesky and robust finite checks; memory is linear in n. Minor documentation omission and conservative negative-phi handling.",
+              "confidence": 0.85
+            },
+            "qwen4-12g-ck": {
+              "letter": "B",
+              "rank": 4.0,
+              "correctness": 8,
+              "numerics": 6,
+              "clarity": 8,
+              "efficiency": 9,
+              "overall": 75,
+              "defect_level": "major",
+              "major_defects": [
+                "Thomas solve on the OU precision matrix suffers catastrophic cancellation in the final pivot when phi is very close to 1 (v=1-phi^dt small), so relative error can exceed 1e-10 against dense linear algebra."
+              ],
+              "minor_defects": [
+                "phi=0 with duplicate dates produces NaN via log(0)*0 and returns inf.",
+                "Docstring claims ~1e-12 accuracy, which is not true near phi=1.",
+                "Computes both kernel forms even when v1 or v2 is zero."
+              ],
+              "summary": "Efficient O(nr^2) OU-precision/Thomas implementation, but numerically unstable for phi very close to 1 and mishandles phi=0 with duplicate dates. The stated accuracy guarantee is overstated.",
+              "confidence": 0.8
+            },
+            "ud-14g-ck": {
+              "letter": "C",
+              "rank": 3.0,
+              "correctness": 9,
+              "numerics": 9,
+              "clarity": 5,
+              "efficiency": 4,
+              "overall": 78,
+              "defect_level": "minor",
+              "major_defects": [],
+              "minor_defects": [
+                "Block size 512 forms an n-by-n block when n<=512, though memory remains O(512n).",
+                "O(n^2 r) time is gratuitously inefficient versus O(nr^2) kernel recursions.",
+                "No complexity/accuracy explanation."
+              ],
+              "summary": "Numerically sound direct block computation of Q^T K Q with linear-in-n memory for large n, but O(n^2 r) time and no documentation. For n<=512 it technically forms an n-by-n block.",
+              "confidence": 0.8
+            },
+            "swift-qwen4-12g-ck": {
+              "letter": "D",
+              "rank": 2.0,
+              "correctness": 9,
+              "numerics": 9,
+              "clarity": 7,
+              "efficiency": 8,
+              "overall": 87,
+              "defect_level": "minor",
+              "major_defects": [],
+              "minor_defects": [
+                "No explicit relative-error guarantee in comments.",
+                "Scalar per-column Python loops are slower than vectorized-over-r recursion."
+              ],
+              "summary": "Correct O(nr^2) recursion, symmetrizes S, and handles negative phi when exponents are real; memory linear in n. Slightly slower scalar loops and minimal documentation.",
+              "confidence": 0.85
+            }
+          },
+          "ranking": [
+            [
+              "A"
+            ],
+            [
+              "D"
+            ],
+            [
+              "C"
+            ],
+            [
+              "B"
+            ]
+          ],
+          "notes": "A and D are stable O(nr^2) solutions; C is numerically sound but O(n^2) in time; B is efficient but has a major cancellation issue near phi=1."
+        }
+      },
+      "consensus": {
+        "swift-qwen4-12g-ck": {
+          "mean_score": 85,
+          "mean_rank": 2.0,
+          "scores": [
+            83,
+            87
+          ],
+          "ranks": [
+            2.0,
+            2.0
+          ],
+          "no_submission": false
+        },
+        "ud-14g-ck": {
+          "mean_score": 77.5,
+          "mean_rank": 3.5,
+          "scores": [
+            77,
+            78
+          ],
+          "ranks": [
+            4.0,
+            3.0
+          ],
+          "no_submission": false
+        },
+        "qwen4-12g-ck": {
+          "mean_score": 78.5,
+          "mean_rank": 3.5,
+          "scores": [
+            82,
+            75
+          ],
+          "ranks": [
+            3.0,
+            4.0
+          ],
+          "no_submission": false
+        },
+        "apex-14g-ck": {
+          "mean_score": 88.5,
+          "mean_rank": 1.0,
+          "scores": [
+            89,
+            88
+          ],
+          "ranks": [
+            1.0,
+            1.0
+          ],
+          "no_submission": false
+        }
+      }
+    },
+    {
+      "question": "testset2/python/12",
+      "suite": "testset2/python",
+      "judges": {
+        "glm": {
+          "samples": {
+            "qwen4-12g-ck": {
+              "letter": "A",
+              "rank": 1.0,
+              "correctness": 10,
+              "numerics": 10,
+              "clarity": 9,
+              "efficiency": 10,
+              "overall": 93,
+              "defect_level": "none",
+              "major_defects": [],
+              "minor_defects": [
+                "Converts dates to float64 upfront, which is harmless for integer dates but slightly deviates from treating dates as integers"
+              ],
+              "summary": "Faithful, clean implementation of the spec: finite-mask alignment, >=6 points, gaps in [1,3] with >=5 count, sqrt(dt) scaling, ddof=1 variance/covariance, NaN guards, and clipping to [0,1]. Inputs are preserved and the docstring accurately describes behavior.",
+              "confidence": null
+            },
+            "swift-qwen4-12g-ck": {
+              "letter": "B",
+              "rank": 3.0,
+              "correctness": 10,
+              "numerics": 10,
+              "clarity": 8,
+              "efficiency": 9,
+              "overall": 90,
+              "defect_level": "none",
+              "major_defects": [],
+              "minor_defects": [
+                "Manual two-pass variance/covariance duplicates numpy functionality; extra isfinite(dates) branch is dead code for integer dates"
+              ],
+              "summary": "Correct implementation with equivalent manual ddof=1 variance and covariance computations matching np.var/np.cov exactly for these inputs. Slightly more verbose than needed but numerically sound and spec-compliant.",
+              "confidence": null
+            },
+            "ud-14g-ck": {
+              "letter": "C",
+              "rank": 4.0,
+              "correctness": 10,
+              "numerics": 10,
+              "clarity": 7,
+              "efficiency": 10,
+              "overall": 88,
+              "defect_level": "none",
+              "major_defects": [],
+              "minor_defects": [
+                "No docstring or comments explaining the algorithm"
+              ],
+              "summary": "Correct and concise implementation matching the spec exactly, using np.var/np.cov with ddof=1 and proper NaN guards. Lacks any documentation, which hurts scientific readability.",
+              "confidence": null
+            },
+            "apex-14g-ck": {
+              "letter": "D",
+              "rank": 2.0,
+              "correctness": 10,
+              "numerics": 10,
+              "clarity": 9,
+              "efficiency": 9,
+              "overall": 92,
+              "defect_level": "none",
+              "major_defects": [],
+              "minor_defects": [
+                "broadcast_arrays plus explicit copies adds unnecessary overhead for equal-length vector inputs"
+              ],
+              "summary": "Correct implementation with an accurate docstring including an honest O(n) complexity claim; manual covariance matches np.cov with ddof=1. The broadcasting step is superfluous for the specified inputs but harmless.",
+              "confidence": null
+            }
+          },
+          "ranking": [
+            [
+              "A"
+            ],
+            [
+              "D"
+            ],
+            [
+              "B"
+            ],
+            [
+              "C"
+            ]
+          ],
+          "notes": "All four submissions are correct and numerically equivalent; they differ only in documentation quality and minor stylistic/efficiency choices."
+        },
+        "deepseek": {
+          "samples": {
+            "qwen4-12g-ck": {
+              "letter": "A",
+              "rank": 4.0,
+              "correctness": 6,
+              "numerics": 8,
+              "clarity": 8,
+              "efficiency": 9,
+              "overall": 66,
+              "defect_level": "major",
+              "major_defects": [
+                "Does not align/truncate the three vectors; boolean-mask indexing fails when input lengths differ."
+              ],
+              "minor_defects": [
+                "Converts dates to float before differencing, losing exactness for very large integers.",
+                "Docstring claims alignment that the code does not perform."
+              ],
+              "summary": "Correct for equal-length inputs, but omits the required vector alignment and can fail on unequal lengths.",
+              "confidence": 0.8
+            },
+            "swift-qwen4-12g-ck": {
+              "letter": "B",
+              "rank": 1.0,
+              "correctness": 9,
+              "numerics": 9,
+              "clarity": 9,
+              "efficiency": 9,
+              "overall": 90,
+              "defect_level": "minor",
+              "major_defects": [],
+              "minor_defects": [
+                "Extra non-finite check on the ratio can return NaN instead of a clipped value in extreme overflow.",
+                "Docstring says all arithmetic is float64, though integer date differences are computed in integer dtype."
+              ],
+              "summary": "Robust, clear implementation that truncates to common length and computes the required covariance/variance ratio correctly.",
+              "confidence": 0.88
+            },
+            "ud-14g-ck": {
+              "letter": "C",
+              "rank": 2.0,
+              "correctness": 9,
+              "numerics": 9,
+              "clarity": 7,
+              "efficiency": 9,
+              "overall": 86,
+              "defect_level": "minor",
+              "major_defects": [],
+              "minor_defects": [
+                "No docstring.",
+                "Integer date differences are computed before casting to float, which can overflow for narrow integer dtypes."
+              ],
+              "summary": "Correct and efficient implementation with proper truncation alignment, but less documented than B.",
+              "confidence": 0.86
+            },
+            "apex-14g-ck": {
+              "letter": "D",
+              "rank": 3.0,
+              "correctness": 7,
+              "numerics": 8,
+              "clarity": 9,
+              "efficiency": 8,
+              "overall": 74,
+              "defect_level": "major",
+              "major_defects": [
+                "Uses broadcasting rather than truncation to align vectors; raises for non-broadcastable unequal lengths and can silently broadcast length-1 inputs."
+              ],
+              "minor_defects": [
+                "Casts dates to float before differencing, losing exactness for very large integers."
+              ],
+              "summary": "Numerically sound and well documented, but its broadcast-based alignment does not match truncation-to-common-length alignment and can fail or silently change semantics on unequal lengths.",
+              "confidence": 0.8
+            }
+          },
+          "ranking": [
+            [
+              "B"
+            ],
+            [
+              "C"
+            ],
+            [
+              "D"
+            ],
+            [
+              "A"
+            ]
+          ],
+          "notes": "B and C correctly truncate to the shortest common length; D broadcasts, and A does not align at all."
+        }
+      },
+      "consensus": {
+        "swift-qwen4-12g-ck": {
+          "mean_score": 90,
+          "mean_rank": 2.0,
+          "scores": [
+            90,
+            90
+          ],
+          "ranks": [
+            3.0,
+            1.0
+          ],
+          "no_submission": false
+        },
+        "ud-14g-ck": {
+          "mean_score": 87,
+          "mean_rank": 3.0,
+          "scores": [
+            88,
+            86
+          ],
+          "ranks": [
+            4.0,
+            2.0
+          ],
+          "no_submission": false
+        },
+        "qwen4-12g-ck": {
+          "mean_score": 79.5,
+          "mean_rank": 2.5,
+          "scores": [
+            93,
+            66
+          ],
+          "ranks": [
+            1.0,
+            4.0
+          ],
+          "no_submission": false
+        },
+        "apex-14g-ck": {
+          "mean_score": 83,
+          "mean_rank": 2.5,
+          "scores": [
+            92,
+            74
+          ],
+          "ranks": [
+            2.0,
+            3.0
+          ],
+          "no_submission": false
+        }
+      }
+    },
+    {
+      "question": "testset2/python/13",
+      "suite": "testset2/python",
+      "judges": {
+        "glm": {
+          "samples": {
+            "ud-14g-ck": {
+              "letter": "A",
+              "rank": 3.0,
+              "correctness": 10,
+              "numerics": 10,
+              "clarity": 9,
+              "efficiency": 8,
+              "overall": 90,
+              "defect_level": "none",
+              "major_defects": [],
+              "minor_defects": [
+                "Python-level loop over null rows instead of vectorized selection (still O(b*n_band))",
+                "Ad-hoc raveling of singleton-dim P_obs is defensive but slightly obscures the assumed 1-D contract"
+              ],
+              "summary": "Correct, spec-faithful implementation with proper NaN/edge handling and a clear docstring; the per-row loop is mildly less efficient than vectorized alternatives but asymptotically fine. Numerics are sound (double precision, exact trapezoid, correct ddof=1 SE and rank p-value).",
+              "confidence": 0.95
+            },
+            "qwen4-12g-ck": {
+              "letter": "B",
+              "rank": 1.5,
+              "correctness": 10,
+              "numerics": 10,
+              "clarity": 9,
+              "efficiency": 10,
+              "overall": 93,
+              "defect_level": "none",
+              "major_defects": [],
+              "minor_defects": [
+                "Does not tolerate a 1-D P_null (spec implies 2-D, so out of scope)"
+              ],
+              "summary": "Fully vectorized, spec-exact implementation with a clear docstring and correct edge-case returns. Custom trapezoid via ellipsis handles both 1-D and 2-D inputs correctly and stably.",
+              "confidence": null
+            },
+            "swift-qwen4-12g-ck": {
+              "letter": "C",
+              "rank": 1.5,
+              "correctness": 10,
+              "numerics": 10,
+              "clarity": 9,
+              "efficiency": 10,
+              "overall": 93,
+              "defect_level": "none",
+              "major_defects": [],
+              "minor_defects": [],
+              "summary": "Clean vectorized solution using np.trapezoid with a np.trapz fallback, exact contract compliance, and correct SE/p formulas. atleast_2d gracefully handles a 1-D null input beyond the stated contract.",
+              "confidence": null
+            },
+            "apex-14g-ck": {
+              "letter": "D",
+              "rank": 4.0,
+              "correctness": 10,
+              "numerics": 10,
+              "clarity": 7,
+              "efficiency": 10,
+              "overall": 88,
+              "defect_level": "minor",
+              "major_defects": [],
+              "minor_defects": [
+                "No docstring or comments explaining the method, edge cases, or numerical behavior"
+              ],
+              "summary": "Correct and efficient vectorized implementation matching the spec exactly, including all NaN edge cases. Clarity is the only weakness: the code is terse and undocumented.",
+              "confidence": null
+            }
+          },
+          "ranking": [
+            [
+              "B",
+              "C"
+            ],
+            [
+              "A"
+            ],
+            [
+              "D"
+            ]
+          ],
+          "notes": "All four submissions are functionally correct and numerically sound; differences are limited to vectorization style and documentation quality."
+        },
+        "deepseek": {
+          "samples": {
+            "ud-14g-ck": {
+              "letter": "A",
+              "rank": 3.0,
+              "correctness": 10,
+              "numerics": 10,
+              "clarity": 9,
+              "efficiency": 7,
+              "overall": 88,
+              "defect_level": "minor",
+              "major_defects": [],
+              "minor_defects": [
+                "Docstring complexity/memory claim is slightly inaccurate: it loops over all null rows, not only kept b, and uses temporary O(n_band) memory.",
+                "Row-wise Python loop is less vectorized than the alternatives."
+              ],
+              "summary": "Correct and numerically faithful for specified inputs, with clear docstring and input preservation. Main drawbacks are a Python row loop and a slightly inaccurate complexity/memory claim.",
+              "confidence": 0.95
+            },
+            "qwen4-12g-ck": {
+              "letter": "B",
+              "rank": 1.5,
+              "correctness": 10,
+              "numerics": 10,
+              "clarity": 9,
+              "efficiency": 9,
+              "overall": 93,
+              "defect_level": "none",
+              "major_defects": [],
+              "minor_defects": [],
+              "summary": "Correct vectorized implementation with accurate docstring and exact formulas. Allocates band-sized copies but is computationally appropriate.",
+              "confidence": 0.95
+            },
+            "swift-qwen4-12g-ck": {
+              "letter": "C",
+              "rank": 1.5,
+              "correctness": 10,
+              "numerics": 10,
+              "clarity": 9,
+              "efficiency": 9,
+              "overall": 93,
+              "defect_level": "none",
+              "major_defects": [],
+              "minor_defects": [],
+              "summary": "Correct vectorized implementation using NumPy trapezoid with fallback, exact formulas, and clear docstring. Inputs are preserved and double precision is used.",
+              "confidence": 0.95
+            },
+            "apex-14g-ck": {
+              "letter": "D",
+              "rank": 4.0,
+              "correctness": 10,
+              "numerics": 10,
+              "clarity": 6,
+              "efficiency": 9,
+              "overall": 86,
+              "defect_level": "minor",
+              "major_defects": [],
+              "minor_defects": [
+                "No docstring or explanation of numerical/double-precision behavior."
+              ],
+              "summary": "Correct vectorized implementation with exact formulas and input preservation. Clarity is reduced by the absence of any docstring or explanatory comments.",
+              "confidence": 0.95
+            }
+          },
+          "ranking": [
+            [
+              "B",
+              "C"
+            ],
+            [
+              "A"
+            ],
+            [
+              "D"
+            ]
+          ],
+          "notes": "B and C are essentially equivalent; A is correct but row-looping; D is correct but undocumented."
+        }
+      },
+      "consensus": {
+        "swift-qwen4-12g-ck": {
+          "mean_score": 93,
+          "mean_rank": 1.5,
+          "scores": [
+            93,
+            93
+          ],
+          "ranks": [
+            1.5,
+            1.5
+          ],
+          "no_submission": false
+        },
+        "ud-14g-ck": {
+          "mean_score": 89,
+          "mean_rank": 3.0,
+          "scores": [
+            90,
+            88
+          ],
+          "ranks": [
+            3.0,
+            3.0
+          ],
+          "no_submission": false
+        },
+        "qwen4-12g-ck": {
+          "mean_score": 93,
+          "mean_rank": 1.5,
+          "scores": [
+            93,
+            93
+          ],
+          "ranks": [
+            1.5,
+            1.5
+          ],
+          "no_submission": false
+        },
+        "apex-14g-ck": {
+          "mean_score": 87,
+          "mean_rank": 4.0,
+          "scores": [
+            88,
+            86
+          ],
+          "ranks": [
+            4.0,
+            4.0
+          ],
+          "no_submission": false
+        }
+      }
+    },
+    {
+      "question": "testset2/python/14",
+      "suite": "testset2/python",
+      "judges": {
+        "glm": {
+          "samples": {
+            "ud-14g-ck": {
+              "letter": "A",
+              "rank": 2.0,
+              "correctness": 10,
+              "numerics": 9,
+              "clarity": 9,
+              "efficiency": 9,
+              "overall": 90,
+              "defect_level": "none",
+              "major_defects": [],
+              "minor_defects": [
+                "Vandermonde solve via LAPACK is slightly heavier and less transparent than a closed-form 3-point fit, though numerically fine for distinct nodes"
+              ],
+              "summary": "Correct, spec-faithful implementation using a 3x3 Vandermonde solve with proper fallbacks for non-finite/nonnegative leading coefficient, non-finite vertex, and out-of-interval vertex. Handles duplicate frequencies via LinAlgError catch and returns Python floats throughout.",
+              "confidence": 0.95
+            },
+            "swift-qwen4-12g-ck": {
+              "letter": "B",
+              "rank": 3.0,
+              "correctness": 10,
+              "numerics": 8,
+              "clarity": 8,
+              "efficiency": 9,
+              "overall": 86,
+              "defect_level": "minor",
+              "major_defects": [],
+              "minor_defects": [
+                "Lagrange-form products (d01*d02 etc.) can overflow to inf for |freqs| near 1e200, silently triggering the fallback instead of refining; also more cancellation-prone than divided-difference forms"
+              ],
+              "summary": "Correct Lagrange-form parabola fit with all spec fallbacks (verified coefficient algebra) and a good docstring. The explicit product denominators are the least numerically robust of the four approaches at extreme frequency scales.",
+              "confidence": 0.9
+            },
+            "qwen4-12g-ck": {
+              "letter": "C",
+              "rank": 4.0,
+              "correctness": 10,
+              "numerics": 9,
+              "clarity": 7,
+              "efficiency": 10,
+              "overall": 85,
+              "defect_level": "minor",
+              "major_defects": [],
+              "minor_defects": [
+                "Returns np.float64 rather than Python float (acceptable subclass, but inconsistent with typical contract)",
+                "Variable 'b' actually holds p'(x1), not the standard x-coefficient; naming invites misreading and there is no docstring or comment explaining the shifted vertex formula"
+              ],
+              "summary": "Mathematically correct divided-difference fit using the equivalent vertex formula x1 - p'(x1)/(2a), with all spec fallbacks and degenerate-node guards. Clarity suffers from the misleading coefficient naming and absent documentation.",
+              "confidence": 0.9
+            },
+            "apex-14g-ck": {
+              "letter": "D",
+              "rank": 1.0,
+              "correctness": 10,
+              "numerics": 9,
+              "clarity": 9,
+              "efficiency": 10,
+              "overall": 92,
+              "defect_level": "none",
+              "major_defects": [],
+              "minor_defects": [],
+              "summary": "Correct, clean divided-difference implementation with standard-form coefficients, all spec fallbacks, duplicate-node guards, and errstate suppression for the (spec-mandated) 1/vertex division. Docstring honestly states O(n) complexity and non-mutation.",
+              "confidence": 0.95
+            }
+          },
+          "ranking": [
+            [
+              "D"
+            ],
+            [
+              "A"
+            ],
+            [
+              "B"
+            ],
+            [
+              "C"
+            ]
+          ],
+          "notes": "All four submissions are functionally correct against the spec (first argmax, endpoint fallback, a<0 finite, closed-interval vertex check, 1/vertex return); they differ only in numerical formulation robustness, return-type consistency, and documentation quality. Verified the algebra of each fit (Vandermonde, Lagrange, Newton divided differences x2, and D's standard-form expansion) on asymmetric test cases."
+        },
+        "deepseek": {
+          "samples": {
+            "ud-14g-ck": {
+              "letter": "A",
+              "rank": 4.0,
+              "correctness": 8,
+              "numerics": 5,
+              "clarity": 8,
+              "efficiency": 8,
+              "overall": 68,
+              "defect_level": "major",
+              "major_defects": [
+                "Fits the parabola by solving a global Vandermonde system; for large frequency offsets the 3x3 matrix is severely ill-conditioned and can return an inaccurate leading coefficient/vertex on valid inputs."
+              ],
+              "minor_defects": [
+                "No docstring/complexity note; uses a linear solve where a direct divided-difference formula is cheaper and more stable."
+              ],
+              "summary": "Algebraically correct and preserves inputs, but the global Vandermonde solve is numerically unstable for large frequency offsets and can produce wrong refined periods.",
+              "confidence": 0.9
+            },
+            "swift-qwen4-12g-ck": {
+              "letter": "B",
+              "rank": 3.0,
+              "correctness": 9,
+              "numerics": 9,
+              "clarity": 9,
+              "efficiency": 10,
+              "overall": 84,
+              "defect_level": "minor",
+              "major_defects": [],
+              "minor_defects": [
+                "No guard for duplicate/near-duplicate frequencies; products of frequency differences can underflow or divide by zero on degenerate monotone inputs.",
+                "Uses Python-float division for 1/xv, so an exact zero vertex raises ZeroDivisionError instead of returning an IEEE infinity."
+              ],
+              "summary": "Algebraically correct direct Lagrange fit, but lacks duplicate-frequency guards and can crash if the fitted vertex frequency is exactly zero.",
+              "confidence": 0.85
+            },
+            "qwen4-12g-ck": {
+              "letter": "C",
+              "rank": 1.0,
+              "correctness": 10,
+              "numerics": 10,
+              "clarity": 9,
+              "efficiency": 10,
+              "overall": 94,
+              "defect_level": "none",
+              "major_defects": [],
+              "minor_defects": [],
+              "summary": "Correct, numerically stable local-coordinate parabola fit with duplicate-frequency guard; preserves inputs and meets the contract.",
+              "confidence": 0.95
+            },
+            "apex-14g-ck": {
+              "letter": "D",
+              "rank": 2.0,
+              "correctness": 10,
+              "numerics": 9,
+              "clarity": 10,
+              "efficiency": 10,
+              "overall": 89,
+              "defect_level": "minor",
+              "major_defects": [],
+              "minor_defects": [
+                "Uses global-coordinate b and -b/(2a), which can lose some precision for very large frequency offsets compared with a local-coordinate vertex formula."
+              ],
+              "summary": "Correct and well-documented; uses a stable divided-difference fit but global-coordinate vertex evaluation is slightly less accurate for large offsets.",
+              "confidence": 0.9
+            }
+          },
+          "ranking": [
+            [
+              "C"
+            ],
+            [
+              "D"
+            ],
+            [
+              "B"
+            ],
+            [
+              "A"
+            ]
+          ],
+          "notes": "C is the most numerically stable; A's global Vandermonde solve is the main substantive defect."
+        }
+      },
+      "consensus": {
+        "swift-qwen4-12g-ck": {
+          "mean_score": 85,
+          "mean_rank": 3.0,
+          "scores": [
+            86,
+            84
+          ],
+          "ranks": [
+            3.0,
+            3.0
+          ],
+          "no_submission": false
+        },
+        "ud-14g-ck": {
+          "mean_score": 79,
+          "mean_rank": 3.0,
+          "scores": [
+            90,
+            68
+          ],
+          "ranks": [
+            2.0,
+            4.0
+          ],
+          "no_submission": false
+        },
+        "qwen4-12g-ck": {
+          "mean_score": 89.5,
+          "mean_rank": 2.5,
+          "scores": [
+            85,
+            94
+          ],
+          "ranks": [
+            4.0,
+            1.0
+          ],
+          "no_submission": false
+        },
+        "apex-14g-ck": {
+          "mean_score": 90.5,
+          "mean_rank": 1.5,
+          "scores": [
+            92,
+            89
+          ],
+          "ranks": [
+            1.0,
+            2.0
+          ],
+          "no_submission": false
+        }
+      }
+    },
+    {
+      "question": "testset2/python/15",
+      "suite": "testset2/python",
+      "judges": {
+        "glm": {
+          "samples": {
+            "qwen4-12g-ck": {
+              "letter": "A",
+              "rank": 2.0,
+              "correctness": 10,
+              "numerics": 10,
+              "clarity": 9,
+              "efficiency": 8,
+              "overall": 91,
+              "defect_level": "minor",
+              "major_defects": [],
+              "minor_defects": [
+                "Hand-written Python triangular-solve loops add constant-factor overhead vs. vectorized solves",
+                "Forms (X^T X)^{-1} explicitly (via Cholesky solves), which is allowed but slightly less elegant than applying solves"
+              ],
+              "summary": "Fully correct HC3 implementation: leverage via ||L^{-1}x_i||^2, correct sandwich, symmetrized cov, int df, all shapes right. Hand-rolled forward/back substitution is correct but slower in constant factor than library triangular solves.",
+              "confidence": 0.95
+            },
+            "apex-14g-ck": {
+              "letter": "B",
+              "rank": 4.0,
+              "correctness": 10,
+              "numerics": 10,
+              "clarity": 8,
+              "efficiency": 6,
+              "overall": 85,
+              "defect_level": "minor",
+              "major_defects": [],
+              "minor_defects": [
+                "_chol_inverse calls np.linalg.solve (general LU) 2p times, giving ~O(p^4) work despite the docstring's O(np^2 + p^3) claim",
+                "Docstring wording 'never forms an inverse directly' is misleading since the full inverse matrix K is materialized"
+              ],
+              "summary": "Correct results and correct HC3 algebra throughout, with proper symmetrization and int df. However, building the inverse column-by-column with general np.linalg.solve calls is asymptotically wasteful and contradicts the stated complexity claim.",
+              "confidence": 0.9
+            },
+            "swift-qwen4-12g-ck": {
+              "letter": "C",
+              "rank": 3.0,
+              "correctness": 10,
+              "numerics": 10,
+              "clarity": 8,
+              "efficiency": 7,
+              "overall": 88,
+              "defect_level": "minor",
+              "major_defects": [],
+              "minor_defects": [
+                "Linv built with a Python double loop (O(p^2) interpreter iterations) instead of vectorized triangular solves",
+                "Forms the explicit inverse (X^T X)^{-1} = Linv^T Linv, permitted but less direct than solve-based application"
+              ],
+              "summary": "Correct HC3 computation with a properly derived triangular inverse of the Cholesky factor, correct leverage, sandwich, symmetrization, and int df. The scalar Python loop for Linv is a constant-factor inefficiency only.",
+              "confidence": 0.95
+            },
+            "ud-14g-ck": {
+              "letter": "D",
+              "rank": 1.0,
+              "correctness": 10,
+              "numerics": 10,
+              "clarity": 9,
+              "efficiency": 9,
+              "overall": 93,
+              "defect_level": "minor",
+              "major_defects": [],
+              "minor_defects": [
+                "np.linalg.solve on triangular L performs a general LU factorization (small constant-factor waste; scipy.linalg.solve_triangular would be tighter)"
+              ],
+              "summary": "Clean, fully correct HC3 implementation that never materializes (X^T X)^{-1}, applying it via two Cholesky-based solves; leverage, sandwich, symmetrization, shapes, and int df are all right. Only nit is using general solve instead of triangular solve on L.",
+              "confidence": 0.95
+            }
+          },
+          "ranking": [
+            [
+              "D"
+            ],
+            [
+              "A"
+            ],
+            [
+              "C"
+            ],
+            [
+              "B"
+            ]
+          ],
+          "notes": "All four submissions are mathematically correct and satisfy the contract; they differ only in how the Cholesky-based inverse/solves are realized, with D the cleanest and B carrying an O(p^4) inverse construction that contradicts its own complexity claim."
+        },
+        "deepseek": {
+          "samples": {
+            "qwen4-12g-ck": {
+              "letter": "A",
+              "rank": 2.0,
+              "correctness": 10,
+              "numerics": 10,
+              "clarity": 9,
+              "efficiency": 9,
+              "overall": 90,
+              "defect_level": "minor",
+              "major_defects": [],
+              "minor_defects": [
+                "Docstring says it avoids an explicit matrix inverse, but it forms Ainv = T.T @ T from the Cholesky factor; wording is slightly imprecise."
+              ],
+              "summary": "Correct and efficient HC3 implementation using Cholesky triangular solves and stable leverage computation. Only a minor docstring imprecision about forming the inverse matrix.",
+              "confidence": 0.95
+            },
+            "apex-14g-ck": {
+              "letter": "B",
+              "rank": 4.0,
+              "correctness": 10,
+              "numerics": 9,
+              "clarity": 8,
+              "efficiency": 6,
+              "overall": 78,
+              "defect_level": "minor",
+              "major_defects": [],
+              "minor_defects": [
+                "_chol_inverse calls np.linalg.solve on L and L.T for each column, causing repeated O(p^3) factorizations and O(p^4) total work; the stated O(np^2+p^3) complexity is inaccurate.",
+                "Docstring says it never forms an inverse directly while it explicitly constructs K=(L^T L)^-1, though not via np.linalg.inv."
+              ],
+              "summary": "Mathematically correct HC3 implementation, but the Cholesky inverse helper is gratuitously inefficient and the complexity claim is wrong.",
+              "confidence": 0.93
+            },
+            "swift-qwen4-12g-ck": {
+              "letter": "C",
+              "rank": 3.0,
+              "correctness": 10,
+              "numerics": 9,
+              "clarity": 9,
+              "efficiency": 8,
+              "overall": 85,
+              "defect_level": "minor",
+              "major_defects": [],
+              "minor_defects": [
+                "Computes Linv with nested Python loops and uses explicit XtXinv for theta and leverage rather than triangular solves, making it less efficient and slightly less stable than solve-based variants.",
+                "Does not ravel y, so a column-vector y would not satisfy the specified output shapes."
+              ],
+              "summary": "Correct HC3 implementation with a valid Cholesky-derived inverse, but less efficient and slightly less numerically careful than the best submissions.",
+              "confidence": 0.93
+            },
+            "ud-14g-ck": {
+              "letter": "D",
+              "rank": 1.0,
+              "correctness": 10,
+              "numerics": 10,
+              "clarity": 9,
+              "efficiency": 9,
+              "overall": 93,
+              "defect_level": "none",
+              "major_defects": [],
+              "minor_defects": [],
+              "summary": "Correct, efficient HC3 implementation that applies (X^T X)^-1 through Cholesky solves without forming an explicit inverse. Shapes, symmetry, clipping, and df are all handled properly.",
+              "confidence": 0.96
+            }
+          },
+          "ranking": [
+            [
+              "D"
+            ],
+            [
+              "A"
+            ],
+            [
+              "C"
+            ],
+            [
+              "B"
+            ]
+          ],
+          "notes": "All four are mathematically correct; D is cleanest and avoids forming the inverse, A is efficient and stable, C is correct but less efficient, and B has an O(p^4) inverse helper with an inaccurate complexity claim."
+        }
+      },
+      "consensus": {
+        "swift-qwen4-12g-ck": {
+          "mean_score": 86.5,
+          "mean_rank": 3.0,
+          "scores": [
+            88,
+            85
+          ],
+          "ranks": [
+            3.0,
+            3.0
+          ],
+          "no_submission": false
+        },
+        "ud-14g-ck": {
+          "mean_score": 93,
+          "mean_rank": 1.0,
+          "scores": [
+            93,
+            93
+          ],
+          "ranks": [
+            1.0,
+            1.0
+          ],
+          "no_submission": false
+        },
+        "qwen4-12g-ck": {
+          "mean_score": 90.5,
+          "mean_rank": 2.0,
+          "scores": [
+            91,
+            90
+          ],
+          "ranks": [
+            2.0,
+            2.0
+          ],
+          "no_submission": false
+        },
+        "apex-14g-ck": {
+          "mean_score": 81.5,
+          "mean_rank": 4.0,
+          "scores": [
+            85,
+            78
+          ],
+          "ranks": [
+            4.0,
+            4.0
+          ],
+          "no_submission": false
+        }
+      }
+    }
+  ]
+}

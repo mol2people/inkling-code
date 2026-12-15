@@ -1,0 +1,125 @@
+{
+  "judge": "glm",
+  "model": "zai-org/GLM-5.3",
+  "question_key": "testset2/python/11",
+  "timestamp_utc": "2026-12-15T06:28:59.931016+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 7,
+        "efficiency": 9,
+        "overall": 89,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "No docstring or complexity/accuracy explanation despite the task requesting one",
+          "Returns inf for the degenerate n==0 case instead of computing the (trivial) result"
+        ],
+        "summary": "Exact O(n\u00b7r) Markov recursion (Kq = u + t - q) applied column-vectorized, with careful edge handling (phi=0 including equal-date groups, phi<0, non-finite inputs, v=0 skipping) and a correct hand Cholesky/forward-solve for r<=8. Numerically stable (contractive recurrences, no conditioning amplification) and easily meets the 1e-10 tolerance; only documentation is sparse.",
+        "confidence": null
+      },
+      "B": {
+        "correctness": 8,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 82,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Duplicate (non-strictly-increasing) dates make a=1, so v=0 and the Thomas solve yields NaN/inf instead of the correct value",
+          "Computes Q^T K Q even when its variance coefficient v is 0, so a NaN-producing phi (e.g. negative) with v=0 spuriously returns inf",
+          "Docstring accuracy claim (~1e-12) is asserted without qualification"
+        ],
+        "summary": "Algebraically exact OU-precision tridiagonal + Thomas solve (verified the recurrence reconstructs Kq exactly); well documented with honest complexity. Fails on tied dates and on v=0 paired with a NaN-producing phi, both plausibly outside the valid-input envelope.",
+        "confidence": null
+      },
+      "C": {
+        "correctness": 9,
+        "numerics": 9,
+        "clarity": 7,
+        "efficiency": 5,
+        "overall": 77,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "O(n^2\u00b7r) time and ~25-75 MB of transient block storage (512 x n blocks with temporaries), against the spirit of the linear-memory constraint even though it technically never forms a full n x n matrix",
+          "No docstring or complexity note; shape-mismatch in solve would raise an uncaught ValueError (invalid input only)"
+        ],
+        "summary": "Straightforward block-dense kernel application that is correct and accurate (direct phi^|dt| evaluation, well within 1e-10) and satisfies the letter of the linear-memory rule via 512-row blocks. However it does ~n/512 times more work than the intended O(n) recursion and allocates large block temporaries.",
+        "confidence": null
+      },
+      "D": {
+        "correctness": 9,
+        "numerics": 9,
+        "clarity": 7,
+        "efficiency": 8,
+        "overall": 83,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Computes qtKq even when v==0, so v=0 with a NaN-producing phi (negative) gives 0*NaN=NaN and a spurious +inf",
+          "No docstring/complexity statement; per-column scalar Python loops are ~r times slower than column-vectorized recursion (still fast at n<=6000)"
+        ],
+        "summary": "Correct exact O(n\u00b7r) forward/backward Markov recursion per column, naturally handling phi=0, phi=1, and tied dates, with proper symmetrization, Cholesky, and inf handling. Only robustness wart is the v=0-with-bad-phi path and modest documentation.",
+        "confidence": null
+      }
+    },
+    "ranking": [
+      [
+        "A"
+      ],
+      [
+        "D"
+      ],
+      [
+        "B"
+      ],
+      [
+        "C"
+      ]
+    ],
+    "notes": "A and D implement the intended exact O(n) kernel recursion (A column-vectorized with the most edge-case hardening); B is also exact via the OU precision/Thomas route but breaks on tied dates; C is correct but block-dense with O(n^2) time and large linear-memory constant.",
+    "confidence": 0.8
+  },
+  "transport": {
+    "latency_s": 254.50572800636292,
+    "model_requested": "zai-org/GLM-5.3",
+    "model_returned": "zai-org/GLM-5.3",
+    "litellm_model_name": "hosted_vllm/zai-org/GLM-5.3",
+    "usage": {
+      "completion_tokens": 23265,
+      "prompt_tokens": 4083,
+      "total_tokens": 27348,
+      "completion_tokens_details": {
+        "reasoning_tokens": 22446
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 640,
+        "created_cache_tokens": 3392
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.10735259999999999",
+      "x-litellm-response-cost-original": "0.10735259999999999",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "0.0048202",
+      "x-litellm-response-cost-output": "0.102366",
+      "x-litellm-response-cost-cache-read": "0.0001664",
+      "x-litellm-response-cost-reasoning": "0.0987624",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "19",
+      "x-ratelimit-model_per_key-limit-requests": "20",
+      "x-ratelimit-model_per_key-remaining-tokens": "5999",
+      "x-ratelimit-model_per_key-limit-tokens": "6000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "2",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "4"
+    }
+  },
+  "raw_content": "{\"samples\":{\"A\":{\"correctness\":10,\"numerics\":9,\"clarity\":7,\"efficiency\":9,\"overall\":89,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"No docstring or complexity/accuracy explanation despite the task requesting one\",\"Returns inf for the degenerate n==0 case instead of computing the (trivial) result\"],\"summary\":\"Exact O(n\u00b7r) Markov recursion (Kq = u + t - q) applied column-vectorized, with careful edge handling (phi=0 including equal-date groups, phi<0, non-finite inputs, v=0 skipping) and a correct hand Cholesky/forward-solve for r<=8. Numerically stable (contractive recurrences, no conditioning amplification) and easily meets the 1e-10 tolerance; only documentation is sparse.\"},\"B\":{\"correctness\":8,\"numerics\":9,\"clarity\":9,\"efficiency\":9,\"overall\":82,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Duplicate (non-strictly-increasing) dates make a=1, so v=0 and the Thomas solve yields NaN/inf instead of the correct value\",\"Computes Q^T K Q even when its variance coefficient v is 0, so a NaN-producing phi (e.g. negative) with v=0 spuriously returns inf\",\"Docstring accuracy claim (~1e-12) is asserted without qualification\"],\"summary\":\"Algebraically exact OU-precision tridiagonal + Thomas solve (verified the recurrence reconstructs Kq exactly); well documented with honest complexity. Fails on tied dates and on v=0 paired with a NaN-producing phi, both plausibly outside the valid-input envelope.\"},\"C\":{\"correctness\":9,\"numerics\":9,\"clarity\":7,\"efficiency\":5,\"overall\":77,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"O(n^2\u00b7r) time and ~25-75 MB of transient block storage (512 x n blocks with temporaries), against the spirit of the linear-memory constraint even though it technically never forms a full n x n matrix\",\"No docstring or complexity note; shape-mismatch in solve would raise an uncaught ValueError (invalid input only)\"],\"summary\":\"Straightforward block-dense kernel application that is correct and accurate (direct phi^|dt| evaluation, well within 1e-10) and satisfies the letter of the linear-memory rule via 512-row blocks. However it does ~n/512 times more work than the intended O(n) recursion and allocates large block temporaries.\"},\"D\":{\"correctness\":9,\"numerics\":9,\"clarity\":7,\"efficiency\":8,\"overall\":83,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Computes qtKq even when v==0, so v=0 with a NaN-producing phi (negative) gives 0*NaN=NaN and a spurious +inf\",\"No docstring/complexity statement; per-column scalar Python loops are ~r times slower than column-vectorized recursion (still fast at n<=6000)\"],\"summary\":\"Correct exact O(n\u00b7r) forward/backward Markov recursion per column, naturally handling phi=0, phi=1, and tied dates, with proper symmetrization, Cholesky, and inf handling. Only robustness wart is the v=0-with-bad-phi path and modest documentation.\"}},\"ranking\":[[\"A\"],[\"D\"],[\"B\"],[\"C\"]],\"notes\":\"A and D implement the intended exact O(n) kernel recursion (A column-vectorized with the most edge-case hardening); B is also exact via the OU precision/Thomas route but breaks on tied dates; C is correct but block-dense with O(n^2) time and large linear-memory constant.\",\"confidence\":0.8}"
+}

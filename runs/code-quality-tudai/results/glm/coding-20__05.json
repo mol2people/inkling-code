@@ -1,0 +1,118 @@
+{
+  "judge": "glm",
+  "model": "zai-org/GLM-5.3",
+  "question_key": "coding-20/05",
+  "timestamp_utc": "2026-12-15T06:19:14.123212+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 9,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 88,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "No float64 conversion, so integer or float32 inputs would not be computed in double precision as specified"
+        ],
+        "summary": "Correct einsum-based diag(X V X^T) with clipping and no n-by-n allocation; only gap is lack of dtype coercion to double precision. Clean docstring with accurate complexity claims.",
+        "confidence": null
+      },
+      "B": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 10,
+        "efficiency": 10,
+        "overall": 95,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Fully correct, float64-enforced, clipped, O(n*p) memory implementation with accurate documentation. Uses optimize=True in einsum, which is harmless here.",
+        "confidence": null
+      },
+      "C": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 10,
+        "overall": 90,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "No docstring explaining method or guarantees"
+        ],
+        "summary": "Correct, double-precision, clipped computation of row-wise quadratic forms with no n-by-n intermediate. Only weakness is minimal documentation.",
+        "confidence": null
+      },
+      "D": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 92,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "Unrequested shape validation adds a small overhead/behavior beyond spec (harmless since inputs are valid)"
+        ],
+        "summary": "Correct double-precision implementation with clipping, no n-by-n array, and honest complexity claims. Slight over-validation is the only nit.",
+        "confidence": null
+      },
+      "confidence": 0.95
+    },
+    "ranking": [
+      [
+        "B"
+      ],
+      [
+        "D"
+      ],
+      [
+        "C"
+      ],
+      [
+        "A"
+      ]
+    ],
+    "notes": "All four compute diag(X V X^T) correctly without n-by-n allocation; differences are only dtype coercion, documentation, and minor extras."
+  },
+  "transport": {
+    "latency_s": 10.399137020111084,
+    "model_requested": "zai-org/GLM-5.3",
+    "model_returned": "zai-org/GLM-5.3",
+    "litellm_model_name": "hosted_vllm/zai-org/GLM-5.3",
+    "usage": {
+      "completion_tokens": 806,
+      "prompt_tokens": 1487,
+      "total_tokens": 2293,
+      "completion_tokens_details": {
+        "reasoning_tokens": 390
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 640,
+        "created_cache_tokens": 832
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.0048985999999999995",
+      "x-litellm-response-cost-original": "0.0048985999999999995",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "0.0011857999999999999",
+      "x-litellm-response-cost-output": "0.0035464",
+      "x-litellm-response-cost-cache-read": "0.0001664",
+      "x-litellm-response-cost-reasoning": "0.001716",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "19",
+      "x-ratelimit-model_per_key-limit-requests": "20",
+      "x-ratelimit-model_per_key-remaining-tokens": "5999",
+      "x-ratelimit-model_per_key-limit-tokens": "6000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "3",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "4"
+    }
+  },
+  "raw_content": "{\"samples\":{\"A\":{\"correctness\":9,\"numerics\":9,\"clarity\":9,\"efficiency\":10,\"overall\":88,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"No float64 conversion, so integer or float32 inputs would not be computed in double precision as specified\"],\"summary\":\"Correct einsum-based diag(X V X^T) with clipping and no n-by-n allocation; only gap is lack of dtype coercion to double precision. Clean docstring with accurate complexity claims.\"},\"B\":{\"correctness\":10,\"numerics\":10,\"clarity\":10,\"efficiency\":10,\"overall\":95,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Fully correct, float64-enforced, clipped, O(n*p) memory implementation with accurate documentation. Uses optimize=True in einsum, which is harmless here.\"},\"C\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":10,\"overall\":90,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"No docstring explaining method or guarantees\"],\"summary\":\"Correct, double-precision, clipped computation of row-wise quadratic forms with no n-by-n intermediate. Only weakness is minimal documentation.\"},\"D\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":10,\"overall\":92,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"Unrequested shape validation adds a small overhead/behavior beyond spec (harmless since inputs are valid)\"],\"summary\":\"Correct double-precision implementation with clipping, no n-by-n array, and honest complexity claims. Slight over-validation is the only nit.\"},\"confidence\":0.95},\"ranking\":[[\"B\"],[\"D\"],[\"C\"],[\"A\"]],\"notes\":\"All four compute diag(X V X^T) correctly without n-by-n allocation; differences are only dtype coercion, documentation, and minor extras.\"}"
+}

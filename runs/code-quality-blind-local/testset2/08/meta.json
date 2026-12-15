@@ -1,0 +1,42 @@
+{
+ "A": {
+  "wall": 155.0,
+  "tokens": 10279.0,
+  "rounds": 5,
+  "execs": 4,
+  "timing_provenance": "harness-recorded",
+  "serving_ram": "12 GB local (GGUF ~11 GB)",
+  "transcript": "A.full.md",
+  "code_only": "A.py"
+ },
+ "B": {
+  "wall": 368.4,
+  "tokens": 19033.0,
+  "rounds": 10,
+  "execs": 9,
+  "timing_provenance": "harness-recorded",
+  "serving_ram": "11.0-11.3 GB local (GGUF 10.98 GB)",
+  "transcript": "B.full.md",
+  "code_only": "B.py"
+ },
+ "C": {
+  "wall": 263.2,
+  "tokens": 12818.0,
+  "rounds": 7,
+  "execs": 6,
+  "timing_provenance": "harness-recorded",
+  "serving_ram": "11.0-11.3 GB local (GGUF 10.98 GB)",
+  "transcript": "C.full.md",
+  "code_only": "C.py"
+ },
+ "E": {
+  "wall": 205.9,
+  "tokens": 11491.0,
+  "rounds": 8,
+  "execs": 7,
+  "timing_provenance": "harness-recorded",
+  "serving_ram": "11.5-12.5 GB local (GGUF 11.71 GB)",
+  "transcript": "E.full.md",
+  "code_only": "E.py"
+ }
+}

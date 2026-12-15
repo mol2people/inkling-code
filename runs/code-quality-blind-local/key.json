@@ -1,0 +1,138 @@
+{
+ "coding-20/01": {
+  "A": "qwen4-12g-ck",
+  "C": "apex-14g",
+  "E": "apex-14g-ck",
+  "D": "ud-14g",
+  "B": "ud-14g-ck"
+ },
+ "coding-20/05": {
+  "D": "qwen4-12g-ck",
+  "A": "apex-14g",
+  "B": "apex-14g-ck",
+  "C": "ud-14g",
+  "E": "ud-14g-ck"
+ },
+ "coding-20/09": {
+  "A": "qwen4-12g-ck",
+  "B": "apex-14g",
+  "C": "apex-14g-ck",
+  "E": "ud-14g",
+  "D": "ud-14g-ck"
+ },
+ "coding-20/12": {
+  "B": "qwen4-12g-ck",
+  "D": "apex-14g",
+  "C": "apex-14g-ck",
+  "E": "ud-14g",
+  "A": "ud-14g-ck"
+ },
+ "coding-20/15": {
+  "B": "qwen4-12g-ck",
+  "D": "apex-14g",
+  "E": "apex-14g-ck",
+  "A": "ud-14g",
+  "C": "ud-14g-ck"
+ },
+ "coding-20/19": {
+  "A": "qwen4-12g-ck",
+  "D": "apex-14g",
+  "B": "apex-14g-ck",
+  "C": "ud-14g",
+  "E": "ud-14g-ck"
+ },
+ "testset2/01": {
+  "C": "qwen4-12g-ck",
+  "E": "apex-14g",
+  "D": "apex-14g-ck",
+  "B": "ud-14g",
+  "A": "ud-14g-ck"
+ },
+ "testset2/02": {
+  "C": "qwen4-12g-ck",
+  "E": "apex-14g",
+  "B": "apex-14g-ck",
+  "A": "ud-14g",
+  "D": "ud-14g-ck"
+ },
+ "testset2/03": {
+  "D": "qwen4-12g-ck",
+  "B": "apex-14g",
+  "C": "apex-14g-ck",
+  "A": "ud-14g",
+  "E": "ud-14g-ck"
+ },
+ "testset2/04": {
+  "B": "apex-14g",
+  "C": "apex-14g-ck",
+  "A": "ud-14g",
+  "D": "ud-14g-ck"
+ },
+ "testset2/05": {
+  "D": "qwen4-12g-ck",
+  "C": "apex-14g",
+  "E": "apex-14g-ck",
+  "A": "ud-14g",
+  "B": "ud-14g-ck"
+ },
+ "testset2/06": {
+  "C": "qwen4-12g-ck",
+  "E": "apex-14g",
+  "A": "apex-14g-ck",
+  "B": "ud-14g-ck"
+ },
+ "testset2/07": {
+  "E": "qwen4-12g-ck",
+  "A": "apex-14g",
+  "C": "apex-14g-ck",
+  "B": "ud-14g-ck"
+ },
+ "testset2/08": {
+  "A": "qwen4-12g-ck",
+  "B": "apex-14g",
+  "C": "apex-14g-ck",
+  "E": "ud-14g-ck"
+ },
+ "testset2/09": {
+  "D": "qwen4-12g-ck",
+  "E": "apex-14g",
+  "A": "apex-14g-ck",
+  "C": "ud-14g-ck"
+ },
+ "testset2/10": {
+  "C": "qwen4-12g-ck",
+  "B": "apex-14g",
+  "D": "apex-14g-ck",
+  "A": "ud-14g-ck"
+ },
+ "testset2/11": {
+  "A": "qwen4-12g-ck",
+  "B": "apex-14g",
+  "D": "apex-14g-ck",
+  "E": "ud-14g-ck"
+ },
+ "testset2/12": {
+  "D": "qwen4-12g-ck",
+  "E": "apex-14g",
+  "C": "apex-14g-ck",
+  "A": "ud-14g-ck"
+ },
+ "testset2/13": {
+  "C": "qwen4-12g-ck",
+  "B": "apex-14g",
+  "A": "apex-14g-ck",
+  "D": "ud-14g-ck"
+ },
+ "testset2/14": {
+  "A": "qwen4-12g-ck",
+  "C": "apex-14g",
+  "B": "apex-14g-ck",
+  "D": "ud-14g-ck"
+ },
+ "testset2/15": {
+  "B": "qwen4-12g-ck",
+  "A": "apex-14g",
+  "D": "apex-14g-ck",
+  "C": "ud-14g-ck"
+ }
+}

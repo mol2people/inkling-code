@@ -1,0 +1,54 @@
+glm: 21 questions to run, parallel=3
+[1/21] glm coding-20/01: calling zai-org/GLM-5.3
+[2/21] glm coding-20/05: calling zai-org/GLM-5.3
+[3/21] glm coding-20/09: calling zai-org/GLM-5.3
+[2/21] glm coding-20/05: ok in 10.4s; ranking=[['B'], ['D'], ['C'], ['A']]; scores={'A': 88, 'B': 95, 'C': 90, 'D': 92}
+[4/21] glm coding-20/12: calling zai-org/GLM-5.3
+[1/21] glm coding-20/01: ok in 18.2s; ranking=[['B', 'C'], ['A', 'D']]; scores={'A': 90, 'B': 92, 'C': 92, 'D': 90}
+[5/21] glm coding-20/15: calling zai-org/GLM-5.3
+[5/21] glm coding-20/15: ok in 13.9s; ranking=[['C', 'D'], ['A'], ['B']]; scores={'A': 88, 'B': 87, 'C': 93, 'D': 93}
+[6/21] glm coding-20/19: calling zai-org/GLM-5.3
+[6/21] glm coding-20/19: ok in 10.4s; ranking=[['C'], ['B'], ['A', 'D']]; scores={'A': 90, 'B': 91, 'C': 93, 'D': 90}
+[7/21] glm testset2/python/01: calling zai-org/GLM-5.3
+[4/21] glm coding-20/12: ok in 41.1s; ranking=[['B'], ['D'], ['A'], ['C']]; scores={'A': 89, 'B': 94, 'C': 88, 'D': 90}
+[8/21] glm testset2/python/02: calling zai-org/GLM-5.3
+[3/21] glm coding-20/09: ok in 51.5s; ranking=[['C'], ['D'], ['A'], ['B']]; scores={'A': 86, 'B': 85, 'C': 95, 'D': 93}
+[9/21] glm testset2/python/03: calling zai-org/GLM-5.3
+  [glm] attempt 1 HTTP 429; waiting 60.4s
+  [glm] attempt 1 HTTP 429; waiting 60.6s
+[7/21] glm testset2/python/01: ok in 54.4s; ranking=[['A'], ['C'], ['D'], ['B']]; scores={'A': 93, 'B': 86, 'C': 91, 'D': 88}
+[10/21] glm testset2/python/04: calling zai-org/GLM-5.3
+[10/21] glm testset2/python/04: ok in 37.7s; ranking=[['D'], ['B'], ['C'], ['A']]; scores={'A': 0, 'B': 90, 'C': 88, 'D': 91}
+[11/21] glm testset2/python/05: calling zai-org/GLM-5.3
+[9/21] glm testset2/python/03: ok in 76.4s; ranking=[['A'], ['D', 'C'], ['B']]; scores={'A': 93, 'B': 80, 'C': 84, 'D': 85}
+[12/21] glm testset2/python/06: calling zai-org/GLM-5.3
+[11/21] glm testset2/python/05: ok in 67.0s; ranking=[['B', 'C'], ['A'], ['D']]; scores={'A': 90, 'B': 91, 'C': 91, 'D': 88}
+[13/21] glm testset2/python/07: calling zai-org/GLM-5.3
+[12/21] glm testset2/python/06: parse/validate failed (try 1): JSONDecodeError: Expecting ',' delimiter: line 1 column 2061 (char 2060)
+  [glm] attempt 1 HTTP 429; waiting 60.7s
+[13/21] glm testset2/python/07: ok in 13.9s; ranking=[['D'], ['A', 'C'], ['B']]; scores={'A': 90, 'B': 89, 'C': 90, 'D': 91}
+[14/21] glm testset2/python/08: calling zai-org/GLM-5.3
+  [glm] attempt 1 HTTP 429; waiting 61.2s
+[14/21] glm testset2/python/08: ok in 34.8s; ranking=[['D'], ['A'], ['B', 'C']]; scores={'A': 93, 'B': 88, 'C': 88, 'D': 94}
+[15/21] glm testset2/python/09: calling zai-org/GLM-5.3
+[12/21] glm testset2/python/06: ok in 50.6s; ranking=[['A'], ['C'], ['B'], ['D']]; scores={'A': 93, 'B': 90, 'C': 91, 'D': 80}
+[16/21] glm testset2/python/10: calling zai-org/GLM-5.3
+  [glm] attempt 1 HTTP 429; waiting 60.4s
+[8/21] glm testset2/python/02: ok in 229.6s; ranking=[['A'], ['B'], ['D'], ['C']]; scores={'A': 93, 'B': 85, 'C': 58, 'D': 64}
+[17/21] glm testset2/python/11: calling zai-org/GLM-5.3
+[16/21] glm testset2/python/10: parse/validate failed (try 1): ValueError: missing minor_defects for sample D
+[16/21] glm testset2/python/10: ok in 14.6s; ranking=[['A', 'B', 'C'], ['D']]; scores={'A': 93, 'B': 92, 'C': 90, 'D': 45}
+[18/21] glm testset2/python/12: calling zai-org/GLM-5.3
+[15/21] glm testset2/python/09: ok in 167.1s; ranking=[['D'], ['A', 'C'], ['B']]; scores={'A': 80, 'B': 60, 'C': 79, 'D': 92}
+[19/21] glm testset2/python/13: calling zai-org/GLM-5.3
+  [glm] attempt 1 HTTP 429; waiting 60.6s
+[18/21] glm testset2/python/12: ok in 25.9s; ranking=[['A'], ['D'], ['B'], ['C']]; scores={'A': 93, 'B': 90, 'C': 88, 'D': 92}
+[20/21] glm testset2/python/14: calling zai-org/GLM-5.3
+  [glm] attempt 1 HTTP 429; waiting 60.9s
+[19/21] glm testset2/python/13: parse/validate failed (try 1): JSONDecodeError: Expecting ',' delimiter: line 1 column 1791 (char 1790)
+[19/21] glm testset2/python/13: ok in 16.1s; ranking=[['B', 'C'], ['A'], ['D']]; scores={'A': 90, 'B': 93, 'C': 93, 'D': 88}
+[21/21] glm testset2/python/15: calling zai-org/GLM-5.3
+[17/21] glm testset2/python/11: ok in 254.5s; ranking=[['A'], ['D'], ['B'], ['C']]; scores={'A': 89, 'B': 82, 'C': 77, 'D': 83}
+[21/21] glm testset2/python/15: ok in 25.1s; ranking=[['D'], ['A'], ['C'], ['B']]; scores={'A': 91, 'B': 85, 'C': 88, 'D': 93}
+[20/21] glm testset2/python/14: ok in 68.7s; ranking=[['D'], ['A'], ['B'], ['C']]; scores={'A': 90, 'B': 86, 'C': 85, 'D': 92}
+done glm
