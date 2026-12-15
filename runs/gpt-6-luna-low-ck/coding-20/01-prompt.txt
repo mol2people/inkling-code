@@ -1,0 +1,4 @@
+Python · Age sensitivity
+Each question stands alone. Submit a complete function with imports or headers. Use Python 3 with NumPy. Inputs are valid as specified. Preserve inputs. Use double precision for real arithmetic. Explain any requested complexity or numerical guarantee in at most three sentences.
+
+Implement ages(day, birth) for an integer day relative to 1970-01-01 and integer birth year. Return a tuple of three integer ages on the given day, assuming birthdays on December 1, January 1 and December 31 respectively, in that order. Include the birthday itself. Support pre-epoch dates within years 1 through 9999.

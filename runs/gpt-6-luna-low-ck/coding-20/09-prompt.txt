@@ -1,0 +1,4 @@
+Python · Harmonic power
+Each question stands alone. Submit a complete function with imports or headers. Use Python 3 with NumPy. Inputs are valid as specified. Preserve inputs. Use double precision for real arithmetic. Explain any requested complexity or numerical guarantee in at most three sentences.
+
+Implement power(beta,G,rss). Float beta has shape (...,2*k), alternating cosine and sine coefficients. G contains k symmetric 2 by 2 Gram matrices. Positive rss is scalar or has exactly the leading shape of beta. Return each pair's quadratic form divided by its own replicate's rss, clipped to [0,1], shape (...,k). Support unbatched vectors and positive batch dimensions and noncontiguous inputs. No Python loops.

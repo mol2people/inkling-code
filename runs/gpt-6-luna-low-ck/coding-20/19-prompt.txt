@@ -1,0 +1,4 @@
+Python · Simultaneous bands
+Each question stands alone. Submit a complete function with imports or headers. Use Python 3 with NumPy. Inputs are valid as specified. Preserve inputs. Use double precision for real arithmetic. Explain any requested complexity or numerical guarantee in at most three sentences.
+
+Implement bands(point,a,b) for a length-m point contrast and two aligned B by m bootstrap matrices, B>=2. Retain the columns with finite point estimates, then keep only rows with finite a minus b on every retained column. If fewer than two rows survive or no columns survive return two length-m all-NaN arrays. Otherwise all retained columns are guaranteed to have positive sample SD. Compute column SDs of the surviving differences with ddof=1. Use the type-7 95th percentile of the row maxima of absolute deviations from point divided by column SD as a common multiplier. Return two separate vectors point ± multiplier times SD, with NaN for excluded columns.

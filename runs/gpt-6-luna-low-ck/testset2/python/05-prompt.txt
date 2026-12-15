@@ -1,0 +1,4 @@
+Python · Bartlett spectrum
+Each question stands alone. Submit a complete function with imports or headers. Use Python 3 with NumPy. Inputs are valid as specified. Preserve inputs. Use double precision for real arithmetic. Explain any requested complexity or numerical guarantee in at most three sentences.
+
+Implement bt_spectrum(dates, e, freqs, max_lag) for a strictly increasing integer-valued day vector dates, an aligned series e and nonempty frequencies in cycles/day. Let span = round(dates[-1] - dates[0]) and L = min(max_lag, span). Set g0 = mean(e*e) and, for k=1..L, set g_k to the mean of e_i*e_j over pairs i<j with dates[j] - dates[i] == k, or 0 when no pair has that lag. At each frequency f return g0 + 2*sum_{k=1..L} (1 - k/(L+1))*g_k*cos(2*pi*f*k). For n = 0 return NaN at every frequency; for n = 1, span and L are 0 and every frequency returns e[0]**2. Do not allocate an n by n array; n can be 6000 with L=20.

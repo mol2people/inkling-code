@@ -1,0 +1,4 @@
+Python · Band power contrast
+Each question stands alone. Submit a complete function with imports or headers. Use Python 3 with NumPy. Inputs are valid as specified. Preserve inputs. Use double precision for real arithmetic. Explain any requested complexity or numerical guarantee in at most three sentences.
+
+Implement q_band(P_obs, P_null, freqs, lo, hi, delta_f) with aligned 1-D and 2-D float arrays. P_obs is finite and delta_f > 0. Select frequencies f with lo - 1e-12 <= f <= hi + 1e-12. If fewer than 2 are selected, return three NaNs. Let q = trapezoid(P_obs over the selected band)/delta_f. Each row of P_null gives a replicate; drop rows containing any non-finite value in the band, let b be the number kept, and return (q, NaN, NaN) if b<2. Otherwise let rep be each kept row's band integral divided by delta_f and return se = std(rep, ddof=1)/sqrt(b) and p = (1 + #{rep >= q})/(b+1). Return (q, se, p).

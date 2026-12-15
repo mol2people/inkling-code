@@ -1,0 +1,4 @@
+Python · Repeat windows
+Each question stands alone. Submit a complete function with imports or headers. Use Python 3 with NumPy. Inputs are valid as specified. Preserve inputs. Use double precision for real arithmetic. Explain any requested complexity or numerical guarantee in at most three sentences.
+
+Implement window_starts(days) for sorted distinct integer days. A start s must itself be an observed day. The window [s, s+180) must contain at least 90 observed days, and each of the six blocks [s+30b, s+30(b+1)) for b=0..5 must contain at least 10. Return a tuple of starts chosen greedily: scan candidate starts in increasing order and accept one when it is at least 180 days after the previously accepted start. Return an empty tuple when none qualify. Zero is a valid start.

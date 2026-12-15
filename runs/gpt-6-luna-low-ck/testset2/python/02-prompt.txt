@@ -1,0 +1,4 @@
+Python · Profile AR(1) criterion
+Each question stands alone. Submit a complete function with imports or headers. Use Python 3 with NumPy. Inputs are valid as specified. Preserve inputs. Use double precision for real arithmetic. Explain any requested complexity or numerical guarantee in at most three sentences.
+
+Implement ar1_profile(y, t, phi) returning the profile negative log likelihood of a zero-mean stationary Gaussian AR(1) observed at strictly increasing integer days t. With q_i = phi^(t_i - t_(i-1)) and S = y_0^2 + sum_{i>=1} (y_i - q_i y_(i-1))^2/(1 - q_i^2), return n*log(S/n) + sum_{i>=1} log(1 - q_i^2), omitting additive constants. Return -inf when every y is zero. n>=1, 0<=phi<1, gaps up to 1e6. Require relative error <=1e-12 for series with magnitudes from 1e-200 to 1e200 and for phi within 1e-13 of 1.

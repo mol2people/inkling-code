@@ -1,0 +1,4 @@
+Python · Noise-ratio weight
+Each question stands alone. Submit a complete function with imports or headers. Use Python 3 with NumPy. Inputs are valid as specified. Preserve inputs. Use double precision for real arithmetic. Explain any requested complexity or numerical guarantee in at most three sentences.
+
+Implement supplier_weight(dates, s, e) returning a scalar in [0,1] or NaN. Align the three vectors, keep indices where both s and e are finite, and require at least 6 kept points. Consider consecutive kept-date gaps dt in 1..3 inclusive and require at least 5 such gaps. With scale = sqrt(dt), form ds = delta_s/scale, de = delta_e/scale and dp = de - ds over those gaps. Let denom be the sample variance of dp with ddof=1; return NaN if it is non-finite or <= 1e-10. Let num be the sample covariance of de and dp with ddof=1; return NaN if non-finite, otherwise clip(num/denom, 0, 1). Dates are increasing integers. Preserve inputs.

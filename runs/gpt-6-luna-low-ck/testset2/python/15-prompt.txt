@@ -1,0 +1,4 @@
+Python · HC3 sandwich
+Each question stands alone. Submit a complete function with imports or headers. Use Python 3 with NumPy. Inputs are valid as specified. Preserve inputs. Use double precision for real arithmetic. Explain any requested complexity or numerical guarantee in at most three sentences.
+
+Implement ols_hc3(X, y) returning (theta, cov, resid, df) for a full-column-rank design X of shape (n, p). Compute theta by least squares, resid = y - X theta, leverage h_i = x_i^T (X^T X)^-1 x_i clipped to [0, 0.99], and the HC3 covariance (X^T X)^-1 X^T diag(resid_i^2/(1-h_i)^2) X (X^T X)^-1. Report df = n - p. Obtain (X^T X)^-1 from a Cholesky factorization rather than an explicit inverse. Return shapes (p,), (p,p), (n,) and an int; cov must be symmetric. Inputs are finite with n>p.

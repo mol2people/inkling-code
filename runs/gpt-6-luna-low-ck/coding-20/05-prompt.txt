@@ -1,0 +1,4 @@
+Python · Pointwise uncertainty
+Each question stands alone. Submit a complete function with imports or headers. Use Python 3 with NumPy. Inputs are valid as specified. Preserve inputs. Use double precision for real arithmetic. Explain any requested complexity or numerical guarantee in at most three sentences.
+
+Implement se(X, V) for real arrays of shapes (n,p) and (p,p). Return a vector of standard errors of predictions with coefficient covariance V. Clip negative variances to zero. Do not allocate an n by n array.

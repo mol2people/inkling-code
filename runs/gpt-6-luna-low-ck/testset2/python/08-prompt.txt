@@ -1,0 +1,4 @@
+Python · Adjusted p-values
+Each question stands alone. Submit a complete function with imports or headers. Use Python 3 with NumPy. Inputs are valid as specified. Preserve inputs. Use double precision for real arithmetic. Explain any requested complexity or numerical guarantee in at most three sentences.
+
+Implement adjust_pvalues(p) returning two float64 arrays of the same shape: Benjamini-Hochberg and Holm adjusted p-values. Ignore non-finite entries, leaving NaN in both outputs at the same positions; clip finite p to [0,1] and let m be the number of finite entries. With p_(1) <= ... <= p_(m) the sorted finite values, BH is min_{r' >= r} (m*p_(r')/r') and Holm is max_{r' <= r} ((m-r'+1)*p_(r')), each capped at 1 and assigned back to the original positions. Ties must receive equal adjusted values. Empty and all-NaN input return arrays of NaNs. Support non-contiguous input.

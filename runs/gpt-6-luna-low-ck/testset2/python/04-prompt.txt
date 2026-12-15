@@ -1,0 +1,4 @@
+Python · RCS second derivative
+Each question stands alone. Submit a complete function with imports or headers. Use Python 3 with NumPy. Inputs are valid as specified. Preserve inputs. Use double precision for real arithmetic. Explain any requested complexity or numerical guarantee in at most three sentences.
+
+Implement rcs_d2(x, knots) for numeric x and four strictly increasing finite knots. Return an (len(x), 2) array whose column j, for j=0,1, is the analytic second derivative with respect to x of the restricted cubic spline basis built from u = knots[j], c = knots[2] and d = knots[3]: (h(x-u) - (d-u)/(d-c)*h(x-c) + (c-u)/(d-c)*h(x-d))/(d-knots[0])^2, where h(z) = max(z,0)^3. The second derivative is 6 times the same bracket with h replaced by max(z,0). Clamp each finite x to at most d before evaluating so both columns are exactly zero for x <= knots[0] and for x >= d, including x near 1e300. Propagate NaN and infinities as NaN. Support empty and singleton x.

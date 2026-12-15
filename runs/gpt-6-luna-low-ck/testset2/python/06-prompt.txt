@@ -1,0 +1,4 @@
+Python · Banded sex counts
+Each question stands alone. Submit a complete function with imports or headers. Use Python 3 with NumPy. Inputs are valid as specified. Preserve inputs. Use double precision for real arithmetic. Explain any requested complexity or numerical guarantee in at most three sentences.
+
+Implement band_counts(age, sex, edges) for aligned 1-D arrays and p+1 finite increasing edges. Count observations in the p half-open bands [edges[b], edges[b+1]), ignoring ages outside [edges[0], edges[-1]) and any non-finite age or sex. Drop observations whose sex is not exactly 0 or 1, with 0 male and 1 female. Return int64 counts of shape (p, 2) with female in column 0 and male in column 1, plus a boolean vector that is true where both counts are positive.

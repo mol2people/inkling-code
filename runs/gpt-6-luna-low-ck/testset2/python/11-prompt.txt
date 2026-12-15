@@ -1,0 +1,4 @@
+Python · Subspace REML
+Each question stands alone. Submit a complete function with imports or headers. Use Python 3 with NumPy. Inputs are valid as specified. Preserve inputs. Use double precision for real arithmetic. Explain any requested complexity or numerical guarantee in at most three sentences.
+
+Implement reml_subspace_nll(z, Q, dates, v1, phi1, v2, phi2, v0). Q is n by r with orthonormal columns, dates are increasing, z has length r. Form the r by r matrix S = v1*Q^T K(phi1) Q + v2*Q^T K(phi2) Q + v0*I, where K(phi)[i,j] = phi^|dates[i] - dates[j]|. With L the lower Cholesky factor of S, return log(det(L)) + 0.5*||L^-1 z||^2. Return +inf if the factorization fails or the result is non-finite. r<=8 and n up to 6000; the implementation must not form an n by n matrix, so memory must stay linear in n. Require relative error <=1e-10 against dense linear algebra.

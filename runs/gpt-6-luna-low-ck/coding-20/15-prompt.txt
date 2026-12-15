@@ -1,0 +1,4 @@
+Python · Restricted likelihood
+Each question stands alone. Submit a complete function with imports or headers. Use Python 3 with NumPy. Inputs are valid as specified. Preserve inputs. Use double precision for real arithmetic. Explain any requested complexity or numerical guarantee in at most three sentences.
+
+Implement reml(y,X,A,D,s) for covariance V=exp(s)*A+D with symmetric positive definite A,D and full column rank X (n by p, 0<p<n). Return restricted negative log likelihood including (n-p)*log(2*pi)/2 and the fixed-effect determinant term, with no design-only normalization. Use Cholesky whitening of y and X, then reduced QR on the whitened design. Compute the residual energy and both log determinants from these factors. No explicit inverse, dense residual projector or normal equations. Inputs are small, well-conditioned float arrays.
