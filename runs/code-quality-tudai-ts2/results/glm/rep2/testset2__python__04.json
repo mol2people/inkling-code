@@ -1,0 +1,260 @@
+{
+  "judge": "glm",
+  "model": "zai-org/GLM-5.3",
+  "question_key": "testset2/python/04",
+  "repeat": 2,
+  "timestamp_utc": "2026-12-15T12:44:47.728340+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 8,
+        "overall": 89,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "Recomputes the shared c- and d-hinges inside the per-column loop (trivial)"
+        ],
+        "summary": "Correct implementation: clamps finite x at d, explicitly zeroes x>=d, propagates NaN/inf as NaN, handles empty/scalar x, and uses 6*bracket/(d-k0)^2 with the right coefficients. Clean and straightforward.",
+        "confidence": 0.9
+      },
+      "B": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 91,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct, well-documented solution that evaluates only on the finite subset, enforces exact zeros for x<=k0 and x>=d, and leaves non-finite entries as NaN. Efficient and clear.",
+        "confidence": 0.92
+      },
+      "C": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 6,
+        "efficiency": 8,
+        "overall": 85,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Docstring is garbled/contradictory about non-finite and x>=d behavior",
+          "Does not ravel multi-dimensional x (out of spec but sloppy)"
+        ],
+        "summary": "Functionally correct: clamps at d, exact zeros outside (k0,d), NaN for non-finite, empty/scalar supported. The docstring wording is confusing and multidimensional input is not flattened.",
+        "confidence": 0.88
+      },
+      "D": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 93,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct and well-organized: hoists the shared c/d hinges out of the column loop, clamps finite x at d, explicitly zeroes x<=k0 and x>=d, and maps non-finite inputs to NaN. Good docstring and empty-input handling.",
+        "confidence": 0.92
+      },
+      "E": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 8,
+        "overall": 89,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct implementation with clean masking (non-finite entries replaced before evaluation), exact zeros enforced outside [k0,d], NaN propagation, and empty/singleton support. Docstring briefly and accurately notes complexity.",
+        "confidence": 0.9
+      },
+      "F": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 7,
+        "efficiency": 9,
+        "overall": 87,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "No docstring explaining the method"
+        ],
+        "summary": "Correct: computes only on the finite subset, clamps at d, zeroes outside (k0,d), NaN for non-finite, supports empty/scalar. Lacks any explanatory documentation.",
+        "confidence": 0.9
+      },
+      "G": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 8,
+        "overall": 90,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct with a clear, accurate docstring; clamps finite x at d, enforces exact zeros outside (k0,d), and propagates NaN/inf as NaN. Straightforward O(n) vectorized implementation.",
+        "confidence": 0.91
+      },
+      "H": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 8,
+        "overall": 88,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "Relies on natural (not explicit) zeroing for x<=k0, which is exact here since all hinges are nonpositive"
+        ],
+        "summary": "Correct: non-finite inputs mapped to NaN before clamping, exact zero enforced at/beyond d, x<=k0 zero exactly by construction. Handles empty and singleton x.",
+        "confidence": 0.9
+      },
+      "I": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 6,
+        "efficiency": 8,
+        "overall": 86,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Uses an algebraically simplified piecewise form instead of the literal bracket; values agree only up to round-off, so bitwise-exact comparisons to the specified expression could differ",
+          "No docstring"
+        ],
+        "summary": "Mathematically correct via the simplified piecewise bracket ((x-u)+ on [u,c), (c-u)(d-x)/(d-c) on [c,d)), with exact zeros and NaN propagation verified. The deviation from the literal specified expression is a round-off-level risk only.",
+        "confidence": 0.85
+      },
+      "J": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 92,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct, well-documented, with an explicit comment on why clamping alone can leave round-off at x==d and explicit zeroing outside [k0,d]; NaN/inf propagate as NaN and empty/singleton x work. Slightly more where-passes than needed but clear.",
+        "confidence": 0.92
+      },
+      "K": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "L": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 8,
+        "efficiency": 8,
+        "overall": 89,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "inf inputs reach the bracket arithmetic, producing inf-inf (NaN with a RuntimeWarning) before being masked; result is still correct"
+        ],
+        "summary": "Correct results including exact zeros outside [k0,d] and NaN for non-finite inputs; good docstring. The inf path goes through warning-prone inf-inf arithmetic before the final mask fixes it.",
+        "confidence": 0.88
+      },
+      "M": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 6,
+        "efficiency": 8,
+        "overall": 86,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Uses the simplified piecewise form rather than the literal bracket (round-off-level deviation from the specified expression)",
+          "No docstring"
+        ],
+        "summary": "Correct and concise using the simplified piecewise bracket with exact zeros (tail is exactly 0 at x=d) and NaN left for non-finite rows. Lacks documentation and deviates from the literal specified expression at round-off level.",
+        "confidence": 0.85
+      }
+    },
+    "ranking": [
+      [
+        "D"
+      ],
+      [
+        "J"
+      ],
+      [
+        "B"
+      ],
+      [
+        "G"
+      ],
+      [
+        "A",
+        "E",
+        "L"
+      ],
+      [
+        "H"
+      ],
+      [
+        "F"
+      ],
+      [
+        "I",
+        "M"
+      ],
+      [
+        "C"
+      ],
+      [
+        "K"
+      ]
+    ],
+    "notes": "All twelve submitted candidates implement the contract correctly (clamp at d, exact zeros for x<=k0 and x>=d, NaN for non-finite inputs, empty/singleton support, 6*bracket/(d-k0)^2). Differences are documentation quality, small efficiency touches (D hoists shared hinges; B/F evaluate only finite entries), and I/M's algebraically equivalent simplified form, which is a minor fidelity risk only under bitwise-exact tests."
+  },
+  "transport": {
+    "latency_s": 194.40051317214966,
+    "model_requested": "zai-org/GLM-5.3",
+    "model_returned": "zai-org/GLM-5.3",
+    "litellm_model_name": "hosted_vllm/zai-org/GLM-5.3",
+    "usage": {
+      "completion_tokens": 14555,
+      "prompt_tokens": 5928,
+      "total_tokens": 20483,
+      "completion_tokens_details": {
+        "reasoning_tokens": 13020
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 960,
+        "created_cache_tokens": 4928
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.0712468",
+      "x-litellm-response-cost-original": "0.0712468",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "0.0069552",
+      "x-litellm-response-cost-output": "0.064042",
+      "x-litellm-response-cost-cache-read": "0.0002496",
+      "x-litellm-response-cost-reasoning": "0.057288000000000006",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "18",
+      "x-ratelimit-model_per_key-limit-requests": "20",
+      "x-ratelimit-model_per_key-remaining-tokens": "5998",
+      "x-ratelimit-model_per_key-limit-tokens": "6000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "2",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "4"
+    }
+  },
+  "raw_content": "{\"samples\":{\"A\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":8,\"overall\":89,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"Recomputes the shared c- and d-hinges inside the per-column loop (trivial)\"],\"summary\":\"Correct implementation: clamps finite x at d, explicitly zeroes x>=d, propagates NaN/inf as NaN, handles empty/scalar x, and uses 6*bracket/(d-k0)^2 with the right coefficients. Clean and straightforward.\",\"confidence\":0.9},\"B\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":91,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct, well-documented solution that evaluates only on the finite subset, enforces exact zeros for x<=k0 and x>=d, and leaves non-finite entries as NaN. Efficient and clear.\",\"confidence\":0.92},\"C\":{\"correctness\":10,\"numerics\":10,\"clarity\":6,\"efficiency\":8,\"overall\":85,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Docstring is garbled/contradictory about non-finite and x>=d behavior\",\"Does not ravel multi-dimensional x (out of spec but sloppy)\"],\"summary\":\"Functionally correct: clamps at d, exact zeros outside (k0,d), NaN for non-finite, empty/scalar supported. The docstring wording is confusing and multidimensional input is not flattened.\",\"confidence\":0.88},\"D\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":93,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct and well-organized: hoists the shared c/d hinges out of the column loop, clamps finite x at d, explicitly zeroes x<=k0 and x>=d, and maps non-finite inputs to NaN. Good docstring and empty-input handling.\",\"confidence\":0.92},\"E\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":8,\"overall\":89,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct implementation with clean masking (non-finite entries replaced before evaluation), exact zeros enforced outside [k0,d], NaN propagation, and empty/singleton support. Docstring briefly and accurately notes complexity.\",\"confidence\":0.9},\"F\":{\"correctness\":10,\"numerics\":10,\"clarity\":7,\"efficiency\":9,\"overall\":87,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"No docstring explaining the method\"],\"summary\":\"Correct: computes only on the finite subset, clamps at d, zeroes outside (k0,d), NaN for non-finite, supports empty/scalar. Lacks any explanatory documentation.\",\"confidence\":0.9},\"G\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":8,\"overall\":90,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct with a clear, accurate docstring; clamps finite x at d, enforces exact zeros outside (k0,d), and propagates NaN/inf as NaN. Straightforward O(n) vectorized implementation.\",\"confidence\":0.91},\"H\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":8,\"overall\":88,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"Relies on natural (not explicit) zeroing for x<=k0, which is exact here since all hinges are nonpositive\"],\"summary\":\"Correct: non-finite inputs mapped to NaN before clamping, exact zero enforced at/beyond d, x<=k0 zero exactly by construction. Handles empty and singleton x.\",\"confidence\":0.9},\"I\":{\"correctness\":10,\"numerics\":9,\"clarity\":6,\"efficiency\":8,\"overall\":86,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Uses an algebraically simplified piecewise form instead of the literal bracket; values agree only up to round-off, so bitwise-exact comparisons to the specified expression could differ\",\"No docstring\"],\"summary\":\"Mathematically correct via the simplified piecewise bracket ((x-u)+ on [u,c), (c-u)(d-x)/(d-c) on [c,d)), with exact zeros and NaN propagation verified. The deviation from the literal specified expression is a round-off-level risk only.\",\"confidence\":0.85},\"J\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":92,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct, well-documented, with an explicit comment on why clamping alone can leave round-off at x==d and explicit zeroing outside [k0,d]; NaN/inf propagate as NaN and empty/singleton x work. Slightly more where-passes than needed but clear.\",\"confidence\":0.92},\"K\":{\"correctness\":0,\"numerics\":0,\"clarity\":0,\"efficiency\":0,\"overall\":0,\"defect_level\":\"critical\",\"major_defects\":[\"No code submitted\"],\"minor_defects\":[],\"summary\":\"No submission.\",\"confidence\":1.0},\"L\":{\"correctness\":10,\"numerics\":9,\"clarity\":8,\"efficiency\":8,\"overall\":89,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"inf inputs reach the bracket arithmetic, producing inf-inf (NaN with a RuntimeWarning) before being masked; result is still correct\"],\"summary\":\"Correct results including exact zeros outside [k0,d] and NaN for non-finite inputs; good docstring. The inf path goes through warning-prone inf-inf arithmetic before the final mask fixes it.\",\"confidence\":0.88},\"M\":{\"correctness\":10,\"numerics\":9,\"clarity\":6,\"efficiency\":8,\"overall\":86,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Uses the simplified piecewise form rather than the literal bracket (round-off-level deviation from the specified expression)\",\"No docstring\"],\"summary\":\"Correct and concise using the simplified piecewise bracket with exact zeros (tail is exactly 0 at x=d) and NaN left for non-finite rows. Lacks documentation and deviates from the literal specified expression at round-off level.\",\"confidence\":0.85}},\"ranking\":[[\"D\"],[\"J\"],[\"B\"],[\"G\"],[\"A\",\"E\",\"L\"],[\"H\"],[\"F\"],[\"I\",\"M\"],[\"C\"],[\"K\"]],\"notes\":\"All twelve submitted candidates implement the contract correctly (clamp at d, exact zeros for x<=k0 and x>=d, NaN for non-finite inputs, empty/singleton support, 6*bracket/(d-k0)^2). Differences are documentation quality, small efficiency touches (D hoists shared hinges; B/F evaluate only finite entries), and I/M's algebraically equivalent simplified form, which is a minor fidelity risk only under bitwise-exact tests.\"}"
+}

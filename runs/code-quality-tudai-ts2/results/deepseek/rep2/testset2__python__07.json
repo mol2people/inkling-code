@@ -1,0 +1,244 @@
+{
+  "judge": "deepseek",
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+  "question_key": "testset2/python/07",
+  "repeat": 2,
+  "timestamp_utc": "2026-12-15T12:52:05.850639+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 10,
+        "efficiency": 9,
+        "overall": 95,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct greedy implementation with exact integer search and early spacing filter; O(n log n).",
+        "confidence": 0.98
+      },
+      "B": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "C": {
+        "correctness": 10,
+        "numerics": 8,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 88,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Converts integer days to float64 via np.rint before int64, risking precision loss for integers above 2^53."
+        ],
+        "summary": "Correct for ordinary calendar-day ranges, but unnecessary float conversion can corrupt large integer days.",
+        "confidence": 0.95
+      },
+      "D": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 10,
+        "efficiency": 9,
+        "overall": 95,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct greedy implementation with exact integer search and early spacing filter; O(n log n).",
+        "confidence": 0.98
+      },
+      "E": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 93,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct vectorized validity computation followed by greedy selection; uses O(n) temporary arrays.",
+        "confidence": 0.97
+      },
+      "F": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 92,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Complexity note claims O(1) extra space beyond output, but np.asarray(days) can allocate O(n) for list/non-ndarray input."
+        ],
+        "summary": "Correct greedy implementation; minor complexity-space documentation inaccuracy.",
+        "confidence": 0.96
+      },
+      "G": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 93,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct greedy implementation with integer casting and exact search; no complexity note.",
+        "confidence": 0.97
+      },
+      "H": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 93,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct vectorized validity computation followed by greedy selection; uses O(n) temporary arrays.",
+        "confidence": 0.97
+      },
+      "I": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 94,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct vectorized validity computation and index-based greedy scan; O(n log n).",
+        "confidence": 0.97
+      },
+      "J": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 8,
+        "overall": 90,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Checks window/block validity before the 180-day spacing filter, doing unnecessary searches for candidates too close to the last accepted start.",
+          "O(1) extra working space claim ignores possible O(n) copy from np.asarray(..., dtype=np.int64)."
+        ],
+        "summary": "Correct results, but less efficient than early spacing filtering and has a minor space-complexity documentation inaccuracy.",
+        "confidence": 0.95
+      },
+      "K": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 92,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct greedy implementation with exact search; relies on input array dtype for arithmetic.",
+        "confidence": 0.96
+      },
+      "L": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 93,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct vectorized validity computation followed by greedy selection; uses O(n) temporary arrays.",
+        "confidence": 0.97
+      },
+      "M": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 10,
+        "efficiency": 9,
+        "overall": 95,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct vectorized validity computation and index-based greedy scan with accurate complexity note.",
+        "confidence": 0.98
+      }
+    },
+    "ranking": [
+      [
+        "A",
+        "D",
+        "M"
+      ],
+      [
+        "I"
+      ],
+      [
+        "E",
+        "G",
+        "H",
+        "L"
+      ],
+      [
+        "F",
+        "K"
+      ],
+      [
+        "J"
+      ],
+      [
+        "C"
+      ],
+      [
+        "B"
+      ]
+    ],
+    "notes": "All submissions except B are functionally correct; C has a minor float-conversion precision risk, F/J have minor complexity documentation issues, and J does extra work by checking validity before spacing."
+  },
+  "transport": {
+    "latency_s": 123.67148804664612,
+    "model_requested": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "model_returned": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "litellm_model_name": "hosted_vllm/deepseek-ai/DeepSeek-V4.1-Flash",
+    "usage": {
+      "completion_tokens": 15098,
+      "prompt_tokens": 4661,
+      "total_tokens": 19759,
+      "completion_tokens_details": {
+        "reasoning_tokens": 13985
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 896,
+        "created_cache_tokens": 3712
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.009626237999999999",
+      "x-litellm-response-cost-original": "0.009626237999999999",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "0.0005647499999999999",
+      "x-litellm-response-cost-output": "0.009058799999999999",
+      "x-litellm-response-cost-cache-read": "2.688e-06",
+      "x-litellm-response-cost-reasoning": "0.008391",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "59",
+      "x-ratelimit-model_per_key-limit-requests": "60",
+      "x-ratelimit-model_per_key-remaining-tokens": "19999",
+      "x-ratelimit-model_per_key-limit-tokens": "20000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "3",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "6"
+    }
+  },
+  "raw_content": "{\"samples\":{\"A\":{\"correctness\":10,\"numerics\":10,\"clarity\":10,\"efficiency\":9,\"overall\":95,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct greedy implementation with exact integer search and early spacing filter; O(n log n).\",\"confidence\":0.98},\"B\":{\"correctness\":0,\"numerics\":0,\"clarity\":0,\"efficiency\":0,\"overall\":0,\"defect_level\":\"critical\",\"major_defects\":[\"No code submitted\"],\"minor_defects\":[],\"summary\":\"No submission.\",\"confidence\":1.0},\"C\":{\"correctness\":10,\"numerics\":8,\"clarity\":9,\"efficiency\":9,\"overall\":88,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Converts integer days to float64 via np.rint before int64, risking precision loss for integers above 2^53.\"],\"summary\":\"Correct for ordinary calendar-day ranges, but unnecessary float conversion can corrupt large integer days.\",\"confidence\":0.95},\"D\":{\"correctness\":10,\"numerics\":10,\"clarity\":10,\"efficiency\":9,\"overall\":95,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct greedy implementation with exact integer search and early spacing filter; O(n log n).\",\"confidence\":0.98},\"E\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":93,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct vectorized validity computation followed by greedy selection; uses O(n) temporary arrays.\",\"confidence\":0.97},\"F\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":92,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Complexity note claims O(1) extra space beyond output, but np.asarray(days) can allocate O(n) for list/non-ndarray input.\"],\"summary\":\"Correct greedy implementation; minor complexity-space documentation inaccuracy.\",\"confidence\":0.96},\"G\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":93,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct greedy implementation with integer casting and exact search; no complexity note.\",\"confidence\":0.97},\"H\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":93,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct vectorized validity computation followed by greedy selection; uses O(n) temporary arrays.\",\"confidence\":0.97},\"I\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":94,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct vectorized validity computation and index-based greedy scan; O(n log n).\",\"confidence\":0.97},\"J\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":8,\"overall\":90,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Checks window/block validity before the 180-day spacing filter, doing unnecessary searches for candidates too close to the last accepted start.\",\"O(1) extra working space claim ignores possible O(n) copy from np.asarray(..., dtype=np.int64).\"],\"summary\":\"Correct results, but less efficient than early spacing filtering and has a minor space-complexity documentation inaccuracy.\",\"confidence\":0.95},\"K\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":92,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct greedy implementation with exact search; relies on input array dtype for arithmetic.\",\"confidence\":0.96},\"L\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":93,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct vectorized validity computation followed by greedy selection; uses O(n) temporary arrays.\",\"confidence\":0.97},\"M\":{\"correctness\":10,\"numerics\":10,\"clarity\":10,\"efficiency\":9,\"overall\":95,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct vectorized validity computation and index-based greedy scan with accurate complexity note.\",\"confidence\":0.98}},\"ranking\":[[\"A\",\"D\",\"M\"],[\"I\"],[\"E\",\"G\",\"H\",\"L\"],[\"F\",\"K\"],[\"J\"],[\"C\"],[\"B\"]],\"notes\":\"All submissions except B are functionally correct; C has a minor float-conversion precision risk, F/J have minor complexity documentation issues, and J does extra work by checking validity before spacing.\"}"
+}

@@ -1,0 +1,254 @@
+{
+  "judge": "deepseek",
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+  "question_key": "testset2/python/04",
+  "repeat": 1,
+  "timestamp_utc": "2026-12-15T12:25:03.686815+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 10,
+        "efficiency": 10,
+        "overall": 92,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Direct bracket evaluation can lose relative accuracy near d due to cancellation; exact zero at x>=d is enforced."
+        ],
+        "summary": "Correct implementation with clamping, exact boundary zeros, and NaN/inf propagation; direct formula has minor cancellation near d.",
+        "confidence": 0.97
+      },
+      "B": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 91,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Direct bracket evaluation can lose relative accuracy near d due to cancellation."
+        ],
+        "summary": "Correct and concise; uses a finite mask and exact zeros, but direct formula has minor cancellation near d.",
+        "confidence": 0.97
+      },
+      "C": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 10,
+        "efficiency": 10,
+        "overall": 92,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Direct bracket evaluation can lose relative accuracy near d due to cancellation."
+        ],
+        "summary": "Correct implementation with clamping, exact boundary zeros, and NaN/inf propagation; direct formula has minor cancellation near d.",
+        "confidence": 0.97
+      },
+      "D": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 10,
+        "efficiency": 10,
+        "overall": 96,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct and numerically stable piecewise simplification; handles clamping, exact zeros, non-finite values, empty and singleton inputs.",
+        "confidence": 0.98
+      },
+      "E": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 10,
+        "efficiency": 10,
+        "overall": 92,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Direct bracket evaluation can lose relative accuracy near d due to cancellation."
+        ],
+        "summary": "Correct implementation with clamping, exact boundary zeros, and NaN/inf propagation; direct formula has minor cancellation near d.",
+        "confidence": 0.97
+      },
+      "F": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 10,
+        "efficiency": 10,
+        "overall": 96,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct and numerically stable piecewise simplification; handles clamping, exact zeros, non-finite values, empty and singleton inputs.",
+        "confidence": 0.98
+      },
+      "G": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 10,
+        "efficiency": 10,
+        "overall": 92,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Direct bracket evaluation can lose relative accuracy near d due to cancellation."
+        ],
+        "summary": "Correct implementation with clamping, exact boundary zeros, and NaN/inf propagation; direct formula has minor cancellation near d.",
+        "confidence": 0.97
+      },
+      "H": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 10,
+        "efficiency": 10,
+        "overall": 92,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Direct bracket evaluation can lose relative accuracy near d due to cancellation."
+        ],
+        "summary": "Correct implementation with clamping, exact boundary zeros, and NaN/inf propagation; direct formula has minor cancellation near d.",
+        "confidence": 0.97
+      },
+      "I": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 90,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Direct bracket evaluation can lose relative accuracy near d due to cancellation.",
+          "For +inf, intermediate inf-inf arithmetic can emit a warning before being overwritten with NaN."
+        ],
+        "summary": "Correct results, but direct formula has minor cancellation near d and +inf can trigger an intermediate inf-inf warning.",
+        "confidence": 0.96
+      },
+      "J": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "K": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 10,
+        "efficiency": 10,
+        "overall": 92,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Direct bracket evaluation can lose relative accuracy near d due to cancellation."
+        ],
+        "summary": "Correct for 1-D x with explicit boundary zeros and NaN/inf propagation; direct formula has minor cancellation near d.",
+        "confidence": 0.97
+      },
+      "L": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 10,
+        "efficiency": 10,
+        "overall": 92,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Direct bracket evaluation can lose relative accuracy near d due to cancellation."
+        ],
+        "summary": "Correct implementation with clamping, exact boundary zeros, and NaN/inf propagation; direct formula has minor cancellation near d.",
+        "confidence": 0.97
+      },
+      "M": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 10,
+        "efficiency": 10,
+        "overall": 92,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Direct bracket evaluation can lose relative accuracy near d due to cancellation."
+        ],
+        "summary": "Correct implementation with clamping, exact boundary zeros, and NaN/inf propagation; direct formula has minor cancellation near d.",
+        "confidence": 0.97
+      }
+    },
+    "ranking": [
+      [
+        "D",
+        "F"
+      ],
+      [
+        "A",
+        "C",
+        "E",
+        "G",
+        "H",
+        "K",
+        "L",
+        "M"
+      ],
+      [
+        "B"
+      ],
+      [
+        "I"
+      ],
+      [
+        "J"
+      ]
+    ],
+    "notes": "All non-J submissions are correct; D/F use a stable piecewise simplification, while the others evaluate the direct bracket and have minor cancellation near d."
+  },
+  "transport": {
+    "latency_s": 174.14409232139587,
+    "model_requested": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "model_returned": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "litellm_model_name": "hosted_vllm/deepseek-ai/DeepSeek-V4.1-Flash",
+    "usage": {
+      "completion_tokens": 28567,
+      "prompt_tokens": 6178,
+      "total_tokens": 34745,
+      "completion_tokens_details": {
+        "reasoning_tokens": 27337
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 704,
+        "created_cache_tokens": 5440
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.017963411999999998",
+      "x-litellm-response-cost-original": "0.017963411999999998",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "0.0008211",
+      "x-litellm-response-cost-output": "0.017140199999999998",
+      "x-litellm-response-cost-cache-read": "2.112e-06",
+      "x-litellm-response-cost-reasoning": "0.0164022",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "59",
+      "x-ratelimit-model_per_key-limit-requests": "60",
+      "x-ratelimit-model_per_key-remaining-tokens": "19999",
+      "x-ratelimit-model_per_key-limit-tokens": "20000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "4",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "6"
+    }
+  },
+  "raw_content": "{\"samples\":{\"A\":{\"correctness\":10,\"numerics\":9,\"clarity\":10,\"efficiency\":10,\"overall\":92,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Direct bracket evaluation can lose relative accuracy near d due to cancellation; exact zero at x>=d is enforced.\"],\"summary\":\"Correct implementation with clamping, exact boundary zeros, and NaN/inf propagation; direct formula has minor cancellation near d.\",\"confidence\":0.97},\"B\":{\"correctness\":10,\"numerics\":9,\"clarity\":9,\"efficiency\":10,\"overall\":91,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Direct bracket evaluation can lose relative accuracy near d due to cancellation.\"],\"summary\":\"Correct and concise; uses a finite mask and exact zeros, but direct formula has minor cancellation near d.\",\"confidence\":0.97},\"C\":{\"correctness\":10,\"numerics\":9,\"clarity\":10,\"efficiency\":10,\"overall\":92,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Direct bracket evaluation can lose relative accuracy near d due to cancellation.\"],\"summary\":\"Correct implementation with clamping, exact boundary zeros, and NaN/inf propagation; direct formula has minor cancellation near d.\",\"confidence\":0.97},\"D\":{\"correctness\":10,\"numerics\":10,\"clarity\":10,\"efficiency\":10,\"overall\":96,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct and numerically stable piecewise simplification; handles clamping, exact zeros, non-finite values, empty and singleton inputs.\",\"confidence\":0.98},\"E\":{\"correctness\":10,\"numerics\":9,\"clarity\":10,\"efficiency\":10,\"overall\":92,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Direct bracket evaluation can lose relative accuracy near d due to cancellation.\"],\"summary\":\"Correct implementation with clamping, exact boundary zeros, and NaN/inf propagation; direct formula has minor cancellation near d.\",\"confidence\":0.97},\"F\":{\"correctness\":10,\"numerics\":10,\"clarity\":10,\"efficiency\":10,\"overall\":96,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct and numerically stable piecewise simplification; handles clamping, exact zeros, non-finite values, empty and singleton inputs.\",\"confidence\":0.98},\"G\":{\"correctness\":10,\"numerics\":9,\"clarity\":10,\"efficiency\":10,\"overall\":92,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Direct bracket evaluation can lose relative accuracy near d due to cancellation.\"],\"summary\":\"Correct implementation with clamping, exact boundary zeros, and NaN/inf propagation; direct formula has minor cancellation near d.\",\"confidence\":0.97},\"H\":{\"correctness\":10,\"numerics\":9,\"clarity\":10,\"efficiency\":10,\"overall\":92,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Direct bracket evaluation can lose relative accuracy near d due to cancellation.\"],\"summary\":\"Correct implementation with clamping, exact boundary zeros, and NaN/inf propagation; direct formula has minor cancellation near d.\",\"confidence\":0.97},\"I\":{\"correctness\":10,\"numerics\":9,\"clarity\":9,\"efficiency\":10,\"overall\":90,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Direct bracket evaluation can lose relative accuracy near d due to cancellation.\",\"For +inf, intermediate inf-inf arithmetic can emit a warning before being overwritten with NaN.\"],\"summary\":\"Correct results, but direct formula has minor cancellation near d and +inf can trigger an intermediate inf-inf warning.\",\"confidence\":0.96},\"J\":{\"correctness\":0,\"numerics\":0,\"clarity\":0,\"efficiency\":0,\"overall\":0,\"defect_level\":\"critical\",\"major_defects\":[\"No code submitted\"],\"minor_defects\":[],\"summary\":\"No submission.\",\"confidence\":1.0},\"K\":{\"correctness\":10,\"numerics\":9,\"clarity\":10,\"efficiency\":10,\"overall\":92,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Direct bracket evaluation can lose relative accuracy near d due to cancellation.\"],\"summary\":\"Correct for 1-D x with explicit boundary zeros and NaN/inf propagation; direct formula has minor cancellation near d.\",\"confidence\":0.97},\"L\":{\"correctness\":10,\"numerics\":9,\"clarity\":10,\"efficiency\":10,\"overall\":92,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Direct bracket evaluation can lose relative accuracy near d due to cancellation.\"],\"summary\":\"Correct implementation with clamping, exact boundary zeros, and NaN/inf propagation; direct formula has minor cancellation near d.\",\"confidence\":0.97},\"M\":{\"correctness\":10,\"numerics\":9,\"clarity\":10,\"efficiency\":10,\"overall\":92,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Direct bracket evaluation can lose relative accuracy near d due to cancellation.\"],\"summary\":\"Correct implementation with clamping, exact boundary zeros, and NaN/inf propagation; direct formula has minor cancellation near d.\",\"confidence\":0.97}},\"ranking\":[[\"D\",\"F\"],[\"A\",\"C\",\"E\",\"G\",\"H\",\"K\",\"L\",\"M\"],[\"B\"],[\"I\"],[\"J\"]],\"notes\":\"All non-J submissions are correct; D/F use a stable piecewise simplification, while the others evaluate the direct bracket and have minor cancellation near d.\"}"
+}

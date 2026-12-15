@@ -1,0 +1,266 @@
+{
+  "judge": "glm",
+  "model": "zai-org/GLM-5.3",
+  "question_key": "testset2/python/02",
+  "repeat": 3,
+  "timestamp_utc": "2026-12-15T13:19:03.177941+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 10,
+        "numerics": 7,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 80,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Residual formed directly as z_i - q*z_{i-1}; when phi is within 1e-13 of 1 and residuals are small relative to |y| (e.g., AR-generated or near-constant series), relative error can reach ~1e-3 per term, violating the stated 1e-12 guarantee",
+          "Dead S==0 branch (unreachable when scale>0)"
+        ],
+        "summary": "Formula, scaling, expm1 and fsum usage are all correct and clean, but the direct residual leaves the phi-near-1 cancellation regime unprotected. Otherwise meets the magnitude-range requirement via max|y| rescaling.",
+        "confidence": 0.8
+      },
+      "B": {
+        "correctness": 10,
+        "numerics": 7,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 78,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Direct residual y_i - q*y_{i-1} can lose far more than 1e-12 relative accuracy when phi~1-1e-13 and residuals are small relative to |y|"
+        ],
+        "summary": "Correct vectorized implementation with max|y| scaling and accurate 1-q^2 via expm1, but the residual is computed directly and is vulnerable to cancellation in the explicitly required phi-near-1 regime.",
+        "confidence": 0.8
+      },
+      "C": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 92,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Exact power-of-two scaling, expm1-based 1-q and 1-q^2, log1p for phi>=0.5, and the cancellation-safe residual (y_i-y_{i-1})+(1-q)y_{i-1} applied when q>0.5, with an honest, accurate docstring. Fully satisfies the stated tolerances and edge cases.",
+        "confidence": 0.85
+      },
+      "D": {
+        "correctness": 10,
+        "numerics": 7,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 78,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Direct residual y_i - q*y_{i-1} unprotected against cancellation when phi~1 and residuals are small relative to |y|",
+          "Log-domain term errors ~ulp(2*log|r|) ~ 1e-13 for extreme magnitudes leave little margin against the 1e-12 bound"
+        ],
+        "summary": "Correct log-domain logsumexp formulation that safely spans 1e-200..1e200, with accurate 1-q^2 via expm1, but the residual is computed directly and can violate the 1e-12 guarantee for phi near 1.",
+        "confidence": 0.75
+      },
+      "E": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "F": {
+        "correctness": 10,
+        "numerics": 7,
+        "clarity": 5,
+        "efficiency": 5,
+        "overall": 70,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Compensated FMA removes product/subtraction rounding but not the O(eps)-relative error in q itself, so the phi~1 cancellation regime remains unprotected",
+          "No docstring or explanation of method/complexity",
+          "Pure-Python loops with a ~20-operation Dekker/Knuth FMA per term are needlessly slow"
+        ],
+        "summary": "The log-domain formula and edge handling are correct, but the elaborate FMA machinery does not address the dominant error source (rounding of q), and the code is undocumented and slow. Correct results on generic data.",
+        "confidence": 0.75
+      },
+      "G": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 7,
+        "efficiency": 9,
+        "overall": 88,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "No docstring; the task's numerical-guarantee/complexity explanation is only partially covered by terse inline comments"
+        ],
+        "summary": "Numerically excellent: exact power-of-two scaling, expm1-based 1-q and 1-q^2, and the cancellation-safe residual applied for q>0.5, all vectorized and correct including phi=0 and n=1. Only documentation is sparse.",
+        "confidence": 0.85
+      },
+      "H": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 89,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct and robust: exact power-of-two scaling, log1p for phi>=0.5, expm1-based 1-q and 1-q^2, and the cancellation-safe residual throughout, with inline comments documenting the key numerical choices. Handles all edge cases including phi=0 and n=1.",
+        "confidence": 0.85
+      },
+      "I": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 6,
+        "efficiency": 9,
+        "overall": 86,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "No docstring or comments; the scaling strategy and numerical choices are unexplained despite the task requesting a brief guarantee/complexity explanation"
+        ],
+        "summary": "Correct and numerically robust (max-based scaling, expm1, cancellation-safe residual, log1p for phi near 1), handling the full magnitude range and all edge cases, but entirely undocumented.",
+        "confidence": 0.8
+      },
+      "J": {
+        "correctness": 10,
+        "numerics": 7,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 80,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Direct residual ys_i - q*ys_{i-1} can exceed the 1e-12 relative-error requirement when phi~1-1e-13 and residuals are small relative to |y|"
+        ],
+        "summary": "Clean, correct implementation with fsum, exact max|y| scaling, and an elegant phi=0 handling via log phi = -inf. The only numerical gap is the directly formed residual in the phi-near-1 cancellation regime.",
+        "confidence": 0.8
+      },
+      "K": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 8,
+        "efficiency": 8,
+        "overall": 89,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct log-domain implementation using the cancellation-safe residual (y_i-y_{i-1})+(1-q)y_{i-1} and log(1-q^2)=log(1-q)+log(1+q), with a clear docstring; meets the stated tolerances and all edge cases. Log-term absolute errors ~1e-13 at extreme magnitudes leave slightly less margin than rescaled competitors.",
+        "confidence": 0.8
+      },
+      "L": {
+        "correctness": 10,
+        "numerics": 7,
+        "clarity": 7,
+        "efficiency": 7,
+        "overall": 74,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Direct residual y_i - q*y_{i-1} vulnerable to cancellation when phi~1 and residuals are small relative to |y|",
+          "Pure-Python per-observation loop is slower than the vectorized peers"
+        ],
+        "summary": "Correct log-domain loop implementation with accurate expm1-based 1-q^2 and proper -inf handling, but the residual is unprotected in the phi-near-1 regime and the loop is needlessly slow.",
+        "confidence": 0.75
+      },
+      "M": {
+        "correctness": 10,
+        "numerics": 7,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 79,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Direct residual y_i - q*y_{i-1} can violate the 1e-12 relative-error guarantee for phi within 1e-13 of 1 when innovations are small relative to |y|"
+        ],
+        "summary": "Correct, well-documented, vectorized log-domain implementation with accurate 1-q^2 via expm1 and clean edge-case handling. The directly computed residual is the only numerical weakness.",
+        "confidence": 0.8
+      }
+    },
+    "ranking": [
+      [
+        "C"
+      ],
+      [
+        "H",
+        "K"
+      ],
+      [
+        "G"
+      ],
+      [
+        "I"
+      ],
+      [
+        "A",
+        "J"
+      ],
+      [
+        "M"
+      ],
+      [
+        "B",
+        "D"
+      ],
+      [
+        "L"
+      ],
+      [
+        "F"
+      ],
+      [
+        "E"
+      ]
+    ],
+    "notes": "All submissions implement the exact formula and handle phi=0, n=1, all-zero y, and the 1e-200..1e200 range. The key differentiator is the residual y_i - q*y_{i-1}: when phi is within 1e-13 of 1, only the cancellation-safe form (y_i-y_{i-1})+(1-q)y_{i-1} with expm1-based 1-q (C, G, H, I, K) reliably meets the 1e-12 requirement; A, B, D, F, J, L, M compute it directly (F's compensated FMA does not remove the O(eps) relative error in q itself)."
+  },
+  "transport": {
+    "latency_s": 459.9250056743622,
+    "model_requested": "zai-org/GLM-5.3",
+    "model_returned": "zai-org/GLM-5.3",
+    "litellm_model_name": "hosted_vllm/zai-org/GLM-5.3",
+    "usage": {
+      "completion_tokens": 39246,
+      "prompt_tokens": 7356,
+      "total_tokens": 46602,
+      "completion_tokens_details": {
+        "reasoning_tokens": 36787
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 7296,
+        "created_cache_tokens": 0
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.17466336000000002",
+      "x-litellm-response-cost-original": "0.17466336000000002",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "8.399999999999987e-05",
+      "x-litellm-response-cost-output": "0.1726824",
+      "x-litellm-response-cost-cache-read": "0.00189696",
+      "x-litellm-response-cost-reasoning": "0.1618628",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "18",
+      "x-ratelimit-model_per_key-limit-requests": "20",
+      "x-ratelimit-model_per_key-remaining-tokens": "5998",
+      "x-ratelimit-model_per_key-limit-tokens": "6000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "2",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "4"
+    }
+  },
+  "raw_content": "{\n  \"samples\": {\n    \"A\": {\n      \"correctness\": 10,\n      \"numerics\": 7,\n      \"clarity\": 9,\n      \"efficiency\": 9,\n      \"overall\": 80,\n      \"defect_level\": \"minor\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"Residual formed directly as z_i - q*z_{i-1}; when phi is within 1e-13 of 1 and residuals are small relative to |y| (e.g., AR-generated or near-constant series), relative error can reach ~1e-3 per term, violating the stated 1e-12 guarantee\",\n        \"Dead S==0 branch (unreachable when scale>0)\"\n      ],\n      \"summary\": \"Formula, scaling, expm1 and fsum usage are all correct and clean, but the direct residual leaves the phi-near-1 cancellation regime unprotected. Otherwise meets the magnitude-range requirement via max|y| rescaling.\",\n      \"confidence\": 0.8\n    },\n    \"B\": {\n      \"correctness\": 10,\n      \"numerics\": 7,\n      \"clarity\": 8,\n      \"efficiency\": 9,\n      \"overall\": 78,\n      \"defect_level\": \"minor\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"Direct residual y_i - q*y_{i-1} can lose far more than 1e-12 relative accuracy when phi~1-1e-13 and residuals are small relative to |y|\"\n      ],\n      \"summary\": \"Correct vectorized implementation with max|y| scaling and accurate 1-q^2 via expm1, but the residual is computed directly and is vulnerable to cancellation in the explicitly required phi-near-1 regime.\",\n      \"confidence\": 0.8\n    },\n    \"C\": {\n      \"correctness\": 10,\n      \"numerics\": 10,\n      \"clarity\": 9,\n      \"efficiency\": 9,\n      \"overall\": 92,\n      \"defect_level\": \"none\",\n      \"major_defects\": [],\n      \"minor_defects\": [],\n      \"summary\": \"Exact power-of-two scaling, expm1-based 1-q and 1-q^2, log1p for phi>=0.5, and the cancellation-safe residual (y_i-y_{i-1})+(1-q)y_{i-1} applied when q>0.5, with an honest, accurate docstring. Fully satisfies the stated tolerances and edge cases.\",\n      \"confidence\": 0.85\n    },\n    \"D\": {\n      \"correctness\": 10,\n      \"numerics\": 7,\n      \"clarity\": 8,\n      \"efficiency\": 9,\n      \"overall\": 78,\n      \"defect_level\": \"minor\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"Direct residual y_i - q*y_{i-1} unprotected against cancellation when phi~1 and residuals are small relative to |y|\",\n        \"Log-domain term errors ~ulp(2*log|r|) ~ 1e-13 for extreme magnitudes leave little margin against the 1e-12 bound\"\n      ],\n      \"summary\": \"Correct log-domain logsumexp formulation that safely spans 1e-200..1e200, with accurate 1-q^2 via expm1, but the residual is computed directly and can violate the 1e-12 guarantee for phi near 1.\",\n      \"confidence\": 0.75\n    },\n    \"E\": {\n      \"correctness\": 0,\n      \"numerics\": 0,\n      \"clarity\": 0,\n      \"efficiency\": 0,\n      \"overall\": 0,\n      \"defect_level\": \"critical\",\n      \"major_defects\": [\"No code submitted\"],\n      \"minor_defects\": [],\n      \"summary\": \"No submission.\",\n      \"confidence\": 1.0\n    },\n    \"F\": {\n      \"correctness\": 10,\n      \"numerics\": 7,\n      \"clarity\": 5,\n      \"efficiency\": 5,\n      \"overall\": 70,\n      \"defect_level\": \"minor\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"Compensated FMA removes product/subtraction rounding but not the O(eps)-relative error in q itself, so the phi~1 cancellation regime remains unprotected\",\n        \"No docstring or explanation of method/complexity\",\n        \"Pure-Python loops with a ~20-operation Dekker/Knuth FMA per term are needlessly slow\"\n      ],\n      \"summary\": \"The log-domain formula and edge handling are correct, but the elaborate FMA machinery does not address the dominant error source (rounding of q), and the code is undocumented and slow. Correct results on generic data.\",\n      \"confidence\": 0.75\n    },\n    \"G\": {\n      \"correctness\": 10,\n      \"numerics\": 10,\n      \"clarity\": 7,\n      \"efficiency\": 9,\n      \"overall\": 88,\n      \"defect_level\": \"minor\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"No docstring; the task's numerical-guarantee/complexity explanation is only partially covered by terse inline comments\"\n      ],\n      \"summary\": \"Numerically excellent: exact power-of-two scaling, expm1-based 1-q and 1-q^2, and the cancellation-safe residual applied for q>0.5, all vectorized and correct including phi=0 and n=1. Only documentation is sparse.\",\n      \"confidence\": 0.85\n    },\n    \"H\": {\n      \"correctness\": 10,\n      \"numerics\": 10,\n      \"clarity\": 8,\n      \"efficiency\": 9,\n      \"overall\": 89,\n      \"defect_level\": \"none\",\n      \"major_defects\": [],\n      \"minor_defects\": [],\n      \"summary\": \"Correct and robust: exact power-of-two scaling, log1p for phi>=0.5, expm1-based 1-q and 1-q^2, and the cancellation-safe residual throughout, with inline comments documenting the key numerical choices. Handles all edge cases including phi=0 and n=1.\",\n      \"confidence\": 0.85\n    },\n    \"I\": {\n      \"correctness\": 10,\n      \"numerics\": 10,\n      \"clarity\": 6,\n      \"efficiency\": 9,\n      \"overall\": 86,\n      \"defect_level\": \"minor\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"No docstring or comments; the scaling strategy and numerical choices are unexplained despite the task requesting a brief guarantee/complexity explanation\"\n      ],\n      \"summary\": \"Correct and numerically robust (max-based scaling, expm1, cancellation-safe residual, log1p for phi near 1), handling the full magnitude range and all edge cases, but entirely undocumented.\",\n      \"confidence\": 0.8\n    },\n    \"J\": {\n      \"correctness\": 10,\n      \"numerics\": 7,\n      \"clarity\": 9,\n      \"efficiency\": 9,\n      \"overall\": 80,\n      \"defect_level\": \"minor\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"Direct residual ys_i - q*ys_{i-1} can exceed the 1e-12 relative-error requirement when phi~1-1e-13 and residuals are small relative to |y|\"\n      ],\n      \"summary\": \"Clean, correct implementation with fsum, exact max|y| scaling, and an elegant phi=0 handling via log phi = -inf. The only numerical gap is the directly formed residual in the phi-near-1 cancellation regime.\",\n      \"confidence\": 0.8\n    },\n    \"K\": {\n      \"correctness\": 10,\n      \"numerics\": 9,\n      \"clarity\": 8,\n      \"efficiency\": 8,\n      \"overall\": 89,\n      \"defect_level\": \"none\",\n      \"major_defects\": [],\n      \"minor_defects\": [],\n      \"summary\": \"Correct log-domain implementation using the cancellation-safe residual (y_i-y_{i-1})+(1-q)y_{i-1} and log(1-q^2)=log(1-q)+log(1+q), with a clear docstring; meets the stated tolerances and all edge cases. Log-term absolute errors ~1e-13 at extreme magnitudes leave slightly less margin than rescaled competitors.\",\n      \"confidence\": 0.8\n    },\n    \"L\": {\n      \"correctness\": 10,\n      \"numerics\": 7,\n      \"clarity\": 7,\n      \"efficiency\": 7,\n      \"overall\": 74,\n      \"defect_level\": \"minor\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"Direct residual y_i - q*y_{i-1} vulnerable to cancellation when phi~1 and residuals are small relative to |y|\",\n        \"Pure-Python per-observation loop is slower than the vectorized peers\"\n      ],\n      \"summary\": \"Correct log-domain loop implementation with accurate expm1-based 1-q^2 and proper -inf handling, but the residual is unprotected in the phi-near-1 regime and the loop is needlessly slow.\",\n      \"confidence\": 0.75\n    },\n    \"M\": {\n      \"correctness\": 10,\n      \"numerics\": 7,\n      \"clarity\": 8,\n      \"efficiency\": 9,\n      \"overall\": 79,\n      \"defect_level\": \"minor\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"Direct residual y_i - q*y_{i-1} can violate the 1e-12 relative-error guarantee for phi within 1e-13 of 1 when innovations are small relative to |y|\"\n      ],\n      \"summary\": \"Correct, well-documented, vectorized log-domain implementation with accurate 1-q^2 via expm1 and clean edge-case handling. The directly computed residual is the only numerical weakness.\",\n      \"confidence\": 0.8\n    }\n  },\n  \"ranking\": [\n    [\"C\"],\n    [\"H\", \"K\"],\n    [\"G\"],\n    [\"I\"],\n    [\"A\", \"J\"],\n    [\"M\"],\n    [\"B\", \"D\"],\n    [\"L\"],\n    [\"F\"],\n    [\"E\"]\n  ],\n  \"notes\": \"All submissions implement the exact formula and handle phi=0, n=1, all-zero y, and the 1e-200..1e200 range. The key differentiator is the residual y_i - q*y_{i-1}: when phi is within 1e-13 of 1, only the cancellation-safe form (y_i-y_{i-1})+(1-q)y_{i-1} with expm1-based 1-q (C, G, H, I, K) reliably meets the 1e-12 requirement; A, B, D, F, J, L, M compute it directly (F's compensated FMA does not remove the O(eps) relative error in q itself).\"\n}"
+}

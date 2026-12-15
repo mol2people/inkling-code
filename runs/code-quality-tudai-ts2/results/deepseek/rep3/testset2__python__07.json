@@ -1,0 +1,246 @@
+{
+  "judge": "deepseek",
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+  "question_key": "testset2/python/07",
+  "repeat": 3,
+  "timestamp_utc": "2026-12-15T13:10:36.550998+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 10,
+        "efficiency": 9,
+        "overall": 94,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct greedy implementation with exact integer searchsorted counts; handles empty input and zero start. Complexity claim is accurate.",
+        "confidence": 0.98
+      },
+      "B": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 93,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Docstring says the greedy scan is O(1), but it is O(k log n) in accepted starts (overall still O(n log n))."
+        ],
+        "summary": "Correct vectorized precomputation and greedy jump; exact integer counts and input preserved. Minor complexity wording inaccuracy.",
+        "confidence": 0.97
+      },
+      "C": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "D": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 91,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Claims O(1) extra space beyond output, but np.asarray(days) may allocate O(n) for list input."
+        ],
+        "summary": "Correct greedy implementation using exact searchsorted counts and zero-safe previous-start handling. Minor space-complexity overstatement.",
+        "confidence": 0.96
+      },
+      "E": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 10,
+        "efficiency": 9,
+        "overall": 93,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct and clear greedy implementation with exact integer counts and proper empty/zero handling.",
+        "confidence": 0.98
+      },
+      "F": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 92,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct greedy implementation; handles empty input implicitly and preserves input. No complexity claim, but code is straightforward.",
+        "confidence": 0.97
+      },
+      "G": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 93,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct vectorized validity computation followed by greedy filtering; exact integer counts and zero-safe.",
+        "confidence": 0.97
+      },
+      "H": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 92,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct greedy implementation with exact searchsorted counts and zero-safe previous-start handling. Dtype handling is slightly more complex than needed but works for valid integer inputs.",
+        "confidence": 0.96
+      },
+      "I": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 10,
+        "overall": 92,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct vectorized block-count computation and greedy filtering; exact integer arithmetic. No explanatory docstring, but code is clear.",
+        "confidence": 0.97
+      },
+      "J": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 93,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct vectorized precomputation and greedy jump; exact integer counts and input preserved.",
+        "confidence": 0.97
+      },
+      "K": {
+        "correctness": 9,
+        "numerics": 8,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 84,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Converts integer days to float64 before rounding back to int64, which can lose precision for integers above 2^53."
+        ],
+        "summary": "Correct for ordinary day values and handles empty/zero cases, but unnecessary float conversion weakens exact integer semantics for very large days.",
+        "confidence": 0.95
+      },
+      "L": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 10,
+        "overall": 92,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct vectorized block-count computation and greedy filtering; exact integer arithmetic. No docstring, but implementation is clear.",
+        "confidence": 0.97
+      },
+      "M": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 8,
+        "overall": 89,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Complexity note says one binary search per block check and O(1) extra space, but each block uses two searches and np.asarray may allocate O(n).",
+          "Checks qualification before the 180-day spacing filter, doing extra work for candidates that would be skipped."
+        ],
+        "summary": "Correct greedy implementation with exact integer counts and zero-safe handling. Minor efficiency and complexity-description issues.",
+        "confidence": 0.96
+      }
+    },
+    "ranking": [
+      [
+        "A"
+      ],
+      [
+        "B",
+        "E",
+        "G",
+        "J"
+      ],
+      [
+        "F",
+        "H",
+        "I",
+        "L"
+      ],
+      [
+        "D"
+      ],
+      [
+        "M"
+      ],
+      [
+        "K"
+      ],
+      [
+        "C"
+      ]
+    ],
+    "notes": "All submitted implementations are functionally correct for ordinary integer day values; K has an avoidable float64 precision risk, and several have minor complexity-description inaccuracies."
+  },
+  "transport": {
+    "latency_s": 81.30838680267334,
+    "model_requested": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "model_returned": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "litellm_model_name": "hosted_vllm/deepseek-ai/DeepSeek-V4.1-Flash",
+    "usage": {
+      "completion_tokens": 14711,
+      "prompt_tokens": 4661,
+      "total_tokens": 19372,
+      "completion_tokens_details": {
+        "reasoning_tokens": 13509
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 1216,
+        "created_cache_tokens": 3392
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.009346998",
+      "x-litellm-response-cost-original": "0.009346998",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "0.00051675",
+      "x-litellm-response-cost-output": "0.0088266",
+      "x-litellm-response-cost-cache-read": "3.648e-06",
+      "x-litellm-response-cost-reasoning": "0.0081054",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "58",
+      "x-ratelimit-model_per_key-limit-requests": "60",
+      "x-ratelimit-model_per_key-remaining-tokens": "19998",
+      "x-ratelimit-model_per_key-limit-tokens": "20000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "2",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "6"
+    }
+  },
+  "raw_content": "{\"samples\":{\"A\":{\"correctness\":10,\"numerics\":10,\"clarity\":10,\"efficiency\":9,\"overall\":94,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct greedy implementation with exact integer searchsorted counts; handles empty input and zero start. Complexity claim is accurate.\",\"confidence\":0.98},\"B\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":10,\"overall\":93,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Docstring says the greedy scan is O(1), but it is O(k log n) in accepted starts (overall still O(n log n)).\"],\"summary\":\"Correct vectorized precomputation and greedy jump; exact integer counts and input preserved. Minor complexity wording inaccuracy.\",\"confidence\":0.97},\"C\":{\"correctness\":0,\"numerics\":0,\"clarity\":0,\"efficiency\":0,\"overall\":0,\"defect_level\":\"critical\",\"major_defects\":[\"No code submitted\"],\"minor_defects\":[],\"summary\":\"No submission.\",\"confidence\":1.0},\"D\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":91,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Claims O(1) extra space beyond output, but np.asarray(days) may allocate O(n) for list input.\"],\"summary\":\"Correct greedy implementation using exact searchsorted counts and zero-safe previous-start handling. Minor space-complexity overstatement.\",\"confidence\":0.96},\"E\":{\"correctness\":10,\"numerics\":10,\"clarity\":10,\"efficiency\":9,\"overall\":93,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct and clear greedy implementation with exact integer counts and proper empty/zero handling.\",\"confidence\":0.98},\"F\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":92,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct greedy implementation; handles empty input implicitly and preserves input. No complexity claim, but code is straightforward.\",\"confidence\":0.97},\"G\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":10,\"overall\":93,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct vectorized validity computation followed by greedy filtering; exact integer counts and zero-safe.\",\"confidence\":0.97},\"H\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":92,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct greedy implementation with exact searchsorted counts and zero-safe previous-start handling. Dtype handling is slightly more complex than needed but works for valid integer inputs.\",\"confidence\":0.96},\"I\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":10,\"overall\":92,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct vectorized block-count computation and greedy filtering; exact integer arithmetic. No explanatory docstring, but code is clear.\",\"confidence\":0.97},\"J\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":10,\"overall\":93,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct vectorized precomputation and greedy jump; exact integer counts and input preserved.\",\"confidence\":0.97},\"K\":{\"correctness\":9,\"numerics\":8,\"clarity\":9,\"efficiency\":9,\"overall\":84,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Converts integer days to float64 before rounding back to int64, which can lose precision for integers above 2^53.\"],\"summary\":\"Correct for ordinary day values and handles empty/zero cases, but unnecessary float conversion weakens exact integer semantics for very large days.\",\"confidence\":0.95},\"L\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":10,\"overall\":92,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct vectorized block-count computation and greedy filtering; exact integer arithmetic. No docstring, but implementation is clear.\",\"confidence\":0.97},\"M\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":8,\"overall\":89,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Complexity note says one binary search per block check and O(1) extra space, but each block uses two searches and np.asarray may allocate O(n).\",\"Checks qualification before the 180-day spacing filter, doing extra work for candidates that would be skipped.\"],\"summary\":\"Correct greedy implementation with exact integer counts and zero-safe handling. Minor efficiency and complexity-description issues.\",\"confidence\":0.96}},\"ranking\":[[\"A\"],[\"B\",\"E\",\"G\",\"J\"],[\"F\",\"H\",\"I\",\"L\"],[\"D\"],[\"M\"],[\"K\"],[\"C\"]],\"notes\":\"All submitted implementations are functionally correct for ordinary integer day values; K has an avoidable float64 precision risk, and several have minor complexity-description inaccuracies.\"}"
+}

@@ -1,0 +1,257 @@
+{
+  "judge": "deepseek",
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+  "question_key": "testset2/python/14",
+  "repeat": 1,
+  "timestamp_utc": "2026-12-15T12:38:15.325170+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "B": {
+        "correctness": 9,
+        "numerics": 7,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 82,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Uses a Vandermonde solve, which can be ill-conditioned for large frequency offsets."
+        ],
+        "summary": "Correct logic and edge-case handling, but the Vandermonde solve is less numerically stable than centered formulas for large frequency offsets.",
+        "confidence": 0.9
+      },
+      "C": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "D": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 91,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct slope-based parabola fit with proper endpoint, degeneracy, and interval fallbacks.",
+        "confidence": 0.9
+      },
+      "E": {
+        "correctness": 8,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 85,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Returns periods[i] when the vertex frequency is exactly zero, whereas the spec says to return the reciprocal (e.g., inf)."
+        ],
+        "summary": "Correct for normal cases and numerically sound, but deviates from the contract for a zero vertex frequency.",
+        "confidence": 0.9
+      },
+      "F": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 90,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct and clear slope-based implementation with proper fallbacks and input preservation.",
+        "confidence": 0.9
+      },
+      "G": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "H": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 92,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct centered closed-form fit with good numerical stability and all specified fallbacks.",
+        "confidence": 0.9
+      },
+      "I": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 94,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct, stable centered closed-form implementation with explicit handling of zero vertex frequency and all specified fallbacks.",
+        "confidence": 0.95
+      },
+      "J": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 92,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct centered-at-peak implementation with good numerical stability and all specified fallbacks.",
+        "confidence": 0.9
+      },
+      "K": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "L": {
+        "correctness": 4,
+        "numerics": 7,
+        "clarity": 7,
+        "efficiency": 8,
+        "overall": 55,
+        "defect_level": "major",
+        "major_defects": [
+          "Interval check assumes increasing frequencies; for decreasing freqs it returns periods[i] instead of the refined period."
+        ],
+        "minor_defects": [],
+        "summary": "Correct for increasing frequencies but fails the required decreasing-frequency case due to an interval check that assumes x0 < x2.",
+        "confidence": 0.95
+      },
+      "M": {
+        "correctness": 5,
+        "numerics": 8,
+        "clarity": 8,
+        "efficiency": 8,
+        "overall": 48,
+        "defect_level": "critical",
+        "major_defects": [
+          "Raises ZeroDivisionError when the fitted vertex frequency is exactly zero, a valid input case."
+        ],
+        "minor_defects": [
+          "Uses Python float division, so duplicate frequencies would also raise instead of falling back."
+        ],
+        "summary": "Algebraically correct Lagrange fit, but crashes on a valid zero-vertex-frequency case due to Python float division by zero.",
+        "confidence": 0.9
+      }
+    },
+    "ranking": [
+      [
+        "I"
+      ],
+      [
+        "H",
+        "J"
+      ],
+      [
+        "D"
+      ],
+      [
+        "F"
+      ],
+      [
+        "E"
+      ],
+      [
+        "B"
+      ],
+      [
+        "L"
+      ],
+      [
+        "M"
+      ],
+      [
+        "A",
+        "C",
+        "G",
+        "K"
+      ]
+    ],
+    "notes": "Centered closed-form implementations (I, H, J) are most numerically robust. L fails decreasing frequencies; M crashes on a valid zero vertex frequency."
+  },
+  "transport": {
+    "latency_s": 116.06287002563477,
+    "model_requested": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "model_returned": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "litellm_model_name": "hosted_vllm/deepseek-ai/DeepSeek-V4.1-Flash",
+    "usage": {
+      "completion_tokens": 22467,
+      "prompt_tokens": 4890,
+      "total_tokens": 27357,
+      "completion_tokens_details": {
+        "reasoning_tokens": 20962
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 704,
+        "created_cache_tokens": 4160
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.014110211999999999",
+      "x-litellm-response-cost-original": "0.014110211999999999",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "0.0006278999999999999",
+      "x-litellm-response-cost-output": "0.0134802",
+      "x-litellm-response-cost-cache-read": "2.112e-06",
+      "x-litellm-response-cost-reasoning": "0.0125772",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "56",
+      "x-ratelimit-model_per_key-limit-requests": "60",
+      "x-ratelimit-model_per_key-remaining-tokens": "7632",
+      "x-ratelimit-model_per_key-limit-tokens": "20000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "2",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "6"
+    }
+  },
+  "raw_content": "{\n  \"samples\": {\n    \"A\": {\n      \"correctness\": 0,\n      \"numerics\": 0,\n      \"clarity\": 0,\n      \"efficiency\": 0,\n      \"overall\": 0,\n      \"defect_level\": \"critical\",\n      \"major_defects\": [\"No code submitted\"],\n      \"minor_defects\": [],\n      \"summary\": \"No submission.\",\n      \"confidence\": 1.0\n    },\n    \"B\": {\n      \"correctness\": 9,\n      \"numerics\": 7,\n      \"clarity\": 9,\n      \"efficiency\": 9,\n      \"overall\": 82,\n      \"defect_level\": \"minor\",\n      \"major_defects\": [],\n      \"minor_defects\": [\"Uses a Vandermonde solve, which can be ill-conditioned for large frequency offsets.\"],\n      \"summary\": \"Correct logic and edge-case handling, but the Vandermonde solve is less numerically stable than centered formulas for large frequency offsets.\",\n      \"confidence\": 0.9\n    },\n    \"C\": {\n      \"correctness\": 0,\n      \"numerics\": 0,\n      \"clarity\": 0,\n      \"efficiency\": 0,\n      \"overall\": 0,\n      \"defect_level\": \"critical\",\n      \"major_defects\": [\"No code submitted\"],\n      \"minor_defects\": [],\n      \"summary\": \"No submission.\",\n      \"confidence\": 1.0\n    },\n    \"D\": {\n      \"correctness\": 10,\n      \"numerics\": 9,\n      \"clarity\": 9,\n      \"efficiency\": 9,\n      \"overall\": 91,\n      \"defect_level\": \"none\",\n      \"major_defects\": [],\n      \"minor_defects\": [],\n      \"summary\": \"Correct slope-based parabola fit with proper endpoint, degeneracy, and interval fallbacks.\",\n      \"confidence\": 0.9\n    },\n    \"E\": {\n      \"correctness\": 8,\n      \"numerics\": 9,\n      \"clarity\": 9,\n      \"efficiency\": 9,\n      \"overall\": 85,\n      \"defect_level\": \"minor\",\n      \"major_defects\": [],\n      \"minor_defects\": [\"Returns periods[i] when the vertex frequency is exactly zero, whereas the spec says to return the reciprocal (e.g., inf).\"],\n      \"summary\": \"Correct for normal cases and numerically sound, but deviates from the contract for a zero vertex frequency.\",\n      \"confidence\": 0.9\n    },\n    \"F\": {\n      \"correctness\": 10,\n      \"numerics\": 9,\n      \"clarity\": 9,\n      \"efficiency\": 9,\n      \"overall\": 90,\n      \"defect_level\": \"none\",\n      \"major_defects\": [],\n      \"minor_defects\": [],\n      \"summary\": \"Correct and clear slope-based implementation with proper fallbacks and input preservation.\",\n      \"confidence\": 0.9\n    },\n    \"G\": {\n      \"correctness\": 0,\n      \"numerics\": 0,\n      \"clarity\": 0,\n      \"efficiency\": 0,\n      \"overall\": 0,\n      \"defect_level\": \"critical\",\n      \"major_defects\": [\"No code submitted\"],\n      \"minor_defects\": [],\n      \"summary\": \"No submission.\",\n      \"confidence\": 1.0\n    },\n    \"H\": {\n      \"correctness\": 10,\n      \"numerics\": 10,\n      \"clarity\": 8,\n      \"efficiency\": 9,\n      \"overall\": 92,\n      \"defect_level\": \"none\",\n      \"major_defects\": [],\n      \"minor_defects\": [],\n      \"summary\": \"Correct centered closed-form fit with good numerical stability and all specified fallbacks.\",\n      \"confidence\": 0.9\n    },\n    \"I\": {\n      \"correctness\": 10,\n      \"numerics\": 10,\n      \"clarity\": 9,\n      \"efficiency\": 9,\n      \"overall\": 94,\n      \"defect_level\": \"none\",\n      \"major_defects\": [],\n      \"minor_defects\": [],\n      \"summary\": \"Correct, stable centered closed-form implementation with explicit handling of zero vertex frequency and all specified fallbacks.\",\n      \"confidence\": 0.95\n    },\n    \"J\": {\n      \"correctness\": 10,\n      \"numerics\": 10,\n      \"clarity\": 8,\n      \"efficiency\": 9,\n      \"overall\": 92,\n      \"defect_level\": \"none\",\n      \"major_defects\": [],\n      \"minor_defects\": [],\n      \"summary\": \"Correct centered-at-peak implementation with good numerical stability and all specified fallbacks.\",\n      \"confidence\": 0.9\n    },\n    \"K\": {\n      \"correctness\": 0,\n      \"numerics\": 0,\n      \"clarity\": 0,\n      \"efficiency\": 0,\n      \"overall\": 0,\n      \"defect_level\": \"critical\",\n      \"major_defects\": [\"No code submitted\"],\n      \"minor_defects\": [],\n      \"summary\": \"No submission.\",\n      \"confidence\": 1.0\n    },\n    \"L\": {\n      \"correctness\": 4,\n      \"numerics\": 7,\n      \"clarity\": 7,\n      \"efficiency\": 8,\n      \"overall\": 55,\n      \"defect_level\": \"major\",\n      \"major_defects\": [\"Interval check assumes increasing frequencies; for decreasing freqs it returns periods[i] instead of the refined period.\"],\n      \"minor_defects\": [],\n      \"summary\": \"Correct for increasing frequencies but fails the required decreasing-frequency case due to an interval check that assumes x0 < x2.\",\n      \"confidence\": 0.95\n    },\n    \"M\": {\n      \"correctness\": 5,\n      \"numerics\": 8,\n      \"clarity\": 8,\n      \"efficiency\": 8,\n      \"overall\": 48,\n      \"defect_level\": \"critical\",\n      \"major_defects\": [\"Raises ZeroDivisionError when the fitted vertex frequency is exactly zero, a valid input case.\"],\n      \"minor_defects\": [\"Uses Python float division, so duplicate frequencies would also raise instead of falling back.\"],\n      \"summary\": \"Algebraically correct Lagrange fit, but crashes on a valid zero-vertex-frequency case due to Python float division by zero.\",\n      \"confidence\": 0.9\n    }\n  },\n  \"ranking\": [\n    [\"I\"],\n    [\"H\", \"J\"],\n    [\"D\"],\n    [\"F\"],\n    [\"E\"],\n    [\"B\"],\n    [\"L\"],\n    [\"M\"],\n    [\"A\", \"C\", \"G\", \"K\"]\n  ],\n  \"notes\": \"Centered closed-form implementations (I, H, J) are most numerically robust. L fails decreasing frequencies; M crashes on a valid zero vertex frequency.\"\n}"
+}

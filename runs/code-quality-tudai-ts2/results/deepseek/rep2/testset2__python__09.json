@@ -1,0 +1,271 @@
+{
+  "judge": "deepseek",
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+  "question_key": "testset2/python/09",
+  "repeat": 2,
+  "timestamp_utc": "2026-12-15T12:54:25.741650+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 3,
+        "numerics": 5,
+        "clarity": 6,
+        "efficiency": 8,
+        "overall": 40,
+        "defect_level": "major",
+        "major_defects": [
+          "RTS backward gain uses S[k+1] instead of predicted variance P_p[k+1].",
+          "Smoother mean update uses observation y[k+1] instead of smoothed mean m_s[k+1].",
+          "Smoother variance update adds L^2 P_p instead of L^2(P_s - P_p), so smoothed variances are incorrect and can exceed filtered variances."
+        ],
+        "minor_defects": [],
+        "summary": "Forward Kalman filter and Joseph update are fine, but the RTS backward recursion is wrong in gain, mean, and variance, producing incorrect posterior results for n>1.",
+        "confidence": 0.95
+      },
+      "B": {
+        "correctness": 9,
+        "numerics": 5,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 68,
+        "defect_level": "major",
+        "major_defects": [
+          "Computes process variance as var*(1 - q*q) with q=phi**gap; catastrophic cancellation when phi is within 1e-13 of 1 violates the required 1e-6 relative accuracy when Q is non-negligible."
+        ],
+        "minor_defects": [],
+        "summary": "Correct RTS structure and Joseph covariance update, but direct 1-q^2 loses accuracy in the required near-unit-phi regime.",
+        "confidence": 0.9
+      },
+      "C": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 95,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Clean, correct O(n) Kalman/RTS implementation with Joseph updates, conditional log1p/log for phi, and expm1 for 1-q^2; handles n=1 and preserves inputs.",
+        "confidence": 0.95
+      },
+      "D": {
+        "correctness": 9,
+        "numerics": 5,
+        "clarity": 8,
+        "efficiency": 10,
+        "overall": 65,
+        "defect_level": "major",
+        "major_defects": [
+          "Computes process variance as var*(1-q)*(1+q) with q=phi**gap; cancellation in 1-q near phi=1 violates the required accuracy."
+        ],
+        "minor_defects": [
+          "Docstring claims stability down to phi within 1e-13 of 1, which is not true for the implemented Q formula."
+        ],
+        "summary": "Correct RTS formulas, but the process-noise variance is cancellation-prone near phi=1 and the documentation overstates numerical stability.",
+        "confidence": 0.9
+      },
+      "E": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 92,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Uses log1p(phi-1) for all phi, which loses accuracy or returns -inf for extremely small phi (<~1e-16); conditional log(phi) would be safer."
+        ],
+        "summary": "Correct and efficient RTS implementation with Joseph updates and stable expm1 near phi=1; only a minor edge issue for extremely small phi.",
+        "confidence": 0.9
+      },
+      "F": {
+        "correctness": 6,
+        "numerics": 4,
+        "clarity": 5,
+        "efficiency": 2,
+        "overall": 45,
+        "defect_level": "major",
+        "major_defects": [
+          "Does not use the RTS smoother for the returned mean/variance; overwrites the RTS mean with full Gaussian conditioning and computes variance via dense covariance solves, violating the mandated algorithm.",
+          "Dense covariance conditioning is ill-conditioned when noise is tiny relative to var (e.g., var=1, noise=1e-12), risking >1e-6 error."
+        ],
+        "minor_defects": [
+          "Uses math.log(phi) rather than log1p(phi-1).",
+          "Builds Sigma with an O(n^3) inner-product loop and O(n^2) memory."
+        ],
+        "summary": "Mathematically exact Gaussian conditioning, but it violates the required Kalman/RTS method and is numerically fragile and inefficient for the specified hard cases.",
+        "confidence": 0.85
+      },
+      "G": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 92,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Uses log1p(phi-1) for all phi, which loses accuracy or returns -inf for extremely small phi (<~1e-16); conditional log(phi) would be safer."
+        ],
+        "summary": "Correct and efficient RTS implementation with Joseph updates and stable expm1 near phi=1; only a minor edge issue for extremely small phi.",
+        "confidence": 0.9
+      },
+      "H": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 92,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Uses log1p(phi-1) for all phi, which loses accuracy or returns -inf for extremely small phi (<~1e-16); conditional log(phi) would be safer."
+        ],
+        "summary": "Correct RTS implementation with Joseph form and expm1; only a minor edge issue for extremely small phi.",
+        "confidence": 0.9
+      },
+      "I": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "J": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "K": {
+        "correctness": 9,
+        "numerics": 5,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 65,
+        "defect_level": "major",
+        "major_defects": [
+          "Computes process variance as var*(1 - q_next*q_next) with q from math.log(phi); cancellation near phi=1 violates the required accuracy."
+        ],
+        "minor_defects": [
+          "Uses math.log(phi) rather than log1p(phi-1)."
+        ],
+        "summary": "Correct RTS and Joseph updates, but direct 1-q^2 and log(phi) are not accurate enough for the near-unit-phi requirement.",
+        "confidence": 0.9
+      },
+      "L": {
+        "correctness": 10,
+        "numerics": 8,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 90,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Uses math.log(phi) rather than log1p(phi-1), which may lose relative accuracy for phi very close to 1 on some libm implementations."
+        ],
+        "summary": "Correct RTS implementation with Joseph updates and expm1 for process variance; only a minor numerical risk from using log(phi) near 1.",
+        "confidence": 0.85
+      },
+      "M": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      }
+    },
+    "ranking": [
+      [
+        "C"
+      ],
+      [
+        "E",
+        "G",
+        "H"
+      ],
+      [
+        "L"
+      ],
+      [
+        "B"
+      ],
+      [
+        "D",
+        "K"
+      ],
+      [
+        "F"
+      ],
+      [
+        "A"
+      ],
+      [
+        "I",
+        "J",
+        "M"
+      ]
+    ],
+    "notes": "C is the most robust: correct RTS, Joseph form, conditional log1p/log, and expm1. E/G/H are similarly correct but use log1p for all phi. L is correct but uses log(phi). B/D/K have correct RTS structure but cancellation-prone Q near phi=1. F violates the mandated RTS method and is O(n^3)/ill-conditioned. A has incorrect RTS backward formulas."
+  },
+  "transport": {
+    "latency_s": 139.8879599571228,
+    "model_requested": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "model_returned": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "litellm_model_name": "hosted_vllm/deepseek-ai/DeepSeek-V4.1-Flash",
+    "usage": {
+      "completion_tokens": 21190,
+      "prompt_tokens": 7874,
+      "total_tokens": 29064,
+      "completion_tokens_details": {
+        "reasoning_tokens": 19038
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 1024,
+        "created_cache_tokens": 6848
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.013744572",
+      "x-litellm-response-cost-original": "0.013744572",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "0.0010275",
+      "x-litellm-response-cost-output": "0.012714",
+      "x-litellm-response-cost-cache-read": "3.072e-06",
+      "x-litellm-response-cost-reasoning": "0.0114228",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "58",
+      "x-ratelimit-model_per_key-limit-requests": "60",
+      "x-ratelimit-model_per_key-remaining-tokens": "4900",
+      "x-ratelimit-model_per_key-limit-tokens": "20000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "2",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "6"
+    }
+  },
+  "raw_content": "{\n  \"samples\": {\n    \"A\": {\n      \"correctness\": 3,\n      \"numerics\": 5,\n      \"clarity\": 6,\n      \"efficiency\": 8,\n      \"overall\": 40,\n      \"defect_level\": \"major\",\n      \"major_defects\": [\n        \"RTS backward gain uses S[k+1] instead of predicted variance P_p[k+1].\",\n        \"Smoother mean update uses observation y[k+1] instead of smoothed mean m_s[k+1].\",\n        \"Smoother variance update adds L^2 P_p instead of L^2(P_s - P_p), so smoothed variances are incorrect and can exceed filtered variances.\"\n      ],\n      \"minor_defects\": [],\n      \"summary\": \"Forward Kalman filter and Joseph update are fine, but the RTS backward recursion is wrong in gain, mean, and variance, producing incorrect posterior results for n>1.\",\n      \"confidence\": 0.95\n    },\n    \"B\": {\n      \"correctness\": 9,\n      \"numerics\": 5,\n      \"clarity\": 9,\n      \"efficiency\": 10,\n      \"overall\": 68,\n      \"defect_level\": \"major\",\n      \"major_defects\": [\n        \"Computes process variance as var*(1 - q*q) with q=phi**gap; catastrophic cancellation when phi is within 1e-13 of 1 violates the required 1e-6 relative accuracy when Q is non-negligible.\"\n      ],\n      \"minor_defects\": [],\n      \"summary\": \"Correct RTS structure and Joseph covariance update, but direct 1-q^2 loses accuracy in the required near-unit-phi regime.\",\n      \"confidence\": 0.9\n    },\n    \"C\": {\n      \"correctness\": 10,\n      \"numerics\": 10,\n      \"clarity\": 9,\n      \"efficiency\": 10,\n      \"overall\": 95,\n      \"defect_level\": \"none\",\n      \"major_defects\": [],\n      \"minor_defects\": [],\n      \"summary\": \"Clean, correct O(n) Kalman/RTS implementation with Joseph updates, conditional log1p/log for phi, and expm1 for 1-q^2; handles n=1 and preserves inputs.\",\n      \"confidence\": 0.95\n    },\n    \"D\": {\n      \"correctness\": 9,\n      \"numerics\": 5,\n      \"clarity\": 8,\n      \"efficiency\": 10,\n      \"overall\": 65,\n      \"defect_level\": \"major\",\n      \"major_defects\": [\n        \"Computes process variance as var*(1-q)*(1+q) with q=phi**gap; cancellation in 1-q near phi=1 violates the required accuracy.\"\n      ],\n      \"minor_defects\": [\n        \"Docstring claims stability down to phi within 1e-13 of 1, which is not true for the implemented Q formula.\"\n      ],\n      \"summary\": \"Correct RTS formulas, but the process-noise variance is cancellation-prone near phi=1 and the documentation overstates numerical stability.\",\n      \"confidence\": 0.9\n    },\n    \"E\": {\n      \"correctness\": 10,\n      \"numerics\": 9,\n      \"clarity\": 9,\n      \"efficiency\": 10,\n      \"overall\": 92,\n      \"defect_level\": \"minor\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"Uses log1p(phi-1) for all phi, which loses accuracy or returns -inf for extremely small phi (<~1e-16); conditional log(phi) would be safer.\"\n      ],\n      \"summary\": \"Correct and efficient RTS implementation with Joseph updates and stable expm1 near phi=1; only a minor edge issue for extremely small phi.\",\n      \"confidence\": 0.9\n    },\n    \"F\": {\n      \"correctness\": 6,\n      \"numerics\": 4,\n      \"clarity\": 5,\n      \"efficiency\": 2,\n      \"overall\": 45,\n      \"defect_level\": \"major\",\n      \"major_defects\": [\n        \"Does not use the RTS smoother for the returned mean/variance; overwrites the RTS mean with full Gaussian conditioning and computes variance via dense covariance solves, violating the mandated algorithm.\",\n        \"Dense covariance conditioning is ill-conditioned when noise is tiny relative to var (e.g., var=1, noise=1e-12), risking >1e-6 error.\"\n      ],\n      \"minor_defects\": [\n        \"Uses math.log(phi) rather than log1p(phi-1).\",\n        \"Builds Sigma with an O(n^3) inner-product loop and O(n^2) memory.\"\n      ],\n      \"summary\": \"Mathematically exact Gaussian conditioning, but it violates the required Kalman/RTS method and is numerically fragile and inefficient for the specified hard cases.\",\n      \"confidence\": 0.85\n    },\n    \"G\": {\n      \"correctness\": 10,\n      \"numerics\": 9,\n      \"clarity\": 9,\n      \"efficiency\": 10,\n      \"overall\": 92,\n      \"defect_level\": \"minor\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"Uses log1p(phi-1) for all phi, which loses accuracy or returns -inf for extremely small phi (<~1e-16); conditional log(phi) would be safer.\"\n      ],\n      \"summary\": \"Correct and efficient RTS implementation with Joseph updates and stable expm1 near phi=1; only a minor edge issue for extremely small phi.\",\n      \"confidence\": 0.9\n    },\n    \"H\": {\n      \"correctness\": 10,\n      \"numerics\": 9,\n      \"clarity\": 9,\n      \"efficiency\": 10,\n      \"overall\": 92,\n      \"defect_level\": \"minor\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"Uses log1p(phi-1) for all phi, which loses accuracy or returns -inf for extremely small phi (<~1e-16); conditional log(phi) would be safer.\"\n      ],\n      \"summary\": \"Correct RTS implementation with Joseph form and expm1; only a minor edge issue for extremely small phi.\",\n      \"confidence\": 0.9\n    },\n    \"I\": {\n      \"correctness\": 0,\n      \"numerics\": 0,\n      \"clarity\": 0,\n      \"efficiency\": 0,\n      \"overall\": 0,\n      \"defect_level\": \"critical\",\n      \"major_defects\": [\n        \"No code submitted\"\n      ],\n      \"minor_defects\": [],\n      \"summary\": \"No submission.\",\n      \"confidence\": 1.0\n    },\n    \"J\": {\n      \"correctness\": 0,\n      \"numerics\": 0,\n      \"clarity\": 0,\n      \"efficiency\": 0,\n      \"overall\": 0,\n      \"defect_level\": \"critical\",\n      \"major_defects\": [\n        \"No code submitted\"\n      ],\n      \"minor_defects\": [],\n      \"summary\": \"No submission.\",\n      \"confidence\": 1.0\n    },\n    \"K\": {\n      \"correctness\": 9,\n      \"numerics\": 5,\n      \"clarity\": 8,\n      \"efficiency\": 9,\n      \"overall\": 65,\n      \"defect_level\": \"major\",\n      \"major_defects\": [\n        \"Computes process variance as var*(1 - q_next*q_next) with q from math.log(phi); cancellation near phi=1 violates the required accuracy.\"\n      ],\n      \"minor_defects\": [\n        \"Uses math.log(phi) rather than log1p(phi-1).\"\n      ],\n      \"summary\": \"Correct RTS and Joseph updates, but direct 1-q^2 and log(phi) are not accurate enough for the near-unit-phi requirement.\",\n      \"confidence\": 0.9\n    },\n    \"L\": {\n      \"correctness\": 10,\n      \"numerics\": 8,\n      \"clarity\": 9,\n      \"efficiency\": 10,\n      \"overall\": 90,\n      \"defect_level\": \"minor\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"Uses math.log(phi) rather than log1p(phi-1), which may lose relative accuracy for phi very close to 1 on some libm implementations.\"\n      ],\n      \"summary\": \"Correct RTS implementation with Joseph updates and expm1 for process variance; only a minor numerical risk from using log(phi) near 1.\",\n      \"confidence\": 0.85\n    },\n    \"M\": {\n      \"correctness\": 0,\n      \"numerics\": 0,\n      \"clarity\": 0,\n      \"efficiency\": 0,\n      \"overall\": 0,\n      \"defect_level\": \"critical\",\n      \"major_defects\": [\n        \"No code submitted\"\n      ],\n      \"minor_defects\": [],\n      \"summary\": \"No submission.\",\n      \"confidence\": 1.0\n    }\n  },\n  \"ranking\": [\n    [\"C\"],\n    [\"E\", \"G\", \"H\"],\n    [\"L\"],\n    [\"B\"],\n    [\"D\", \"K\"],\n    [\"F\"],\n    [\"A\"],\n    [\"I\", \"J\", \"M\"]\n  ],\n  \"notes\": \"C is the most robust: correct RTS, Joseph form, conditional log1p/log, and expm1. E/G/H are similarly correct but use log1p for all phi. L is correct but uses log(phi). B/D/K have correct RTS structure but cancellation-prone Q near phi=1. F violates the mandated RTS method and is O(n^3)/ill-conditioned. A has incorrect RTS backward formulas.\"\n}"
+}

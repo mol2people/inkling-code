@@ -1,0 +1,259 @@
+{
+  "judge": "glm",
+  "model": "zai-org/GLM-5.3",
+  "question_key": "testset2/python/13",
+  "repeat": 3,
+  "timestamp_utc": "2026-12-15T13:10:25.169692+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 90,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Clean, fully spec-compliant implementation: tolerance-based band selection, manual trapezoid in float64, row dropping on non-finite band values, correct se and (1+#{rep>=q})/(b+1) p-value, correct NaN edge cases. Docstring accurately matches behavior.",
+        "confidence": 0.95
+      },
+      "B": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "C": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 8,
+        "overall": 87,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "Replicate integrals computed via a Python list comprehension instead of a single vectorized trapezoid call (minor inefficiency only)."
+        ],
+        "summary": "Correct implementation matching all contract details, including NaN edge cases and the exact p-value formula. Slightly less vectorized than peers but numerically sound.",
+        "confidence": 0.93
+      },
+      "D": {
+        "correctness": 9,
+        "numerics": 9,
+        "clarity": 7,
+        "efficiency": 8,
+        "overall": 84,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Out-of-spec 2-D P_obs branch can return an array instead of a scalar q (never triggered for valid 1-D input, but gratuitous and contract-fuzzy).",
+          "Version-fallback try/except for trapezoid adds unneeded complexity."
+        ],
+        "summary": "Correct for the specified 1-D P_obs inputs with proper edge-case handling. The speculative 2-D handling is unnecessary and could return a non-scalar in an unspecified case.",
+        "confidence": 0.85
+      },
+      "E": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 88,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Concise, correct, vectorized manual trapezoid implementation with all edge cases and formulas exactly per spec. Minimal but clear.",
+        "confidence": 0.93
+      },
+      "F": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 7,
+        "overall": 85,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Per-row Python loop for null replicates is slower than a single vectorized trapezoid over the kept-row matrix.",
+          "Extra ndim reshaping logic (raveling 2-D obs, promoting 1-D null) is beyond the stated contract."
+        ],
+        "summary": "Correct results with accurate docstring and honest complexity claims, but the row-by-row loop is needlessly inefficient and the extra shape handling is unspecified. All formulas and edge cases match the spec.",
+        "confidence": 0.9
+      },
+      "G": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 89,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct, vectorized, version-portable trapezoid with exact spec formulas and NaN handling; atleast_2d on P_null is harmless. Clear and accurate docstring.",
+        "confidence": 0.93
+      },
+      "H": {
+        "correctness": 9,
+        "numerics": 9,
+        "clarity": 7,
+        "efficiency": 9,
+        "overall": 82,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Uses np.trapezoid with no fallback, crashing on NumPy < 2.0 (portability, not a spec violation on current NumPy).",
+          "Docstring calls the SE 'bootstrap' (it is a replicate-based SE) and the NaN-return description is slightly imprecise."
+        ],
+        "summary": "Numerically correct and vectorized, but hard-depends on NumPy >= 2.0 and the docstring mislabels the standard error as bootstrap. Core formulas and edge cases are right.",
+        "confidence": 0.85
+      },
+      "I": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "J": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 86,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Uses np.trapezoid with no fallback for NumPy < 2.0.",
+          "Docstring's NaN description is slightly ambiguous about the <2-frequency case returning all three NaNs."
+        ],
+        "summary": "Correct, vectorized implementation with all formulas and edge cases per spec. Only portability (NumPy >= 2.0 only) and a small docstring ambiguity detract.",
+        "confidence": 0.9
+      },
+      "K": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 89,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Compact, fully correct vectorized trapezoid implementation with exact spec formulas, tolerance window, row dropping, and NaN edge cases. No issues found.",
+        "confidence": 0.93
+      },
+      "L": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 88,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct vectorized implementation matching every contract detail (tolerance, trapezoid, row filtering, se, p, NaN cases). Slightly terser than peers but unambiguous.",
+        "confidence": 0.93
+      },
+      "M": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 10,
+        "efficiency": 9,
+        "overall": 91,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Fully correct, vectorized, self-contained trapezoid implementation with the clearest and most accurate docstring of the set. All edge cases, formulas, and return types match the spec exactly.",
+        "confidence": 0.95
+      }
+    },
+    "ranking": [
+      [
+        "M"
+      ],
+      [
+        "A"
+      ],
+      [
+        "G",
+        "K"
+      ],
+      [
+        "L",
+        "E"
+      ],
+      [
+        "C"
+      ],
+      [
+        "J"
+      ],
+      [
+        "F"
+      ],
+      [
+        "D"
+      ],
+      [
+        "H"
+      ],
+      [
+        "B",
+        "I"
+      ]
+    ],
+    "notes": "All eleven submitted solutions are essentially correct on the specified inputs; differences are minor (vectorization, NumPy-version portability of np.trapezoid, docstring accuracy, out-of-spec shape handling). B and I are no-submissions."
+  },
+  "transport": {
+    "latency_s": 39.07869005203247,
+    "model_requested": "zai-org/GLM-5.3",
+    "model_returned": "zai-org/GLM-5.3",
+    "litellm_model_name": "hosted_vllm/zai-org/GLM-5.3",
+    "usage": {
+      "completion_tokens": 2722,
+      "prompt_tokens": 5490,
+      "total_tokens": 8212,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1302
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 960,
+        "created_cache_tokens": 4480
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.0185684",
+      "x-litellm-response-cost-original": "0.0185684",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "0.0063419999999999995",
+      "x-litellm-response-cost-output": "0.0119768",
+      "x-litellm-response-cost-cache-read": "0.0002496",
+      "x-litellm-response-cost-reasoning": "0.0057288",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "18",
+      "x-ratelimit-model_per_key-limit-requests": "20",
+      "x-ratelimit-model_per_key-remaining-tokens": "5998",
+      "x-ratelimit-model_per_key-limit-tokens": "6000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "0",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "4"
+    }
+  },
+  "raw_content": "{\"samples\":{\"A\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":90,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Clean, fully spec-compliant implementation: tolerance-based band selection, manual trapezoid in float64, row dropping on non-finite band values, correct se and (1+#{rep>=q})/(b+1) p-value, correct NaN edge cases. Docstring accurately matches behavior.\",\"confidence\":0.95},\"B\":{\"correctness\":0,\"numerics\":0,\"clarity\":0,\"efficiency\":0,\"overall\":0,\"defect_level\":\"critical\",\"major_defects\":[\"No code submitted\"],\"minor_defects\":[],\"summary\":\"No submission.\",\"confidence\":1.0},\"C\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":8,\"overall\":87,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"Replicate integrals computed via a Python list comprehension instead of a single vectorized trapezoid call (minor inefficiency only).\"],\"summary\":\"Correct implementation matching all contract details, including NaN edge cases and the exact p-value formula. Slightly less vectorized than peers but numerically sound.\",\"confidence\":0.93},\"D\":{\"correctness\":9,\"numerics\":9,\"clarity\":7,\"efficiency\":8,\"overall\":84,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Out-of-spec 2-D P_obs branch can return an array instead of a scalar q (never triggered for valid 1-D input, but gratuitous and contract-fuzzy).\",\"Version-fallback try/except for trapezoid adds unneeded complexity.\"],\"summary\":\"Correct for the specified 1-D P_obs inputs with proper edge-case handling. The speculative 2-D handling is unnecessary and could return a non-scalar in an unspecified case.\",\"confidence\":0.85},\"E\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":9,\"overall\":88,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Concise, correct, vectorized manual trapezoid implementation with all edge cases and formulas exactly per spec. Minimal but clear.\",\"confidence\":0.93},\"F\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":7,\"overall\":85,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Per-row Python loop for null replicates is slower than a single vectorized trapezoid over the kept-row matrix.\",\"Extra ndim reshaping logic (raveling 2-D obs, promoting 1-D null) is beyond the stated contract.\"],\"summary\":\"Correct results with accurate docstring and honest complexity claims, but the row-by-row loop is needlessly inefficient and the extra shape handling is unspecified. All formulas and edge cases match the spec.\",\"confidence\":0.9},\"G\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":89,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct, vectorized, version-portable trapezoid with exact spec formulas and NaN handling; atleast_2d on P_null is harmless. Clear and accurate docstring.\",\"confidence\":0.93},\"H\":{\"correctness\":9,\"numerics\":9,\"clarity\":7,\"efficiency\":9,\"overall\":82,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Uses np.trapezoid with no fallback, crashing on NumPy < 2.0 (portability, not a spec violation on current NumPy).\",\"Docstring calls the SE 'bootstrap' (it is a replicate-based SE) and the NaN-return description is slightly imprecise.\"],\"summary\":\"Numerically correct and vectorized, but hard-depends on NumPy >= 2.0 and the docstring mislabels the standard error as bootstrap. Core formulas and edge cases are right.\",\"confidence\":0.85},\"I\":{\"correctness\":0,\"numerics\":0,\"clarity\":0,\"efficiency\":0,\"overall\":0,\"defect_level\":\"critical\",\"major_defects\":[\"No code submitted\"],\"minor_defects\":[],\"summary\":\"No submission.\",\"confidence\":1.0},\"J\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":9,\"overall\":86,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Uses np.trapezoid with no fallback for NumPy < 2.0.\",\"Docstring's NaN description is slightly ambiguous about the <2-frequency case returning all three NaNs.\"],\"summary\":\"Correct, vectorized implementation with all formulas and edge cases per spec. Only portability (NumPy >= 2.0 only) and a small docstring ambiguity detract.\",\"confidence\":0.9},\"K\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":89,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Compact, fully correct vectorized trapezoid implementation with exact spec formulas, tolerance window, row dropping, and NaN edge cases. No issues found.\",\"confidence\":0.93},\"L\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":9,\"overall\":88,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct vectorized implementation matching every contract detail (tolerance, trapezoid, row filtering, se, p, NaN cases). Slightly terser than peers but unambiguous.\",\"confidence\":0.93},\"M\":{\"correctness\":10,\"numerics\":10,\"clarity\":10,\"efficiency\":9,\"overall\":91,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Fully correct, vectorized, self-contained trapezoid implementation with the clearest and most accurate docstring of the set. All edge cases, formulas, and return types match the spec exactly.\",\"confidence\":0.95}},\"ranking\":[[\"M\"],[\"A\"],[\"G\",\"K\"],[\"L\",\"E\"],[\"C\"],[\"J\"],[\"F\"],[\"D\"],[\"H\"],[\"B\",\"I\"]],\"notes\":\"All eleven submitted solutions are essentially correct on the specified inputs; differences are minor (vectorization, NumPy-version portability of np.trapezoid, docstring accuracy, out-of-spec shape handling). B and I are no-submissions.\"}"
+}

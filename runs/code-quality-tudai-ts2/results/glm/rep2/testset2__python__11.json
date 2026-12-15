@@ -1,0 +1,273 @@
+{
+  "judge": "glm",
+  "model": "zai-org/GLM-5.3",
+  "question_key": "testset2/python/11",
+  "repeat": 2,
+  "timestamp_utc": "2026-12-15T12:51:11.532537+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 88,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Returns +inf for degenerate n==0 (even r==0) instead of 0.0",
+          "No explicit symmetrization of S before the manual Cholesky (error ~1e-15, within tolerance)",
+          "Negative phi returns +inf even when integer gaps would give a finite real result"
+        ],
+        "summary": "Correct O(n r) forward/backward kernel recursion with careful handling of phi=0 (including tied dates via grouping), phi=1, and a clean manual Cholesky with +inf on failure. Edge-case handling quirks are negligible for valid inputs.",
+        "confidence": 0.85
+      },
+      "B": {
+        "correctness": 9,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 87,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "phi<=0 (including negative phi) silently treated as K=I, which is wrong for tied dates (block-identity) and for negative phi"
+        ],
+        "summary": "Clean, well-documented O(n r) recursion using log1p for the decay factors, correct symmetrization and Cholesky path. Only blemish is the phi<=0 fallback to identity, an edge case outside the typical 0<phi<1 regime.",
+        "confidence": 0.85
+      },
+      "C": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 7,
+        "overall": 86,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "O(n^2 r) time via 512-row kernel blocks (memory stays linear, so constraint met, but far slower than the standard O(n r) recursion)",
+          "No symmetrization of S (negligible)"
+        ],
+        "summary": "Blocked explicit kernel application reproduces the dense computation essentially exactly, with correct phi=0/tie behavior via np.power and proper +inf handling. Time is quadratic in n though memory is linear as required.",
+        "confidence": 0.85
+      },
+      "D": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 87,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "No input finiteness guards (spec says inputs valid, so harmless)"
+        ],
+        "summary": "Correct O(n r) forward/backward recursion (fwd+bwd+Q = K Q) with symmetrization, guarded Cholesky/solve, and +inf on non-finite results. Concise and numerically sound.",
+        "confidence": 0.85
+      },
+      "E": {
+        "correctness": 6,
+        "numerics": 7,
+        "clarity": 7,
+        "efficiency": 6,
+        "overall": 58,
+        "defect_level": "major",
+        "major_defects": [
+          "Forces dates to int64, silently truncating valid float/increasing date sequences and producing a wrong kernel and wrong nll"
+        ],
+        "minor_defects": [
+          "O(n^2 r) time with a Python-level row loop; power-table path adds complexity"
+        ],
+        "summary": "The kernel math and Cholesky path are correct for integer dates, but the unconditional int64 cast of dates is a spec violation that yields wrong results for any non-integer date input. Everything else (memory-linear blocked rows, +inf handling) is fine.",
+        "confidence": 0.8
+      },
+      "F": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 90,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "None material; skips zero-variance terms via truthiness (correct)"
+        ],
+        "summary": "Textbook O(n r) forward/backward recursion for K@Q, correct phi=0 and tie handling through np.power semantics, exact symmetrization, and clean +inf failure paths. Accurate docstring stating complexity and memory guarantees.",
+        "confidence": 0.9
+      },
+      "G": {
+        "correctness": 9,
+        "numerics": 8,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 86,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "phi=0 with tied dates yields NaN (log(0)*0) and returns +inf instead of the block-identity kernel",
+          "Solving with the tridiagonal OU precision can lose accuracy relative to dense when phi is extremely close to 1 (cond(K) amplification), despite expm1 mitigation",
+          "Broad 'except Exception' can mask internal errors"
+        ],
+        "summary": "Algebraically exact and clever: builds the tridiagonal OU precision (verified against K^{-1}) and applies it via a Thomas solve in O(n r), with expm1 for accuracy and special cases for phi=1 and n=1. Minor edge and conditioning risks keep it just below the direct-recursion solutions.",
+        "confidence": 0.8
+      },
+      "H": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "I": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 8,
+        "efficiency": 8,
+        "overall": 87,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "Per-column Python loops (r<=8) add constant-factor overhead versus a vectorized recursion"
+        ],
+        "summary": "Correct per-column O(n r) kernel recursion with accurate comment explaining the u+t-q identity, correct phi=0/tie behavior, symmetrization, and +inf on failure. Slightly less vectorized than the best entries but fully correct.",
+        "confidence": 0.85
+      },
+      "J": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "K": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 7,
+        "overall": 85,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "O(n^2 r) time from 512-row explicit kernel blocks (memory linear, so constraint met, but gratuitously slow vs O(n r) recursion)"
+        ],
+        "summary": "Correct blocked kernel quadrature that mirrors the dense computation (excellent agreement), with proper symmetrization and +inf handling. Quadratic time is the only drawback.",
+        "confidence": 0.85
+      },
+      "L": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 89,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Crashes (IndexError) on the degenerate n==0 input instead of returning a value"
+        ],
+        "summary": "Elegant O(n r) split of K into causal and anti-causal recurrences (Q^T C + Q^T D), correct for phi=0 and ties, with clear derivation in the docstring and clean failure handling. Only a degenerate empty-input crash keeps it from the top.",
+        "confidence": 0.85
+      },
+      "M": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 8,
+        "efficiency": 7,
+        "overall": 84,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "O(n^2 r) time via 128-row explicit kernel blocks (memory linear, constraint met, but slow)",
+          "Manual Cholesky is fine for r<=8 but reinvents np.linalg.cholesky"
+        ],
+        "summary": "Correct blocked kernel application plus a hand-rolled Cholesky and triangular solve with proper +inf guards; results match dense. Quadratic time and redundant linear algebra keep it mid-pack.",
+        "confidence": 0.85
+      }
+    },
+    "ranking": [
+      [
+        "F"
+      ],
+      [
+        "L"
+      ],
+      [
+        "A"
+      ],
+      [
+        "B",
+        "D",
+        "I"
+      ],
+      [
+        "G",
+        "C"
+      ],
+      [
+        "K"
+      ],
+      [
+        "M"
+      ],
+      [
+        "E"
+      ],
+      [
+        "H",
+        "J"
+      ]
+    ],
+    "notes": "All submitted solutions except E use mathematically correct kernel evaluations; F, L, A, B, D, I, G achieve the intended O(n r) recursion while C, K, M, E use allowed-but-slower O(n^2 r) blocking. E's forced int64 cast of dates is the only substantive correctness defect; H and J submitted nothing."
+  },
+  "transport": {
+    "latency_s": 249.778911113739,
+    "model_requested": "zai-org/GLM-5.3",
+    "model_returned": "zai-org/GLM-5.3",
+    "litellm_model_name": "hosted_vllm/zai-org/GLM-5.3",
+    "usage": {
+      "completion_tokens": 14622,
+      "prompt_tokens": 8126,
+      "total_tokens": 22748,
+      "completion_tokens_details": {
+        "reasoning_tokens": 12872
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 1792,
+        "created_cache_tokens": 6272
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.07367032",
+      "x-litellm-response-cost-original": "0.07367032",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "0.0088676",
+      "x-litellm-response-cost-output": "0.0643368",
+      "x-litellm-response-cost-cache-read": "0.00046592",
+      "x-litellm-response-cost-reasoning": "0.0566368",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "19",
+      "x-ratelimit-model_per_key-limit-requests": "20",
+      "x-ratelimit-model_per_key-remaining-tokens": "5999",
+      "x-ratelimit-model_per_key-limit-tokens": "6000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "1",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "4"
+    }
+  },
+  "raw_content": "{\"samples\":{\"A\":{\"correctness\":10,\"numerics\":9,\"clarity\":8,\"efficiency\":9,\"overall\":88,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Returns +inf for degenerate n==0 (even r==0) instead of 0.0\",\"No explicit symmetrization of S before the manual Cholesky (error ~1e-15, within tolerance)\",\"Negative phi returns +inf even when integer gaps would give a finite real result\"],\"summary\":\"Correct O(n r) forward/backward kernel recursion with careful handling of phi=0 (including tied dates via grouping), phi=1, and a clean manual Cholesky with +inf on failure. Edge-case handling quirks are negligible for valid inputs.\",\"confidence\":0.85},\"B\":{\"correctness\":9,\"numerics\":9,\"clarity\":9,\"efficiency\":9,\"overall\":87,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"phi<=0 (including negative phi) silently treated as K=I, which is wrong for tied dates (block-identity) and for negative phi\"],\"summary\":\"Clean, well-documented O(n r) recursion using log1p for the decay factors, correct symmetrization and Cholesky path. Only blemish is the phi<=0 fallback to identity, an edge case outside the typical 0<phi<1 regime.\",\"confidence\":0.85},\"C\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":7,\"overall\":86,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"O(n^2 r) time via 512-row kernel blocks (memory stays linear, so constraint met, but far slower than the standard O(n r) recursion)\",\"No symmetrization of S (negligible)\"],\"summary\":\"Blocked explicit kernel application reproduces the dense computation essentially exactly, with correct phi=0/tie behavior via np.power and proper +inf handling. Time is quadratic in n though memory is linear as required.\",\"confidence\":0.85},\"D\":{\"correctness\":10,\"numerics\":9,\"clarity\":8,\"efficiency\":9,\"overall\":87,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"No input finiteness guards (spec says inputs valid, so harmless)\"],\"summary\":\"Correct O(n r) forward/backward recursion (fwd+bwd+Q = K Q) with symmetrization, guarded Cholesky/solve, and +inf on non-finite results. Concise and numerically sound.\",\"confidence\":0.85},\"E\":{\"correctness\":6,\"numerics\":7,\"clarity\":7,\"efficiency\":6,\"overall\":58,\"defect_level\":\"major\",\"major_defects\":[\"Forces dates to int64, silently truncating valid float/increasing date sequences and producing a wrong kernel and wrong nll\"],\"minor_defects\":[\"O(n^2 r) time with a Python-level row loop; power-table path adds complexity\"],\"summary\":\"The kernel math and Cholesky path are correct for integer dates, but the unconditional int64 cast of dates is a spec violation that yields wrong results for any non-integer date input. Everything else (memory-linear blocked rows, +inf handling) is fine.\",\"confidence\":0.8},\"F\":{\"correctness\":10,\"numerics\":9,\"clarity\":9,\"efficiency\":9,\"overall\":90,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"None material; skips zero-variance terms via truthiness (correct)\"],\"summary\":\"Textbook O(n r) forward/backward recursion for K@Q, correct phi=0 and tie handling through np.power semantics, exact symmetrization, and clean +inf failure paths. Accurate docstring stating complexity and memory guarantees.\",\"confidence\":0.9},\"G\":{\"correctness\":9,\"numerics\":8,\"clarity\":9,\"efficiency\":9,\"overall\":86,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"phi=0 with tied dates yields NaN (log(0)*0) and returns +inf instead of the block-identity kernel\",\"Solving with the tridiagonal OU precision can lose accuracy relative to dense when phi is extremely close to 1 (cond(K) amplification), despite expm1 mitigation\",\"Broad 'except Exception' can mask internal errors\"],\"summary\":\"Algebraically exact and clever: builds the tridiagonal OU precision (verified against K^{-1}) and applies it via a Thomas solve in O(n r), with expm1 for accuracy and special cases for phi=1 and n=1. Minor edge and conditioning risks keep it just below the direct-recursion solutions.\",\"confidence\":0.8},\"H\":{\"correctness\":0,\"numerics\":0,\"clarity\":0,\"efficiency\":0,\"overall\":0,\"defect_level\":\"critical\",\"major_defects\":[\"No code submitted\"],\"minor_defects\":[],\"summary\":\"No submission.\",\"confidence\":1.0},\"I\":{\"correctness\":10,\"numerics\":9,\"clarity\":8,\"efficiency\":8,\"overall\":87,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"Per-column Python loops (r<=8) add constant-factor overhead versus a vectorized recursion\"],\"summary\":\"Correct per-column O(n r) kernel recursion with accurate comment explaining the u+t-q identity, correct phi=0/tie behavior, symmetrization, and +inf on failure. Slightly less vectorized than the best entries but fully correct.\",\"confidence\":0.85},\"J\":{\"correctness\":0,\"numerics\":0,\"clarity\":0,\"efficiency\":0,\"overall\":0,\"defect_level\":\"critical\",\"major_defects\":[\"No code submitted\"],\"minor_defects\":[],\"summary\":\"No submission.\",\"confidence\":1.0},\"K\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":7,\"overall\":85,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"O(n^2 r) time from 512-row explicit kernel blocks (memory linear, so constraint met, but gratuitously slow vs O(n r) recursion)\"],\"summary\":\"Correct blocked kernel quadrature that mirrors the dense computation (excellent agreement), with proper symmetrization and +inf handling. Quadratic time is the only drawback.\",\"confidence\":0.85},\"L\":{\"correctness\":10,\"numerics\":9,\"clarity\":9,\"efficiency\":9,\"overall\":89,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Crashes (IndexError) on the degenerate n==0 input instead of returning a value\"],\"summary\":\"Elegant O(n r) split of K into causal and anti-causal recurrences (Q^T C + Q^T D), correct for phi=0 and ties, with clear derivation in the docstring and clean failure handling. Only a degenerate empty-input crash keeps it from the top.\",\"confidence\":0.85},\"M\":{\"correctness\":10,\"numerics\":9,\"clarity\":8,\"efficiency\":7,\"overall\":84,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"O(n^2 r) time via 128-row explicit kernel blocks (memory linear, constraint met, but slow)\",\"Manual Cholesky is fine for r<=8 but reinvents np.linalg.cholesky\"],\"summary\":\"Correct blocked kernel application plus a hand-rolled Cholesky and triangular solve with proper +inf guards; results match dense. Quadratic time and redundant linear algebra keep it mid-pack.\",\"confidence\":0.85}},\"ranking\":[[\"F\"],[\"L\"],[\"A\"],[\"B\",\"D\",\"I\"],[\"G\",\"C\"],[\"K\"],[\"M\"],[\"E\"],[\"H\",\"J\"]],\"notes\":\"All submitted solutions except E use mathematically correct kernel evaluations; F, L, A, B, D, I, G achieve the intended O(n r) recursion while C, K, M, E use allowed-but-slower O(n^2 r) blocking. E's forced int64 cast of dates is the only substantive correctness defect; H and J submitted nothing.\"}"
+}

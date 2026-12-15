@@ -1,0 +1,264 @@
+{
+  "judge": "deepseek",
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+  "question_key": "testset2/python/04",
+  "repeat": 3,
+  "timestamp_utc": "2026-12-15T13:08:10.114327+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 88,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "No docstring/explanation of complexity or numerical guarantee",
+          "Squares knot span, which can overflow for extremely large knot spans"
+        ],
+        "summary": "Correctly implements the clamped analytic second derivative with exact zeros and NaN propagation. Clean and efficient, but lacks explanatory documentation and has a minor extreme-knot-span overflow edge case.",
+        "confidence": 0.95
+      },
+      "B": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 90,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Squares knot span, which can overflow for extremely large knot spans"
+        ],
+        "summary": "Correct, concise, and handles empty, singleton, and non-finite inputs properly. Only a minor extreme-knot-span overflow edge case remains.",
+        "confidence": 0.95
+      },
+      "C": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 89,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "2D x shape handling is not robust due to mask broadcasting",
+          "Docstring exceeds the three-sentence explanation guideline"
+        ],
+        "summary": "Correct for the specified 1D inputs with exact zeros and NaN propagation. Minor shape robustness and documentation-length issues.",
+        "confidence": 0.95
+      },
+      "D": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "E": {
+        "correctness": 10,
+        "numerics": 8,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 87,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Computes inf-inf for +inf x, emitting an invalid-value warning before masking to NaN",
+          "2D x shape handling is not robust"
+        ],
+        "summary": "Correctly returns the required values and NaN for non-finite inputs. Minor numerical warning for +inf and limited multidimensional shape handling.",
+        "confidence": 0.95
+      },
+      "F": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 90,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "No docstring/explanation of complexity or numerical guarantee",
+          "Squares knot span, which can overflow for extremely large knot spans"
+        ],
+        "summary": "Correct and numerically nice, using an exact interval simplification that avoids cancellation near d. Lacks a docstring and has a minor extreme-knot-span overflow edge case.",
+        "confidence": 0.95
+      },
+      "G": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 92,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct, concise, and robust, including division by the knot span twice to avoid squaring overflow/underflow. Handles empty, singleton, and non-finite inputs properly.",
+        "confidence": 0.95
+      },
+      "H": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 90,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Squares knot span, which can overflow for extremely large knot spans"
+        ],
+        "summary": "Correct with explicit exact-zero masking and proper NaN propagation. Only a minor extreme-knot-span overflow edge case.",
+        "confidence": 0.95
+      },
+      "I": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 90,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "No docstring/explanation of complexity or numerical guarantee",
+          "Squares knot span, which can overflow for extremely large knot spans"
+        ],
+        "summary": "Correct and numerically nice, using the stable interval simplification. Lacks a docstring and has a minor extreme-knot-span overflow edge case.",
+        "confidence": 0.95
+      },
+      "J": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 89,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "2D x shape handling is not robust",
+          "Docstring exceeds the three-sentence explanation guideline"
+        ],
+        "summary": "Correct for specified 1D inputs with exact zeros and NaN propagation. Minor shape robustness and documentation-length issues.",
+        "confidence": 0.95
+      },
+      "K": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 90,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Squares knot span, which can overflow for extremely large knot spans"
+        ],
+        "summary": "Correct, concise, and properly propagates non-finite inputs as NaN. Only a minor extreme-knot-span overflow edge case.",
+        "confidence": 0.95
+      },
+      "L": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 90,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Squares knot span, which can overflow for extremely large knot spans"
+        ],
+        "summary": "Correct with exact-zero masking and proper NaN propagation. Only a minor extreme-knot-span overflow edge case.",
+        "confidence": 0.95
+      },
+      "M": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 89,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Docstring wording is contradictory about non-finite x and x>=d",
+          "2D x shape handling is not robust"
+        ],
+        "summary": "Correct and numerically robust, dividing by the knot span twice. Minor documentation wording and multidimensional shape issues.",
+        "confidence": 0.95
+      }
+    },
+    "ranking": [
+      [
+        "G"
+      ],
+      [
+        "B",
+        "F",
+        "H",
+        "I",
+        "K",
+        "L"
+      ],
+      [
+        "C",
+        "J",
+        "M"
+      ],
+      [
+        "A"
+      ],
+      [
+        "E"
+      ],
+      [
+        "D"
+      ]
+    ],
+    "notes": "All submitted candidates except D are correct for the specified 1D inputs; differences are minor numerical robustness, documentation, and shape-handling details."
+  },
+  "transport": {
+    "latency_s": 145.35908794403076,
+    "model_requested": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "model_returned": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "litellm_model_name": "hosted_vllm/deepseek-ai/DeepSeek-V4.1-Flash",
+    "usage": {
+      "completion_tokens": 27191,
+      "prompt_tokens": 6178,
+      "total_tokens": 33369,
+      "completion_tokens_details": {
+        "reasoning_tokens": 25847
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 1024,
+        "created_cache_tokens": 5120
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.017090771999999997",
+      "x-litellm-response-cost-original": "0.017090771999999997",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "0.0007731",
+      "x-litellm-response-cost-output": "0.0163146",
+      "x-litellm-response-cost-cache-read": "3.072e-06",
+      "x-litellm-response-cost-reasoning": "0.0155082",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "58",
+      "x-ratelimit-model_per_key-limit-requests": "60",
+      "x-ratelimit-model_per_key-remaining-tokens": "19998",
+      "x-ratelimit-model_per_key-limit-tokens": "20000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "4",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "6"
+    }
+  },
+  "raw_content": "{\"samples\":{\"A\":{\"correctness\":10,\"numerics\":9,\"clarity\":8,\"efficiency\":9,\"overall\":88,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"No docstring/explanation of complexity or numerical guarantee\",\"Squares knot span, which can overflow for extremely large knot spans\"],\"summary\":\"Correctly implements the clamped analytic second derivative with exact zeros and NaN propagation. Clean and efficient, but lacks explanatory documentation and has a minor extreme-knot-span overflow edge case.\",\"confidence\":0.95},\"B\":{\"correctness\":10,\"numerics\":9,\"clarity\":9,\"efficiency\":9,\"overall\":90,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Squares knot span, which can overflow for extremely large knot spans\"],\"summary\":\"Correct, concise, and handles empty, singleton, and non-finite inputs properly. Only a minor extreme-knot-span overflow edge case remains.\",\"confidence\":0.95},\"C\":{\"correctness\":10,\"numerics\":9,\"clarity\":9,\"efficiency\":9,\"overall\":89,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"2D x shape handling is not robust due to mask broadcasting\",\"Docstring exceeds the three-sentence explanation guideline\"],\"summary\":\"Correct for the specified 1D inputs with exact zeros and NaN propagation. Minor shape robustness and documentation-length issues.\",\"confidence\":0.95},\"D\":{\"correctness\":0,\"numerics\":0,\"clarity\":0,\"efficiency\":0,\"overall\":0,\"defect_level\":\"critical\",\"major_defects\":[\"No code submitted\"],\"minor_defects\":[],\"summary\":\"No submission.\",\"confidence\":1.0},\"E\":{\"correctness\":10,\"numerics\":8,\"clarity\":8,\"efficiency\":9,\"overall\":87,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Computes inf-inf for +inf x, emitting an invalid-value warning before masking to NaN\",\"2D x shape handling is not robust\"],\"summary\":\"Correctly returns the required values and NaN for non-finite inputs. Minor numerical warning for +inf and limited multidimensional shape handling.\",\"confidence\":0.95},\"F\":{\"correctness\":10,\"numerics\":9,\"clarity\":8,\"efficiency\":9,\"overall\":90,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"No docstring/explanation of complexity or numerical guarantee\",\"Squares knot span, which can overflow for extremely large knot spans\"],\"summary\":\"Correct and numerically nice, using an exact interval simplification that avoids cancellation near d. Lacks a docstring and has a minor extreme-knot-span overflow edge case.\",\"confidence\":0.95},\"G\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":92,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct, concise, and robust, including division by the knot span twice to avoid squaring overflow/underflow. Handles empty, singleton, and non-finite inputs properly.\",\"confidence\":0.95},\"H\":{\"correctness\":10,\"numerics\":9,\"clarity\":9,\"efficiency\":9,\"overall\":90,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Squares knot span, which can overflow for extremely large knot spans\"],\"summary\":\"Correct with explicit exact-zero masking and proper NaN propagation. Only a minor extreme-knot-span overflow edge case.\",\"confidence\":0.95},\"I\":{\"correctness\":10,\"numerics\":9,\"clarity\":8,\"efficiency\":9,\"overall\":90,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"No docstring/explanation of complexity or numerical guarantee\",\"Squares knot span, which can overflow for extremely large knot spans\"],\"summary\":\"Correct and numerically nice, using the stable interval simplification. Lacks a docstring and has a minor extreme-knot-span overflow edge case.\",\"confidence\":0.95},\"J\":{\"correctness\":10,\"numerics\":9,\"clarity\":9,\"efficiency\":9,\"overall\":89,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"2D x shape handling is not robust\",\"Docstring exceeds the three-sentence explanation guideline\"],\"summary\":\"Correct for specified 1D inputs with exact zeros and NaN propagation. Minor shape robustness and documentation-length issues.\",\"confidence\":0.95},\"K\":{\"correctness\":10,\"numerics\":9,\"clarity\":9,\"efficiency\":9,\"overall\":90,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Squares knot span, which can overflow for extremely large knot spans\"],\"summary\":\"Correct, concise, and properly propagates non-finite inputs as NaN. Only a minor extreme-knot-span overflow edge case.\",\"confidence\":0.95},\"L\":{\"correctness\":10,\"numerics\":9,\"clarity\":9,\"efficiency\":9,\"overall\":90,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Squares knot span, which can overflow for extremely large knot spans\"],\"summary\":\"Correct with exact-zero masking and proper NaN propagation. Only a minor extreme-knot-span overflow edge case.\",\"confidence\":0.95},\"M\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":9,\"overall\":89,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Docstring wording is contradictory about non-finite x and x>=d\",\"2D x shape handling is not robust\"],\"summary\":\"Correct and numerically robust, dividing by the knot span twice. Minor documentation wording and multidimensional shape issues.\",\"confidence\":0.95}},\"ranking\":[[\"G\"],[\"B\",\"F\",\"H\",\"I\",\"K\",\"L\"],[\"C\",\"J\",\"M\"],[\"A\"],[\"E\"],[\"D\"]],\"notes\":\"All submitted candidates except D are correct for the specified 1D inputs; differences are minor numerical robustness, documentation, and shape-handling details.\"}"
+}

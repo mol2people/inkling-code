@@ -1,0 +1,249 @@
+{
+  "judge": "deepseek",
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+  "question_key": "testset2/python/01",
+  "repeat": 2,
+  "timestamp_utc": "2026-12-15T12:47:41.873735+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 92,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct vectorized implementation using stable lexsort; cell order, ascending positions, one choice per cell, int64 output, and empty case all match the spec.",
+        "confidence": 0.98
+      },
+      "B": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 90,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Docstring says draw cost is 'in double precision', which is inaccurate for int64 index draws."
+        ],
+        "summary": "Correct implementation with tuple keys, sorted cells, ascending positions, one choice per cell, and int64 output; only a minor docstring wording issue.",
+        "confidence": 0.97
+      },
+      "C": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 88,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct straightforward dict-based implementation; cell order, positions, one choice per cell, int64 output, and empty case are correct.",
+        "confidence": 0.97
+      },
+      "D": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 8,
+        "overall": 89,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct lexsort-based grouping with explicit ascending sort of each cell's positions and one choice per cell; slightly more Python-loop overhead.",
+        "confidence": 0.97
+      },
+      "E": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 7,
+        "efficiency": 9,
+        "overall": 87,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Docstring complexity claim omits O(B*n) draw time and O(B*n) output space."
+        ],
+        "summary": "Correct implementation; the only issue is an inaccurate complexity statement in the docstring.",
+        "confidence": 0.97
+      },
+      "F": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 91,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct dict-based implementation with accurate complexity note, proper cell ordering, ascending positions, one choice per cell, and int64 output.",
+        "confidence": 0.97
+      },
+      "G": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 1,
+        "efficiency": 0,
+        "overall": 5,
+        "defect_level": "critical",
+        "major_defects": [
+          "Placeholder implementation raises RuntimeError for any nonempty input and never performs the draws."
+        ],
+        "minor_defects": [],
+        "summary": "Broken placeholder; fails all valid nonempty inputs.",
+        "confidence": 1.0
+      },
+      "H": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 88,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct implementation using tuple keys and sorted cells; positions are appended ascending and scattered correctly with one choice per cell.",
+        "confidence": 0.97
+      },
+      "I": {
+        "correctness": 2,
+        "numerics": 3,
+        "clarity": 4,
+        "efficiency": 8,
+        "overall": 38,
+        "defect_level": "major",
+        "major_defects": [
+          "Fills output columns sequentially in sorted cell order instead of scattering each cell's draws into that cell's original position columns, so column j need not come from position j's cell."
+        ],
+        "minor_defects": [
+          "Docstring claims columns are filled in ascending position order, which is not what the code does."
+        ],
+        "summary": "Draws per cell are generated correctly, but the block is written to consecutive columns rather than the cell's original columns, violating the required column mapping.",
+        "confidence": 0.99
+      },
+      "J": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 89,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Docstring time complexity O(n + B*n) omits the O(n log n) cell-key sort."
+        ],
+        "summary": "Correct implementation; minor complexity documentation omission.",
+        "confidence": 0.97
+      },
+      "K": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 90,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct implementation converting scalar keys to Python scalars, sorting cells, scattering ascending positions, and making one choice per cell.",
+        "confidence": 0.97
+      },
+      "L": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 89,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct vectorized rank-based grouping with lexsort and index tie-breaker; cell order, ascending positions, one choice per cell, and int64 output are correct.",
+        "confidence": 0.97
+      },
+      "M": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 90,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct implementation with tuple keys, sorted cells, ascending positions, one choice per cell, and int64 output; ravel is harmless for valid 1D inputs.",
+        "confidence": 0.97
+      }
+    },
+    "ranking": [
+      [
+        "A"
+      ],
+      [
+        "F"
+      ],
+      [
+        "B",
+        "K",
+        "M"
+      ],
+      [
+        "D",
+        "J",
+        "L"
+      ],
+      [
+        "C",
+        "H"
+      ],
+      [
+        "E"
+      ],
+      [
+        "I"
+      ],
+      [
+        "G"
+      ]
+    ],
+    "notes": "Most submissions correctly implement the specified cell ordering, ascending positions, one choice call per cell, and scattering. I has a major column-mapping bug; G is a broken placeholder."
+  },
+  "transport": {
+    "latency_s": 147.78915977478027,
+    "model_requested": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "model_returned": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "litellm_model_name": "hosted_vllm/deepseek-ai/DeepSeek-V4.1-Flash",
+    "usage": {
+      "completion_tokens": 19411,
+      "prompt_tokens": 4973,
+      "total_tokens": 24384,
+      "completion_tokens_details": {
+        "reasoning_tokens": 18163
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 1024,
+        "created_cache_tokens": 3904
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.012242022",
+      "x-litellm-response-cost-original": "0.012242022",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "0.00059235",
+      "x-litellm-response-cost-output": "0.0116466",
+      "x-litellm-response-cost-cache-read": "3.072e-06",
+      "x-litellm-response-cost-reasoning": "0.0108978",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "59",
+      "x-ratelimit-model_per_key-limit-requests": "60",
+      "x-ratelimit-model_per_key-remaining-tokens": "19999",
+      "x-ratelimit-model_per_key-limit-tokens": "20000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "5",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "6"
+    }
+  },
+  "raw_content": "{\"samples\":{\"A\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":10,\"overall\":92,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct vectorized implementation using stable lexsort; cell order, ascending positions, one choice per cell, int64 output, and empty case all match the spec.\",\"confidence\":0.98},\"B\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":90,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Docstring says draw cost is 'in double precision', which is inaccurate for int64 index draws.\"],\"summary\":\"Correct implementation with tuple keys, sorted cells, ascending positions, one choice per cell, and int64 output; only a minor docstring wording issue.\",\"confidence\":0.97},\"C\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":9,\"overall\":88,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct straightforward dict-based implementation; cell order, positions, one choice per cell, int64 output, and empty case are correct.\",\"confidence\":0.97},\"D\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":8,\"overall\":89,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct lexsort-based grouping with explicit ascending sort of each cell's positions and one choice per cell; slightly more Python-loop overhead.\",\"confidence\":0.97},\"E\":{\"correctness\":10,\"numerics\":10,\"clarity\":7,\"efficiency\":9,\"overall\":87,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Docstring complexity claim omits O(B*n) draw time and O(B*n) output space.\"],\"summary\":\"Correct implementation; the only issue is an inaccurate complexity statement in the docstring.\",\"confidence\":0.97},\"F\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":91,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct dict-based implementation with accurate complexity note, proper cell ordering, ascending positions, one choice per cell, and int64 output.\",\"confidence\":0.97},\"G\":{\"correctness\":0,\"numerics\":0,\"clarity\":1,\"efficiency\":0,\"overall\":5,\"defect_level\":\"critical\",\"major_defects\":[\"Placeholder implementation raises RuntimeError for any nonempty input and never performs the draws.\"],\"minor_defects\":[],\"summary\":\"Broken placeholder; fails all valid nonempty inputs.\",\"confidence\":1.0},\"H\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":9,\"overall\":88,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct implementation using tuple keys and sorted cells; positions are appended ascending and scattered correctly with one choice per cell.\",\"confidence\":0.97},\"I\":{\"correctness\":2,\"numerics\":3,\"clarity\":4,\"efficiency\":8,\"overall\":38,\"defect_level\":\"major\",\"major_defects\":[\"Fills output columns sequentially in sorted cell order instead of scattering each cell's draws into that cell's original position columns, so column j need not come from position j's cell.\"],\"minor_defects\":[\"Docstring claims columns are filled in ascending position order, which is not what the code does.\"],\"summary\":\"Draws per cell are generated correctly, but the block is written to consecutive columns rather than the cell's original columns, violating the required column mapping.\",\"confidence\":0.99},\"J\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":9,\"overall\":89,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Docstring time complexity O(n + B*n) omits the O(n log n) cell-key sort.\"],\"summary\":\"Correct implementation; minor complexity documentation omission.\",\"confidence\":0.97},\"K\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":90,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct implementation converting scalar keys to Python scalars, sorting cells, scattering ascending positions, and making one choice per cell.\",\"confidence\":0.97},\"L\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":9,\"overall\":89,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct vectorized rank-based grouping with lexsort and index tie-breaker; cell order, ascending positions, one choice per cell, and int64 output are correct.\",\"confidence\":0.97},\"M\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":90,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct implementation with tuple keys, sorted cells, ascending positions, one choice per cell, and int64 output; ravel is harmless for valid 1D inputs.\",\"confidence\":0.97}},\"ranking\":[[\"A\"],[\"F\"],[\"B\",\"K\",\"M\"],[\"D\",\"J\",\"L\"],[\"C\",\"H\"],[\"E\"],[\"I\"],[\"G\"]],\"notes\":\"Most submissions correctly implement the specified cell ordering, ascending positions, one choice call per cell, and scattering. I has a major column-mapping bug; G is a broken placeholder.\"}"
+}

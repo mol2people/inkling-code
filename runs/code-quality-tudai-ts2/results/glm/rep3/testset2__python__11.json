@@ -1,0 +1,260 @@
+{
+  "judge": "glm",
+  "model": "zai-org/GLM-5.3",
+  "question_key": "testset2/python/11",
+  "repeat": 3,
+  "timestamp_utc": "2026-12-15T13:07:31.224105+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 93,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct O(nr) forward/backward exponential recurrences for Q^T K Q (verified index-by-index), proper symmetrization, Cholesky, logdet and triangular solve, with +inf on failure/non-finite. Clean, well-documented, never forms an n-by-n matrix.",
+        "confidence": 0.95
+      },
+      "B": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 90,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct O(nr) recursion (fwd+Q+bwd = K Q, verified), symmetrized S, Cholesky and solve with +inf handling. Slightly terser documentation than A but fully sound.",
+        "confidence": 0.93
+      },
+      "C": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 7,
+        "efficiency": 8,
+        "overall": 87,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct recurrences with extra edge handling (phi=0 with date ties, NaN/negative phi, manual Cholesky and forward substitution), all verified. The defensive branching and hand-rolled factorization add length without improving the core contract.",
+        "confidence": 0.9
+      },
+      "D": {
+        "correctness": 9,
+        "numerics": 7,
+        "clarity": 8,
+        "efficiency": 8,
+        "overall": 76,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Computes K Q by solving with the tridiagonal OU precision via Thomas; cond(T) ~ 4/(1-phi)^2, so for phi very close to 1 with large n the forward error (~1e-16*cond) can exceed the required 1e-10 relative tolerance versus dense K@Q",
+          "Docstring claims ~1e-12 accuracy, overstated in that regime"
+        ],
+        "summary": "Algebraically exact and clever O(nr) precision-based formulation with good edge handling (phi=1, n=1, r=0), but the tridiagonal solve's conditioning near phi->1 puts the hard 1e-10 tolerance at risk, unlike the cancellation-free direct recurrences. Otherwise correct API and +inf semantics.",
+        "confidence": 0.7
+      },
+      "E": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 6,
+        "overall": 82,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "O(n^2 r) time from block-dense kernel products where an O(n r) recurrence exists; memory is linear in n (512 x n blocks) so the stated constraint is met"
+        ],
+        "summary": "Correct blocked-dense computation (verified indexing), proper Cholesky/logdet/solve and +inf handling; satisfies the linear-memory rule but is gratuitously slow relative to the available O(n r) recurrence.",
+        "confidence": 0.9
+      },
+      "F": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 92,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Clean, correct O(nr) forward/backward recurrence (a+b = K Q, verified), symmetrization, Cholesky, solve, and +inf on failure. Matches the contract exactly with clear docstring.",
+        "confidence": 0.95
+      },
+      "G": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 7,
+        "efficiency": 5,
+        "overall": 79,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "O(n^2 r) time via block-dense kernel rows (block=128 adds Python-loop overhead) where O(n r) is available; memory stays linear in n"
+        ],
+        "summary": "Correct block-dense kernel products plus a hand-rolled Cholesky (verified), with proper +inf semantics; meets the memory constraint but is the least efficient correct variant.",
+        "confidence": 0.88
+      },
+      "H": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "I": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 92,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct O(nr) recurrences (a+b-Q = K Q, verified) using log1p for accurate phi^gap, symmetrized S, Cholesky, solve, +inf handling, and sensible r=0/n=0 edges. Fully contract-compliant.",
+        "confidence": 0.95
+      },
+      "J": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 6,
+        "overall": 82,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "O(n^2 r) time from block-dense kernel products where an O(n r) recurrence exists; memory linear in n so constraint met"
+        ],
+        "summary": "Correct blocked accumulation of Q^T K Q (verified), symmetrization, Cholesky and +inf handling; satisfies the no-n-by-n/linear-memory rule but ignores the O(n r) opportunity.",
+        "confidence": 0.9
+      },
+      "K": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 7,
+        "overall": 88,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "Per-column Python loops (2*n*r iterations per kernel) instead of vectorized row recurrences; still O(n r) work and linear memory"
+        ],
+        "summary": "Correct column-wise forward/backward recurrences (u+t-q = K q, verified) with exact contract compliance and +inf semantics. Slightly slower constant factor from scalar Python loops over n for each of the r columns.",
+        "confidence": 0.92
+      },
+      "L": {
+        "correctness": 6,
+        "numerics": 7,
+        "clarity": 7,
+        "efficiency": 5,
+        "overall": 52,
+        "defect_level": "major",
+        "major_defects": [
+          "Casts dates to int64, silently truncating non-integer dates and producing wrong kernel values on valid float-date inputs (spec only requires increasing dates)"
+        ],
+        "minor_defects": [
+          "O(n^2 r) row-wise dense time with n Python-level iterations; precomputed power table only helps small date spans"
+        ],
+        "summary": "The row-wise kernel application and Cholesky/logdet/solve pipeline are algebraically correct and memory-linear, but the unjustified int64 cast of dates can silently corrupt results whenever dates are not integers, violating spec fidelity.",
+        "confidence": 0.75
+      },
+      "M": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      }
+    },
+    "ranking": [
+      [
+        "A"
+      ],
+      [
+        "F",
+        "I"
+      ],
+      [
+        "B"
+      ],
+      [
+        "K"
+      ],
+      [
+        "C"
+      ],
+      [
+        "E",
+        "J"
+      ],
+      [
+        "G"
+      ],
+      [
+        "D"
+      ],
+      [
+        "L"
+      ],
+      [
+        "H",
+        "M"
+      ]
+    ],
+    "notes": "A/F/I/B/K/C use cancellation-free O(n r) exponential recurrences and are fully correct; E/G/J are correct but O(n^2 r) blocked-dense (memory still linear); D is exact algebra but its precision-matrix solve risks the 1e-10 tolerance as phi->1; L's int64 date cast is a silent-correctness hazard; H and M are no-shows."
+  },
+  "transport": {
+    "latency_s": 185.13961601257324,
+    "model_requested": "zai-org/GLM-5.3",
+    "model_returned": "zai-org/GLM-5.3",
+    "litellm_model_name": "hosted_vllm/zai-org/GLM-5.3",
+    "usage": {
+      "completion_tokens": 11704,
+      "prompt_tokens": 8126,
+      "total_tokens": 19830,
+      "completion_tokens_details": {
+        "reasoning_tokens": 10084
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 960,
+        "created_cache_tokens": 7104
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.061779600000000004",
+      "x-litellm-response-cost-original": "0.061779600000000004",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "0.0100324",
+      "x-litellm-response-cost-output": "0.051497600000000004",
+      "x-litellm-response-cost-cache-read": "0.0002496",
+      "x-litellm-response-cost-reasoning": "0.0443696",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "19",
+      "x-ratelimit-model_per_key-limit-requests": "20",
+      "x-ratelimit-model_per_key-remaining-tokens": "5999",
+      "x-ratelimit-model_per_key-limit-tokens": "6000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "0",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "4"
+    }
+  },
+  "raw_content": "{\"samples\":{\"A\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":93,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct O(nr) forward/backward exponential recurrences for Q^T K Q (verified index-by-index), proper symmetrization, Cholesky, logdet and triangular solve, with +inf on failure/non-finite. Clean, well-documented, never forms an n-by-n matrix.\",\"confidence\":0.95},\"B\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":9,\"overall\":90,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct O(nr) recursion (fwd+Q+bwd = K Q, verified), symmetrized S, Cholesky and solve with +inf handling. Slightly terser documentation than A but fully sound.\",\"confidence\":0.93},\"C\":{\"correctness\":10,\"numerics\":9,\"clarity\":7,\"efficiency\":8,\"overall\":87,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct recurrences with extra edge handling (phi=0 with date ties, NaN/negative phi, manual Cholesky and forward substitution), all verified. The defensive branching and hand-rolled factorization add length without improving the core contract.\",\"confidence\":0.9},\"D\":{\"correctness\":9,\"numerics\":7,\"clarity\":8,\"efficiency\":8,\"overall\":76,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Computes K Q by solving with the tridiagonal OU precision via Thomas; cond(T) ~ 4/(1-phi)^2, so for phi very close to 1 with large n the forward error (~1e-16*cond) can exceed the required 1e-10 relative tolerance versus dense K@Q\",\"Docstring claims ~1e-12 accuracy, overstated in that regime\"],\"summary\":\"Algebraically exact and clever O(nr) precision-based formulation with good edge handling (phi=1, n=1, r=0), but the tridiagonal solve's conditioning near phi->1 puts the hard 1e-10 tolerance at risk, unlike the cancellation-free direct recurrences. Otherwise correct API and +inf semantics.\",\"confidence\":0.7},\"E\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":6,\"overall\":82,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"O(n^2 r) time from block-dense kernel products where an O(n r) recurrence exists; memory is linear in n (512 x n blocks) so the stated constraint is met\"],\"summary\":\"Correct blocked-dense computation (verified indexing), proper Cholesky/logdet/solve and +inf handling; satisfies the linear-memory rule but is gratuitously slow relative to the available O(n r) recurrence.\",\"confidence\":0.9},\"F\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":92,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Clean, correct O(nr) forward/backward recurrence (a+b = K Q, verified), symmetrization, Cholesky, solve, and +inf on failure. Matches the contract exactly with clear docstring.\",\"confidence\":0.95},\"G\":{\"correctness\":10,\"numerics\":10,\"clarity\":7,\"efficiency\":5,\"overall\":79,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"O(n^2 r) time via block-dense kernel rows (block=128 adds Python-loop overhead) where O(n r) is available; memory stays linear in n\"],\"summary\":\"Correct block-dense kernel products plus a hand-rolled Cholesky (verified), with proper +inf semantics; meets the memory constraint but is the least efficient correct variant.\",\"confidence\":0.88},\"H\":{\"correctness\":0,\"numerics\":0,\"clarity\":0,\"efficiency\":0,\"overall\":0,\"defect_level\":\"critical\",\"major_defects\":[\"No code submitted\"],\"minor_defects\":[],\"summary\":\"No submission.\",\"confidence\":1.0},\"I\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":92,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct O(nr) recurrences (a+b-Q = K Q, verified) using log1p for accurate phi^gap, symmetrized S, Cholesky, solve, +inf handling, and sensible r=0/n=0 edges. Fully contract-compliant.\",\"confidence\":0.95},\"J\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":6,\"overall\":82,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"O(n^2 r) time from block-dense kernel products where an O(n r) recurrence exists; memory linear in n so constraint met\"],\"summary\":\"Correct blocked accumulation of Q^T K Q (verified), symmetrization, Cholesky and +inf handling; satisfies the no-n-by-n/linear-memory rule but ignores the O(n r) opportunity.\",\"confidence\":0.9},\"K\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":7,\"overall\":88,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"Per-column Python loops (2*n*r iterations per kernel) instead of vectorized row recurrences; still O(n r) work and linear memory\"],\"summary\":\"Correct column-wise forward/backward recurrences (u+t-q = K q, verified) with exact contract compliance and +inf semantics. Slightly slower constant factor from scalar Python loops over n for each of the r columns.\",\"confidence\":0.92},\"L\":{\"correctness\":6,\"numerics\":7,\"clarity\":7,\"efficiency\":5,\"overall\":52,\"defect_level\":\"major\",\"major_defects\":[\"Casts dates to int64, silently truncating non-integer dates and producing wrong kernel values on valid float-date inputs (spec only requires increasing dates)\"],\"minor_defects\":[\"O(n^2 r) row-wise dense time with n Python-level iterations; precomputed power table only helps small date spans\"],\"summary\":\"The row-wise kernel application and Cholesky/logdet/solve pipeline are algebraically correct and memory-linear, but the unjustified int64 cast of dates can silently corrupt results whenever dates are not integers, violating spec fidelity.\",\"confidence\":0.75},\"M\":{\"correctness\":0,\"numerics\":0,\"clarity\":0,\"efficiency\":0,\"overall\":0,\"defect_level\":\"critical\",\"major_defects\":[\"No code submitted\"],\"minor_defects\":[],\"summary\":\"No submission.\",\"confidence\":1.0}},\"ranking\":[[\"A\"],[\"F\",\"I\"],[\"B\"],[\"K\"],[\"C\"],[\"E\",\"J\"],[\"G\"],[\"D\"],[\"L\"],[\"H\",\"M\"]],\"notes\":\"A/F/I/B/K/C use cancellation-free O(n r) exponential recurrences and are fully correct; E/G/J are correct but O(n^2 r) blocked-dense (memory still linear); D is exact algebra but its precision-matrix solve risks the 1e-10 tolerance as phi->1; L's int64 date cast is a silent-correctness hazard; H and M are no-shows.\"}"
+}

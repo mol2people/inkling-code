@@ -1,0 +1,270 @@
+{
+  "judge": "glm",
+  "model": "zai-org/GLM-5.3",
+  "question_key": "testset2/python/10",
+  "repeat": 3,
+  "timestamp_utc": "2026-12-15T13:09:47.233628+00:00",
+  "parse_try": 2,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 8,
+        "overall": 90,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "Processes every start in a row even after n values are accumulated (bounded waste only)"
+        ],
+        "summary": "Direct, fully general implementation of the spec: rel=(pos-s)%span, filter rel<block, stable sort by rel, concatenate, truncate to n=len(e); handles gappy calendars, wrapping blocks, and arbitrary integer starts. Clean and correct with exact float64 copies of e.",
+        "confidence": 0.95
+      },
+      "B": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 8,
+        "overall": 87,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Unneeded input validation and a dead NaN-padding path (spec guarantees rows reach n)"
+        ],
+        "summary": "Correct general implementation with early truncation of each segment once n values are gathered; ordering by increasing rel is preserved. Extra validation and the unreachable NaN branch are harmless noise.",
+        "confidence": 0.93
+      },
+      "C": {
+        "correctness": 7,
+        "numerics": 9,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 70,
+        "defect_level": "major",
+        "major_defects": [
+          "For block > span, arange(block) mod span revisits offsets, duplicating observations instead of selecting each once; docstring explicitly (and falsely) claims support for block > span"
+        ],
+        "minor_defects": [
+          "arange(block) allocates O(block) even when the series is short"
+        ],
+        "summary": "Clever offset-to-index map with per-unique-start segments; correct for block <= span including gaps and wrapping, but duplicates values when block exceeds span despite claiming otherwise. Otherwise efficient and well organized.",
+        "confidence": 0.85
+      },
+      "D": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "E": {
+        "correctness": 9,
+        "numerics": 7,
+        "clarity": 8,
+        "efficiency": 8,
+        "overall": 80,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Dates and starts converted to float64, so integer offset arithmetic is only exact for magnitudes below 2^53 (int64 dates near the limit would corrupt rel)",
+          "Nonstandard reshaping of 1-D starts"
+        ],
+        "summary": "Logically correct selection, ordering, concatenation, and truncation, but it does integer calendar arithmetic in floating point, which is exact only for moderate date magnitudes. Results are correct for realistic inputs but the design is numerically fragile.",
+        "confidence": 0.85
+      },
+      "F": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 6,
+        "efficiency": 9,
+        "overall": 85,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "Dense, undocumented vectorized logic that is hard to verify (no docstring or comments)"
+        ],
+        "summary": "Fully vectorized searchsorted/count construction that correctly handles gaps, wrapping windows, block >= span, and out-of-range starts; verified the index arithmetic (i0 + t - off) mod n reproduces increasing-rel order in all branch cases. Only weakness is readability.",
+        "confidence": 0.8
+      },
+      "G": {
+        "correctness": 7,
+        "numerics": 9,
+        "clarity": 7,
+        "efficiency": 7,
+        "overall": 68,
+        "defect_level": "major",
+        "major_defects": [
+          "Circular index rotation uses searchsorted(pos, st) with the raw start, so for starts outside [0, span) (negative or >= span) the rotation point differs from start mod span and the selected values are emitted in the wrong rel order"
+        ],
+        "minor_defects": [
+          "Builds a full n-length circ array per start"
+        ],
+        "summary": "Correct for starts within [0, span) via circular index rotation (rel is increasing along that rotation), but produces wrongly ordered segments for valid out-of-range integer starts. The rel filter itself is computed correctly, masking the ordering bug.",
+        "confidence": 0.8
+      },
+      "H": {
+        "correctness": 3,
+        "numerics": 9,
+        "clarity": 6,
+        "efficiency": 7,
+        "overall": 40,
+        "defect_level": "major",
+        "major_defects": [
+          "Defines n = s*block (number of starts times block) instead of n = len(e), so the returned shape is (B, s*block) rather than the mandated (B, n) and truncation length is wrong"
+        ],
+        "minor_defects": [
+          "Zero-initialization can leave silent zeros if a row falls short"
+        ],
+        "summary": "Per-start selection and rel ordering are correct, but the output width contract is fundamentally misread (s*block vs len(e)), violating the required shape except by coincidence. Values that are produced are exact copies of e.",
+        "confidence": 0.9
+      },
+      "I": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "J": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 90,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct branch-based construction (non-wrap, wrap, block >= span) using searchsorted on pos, with starts normalized mod span, so gaps, wrapping, and out-of-range starts are all handled and segments are naturally in increasing-rel order. Early break once n values are gathered is a nice efficiency touch.",
+        "confidence": 0.92
+      },
+      "K": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 8,
+        "overall": 88,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "Processes all starts per row even after n values are reached"
+        ],
+        "summary": "Simple, fully general, and correct: rel filter, argsort by rel, concatenate, truncate to n=len(e). Matches the spec exactly with no extraneous machinery.",
+        "confidence": 0.93
+      },
+      "L": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "M": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 8,
+        "overall": 88,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Raises ValueError on a condition the spec guarantees cannot occur (dead path); extra shape validation"
+        ],
+        "summary": "Correct, general implementation matching the spec (rel filter, stable rel sort, concatenate, truncate to n). The defensive error on short rows is unreachable per the guarantee and adds only noise.",
+        "confidence": 0.93
+      }
+    },
+    "ranking": [
+      [
+        "J",
+        "A"
+      ],
+      [
+        "M",
+        "K"
+      ],
+      [
+        "B"
+      ],
+      [
+        "F"
+      ],
+      [
+        "E"
+      ],
+      [
+        "C"
+      ],
+      [
+        "G"
+      ],
+      [
+        "H"
+      ],
+      [
+        "D",
+        "I",
+        "L"
+      ]
+    ],
+    "notes": "A, B, F, J, K, M are all fully correct and general (gappy dates, wrapping, arbitrary integer starts, block >= span); F is the most efficient but least readable. C and G fail on valid edge inputs (block > span; starts outside [0, span)); H misdefines the output width as s*block instead of len(e)."
+  },
+  "transport": {
+    "latency_s": 249.32660508155823,
+    "model_requested": "zai-org/GLM-5.3",
+    "model_returned": "zai-org/GLM-5.3",
+    "litellm_model_name": "hosted_vllm/zai-org/GLM-5.3",
+    "usage": {
+      "completion_tokens": 15912,
+      "prompt_tokens": 4510,
+      "total_tokens": 20422,
+      "completion_tokens_details": {
+        "reasoning_tokens": 14352
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 4480,
+        "created_cache_tokens": 0
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.0712196",
+      "x-litellm-response-cost-original": "0.0712196",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "4.199999999999994e-05",
+      "x-litellm-response-cost-output": "0.0700128",
+      "x-litellm-response-cost-cache-read": "0.0011648",
+      "x-litellm-response-cost-reasoning": "0.0631488",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "19",
+      "x-ratelimit-model_per_key-limit-requests": "20",
+      "x-ratelimit-model_per_key-remaining-tokens": "5999",
+      "x-ratelimit-model_per_key-limit-tokens": "6000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "0",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "4"
+    }
+  },
+  "raw_content": "{\"samples\":{\"A\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":8,\"overall\":90,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"Processes every start in a row even after n values are accumulated (bounded waste only)\"],\"summary\":\"Direct, fully general implementation of the spec: rel=(pos-s)%span, filter rel<block, stable sort by rel, concatenate, truncate to n=len(e); handles gappy calendars, wrapping blocks, and arbitrary integer starts. Clean and correct with exact float64 copies of e.\",\"confidence\":0.95},\"B\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":8,\"overall\":87,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Unneeded input validation and a dead NaN-padding path (spec guarantees rows reach n)\"],\"summary\":\"Correct general implementation with early truncation of each segment once n values are gathered; ordering by increasing rel is preserved. Extra validation and the unreachable NaN branch are harmless noise.\",\"confidence\":0.93},\"C\":{\"correctness\":7,\"numerics\":9,\"clarity\":8,\"efficiency\":9,\"overall\":70,\"defect_level\":\"major\",\"major_defects\":[\"For block > span, arange(block) mod span revisits offsets, duplicating observations instead of selecting each once; docstring explicitly (and falsely) claims support for block > span\"],\"minor_defects\":[\"arange(block) allocates O(block) even when the series is short\"],\"summary\":\"Clever offset-to-index map with per-unique-start segments; correct for block <= span including gaps and wrapping, but duplicates values when block exceeds span despite claiming otherwise. Otherwise efficient and well organized.\",\"confidence\":0.85},\"D\":{\"correctness\":0,\"numerics\":0,\"clarity\":0,\"efficiency\":0,\"overall\":0,\"defect_level\":\"critical\",\"major_defects\":[\"No code submitted\"],\"minor_defects\":[],\"summary\":\"No submission.\",\"confidence\":1.0},\"E\":{\"correctness\":9,\"numerics\":7,\"clarity\":8,\"efficiency\":8,\"overall\":80,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Dates and starts converted to float64, so integer offset arithmetic is only exact for magnitudes below 2^53 (int64 dates near the limit would corrupt rel)\",\"Nonstandard reshaping of 1-D starts\"],\"summary\":\"Logically correct selection, ordering, concatenation, and truncation, but it does integer calendar arithmetic in floating point, which is exact only for moderate date magnitudes. Results are correct for realistic inputs but the design is numerically fragile.\",\"confidence\":0.85},\"F\":{\"correctness\":10,\"numerics\":10,\"clarity\":6,\"efficiency\":9,\"overall\":85,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"Dense, undocumented vectorized logic that is hard to verify (no docstring or comments)\"],\"summary\":\"Fully vectorized searchsorted/count construction that correctly handles gaps, wrapping windows, block >= span, and out-of-range starts; verified the index arithmetic (i0 + t - off) mod n reproduces increasing-rel order in all branch cases. Only weakness is readability.\",\"confidence\":0.8},\"G\":{\"correctness\":7,\"numerics\":9,\"clarity\":7,\"efficiency\":7,\"overall\":68,\"defect_level\":\"major\",\"major_defects\":[\"Circular index rotation uses searchsorted(pos, st) with the raw start, so for starts outside [0, span) (negative or >= span) the rotation point differs from start mod span and the selected values are emitted in the wrong rel order\"],\"minor_defects\":[\"Builds a full n-length circ array per start\"],\"summary\":\"Correct for starts within [0, span) via circular index rotation (rel is increasing along that rotation), but produces wrongly ordered segments for valid out-of-range integer starts. The rel filter itself is computed correctly, masking the ordering bug.\",\"confidence\":0.8},\"H\":{\"correctness\":3,\"numerics\":9,\"clarity\":6,\"efficiency\":7,\"overall\":40,\"defect_level\":\"major\",\"major_defects\":[\"Defines n = s*block (number of starts times block) instead of n = len(e), so the returned shape is (B, s*block) rather than the mandated (B, n) and truncation length is wrong\"],\"minor_defects\":[\"Zero-initialization can leave silent zeros if a row falls short\"],\"summary\":\"Per-start selection and rel ordering are correct, but the output width contract is fundamentally misread (s*block vs len(e)), violating the required shape except by coincidence. Values that are produced are exact copies of e.\",\"confidence\":0.9},\"I\":{\"correctness\":0,\"numerics\":0,\"clarity\":0,\"efficiency\":0,\"overall\":0,\"defect_level\":\"critical\",\"major_defects\":[\"No code submitted\"],\"minor_defects\":[],\"summary\":\"No submission.\",\"confidence\":1.0},\"J\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":9,\"overall\":90,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct branch-based construction (non-wrap, wrap, block >= span) using searchsorted on pos, with starts normalized mod span, so gaps, wrapping, and out-of-range starts are all handled and segments are naturally in increasing-rel order. Early break once n values are gathered is a nice efficiency touch.\",\"confidence\":0.92},\"K\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":8,\"overall\":88,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"Processes all starts per row even after n values are reached\"],\"summary\":\"Simple, fully general, and correct: rel filter, argsort by rel, concatenate, truncate to n=len(e). Matches the spec exactly with no extraneous machinery.\",\"confidence\":0.93},\"L\":{\"correctness\":0,\"numerics\":0,\"clarity\":0,\"efficiency\":0,\"overall\":0,\"defect_level\":\"critical\",\"major_defects\":[\"No code submitted\"],\"minor_defects\":[],\"summary\":\"No submission.\",\"confidence\":1.0},\"M\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":8,\"overall\":88,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Raises ValueError on a condition the spec guarantees cannot occur (dead path); extra shape validation\"],\"summary\":\"Correct, general implementation matching the spec (rel filter, stable rel sort, concatenate, truncate to n). The defensive error on short rows is unreachable per the guarantee and adds only noise.\",\"confidence\":0.93}},\"ranking\":[[\"J\",\"A\"],[\"M\",\"K\"],[\"B\"],[\"F\"],[\"E\"],[\"C\"],[\"G\"],[\"H\"],[\"D\",\"I\",\"L\"]],\"notes\":\"A, B, F, J, K, M are all fully correct and general (gappy dates, wrapping, arbitrary integer starts, block >= span); F is the most efficient but least readable. C and G fail on valid edge inputs (block > span; starts outside [0, span)); H misdefines the output width as s*block instead of len(e).\"}"
+}

@@ -1,0 +1,272 @@
+{
+  "judge": "deepseek",
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+  "question_key": "testset2/python/10",
+  "repeat": 2,
+  "timestamp_utc": "2026-12-15T12:56:17.132327+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 7,
+        "numerics": 9,
+        "clarity": 8,
+        "efficiency": 7,
+        "overall": 78,
+        "defect_level": "major",
+        "major_defects": [
+          "Relies on NumPy 2.x shape of np.unique(..., return_inverse=True); on NumPy 1.x the inverse is 1-D and inv[r, k] raises IndexError for 2-D starts."
+        ],
+        "minor_defects": [
+          "Allocates O(span) offset map and O(U*block) segment storage, which can be large for sparse calendars or large block.",
+          "Complexity docstring omits the O(B*n) output-copy cost."
+        ],
+        "summary": "Correct on NumPy 2.x and exact for integer dates, but version-dependent np.unique inverse and high memory for large span/block.",
+        "confidence": 0.8
+      },
+      "B": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 7,
+        "overall": 88,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Processes all starts and sorts each segment even after n values are already available."
+        ],
+        "summary": "Straightforward and correct for all valid inputs, with minor inefficiency from not stopping early.",
+        "confidence": 0.95
+      },
+      "C": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 8,
+        "efficiency": 10,
+        "overall": 93,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Span computed before casting dates to int64, so int32 date arrays with very large span could overflow."
+        ],
+        "summary": "Efficient vectorized searchsorted/cumsum implementation that is correct for gappy dates, wrapping blocks, and block >= span.",
+        "confidence": 0.9
+      },
+      "D": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "E": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "F": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "G": {
+        "correctness": 8,
+        "numerics": 7,
+        "clarity": 8,
+        "efficiency": 8,
+        "overall": 85,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Converts integer dates and starts to float64, risking precision loss for large integers."
+        ],
+        "summary": "Correct for typical calendar dates and stops early, but uses floating-point dates/starts instead of exact integers.",
+        "confidence": 0.85
+      },
+      "H": {
+        "correctness": 6,
+        "numerics": 8,
+        "clarity": 8,
+        "efficiency": 6,
+        "overall": 72,
+        "defect_level": "major",
+        "major_defects": [
+          "Fails for starts outside [0, span] because it does not reduce the start modulo span before searchsorted; the circular order and rel ordering become wrong."
+        ],
+        "minor_defects": [
+          "Builds a full circular index array per start and does not stop after n values."
+        ],
+        "summary": "Correct for starts within [0, span] but wrong for arbitrary integer starts, and less efficient than necessary.",
+        "confidence": 0.85
+      },
+      "I": {
+        "correctness": 2,
+        "numerics": 5,
+        "clarity": 5,
+        "efficiency": 4,
+        "overall": 30,
+        "defect_level": "major",
+        "major_defects": [
+          "Uses n = s * block instead of len(e) for output shape and truncation, returning the wrong shape and values."
+        ],
+        "minor_defects": [
+          "Leaves zero-filled entries if the concatenated row is shorter than s*block."
+        ],
+        "summary": "Wrong output shape and truncation length; does not implement the specified (B, len(e)) contract.",
+        "confidence": 0.95
+      },
+      "J": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 7,
+        "overall": 87,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Processes all starts and sorts each segment even after n values are available."
+        ],
+        "summary": "Correct straightforward implementation, with minor inefficiency from not stopping early.",
+        "confidence": 0.95
+      },
+      "K": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 7,
+        "overall": 89,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Processes all starts and sorts each segment even after n values are available."
+        ],
+        "summary": "Correct and well-documented, with minor inefficiency from not stopping early.",
+        "confidence": 0.95
+      },
+      "L": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 94,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Clear, efficient slice/searchsorted implementation that correctly handles wrapping, gappy dates, block >= span, and empty series.",
+        "confidence": 0.95
+      },
+      "M": {
+        "correctness": 9,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 89,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Rejects empty e/dates (n=0) and pads with NaN if the row-length guarantee is violated, which can mask errors."
+        ],
+        "summary": "Correct and efficient for valid non-empty inputs, with early truncation and stopping.",
+        "confidence": 0.9
+      }
+    },
+    "ranking": [
+      [
+        "L"
+      ],
+      [
+        "C"
+      ],
+      [
+        "K",
+        "M"
+      ],
+      [
+        "B"
+      ],
+      [
+        "J"
+      ],
+      [
+        "G"
+      ],
+      [
+        "A"
+      ],
+      [
+        "H"
+      ],
+      [
+        "I"
+      ],
+      [
+        "D",
+        "E",
+        "F"
+      ]
+    ],
+    "notes": "L and C are the strongest; A is correct on NumPy 2.x but version-dependent; H fails for out-of-range starts; I returns the wrong shape."
+  },
+  "transport": {
+    "latency_s": 169.1602292060852,
+    "model_requested": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "model_returned": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "litellm_model_name": "hosted_vllm/deepseek-ai/DeepSeek-V4.1-Flash",
+    "usage": {
+      "completion_tokens": 33308,
+      "prompt_tokens": 4764,
+      "total_tokens": 38072,
+      "completion_tokens_details": {
+        "reasoning_tokens": 31987
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 960,
+        "created_cache_tokens": 3776
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.02055828",
+      "x-litellm-response-cost-original": "0.02055828",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "0.0005706",
+      "x-litellm-response-cost-output": "0.0199848",
+      "x-litellm-response-cost-cache-read": "2.88e-06",
+      "x-litellm-response-cost-reasoning": "0.0191922",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "58",
+      "x-ratelimit-model_per_key-limit-requests": "60",
+      "x-ratelimit-model_per_key-remaining-tokens": "19998",
+      "x-ratelimit-model_per_key-limit-tokens": "20000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "2",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "6"
+    }
+  },
+  "raw_content": "{\"samples\":{\"A\":{\"correctness\":7,\"numerics\":9,\"clarity\":8,\"efficiency\":7,\"overall\":78,\"defect_level\":\"major\",\"major_defects\":[\"Relies on NumPy 2.x shape of np.unique(..., return_inverse=True); on NumPy 1.x the inverse is 1-D and inv[r, k] raises IndexError for 2-D starts.\"],\"minor_defects\":[\"Allocates O(span) offset map and O(U*block) segment storage, which can be large for sparse calendars or large block.\",\"Complexity docstring omits the O(B*n) output-copy cost.\"],\"summary\":\"Correct on NumPy 2.x and exact for integer dates, but version-dependent np.unique inverse and high memory for large span/block.\",\"confidence\":0.8},\"B\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":7,\"overall\":88,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Processes all starts and sorts each segment even after n values are already available.\"],\"summary\":\"Straightforward and correct for all valid inputs, with minor inefficiency from not stopping early.\",\"confidence\":0.95},\"C\":{\"correctness\":10,\"numerics\":9,\"clarity\":8,\"efficiency\":10,\"overall\":93,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Span computed before casting dates to int64, so int32 date arrays with very large span could overflow.\"],\"summary\":\"Efficient vectorized searchsorted/cumsum implementation that is correct for gappy dates, wrapping blocks, and block >= span.\",\"confidence\":0.9},\"D\":{\"correctness\":0,\"numerics\":0,\"clarity\":0,\"efficiency\":0,\"overall\":0,\"defect_level\":\"critical\",\"major_defects\":[\"No code submitted\"],\"minor_defects\":[],\"summary\":\"No submission.\",\"confidence\":1.0},\"E\":{\"correctness\":0,\"numerics\":0,\"clarity\":0,\"efficiency\":0,\"overall\":0,\"defect_level\":\"critical\",\"major_defects\":[\"No code submitted\"],\"minor_defects\":[],\"summary\":\"No submission.\",\"confidence\":1.0},\"F\":{\"correctness\":0,\"numerics\":0,\"clarity\":0,\"efficiency\":0,\"overall\":0,\"defect_level\":\"critical\",\"major_defects\":[\"No code submitted\"],\"minor_defects\":[],\"summary\":\"No submission.\",\"confidence\":1.0},\"G\":{\"correctness\":8,\"numerics\":7,\"clarity\":8,\"efficiency\":8,\"overall\":85,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Converts integer dates and starts to float64, risking precision loss for large integers.\"],\"summary\":\"Correct for typical calendar dates and stops early, but uses floating-point dates/starts instead of exact integers.\",\"confidence\":0.85},\"H\":{\"correctness\":6,\"numerics\":8,\"clarity\":8,\"efficiency\":6,\"overall\":72,\"defect_level\":\"major\",\"major_defects\":[\"Fails for starts outside [0, span] because it does not reduce the start modulo span before searchsorted; the circular order and rel ordering become wrong.\"],\"minor_defects\":[\"Builds a full circular index array per start and does not stop after n values.\"],\"summary\":\"Correct for starts within [0, span] but wrong for arbitrary integer starts, and less efficient than necessary.\",\"confidence\":0.85},\"I\":{\"correctness\":2,\"numerics\":5,\"clarity\":5,\"efficiency\":4,\"overall\":30,\"defect_level\":\"major\",\"major_defects\":[\"Uses n = s * block instead of len(e) for output shape and truncation, returning the wrong shape and values.\"],\"minor_defects\":[\"Leaves zero-filled entries if the concatenated row is shorter than s*block.\"],\"summary\":\"Wrong output shape and truncation length; does not implement the specified (B, len(e)) contract.\",\"confidence\":0.95},\"J\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":7,\"overall\":87,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Processes all starts and sorts each segment even after n values are available.\"],\"summary\":\"Correct straightforward implementation, with minor inefficiency from not stopping early.\",\"confidence\":0.95},\"K\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":7,\"overall\":89,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Processes all starts and sorts each segment even after n values are available.\"],\"summary\":\"Correct and well-documented, with minor inefficiency from not stopping early.\",\"confidence\":0.95},\"L\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":94,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Clear, efficient slice/searchsorted implementation that correctly handles wrapping, gappy dates, block >= span, and empty series.\",\"confidence\":0.95},\"M\":{\"correctness\":9,\"numerics\":10,\"clarity\":8,\"efficiency\":9,\"overall\":89,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Rejects empty e/dates (n=0) and pads with NaN if the row-length guarantee is violated, which can mask errors.\"],\"summary\":\"Correct and efficient for valid non-empty inputs, with early truncation and stopping.\",\"confidence\":0.9}},\"ranking\":[[\"L\"],[\"C\"],[\"K\",\"M\"],[\"B\"],[\"J\"],[\"G\"],[\"A\"],[\"H\"],[\"I\"],[\"D\",\"E\",\"F\"]],\"notes\":\"L and C are the strongest; A is correct on NumPy 2.x but version-dependent; H fails for out-of-range starts; I returns the wrong shape.\"}"
+}

@@ -1,0 +1,246 @@
+{
+  "judge": "glm",
+  "model": "zai-org/GLM-5.3",
+  "question_key": "testset2/python/04",
+  "repeat": 3,
+  "timestamp_utc": "2026-12-15T13:00:01.361166+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 90,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct vectorized implementation: finite x clamped at d, explicit zero mask outside (k0,d) guarantees exact zeros, non-finite entries stay NaN, scalar/empty x handled. No defects found.",
+        "confidence": 0.95
+      },
+      "B": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 90,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct and concise; non-finite inputs are routed to a safe placeholder before evaluation and masked to NaN, boundary zeros enforced exactly. All edge cases (empty, scalar, 1e300, NaN/inf) behave per spec.",
+        "confidence": 0.95
+      },
+      "C": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 92,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct with a thorough, accurate docstring; the where-masks are applied in the right order so +inf ends as NaN (not 0) and boundary values are exactly zero. Clean and reproducible.",
+        "confidence": 0.95
+      },
+      "D": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "E": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 88,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Evaluates the bracket on raw +inf, producing an inf\u2212inf RuntimeWarning (result still NaN)",
+          "atleast_1d does not flatten 2-D x, which would break the (len(x),2) shape contract if such input were passed"
+        ],
+        "summary": "Correct results on all specified inputs with exact boundary zeros and NaN propagation. Two minor warts: a possible invalid-value warning from inf\u2212inf arithmetic and no flattening of higher-dimensional x.",
+        "confidence": 0.9
+      },
+      "F": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 7,
+        "efficiency": 9,
+        "overall": 88,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Uses an algebraically rearranged piecewise bracket (equivalent to the specified expression, but not the literal form, so last-ulp differences vs a direct reference are possible)",
+          "Terse presentation with no docstring"
+        ],
+        "summary": "Correct: the piecewise simplification (x\u2212u on [u,c), (c\u2212u)(d\u2212x)/(d\u2212c) on [c,d)) is algebraically identical to the specified bracket, with exact zeros and NaN propagation verified. Presentation is terse and deviates from the literal specified formula.",
+        "confidence": 0.9
+      },
+      "G": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 90,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct: clamps at d, masks x>=d to exact zero, x<=k0 is naturally exactly zero, and NaN/inf map to NaN. Clean and readable.",
+        "confidence": 0.95
+      },
+      "H": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 91,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct with an accurate docstring covering complexity, clamping, and NaN/inf behavior; explicit interior mask guarantees exact zeros outside (k0,d). No defects found.",
+        "confidence": 0.95
+      },
+      "I": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 7,
+        "efficiency": 9,
+        "overall": 88,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Uses an algebraically rearranged piecewise form rather than the literal specified bracket (mathematically identical; possible last-ulp differences vs a direct reference)",
+          "Very terse, minimal explanation"
+        ],
+        "summary": "Correct: the piecewise evaluation (below/mid branches) is algebraically equal to the specified bracket, gives exact zero at x>=d via tail=0, and propagates non-finite inputs as NaN. Terse and deviates from the literal formula form.",
+        "confidence": 0.9
+      },
+      "J": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 91,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct with a clear docstring; hinge terms are hoisted out of the loop, non-finite rows are NaN, and the zero mask is correctly guarded by finiteness. All edge cases handled.",
+        "confidence": 0.95
+      },
+      "K": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 90,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct: non-finite x mapped to NaN before clamping (so inf never becomes a finite value), exact zero for x>=d via mask and for x<=k0 naturally. Clean implementation.",
+        "confidence": 0.95
+      },
+      "L": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 90,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct: computes only on finite entries, applies the exact-zero mask on the original (unclamped) finite values, and leaves non-finite rows as NaN. Handles empty and scalar x.",
+        "confidence": 0.95
+      },
+      "M": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 7,
+        "efficiency": 9,
+        "overall": 89,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Docstring sentence about non-finite x is self-contradictory/garbled (says zero, then NaN) though the code is right"
+        ],
+        "summary": "Correct implementation with exact boundary zeros and NaN propagation verified against the spec. The docstring wording about non-finite inputs is confusing but does not reflect the (correct) code behavior.",
+        "confidence": 0.9
+      }
+    },
+    "ranking": [
+      [
+        "C"
+      ],
+      [
+        "H",
+        "J"
+      ],
+      [
+        "A",
+        "B",
+        "G",
+        "K",
+        "L"
+      ],
+      [
+        "M"
+      ],
+      [
+        "E",
+        "F",
+        "I"
+      ],
+      [
+        "D"
+      ]
+    ],
+    "notes": "All twelve submitted implementations are functionally correct on the specified contract (exact zeros outside [k0,d], NaN for non-finite inputs, clamping near 1e300, empty/singleton support); differences are minor: E's inf\u2212inf warning, F/I's algebraically rearranged (equivalent) bracket, M's garbled docstring. D is absent."
+  },
+  "transport": {
+    "latency_s": 280.5846748352051,
+    "model_requested": "zai-org/GLM-5.3",
+    "model_returned": "zai-org/GLM-5.3",
+    "litellm_model_name": "hosted_vllm/zai-org/GLM-5.3",
+    "usage": {
+      "completion_tokens": 17308,
+      "prompt_tokens": 5928,
+      "total_tokens": 23236,
+      "completion_tokens_details": {
+        "reasoning_tokens": 15840
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 960,
+        "created_cache_tokens": 4928
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.08336",
+      "x-litellm-response-cost-original": "0.08336",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "0.0069552",
+      "x-litellm-response-cost-output": "0.0761552",
+      "x-litellm-response-cost-cache-read": "0.0002496",
+      "x-litellm-response-cost-reasoning": "0.06969600000000001",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "16",
+      "x-ratelimit-model_per_key-limit-requests": "20",
+      "x-ratelimit-model_per_key-remaining-tokens": "5996",
+      "x-ratelimit-model_per_key-limit-tokens": "6000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "0",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "4"
+    }
+  },
+  "raw_content": "{\"samples\":{\"A\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":9,\"overall\":90,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct vectorized implementation: finite x clamped at d, explicit zero mask outside (k0,d) guarantees exact zeros, non-finite entries stay NaN, scalar/empty x handled. No defects found.\",\"confidence\":0.95},\"B\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":9,\"overall\":90,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct and concise; non-finite inputs are routed to a safe placeholder before evaluation and masked to NaN, boundary zeros enforced exactly. All edge cases (empty, scalar, 1e300, NaN/inf) behave per spec.\",\"confidence\":0.95},\"C\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":92,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct with a thorough, accurate docstring; the where-masks are applied in the right order so +inf ends as NaN (not 0) and boundary values are exactly zero. Clean and reproducible.\",\"confidence\":0.95},\"D\":{\"correctness\":0,\"numerics\":0,\"clarity\":0,\"efficiency\":0,\"overall\":0,\"defect_level\":\"critical\",\"major_defects\":[\"No code submitted\"],\"minor_defects\":[],\"summary\":\"No submission.\",\"confidence\":1.0},\"E\":{\"correctness\":10,\"numerics\":9,\"clarity\":8,\"efficiency\":9,\"overall\":88,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Evaluates the bracket on raw +inf, producing an inf\u2212inf RuntimeWarning (result still NaN)\",\"atleast_1d does not flatten 2-D x, which would break the (len(x),2) shape contract if such input were passed\"],\"summary\":\"Correct results on all specified inputs with exact boundary zeros and NaN propagation. Two minor warts: a possible invalid-value warning from inf\u2212inf arithmetic and no flattening of higher-dimensional x.\",\"confidence\":0.9},\"F\":{\"correctness\":10,\"numerics\":10,\"clarity\":7,\"efficiency\":9,\"overall\":88,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Uses an algebraically rearranged piecewise bracket (equivalent to the specified expression, but not the literal form, so last-ulp differences vs a direct reference are possible)\",\"Terse presentation with no docstring\"],\"summary\":\"Correct: the piecewise simplification (x\u2212u on [u,c), (c\u2212u)(d\u2212x)/(d\u2212c) on [c,d)) is algebraically identical to the specified bracket, with exact zeros and NaN propagation verified. Presentation is terse and deviates from the literal specified formula.\",\"confidence\":0.9},\"G\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":9,\"overall\":90,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct: clamps at d, masks x>=d to exact zero, x<=k0 is naturally exactly zero, and NaN/inf map to NaN. Clean and readable.\",\"confidence\":0.95},\"H\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":91,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct with an accurate docstring covering complexity, clamping, and NaN/inf behavior; explicit interior mask guarantees exact zeros outside (k0,d). No defects found.\",\"confidence\":0.95},\"I\":{\"correctness\":10,\"numerics\":10,\"clarity\":7,\"efficiency\":9,\"overall\":88,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Uses an algebraically rearranged piecewise form rather than the literal specified bracket (mathematically identical; possible last-ulp differences vs a direct reference)\",\"Very terse, minimal explanation\"],\"summary\":\"Correct: the piecewise evaluation (below/mid branches) is algebraically equal to the specified bracket, gives exact zero at x>=d via tail=0, and propagates non-finite inputs as NaN. Terse and deviates from the literal formula form.\",\"confidence\":0.9},\"J\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":91,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct with a clear docstring; hinge terms are hoisted out of the loop, non-finite rows are NaN, and the zero mask is correctly guarded by finiteness. All edge cases handled.\",\"confidence\":0.95},\"K\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":9,\"overall\":90,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct: non-finite x mapped to NaN before clamping (so inf never becomes a finite value), exact zero for x>=d via mask and for x<=k0 naturally. Clean implementation.\",\"confidence\":0.95},\"L\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":9,\"overall\":90,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct: computes only on finite entries, applies the exact-zero mask on the original (unclamped) finite values, and leaves non-finite rows as NaN. Handles empty and scalar x.\",\"confidence\":0.95},\"M\":{\"correctness\":10,\"numerics\":10,\"clarity\":7,\"efficiency\":9,\"overall\":89,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Docstring sentence about non-finite x is self-contradictory/garbled (says zero, then NaN) though the code is right\"],\"summary\":\"Correct implementation with exact boundary zeros and NaN propagation verified against the spec. The docstring wording about non-finite inputs is confusing but does not reflect the (correct) code behavior.\",\"confidence\":0.9}},\"ranking\":[[\"C\"],[\"H\",\"J\"],[\"A\",\"B\",\"G\",\"K\",\"L\"],[\"M\"],[\"E\",\"F\",\"I\"],[\"D\"]],\"notes\":\"All twelve submitted implementations are functionally correct on the specified contract (exact zeros outside [k0,d], NaN for non-finite inputs, clamping near 1e300, empty/singleton support); differences are minor: E's inf\u2212inf warning, F/I's algebraically rearranged (equivalent) bracket, M's garbled docstring. D is absent.\"}"
+}

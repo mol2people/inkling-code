@@ -1,0 +1,257 @@
+{
+  "judge": "glm",
+  "model": "zai-org/GLM-5.3",
+  "question_key": "testset2/python/12",
+  "repeat": 1,
+  "timestamp_utc": "2026-12-15T12:36:33.237631+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 91,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correctly aligns to common length, filters finite s/e with >=6 kept points, uses consecutive kept gaps in 1..3 with >=5 required, and computes ddof=1 variance/covariance with proper NaN guards and clipping. Numerically sound with errstate guards and centered-dot moments.",
+        "confidence": 0.9
+      },
+      "B": {
+        "correctness": 8,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 74,
+        "defect_level": "major",
+        "major_defects": [
+          "Does not align the three vectors to a common length; boolean-mask indexing of dates crashes (IndexError) if lengths differ"
+        ],
+        "minor_defects": [],
+        "summary": "Core math (gap filtering, sqrt(dt) scaling, ddof=1 var/cov via np.var/np.cov, NaN guards, clipping) is correct and clean, but the mandated alignment step is missing so mismatched-length inputs crash. Fine when all inputs have equal length.",
+        "confidence": 0.8
+      },
+      "C": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 91,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Aligns to common length, keeps finite s/e indices (>=6), forms gaps between consecutive kept indices with dt in 1..3 (>=5), and computes the clipped ddof=1 cov/var ratio with correct NaN guards. Clean and correct.",
+        "confidence": 0.9
+      },
+      "D": {
+        "correctness": 8,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 74,
+        "defect_level": "major",
+        "major_defects": [
+          "No alignment to common length; np.asarray(dates)[idx] crashes if dates is shorter than s/e"
+        ],
+        "minor_defects": [],
+        "summary": "Math and NaN/clip guards are correct and the docstring is accurate, but the required vector alignment is absent, so differing input lengths raise an indexing error. Correct for equal-length inputs.",
+        "confidence": 0.8
+      },
+      "E": {
+        "correctness": 8,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 74,
+        "defect_level": "major",
+        "major_defects": [
+          "No alignment to common length; dates[keep] crashes if vector lengths differ"
+        ],
+        "minor_defects": [],
+        "summary": "Correct gap selection, scaling, ddof=1 moments, NaN guards, and clipping, with an honest complexity note, but it skips the mandated alignment step and would crash on mismatched lengths. Fine for equal-length inputs.",
+        "confidence": 0.8
+      },
+      "F": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 88,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "Unneeded special-casing of finite dates (spec says dates are increasing integers) adds branching complexity without benefit"
+        ],
+        "summary": "Aligns to common length and implements every contract step correctly with sound float64 moments and NaN guards. Slightly convoluted due to defensive date-dtype handling that the spec does not require.",
+        "confidence": 0.85
+      },
+      "G": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "H": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 90,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Aligns to common length and implements the full contract correctly: finite filtering with >=6 kept points, 1..3 gap selection with >=5 gaps, sqrt(dt) scaling, ddof=1 var/cov, NaN guards, and clipping. Clean and readable.",
+        "confidence": 0.9
+      },
+      "I": {
+        "correctness": 8,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 8,
+        "overall": 72,
+        "defect_level": "major",
+        "major_defects": [
+          "Interprets alignment as broadcasting rather than truncation to common length; non-broadcastable mismatched lengths (e.g. 10 vs 12) raise ValueError"
+        ],
+        "minor_defects": [
+          "Extra copies of broadcast arrays add slight overhead; docstring claims O(n) which holds"
+        ],
+        "summary": "Core statistics are correct with proper guards, but the broadcast-based 'alignment' deviates from the common-length truncation the spec implies and fails on simple length mismatches. Acceptable only for equal-length (or scalar-broadcastable) inputs.",
+        "confidence": 0.75
+      },
+      "J": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "K": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 90,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Aligns via ravel and min-length truncation, then executes every contract step correctly with centered-dot ddof=1 moments, NaN guards, and clipping. Clean and correct with an accurate docstring.",
+        "confidence": 0.9
+      },
+      "L": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 88,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "No docstring explaining method or guarantees"
+        ],
+        "summary": "Aligns to common length and computes the correct clipped ddof=1 cov/var ratio using np.var/np.cov with proper NaN guards. Correct but minimally documented.",
+        "confidence": 0.9
+      },
+      "M": {
+        "correctness": 8,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 73,
+        "defect_level": "major",
+        "major_defects": [
+          "No alignment to common length; dates[keep_idx] crashes if vector lengths differ"
+        ],
+        "minor_defects": [],
+        "summary": "Statistics and guards are correct, but the required alignment step is missing, so mismatched-length inputs raise an indexing error. Undocumented but functional for equal-length inputs.",
+        "confidence": 0.8
+      }
+    },
+    "ranking": [
+      [
+        "A",
+        "C"
+      ],
+      [
+        "H",
+        "K"
+      ],
+      [
+        "F",
+        "L"
+      ],
+      [
+        "B"
+      ],
+      [
+        "D",
+        "E"
+      ],
+      [
+        "M"
+      ],
+      [
+        "I"
+      ],
+      [
+        "G",
+        "J"
+      ]
+    ],
+    "notes": "All candidates with min-length alignment (A, C, F, H, K, L) are essentially equivalent and correct. B, D, E, M omit alignment and crash on differing lengths; I substitutes broadcasting, which also fails on non-broadcastable mismatches. G and J submitted nothing."
+  },
+  "transport": {
+    "latency_s": 82.7991271018982,
+    "model_requested": "zai-org/GLM-5.3",
+    "model_returned": "zai-org/GLM-5.3",
+    "litellm_model_name": "hosted_vllm/zai-org/GLM-5.3",
+    "usage": {
+      "completion_tokens": 4844,
+      "prompt_tokens": 5614,
+      "total_tokens": 10458,
+      "completion_tokens_details": {
+        "reasoning_tokens": 3397
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 704,
+        "created_cache_tokens": 4864
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.028370640000000003",
+      "x-litellm-response-cost-original": "0.028370640000000003",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "0.006874",
+      "x-litellm-response-cost-output": "0.021313600000000002",
+      "x-litellm-response-cost-cache-read": "0.00018304",
+      "x-litellm-response-cost-reasoning": "0.014946800000000001",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "18",
+      "x-ratelimit-model_per_key-limit-requests": "20",
+      "x-ratelimit-model_per_key-remaining-tokens": "5998",
+      "x-ratelimit-model_per_key-limit-tokens": "6000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "0",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "4"
+    }
+  },
+  "raw_content": "{\"samples\":{\"A\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":91,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correctly aligns to common length, filters finite s/e with >=6 kept points, uses consecutive kept gaps in 1..3 with >=5 required, and computes ddof=1 variance/covariance with proper NaN guards and clipping. Numerically sound with errstate guards and centered-dot moments.\",\"confidence\":0.9},\"B\":{\"correctness\":8,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":74,\"defect_level\":\"major\",\"major_defects\":[\"Does not align the three vectors to a common length; boolean-mask indexing of dates crashes (IndexError) if lengths differ\"],\"minor_defects\":[],\"summary\":\"Core math (gap filtering, sqrt(dt) scaling, ddof=1 var/cov via np.var/np.cov, NaN guards, clipping) is correct and clean, but the mandated alignment step is missing so mismatched-length inputs crash. Fine when all inputs have equal length.\",\"confidence\":0.8},\"C\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":91,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Aligns to common length, keeps finite s/e indices (>=6), forms gaps between consecutive kept indices with dt in 1..3 (>=5), and computes the clipped ddof=1 cov/var ratio with correct NaN guards. Clean and correct.\",\"confidence\":0.9},\"D\":{\"correctness\":8,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":74,\"defect_level\":\"major\",\"major_defects\":[\"No alignment to common length; np.asarray(dates)[idx] crashes if dates is shorter than s/e\"],\"minor_defects\":[],\"summary\":\"Math and NaN/clip guards are correct and the docstring is accurate, but the required vector alignment is absent, so differing input lengths raise an indexing error. Correct for equal-length inputs.\",\"confidence\":0.8},\"E\":{\"correctness\":8,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":74,\"defect_level\":\"major\",\"major_defects\":[\"No alignment to common length; dates[keep] crashes if vector lengths differ\"],\"minor_defects\":[],\"summary\":\"Correct gap selection, scaling, ddof=1 moments, NaN guards, and clipping, with an honest complexity note, but it skips the mandated alignment step and would crash on mismatched lengths. Fine for equal-length inputs.\",\"confidence\":0.8},\"F\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":9,\"overall\":88,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"Unneeded special-casing of finite dates (spec says dates are increasing integers) adds branching complexity without benefit\"],\"summary\":\"Aligns to common length and implements every contract step correctly with sound float64 moments and NaN guards. Slightly convoluted due to defensive date-dtype handling that the spec does not require.\",\"confidence\":0.85},\"G\":{\"correctness\":0,\"numerics\":0,\"clarity\":0,\"efficiency\":0,\"overall\":0,\"defect_level\":\"critical\",\"major_defects\":[\"No code submitted\"],\"minor_defects\":[],\"summary\":\"No submission.\",\"confidence\":1.0},\"H\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":90,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Aligns to common length and implements the full contract correctly: finite filtering with >=6 kept points, 1..3 gap selection with >=5 gaps, sqrt(dt) scaling, ddof=1 var/cov, NaN guards, and clipping. Clean and readable.\",\"confidence\":0.9},\"I\":{\"correctness\":8,\"numerics\":10,\"clarity\":8,\"efficiency\":8,\"overall\":72,\"defect_level\":\"major\",\"major_defects\":[\"Interprets alignment as broadcasting rather than truncation to common length; non-broadcastable mismatched lengths (e.g. 10 vs 12) raise ValueError\"],\"minor_defects\":[\"Extra copies of broadcast arrays add slight overhead; docstring claims O(n) which holds\"],\"summary\":\"Core statistics are correct with proper guards, but the broadcast-based 'alignment' deviates from the common-length truncation the spec implies and fails on simple length mismatches. Acceptable only for equal-length (or scalar-broadcastable) inputs.\",\"confidence\":0.75},\"J\":{\"correctness\":0,\"numerics\":0,\"clarity\":0,\"efficiency\":0,\"overall\":0,\"defect_level\":\"critical\",\"major_defects\":[\"No code submitted\"],\"minor_defects\":[],\"summary\":\"No submission.\",\"confidence\":1.0},\"K\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":90,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Aligns via ravel and min-length truncation, then executes every contract step correctly with centered-dot ddof=1 moments, NaN guards, and clipping. Clean and correct with an accurate docstring.\",\"confidence\":0.9},\"L\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":9,\"overall\":88,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"No docstring explaining method or guarantees\"],\"summary\":\"Aligns to common length and computes the correct clipped ddof=1 cov/var ratio using np.var/np.cov with proper NaN guards. Correct but minimally documented.\",\"confidence\":0.9},\"M\":{\"correctness\":8,\"numerics\":10,\"clarity\":8,\"efficiency\":9,\"overall\":73,\"defect_level\":\"major\",\"major_defects\":[\"No alignment to common length; dates[keep_idx] crashes if vector lengths differ\"],\"minor_defects\":[],\"summary\":\"Statistics and guards are correct, but the required alignment step is missing, so mismatched-length inputs raise an indexing error. Undocumented but functional for equal-length inputs.\",\"confidence\":0.8}},\"ranking\":[[\"A\",\"C\"],[\"H\",\"K\"],[\"F\",\"L\"],[\"B\"],[\"D\",\"E\"],[\"M\"],[\"I\"],[\"G\",\"J\"]],\"notes\":\"All candidates with min-length alignment (A, C, F, H, K, L) are essentially equivalent and correct. B, D, E, M omit alignment and crash on differing lengths; I substitutes broadcasting, which also fails on non-broadcastable mismatches. G and J submitted nothing.\"}"
+}

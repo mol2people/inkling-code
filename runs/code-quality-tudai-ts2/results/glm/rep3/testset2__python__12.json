@@ -1,0 +1,257 @@
+{
+  "judge": "glm",
+  "model": "zai-org/GLM-5.3",
+  "question_key": "testset2/python/12",
+  "repeat": 3,
+  "timestamp_utc": "2026-12-15T13:09:39.613318+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "B": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 89,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Extra NaN check on the final ratio deviates from spec: if num/denom overflows to inf, clip should return 1.0 but this returns NaN (extremely rare edge)",
+          "Variable n shadowed (min length then dp.size)"
+        ],
+        "summary": "Correct, well-structured implementation with proper min-length alignment, masking, gap filtering, ddof=1 moments, and all NaN guards. Only an ultra-rare overflow edge case in the final ratio deviates from the literal clip contract.",
+        "confidence": 0.85
+      },
+      "C": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 91,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Clean, fully spec-conformant implementation: min-length alignment, finite mask, gap filter, sqrt(dt) scaling, ddof=1 variance/covariance, exact NaN guards, and direct clip of the ratio. Two-pass centered moments give good numerical stability.",
+        "confidence": 0.9
+      },
+      "D": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 91,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct and spec-faithful: truncates to common length, keeps finite s/e indices, filters gaps 1..3 with the >=5 check, uses ddof=1 moments, and clips the ratio directly as specified. Index-based construction is clear and efficient.",
+        "confidence": 0.9
+      },
+      "E": {
+        "correctness": 9,
+        "numerics": 10,
+        "clarity": 6,
+        "efficiency": 9,
+        "overall": 80,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "No min-length alignment/truncation of the three vectors; mismatched lengths would raise a broadcasting error rather than align",
+          "No docstring"
+        ],
+        "summary": "Core statistics are correct and spec-faithful (mask, gap filter, ddof=1 moments, clip), but it skips the 'align the three vectors' truncation step and lacks any documentation. Fine for equal-length inputs, which the spec likely supplies.",
+        "confidence": 0.75
+      },
+      "F": {
+        "correctness": 9,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 8,
+        "overall": 82,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Uses broadcast_arrays instead of common-length truncation for alignment; a scalar/short input would be replicated rather than truncated",
+          "Extra array copies from broadcast + np.array slightly wasteful"
+        ],
+        "summary": "Statistically correct with all guards and a good docstring including complexity, but the broadcast-based 'alignment' is an unusual interpretation that replicates rather than truncates mismatched inputs. Harmless for equal-length vectors.",
+        "confidence": 0.75
+      },
+      "G": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 6,
+        "efficiency": 9,
+        "overall": 87,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Fully correct implementation with min-length truncation, proper masking and gap filtering, and np.cov(ddof=1) for the numerator. Terse and undocumented, but numerically sound and efficient.",
+        "confidence": 0.85
+      },
+      "H": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 89,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Extra NaN check on the final ratio deviates from spec: an overflowing num/denom should clip to 1.0 but returns NaN (extremely rare edge)"
+        ],
+        "summary": "Correct, readable, spec-conformant except for an extra non-finite check on the final ratio that would return NaN instead of 1.0 in an overflow edge case. All alignment, filtering, and ddof=1 moment logic is right.",
+        "confidence": 0.85
+      },
+      "I": {
+        "correctness": 9,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 83,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "No min-length alignment/truncation; mismatched lengths would error (dates shorter than s/e could even IndexError)"
+        ],
+        "summary": "Correct statistics with a clear docstring and exact NaN/clip behavior, but it omits the common-length alignment step, so mismatched vector lengths would fail rather than align. Equal-length valid inputs produce the spec result.",
+        "confidence": 0.75
+      },
+      "J": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "K": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 6,
+        "efficiency": 9,
+        "overall": 87,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Fully correct: flattens, truncates to min length, applies the finite mask and gap filter with all thresholds, and computes ddof=1 moments with errstate guards. Undocumented and terse, but numerically exact.",
+        "confidence": 0.85
+      },
+      "L": {
+        "correctness": 9,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 83,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "No min-length alignment/truncation; mismatched lengths would raise a broadcasting error"
+        ],
+        "summary": "Statistically correct with np.var/np.cov(ddof=1) and all required NaN guards plus a clear docstring, but it never truncates to a common length despite the spec's alignment instruction. Correct for equal-length inputs.",
+        "confidence": 0.75
+      },
+      "M": {
+        "correctness": 9,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 82,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "No min-length alignment/truncation; mismatched lengths would error",
+          "Complexity claim of O(g) memory overlooks the O(k) diff arrays over kept points"
+        ],
+        "summary": "Correct statistics and guards with a docstring, but omits the common-length alignment step and slightly overstates the memory bound. Fine for equal-length valid inputs.",
+        "confidence": 0.75
+      }
+    },
+    "ranking": [
+      [
+        "C",
+        "D"
+      ],
+      [
+        "B",
+        "H"
+      ],
+      [
+        "G",
+        "K"
+      ],
+      [
+        "I",
+        "L"
+      ],
+      [
+        "M",
+        "F"
+      ],
+      [
+        "E"
+      ],
+      [
+        "A",
+        "J"
+      ]
+    ],
+    "notes": "All eleven submissions implement the core statistics correctly (mask, gap filter 1..3 with >=5, sqrt(dt) scaling, ddof=1 variance/covariance, denom<=1e-10 guard, clip). Main differentiators: whether the 'align the three vectors' step is implemented as min-length truncation (B, C, D, G, H, K do; E, F, I, L, M do not) and, for B/H, an extra NaN check on the final ratio that deviates from the literal clip contract in an overflow edge case. A and J submitted nothing."
+  },
+  "transport": {
+    "latency_s": 122.95253777503967,
+    "model_requested": "zai-org/GLM-5.3",
+    "model_returned": "zai-org/GLM-5.3",
+    "litellm_model_name": "hosted_vllm/zai-org/GLM-5.3",
+    "usage": {
+      "completion_tokens": 8407,
+      "prompt_tokens": 5614,
+      "total_tokens": 14021,
+      "completion_tokens_details": {
+        "reasoning_tokens": 6824
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 960,
+        "created_cache_tokens": 4608
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.043756",
+      "x-litellm-response-cost-original": "0.043756",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "0.0065156",
+      "x-litellm-response-cost-output": "0.036990800000000004",
+      "x-litellm-response-cost-cache-read": "0.0002496",
+      "x-litellm-response-cost-reasoning": "0.030025600000000003",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "18",
+      "x-ratelimit-model_per_key-limit-requests": "20",
+      "x-ratelimit-model_per_key-remaining-tokens": "5998",
+      "x-ratelimit-model_per_key-limit-tokens": "6000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "0",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "4"
+    }
+  },
+  "raw_content": "{\"samples\":{\"A\":{\"correctness\":0,\"numerics\":0,\"clarity\":0,\"efficiency\":0,\"overall\":0,\"defect_level\":\"critical\",\"major_defects\":[\"No code submitted\"],\"minor_defects\":[],\"summary\":\"No submission.\",\"confidence\":1.0},\"B\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":9,\"overall\":89,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Extra NaN check on the final ratio deviates from spec: if num/denom overflows to inf, clip should return 1.0 but this returns NaN (extremely rare edge)\",\"Variable n shadowed (min length then dp.size)\"],\"summary\":\"Correct, well-structured implementation with proper min-length alignment, masking, gap filtering, ddof=1 moments, and all NaN guards. Only an ultra-rare overflow edge case in the final ratio deviates from the literal clip contract.\",\"confidence\":0.85},\"C\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":91,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Clean, fully spec-conformant implementation: min-length alignment, finite mask, gap filter, sqrt(dt) scaling, ddof=1 variance/covariance, exact NaN guards, and direct clip of the ratio. Two-pass centered moments give good numerical stability.\",\"confidence\":0.9},\"D\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":91,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct and spec-faithful: truncates to common length, keeps finite s/e indices, filters gaps 1..3 with the >=5 check, uses ddof=1 moments, and clips the ratio directly as specified. Index-based construction is clear and efficient.\",\"confidence\":0.9},\"E\":{\"correctness\":9,\"numerics\":10,\"clarity\":6,\"efficiency\":9,\"overall\":80,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"No min-length alignment/truncation of the three vectors; mismatched lengths would raise a broadcasting error rather than align\",\"No docstring\"],\"summary\":\"Core statistics are correct and spec-faithful (mask, gap filter, ddof=1 moments, clip), but it skips the 'align the three vectors' truncation step and lacks any documentation. Fine for equal-length inputs, which the spec likely supplies.\",\"confidence\":0.75},\"F\":{\"correctness\":9,\"numerics\":10,\"clarity\":8,\"efficiency\":8,\"overall\":82,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Uses broadcast_arrays instead of common-length truncation for alignment; a scalar/short input would be replicated rather than truncated\",\"Extra array copies from broadcast + np.array slightly wasteful\"],\"summary\":\"Statistically correct with all guards and a good docstring including complexity, but the broadcast-based 'alignment' is an unusual interpretation that replicates rather than truncates mismatched inputs. Harmless for equal-length vectors.\",\"confidence\":0.75},\"G\":{\"correctness\":10,\"numerics\":10,\"clarity\":6,\"efficiency\":9,\"overall\":87,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Fully correct implementation with min-length truncation, proper masking and gap filtering, and np.cov(ddof=1) for the numerator. Terse and undocumented, but numerically sound and efficient.\",\"confidence\":0.85},\"H\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":89,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Extra NaN check on the final ratio deviates from spec: an overflowing num/denom should clip to 1.0 but returns NaN (extremely rare edge)\"],\"summary\":\"Correct, readable, spec-conformant except for an extra non-finite check on the final ratio that would return NaN instead of 1.0 in an overflow edge case. All alignment, filtering, and ddof=1 moment logic is right.\",\"confidence\":0.85},\"I\":{\"correctness\":9,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":83,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"No min-length alignment/truncation; mismatched lengths would error (dates shorter than s/e could even IndexError)\"],\"summary\":\"Correct statistics with a clear docstring and exact NaN/clip behavior, but it omits the common-length alignment step, so mismatched vector lengths would fail rather than align. Equal-length valid inputs produce the spec result.\",\"confidence\":0.75},\"J\":{\"correctness\":0,\"numerics\":0,\"clarity\":0,\"efficiency\":0,\"overall\":0,\"defect_level\":\"critical\",\"major_defects\":[\"No code submitted\"],\"minor_defects\":[],\"summary\":\"No submission.\",\"confidence\":1.0},\"K\":{\"correctness\":10,\"numerics\":10,\"clarity\":6,\"efficiency\":9,\"overall\":87,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Fully correct: flattens, truncates to min length, applies the finite mask and gap filter with all thresholds, and computes ddof=1 moments with errstate guards. Undocumented and terse, but numerically exact.\",\"confidence\":0.85},\"L\":{\"correctness\":9,\"numerics\":10,\"clarity\":8,\"efficiency\":9,\"overall\":83,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"No min-length alignment/truncation; mismatched lengths would raise a broadcasting error\"],\"summary\":\"Statistically correct with np.var/np.cov(ddof=1) and all required NaN guards plus a clear docstring, but it never truncates to a common length despite the spec's alignment instruction. Correct for equal-length inputs.\",\"confidence\":0.75},\"M\":{\"correctness\":9,\"numerics\":10,\"clarity\":8,\"efficiency\":9,\"overall\":82,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"No min-length alignment/truncation; mismatched lengths would error\",\"Complexity claim of O(g) memory overlooks the O(k) diff arrays over kept points\"],\"summary\":\"Correct statistics and guards with a docstring, but omits the common-length alignment step and slightly overstates the memory bound. Fine for equal-length valid inputs.\",\"confidence\":0.75}},\"ranking\":[[\"C\",\"D\"],[\"B\",\"H\"],[\"G\",\"K\"],[\"I\",\"L\"],[\"M\",\"F\"],[\"E\"],[\"A\",\"J\"]],\"notes\":\"All eleven submissions implement the core statistics correctly (mask, gap filter 1..3 with >=5, sqrt(dt) scaling, ddof=1 variance/covariance, denom<=1e-10 guard, clip). Main differentiators: whether the 'align the three vectors' step is implemented as min-length truncation (B, C, D, G, H, K do; E, F, I, L, M do not) and, for B/H, an extra NaN check on the final ratio that deviates from the literal clip contract in an overflow edge case. A and J submitted nothing.\"}"
+}

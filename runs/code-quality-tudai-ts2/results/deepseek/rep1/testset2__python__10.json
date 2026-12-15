@@ -1,0 +1,271 @@
+{
+  "judge": "deepseek",
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+  "question_key": "testset2/python/10",
+  "repeat": 1,
+  "timestamp_utc": "2026-12-15T12:35:22.680873+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "B": {
+        "correctness": 6,
+        "numerics": 8,
+        "clarity": 7,
+        "efficiency": 8,
+        "overall": 58,
+        "defect_level": "major",
+        "major_defects": [
+          "For block > span, enumerates offsets 0..block-1 modulo span and repeats observations instead of selecting each observation once.",
+          "Relies on NumPy 2.x return_inverse shape; on NumPy 1.x inv is 1-D and inv[r,k] fails."
+        ],
+        "minor_defects": [
+          "Complexity claim omits O(B*n) output fill and falsely claims block > span support.",
+          "Allocates an O(span) index array, which can be large for wide date ranges."
+        ],
+        "summary": "Correct for block <= span on NumPy 2.x, but repeats observations when block > span and has compatibility/claim issues.",
+        "confidence": 0.92
+      },
+      "C": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 94,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct, efficient searchsorted implementation with clear complexity note; handles wrapping and block >= span.",
+        "confidence": 0.98
+      },
+      "D": {
+        "correctness": 9,
+        "numerics": 8,
+        "clarity": 8,
+        "efficiency": 8,
+        "overall": 84,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Converts integer dates and starts to float64, risking precision loss for very large integers."
+        ],
+        "summary": "Correct direct formula with early break; minor numerical risk from float date/start conversion.",
+        "confidence": 0.94
+      },
+      "E": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 7,
+        "efficiency": 10,
+        "overall": 92,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct vectorized implementation using searchsorted/cumsum; very efficient, though terse.",
+        "confidence": 0.97
+      },
+      "F": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "G": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 7,
+        "overall": 82,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "No early break; processes all starts even after n values are collected."
+        ],
+        "summary": "Correct direct implementation; similar to H but without explicit int64 date cast/stable sort.",
+        "confidence": 0.94
+      },
+      "H": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 7,
+        "overall": 83,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "No early break; processes all starts even after n values are collected."
+        ],
+        "summary": "Correct direct implementation with integer dates and stable sorting; no early truncation optimization.",
+        "confidence": 0.95
+      },
+      "I": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 7,
+        "overall": 86,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Processes all starts without early break after n values collected."
+        ],
+        "summary": "Correct and well-validated direct implementation; less efficient because it does not stop early.",
+        "confidence": 0.95
+      },
+      "J": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "K": {
+        "correctness": 7,
+        "numerics": 9,
+        "clarity": 8,
+        "efficiency": 7,
+        "overall": 64,
+        "defect_level": "major",
+        "major_defects": [
+          "Does not reduce start modulo span before searchsorted; wrong ordering/selection for starts outside [0, span)."
+        ],
+        "minor_defects": [
+          "No early break; concatenates all segments before truncation."
+        ],
+        "summary": "Correct for starts in [0, span) and any block, but fails for out-of-range integer starts.",
+        "confidence": 0.93
+      },
+      "L": {
+        "correctness": 2,
+        "numerics": 6,
+        "clarity": 5,
+        "efficiency": 5,
+        "overall": 30,
+        "defect_level": "major",
+        "major_defects": [
+          "Returns shape (B, s*block) instead of required (B, len(e)); pads zeros when concatenated row is shorter."
+        ],
+        "minor_defects": [
+          "No early break; processes all starts."
+        ],
+        "summary": "Computes segments but violates the required output shape and truncation length.",
+        "confidence": 0.97
+      },
+      "M": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 8,
+        "overall": 88,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct direct implementation with early truncation and integer date arithmetic; minor clarity/padding note.",
+        "confidence": 0.96
+      }
+    },
+    "ranking": [
+      [
+        "C"
+      ],
+      [
+        "E"
+      ],
+      [
+        "M"
+      ],
+      [
+        "I"
+      ],
+      [
+        "D"
+      ],
+      [
+        "H"
+      ],
+      [
+        "G"
+      ],
+      [
+        "K"
+      ],
+      [
+        "B"
+      ],
+      [
+        "L"
+      ],
+      [
+        "A",
+        "F",
+        "J"
+      ]
+    ],
+    "notes": "C and E are the strongest correct implementations; B and K have major edge-case bugs, L violates the output shape contract, and A/F/J are absent."
+  },
+  "transport": {
+    "latency_s": 198.3189342021942,
+    "model_requested": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "model_returned": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "litellm_model_name": "hosted_vllm/deepseek-ai/DeepSeek-V4.1-Flash",
+    "usage": {
+      "completion_tokens": 26735,
+      "prompt_tokens": 4764,
+      "total_tokens": 31499,
+      "completion_tokens_details": {
+        "reasoning_tokens": 25063
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 704,
+        "created_cache_tokens": 4032
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.016652112",
+      "x-litellm-response-cost-original": "0.016652112",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "0.000609",
+      "x-litellm-response-cost-output": "0.016041",
+      "x-litellm-response-cost-cache-read": "2.112e-06",
+      "x-litellm-response-cost-reasoning": "0.015037799999999999",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "58",
+      "x-ratelimit-model_per_key-limit-requests": "60",
+      "x-ratelimit-model_per_key-remaining-tokens": "19998",
+      "x-ratelimit-model_per_key-limit-tokens": "20000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "2",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "6"
+    }
+  },
+  "raw_content": "{\n  \"samples\": {\n    \"A\": {\n      \"correctness\": 0,\n      \"numerics\": 0,\n      \"clarity\": 0,\n      \"efficiency\": 0,\n      \"overall\": 0,\n      \"defect_level\": \"critical\",\n      \"major_defects\": [\"No code submitted\"],\n      \"minor_defects\": [],\n      \"summary\": \"No submission.\",\n      \"confidence\": 1.0\n    },\n    \"B\": {\n      \"correctness\": 6,\n      \"numerics\": 8,\n      \"clarity\": 7,\n      \"efficiency\": 8,\n      \"overall\": 58,\n      \"defect_level\": \"major\",\n      \"major_defects\": [\n        \"For block > span, enumerates offsets 0..block-1 modulo span and repeats observations instead of selecting each observation once.\",\n        \"Relies on NumPy 2.x return_inverse shape; on NumPy 1.x inv is 1-D and inv[r,k] fails.\"\n      ],\n      \"minor_defects\": [\n        \"Complexity claim omits O(B*n) output fill and falsely claims block > span support.\",\n        \"Allocates an O(span) index array, which can be large for wide date ranges.\"\n      ],\n      \"summary\": \"Correct for block <= span on NumPy 2.x, but repeats observations when block > span and has compatibility/claim issues.\",\n      \"confidence\": 0.92\n    },\n    \"C\": {\n      \"correctness\": 10,\n      \"numerics\": 10,\n      \"clarity\": 9,\n      \"efficiency\": 9,\n      \"overall\": 94,\n      \"defect_level\": \"none\",\n      \"major_defects\": [],\n      \"minor_defects\": [],\n      \"summary\": \"Correct, efficient searchsorted implementation with clear complexity note; handles wrapping and block >= span.\",\n      \"confidence\": 0.98\n    },\n    \"D\": {\n      \"correctness\": 9,\n      \"numerics\": 8,\n      \"clarity\": 8,\n      \"efficiency\": 8,\n      \"overall\": 84,\n      \"defect_level\": \"minor\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"Converts integer dates and starts to float64, risking precision loss for very large integers.\"\n      ],\n      \"summary\": \"Correct direct formula with early break; minor numerical risk from float date/start conversion.\",\n      \"confidence\": 0.94\n    },\n    \"E\": {\n      \"correctness\": 10,\n      \"numerics\": 10,\n      \"clarity\": 7,\n      \"efficiency\": 10,\n      \"overall\": 92,\n      \"defect_level\": \"none\",\n      \"major_defects\": [],\n      \"minor_defects\": [],\n      \"summary\": \"Correct vectorized implementation using searchsorted/cumsum; very efficient, though terse.\",\n      \"confidence\": 0.97\n    },\n    \"F\": {\n      \"correctness\": 0,\n      \"numerics\": 0,\n      \"clarity\": 0,\n      \"efficiency\": 0,\n      \"overall\": 0,\n      \"defect_level\": \"critical\",\n      \"major_defects\": [\"No code submitted\"],\n      \"minor_defects\": [],\n      \"summary\": \"No submission.\",\n      \"confidence\": 1.0\n    },\n    \"G\": {\n      \"correctness\": 10,\n      \"numerics\": 10,\n      \"clarity\": 8,\n      \"efficiency\": 7,\n      \"overall\": 82,\n      \"defect_level\": \"minor\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"No early break; processes all starts even after n values are collected.\"\n      ],\n      \"summary\": \"Correct direct implementation; similar to H but without explicit int64 date cast/stable sort.\",\n      \"confidence\": 0.94\n    },\n    \"H\": {\n      \"correctness\": 10,\n      \"numerics\": 10,\n      \"clarity\": 8,\n      \"efficiency\": 7,\n      \"overall\": 83,\n      \"defect_level\": \"minor\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"No early break; processes all starts even after n values are collected.\"\n      ],\n      \"summary\": \"Correct direct implementation with integer dates and stable sorting; no early truncation optimization.\",\n      \"confidence\": 0.95\n    },\n    \"I\": {\n      \"correctness\": 10,\n      \"numerics\": 10,\n      \"clarity\": 8,\n      \"efficiency\": 7,\n      \"overall\": 86,\n      \"defect_level\": \"minor\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"Processes all starts without early break after n values collected.\"\n      ],\n      \"summary\": \"Correct and well-validated direct implementation; less efficient because it does not stop early.\",\n      \"confidence\": 0.95\n    },\n    \"J\": {\n      \"correctness\": 0,\n      \"numerics\": 0,\n      \"clarity\": 0,\n      \"efficiency\": 0,\n      \"overall\": 0,\n      \"defect_level\": \"critical\",\n      \"major_defects\": [\"No code submitted\"],\n      \"minor_defects\": [],\n      \"summary\": \"No submission.\",\n      \"confidence\": 1.0\n    },\n    \"K\": {\n      \"correctness\": 7,\n      \"numerics\": 9,\n      \"clarity\": 8,\n      \"efficiency\": 7,\n      \"overall\": 64,\n      \"defect_level\": \"major\",\n      \"major_defects\": [\n        \"Does not reduce start modulo span before searchsorted; wrong ordering/selection for starts outside [0, span).\"\n      ],\n      \"minor_defects\": [\n        \"No early break; concatenates all segments before truncation.\"\n      ],\n      \"summary\": \"Correct for starts in [0, span) and any block, but fails for out-of-range integer starts.\",\n      \"confidence\": 0.93\n    },\n    \"L\": {\n      \"correctness\": 2,\n      \"numerics\": 6,\n      \"clarity\": 5,\n      \"efficiency\": 5,\n      \"overall\": 30,\n      \"defect_level\": \"major\",\n      \"major_defects\": [\n        \"Returns shape (B, s*block) instead of required (B, len(e)); pads zeros when concatenated row is shorter.\"\n      ],\n      \"minor_defects\": [\n        \"No early break; processes all starts.\"\n      ],\n      \"summary\": \"Computes segments but violates the required output shape and truncation length.\",\n      \"confidence\": 0.97\n    },\n    \"M\": {\n      \"correctness\": 10,\n      \"numerics\": 10,\n      \"clarity\": 8,\n      \"efficiency\": 8,\n      \"overall\": 88,\n      \"defect_level\": \"none\",\n      \"major_defects\": [],\n      \"minor_defects\": [],\n      \"summary\": \"Correct direct implementation with early truncation and integer date arithmetic; minor clarity/padding note.\",\n      \"confidence\": 0.96\n    }\n  },\n  \"ranking\": [\n    [\"C\"],\n    [\"E\"],\n    [\"M\"],\n    [\"I\"],\n    [\"D\"],\n    [\"H\"],\n    [\"G\"],\n    [\"K\"],\n    [\"B\"],\n    [\"L\"],\n    [\"A\", \"F\", \"J\"]\n  ],\n  \"notes\": \"C and E are the strongest correct implementations; B and K have major edge-case bugs, L violates the output shape contract, and A/F/J are absent.\"\n}"
+}

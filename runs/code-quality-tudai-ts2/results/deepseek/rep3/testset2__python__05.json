@@ -1,0 +1,257 @@
+{
+  "judge": "deepseek",
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+  "question_key": "testset2/python/05",
+  "repeat": 3,
+  "timestamp_utc": "2026-12-15T13:09:35.595087+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 91,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Complexity doc omits F*L time and O(F) memory; flattens freqs; casts integer dates to float."
+        ],
+        "summary": "Correct vectorized Bartlett spectrum implementation with no n-by-n allocation; only minor documentation/shape/date-casting issues.",
+        "confidence": 0.95
+      },
+      "B": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 10,
+        "efficiency": 9,
+        "overall": 94,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct, clear, shape-preserving implementation with accurate complexity and no n-by-n allocation.",
+        "confidence": 0.97
+      },
+      "C": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 92,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Flattens multi-dimensional freqs via np.outer; fine for 1-D."
+        ],
+        "summary": "Correct vectorized implementation with accurate complexity and no n-by-n allocation; minor shape limitation for non-1-D freqs.",
+        "confidence": 0.95
+      },
+      "D": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 89,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Doc memory claim omits F*L cosine matrix; flattens freqs; casts dates to float."
+        ],
+        "summary": "Correct vectorized implementation; minor documentation, shape, and date-casting issues.",
+        "confidence": 0.94
+      },
+      "E": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 90,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "No complexity explanation; allocates F x L broadcast matrix."
+        ],
+        "summary": "Correct implementation preserving freqs shape; lacks complexity explanation and uses O(F*L) temporary memory.",
+        "confidence": 0.94
+      },
+      "F": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 7,
+        "efficiency": 9,
+        "overall": 87,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "No docstring/complexity explanation; flattens freqs; casts dates to float."
+        ],
+        "summary": "Correct vectorized implementation but with minimal documentation and minor shape/date-casting issues.",
+        "confidence": 0.93
+      },
+      "G": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 92,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Returns flat array for multi-dimensional freqs."
+        ],
+        "summary": "Correct vectorized implementation with accurate complexity and no n-by-n allocation; minor shape limitation.",
+        "confidence": 0.95
+      },
+      "H": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 89,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "No complexity explanation; flattens freqs."
+        ],
+        "summary": "Correct dictionary-based implementation; lacks complexity explanation and flattens freqs.",
+        "confidence": 0.94
+      },
+      "I": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 90,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Docstring exceeds three sentences and states O(nL) time while also noting F*L cost."
+        ],
+        "summary": "Correct implementation preserving freqs shape; documentation is slightly verbose and imprecise about complexity.",
+        "confidence": 0.94
+      },
+      "J": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 7,
+        "efficiency": 9,
+        "overall": 87,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "No docstring/complexity explanation; flattens freqs; casts dates to float."
+        ],
+        "summary": "Correct vectorized implementation with phase reduction; minimal documentation and minor shape/date-casting issues.",
+        "confidence": 0.93
+      },
+      "K": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 89,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "No complexity explanation; flattens freqs."
+        ],
+        "summary": "Correct vectorized implementation; lacks complexity explanation and flattens freqs.",
+        "confidence": 0.94
+      },
+      "L": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 90,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Complexity doc omits F*L time and O(F) memory; docstring exceeds three sentences."
+        ],
+        "summary": "Correct dictionary-based implementation preserving freqs shape; complexity documentation is incomplete.",
+        "confidence": 0.94
+      },
+      "M": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 7,
+        "efficiency": 9,
+        "overall": 87,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "No docstring/complexity explanation; n=0/n=1/L=0 branches use len(freqs), wrong for multi-dimensional freqs."
+        ],
+        "summary": "Correct vectorized implementation for 1-D freqs; minimal documentation and minor shape handling issue.",
+        "confidence": 0.93
+      }
+    },
+    "ranking": [
+      [
+        "B"
+      ],
+      [
+        "C",
+        "G"
+      ],
+      [
+        "A"
+      ],
+      [
+        "E",
+        "I",
+        "L"
+      ],
+      [
+        "D",
+        "H",
+        "K"
+      ],
+      [
+        "F",
+        "J",
+        "M"
+      ]
+    ],
+    "notes": "All submissions are numerically correct for the specified 1-D inputs and avoid n-by-n allocation; ranking reflects minor differences in documentation, shape preservation, and date-casting robustness."
+  },
+  "transport": {
+    "latency_s": 126.14619088172913,
+    "model_requested": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "model_returned": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "litellm_model_name": "hosted_vllm/deepseek-ai/DeepSeek-V4.1-Flash",
+    "usage": {
+      "completion_tokens": 23330,
+      "prompt_tokens": 7322,
+      "total_tokens": 30652,
+      "completion_tokens_details": {
+        "reasoning_tokens": 22080
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 1024,
+        "created_cache_tokens": 6272
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.014945772",
+      "x-litellm-response-cost-original": "0.014945772",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "0.0009446999999999999",
+      "x-litellm-response-cost-output": "0.013998",
+      "x-litellm-response-cost-cache-read": "3.072e-06",
+      "x-litellm-response-cost-reasoning": "0.013248",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "59",
+      "x-ratelimit-model_per_key-limit-requests": "60",
+      "x-ratelimit-model_per_key-remaining-tokens": "19999",
+      "x-ratelimit-model_per_key-limit-tokens": "20000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "2",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "6"
+    }
+  },
+  "raw_content": "{\"samples\":{\"A\":{\"correctness\":10,\"numerics\":9,\"clarity\":9,\"efficiency\":9,\"overall\":91,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Complexity doc omits F*L time and O(F) memory; flattens freqs; casts integer dates to float.\"],\"summary\":\"Correct vectorized Bartlett spectrum implementation with no n-by-n allocation; only minor documentation/shape/date-casting issues.\",\"confidence\":0.95},\"B\":{\"correctness\":10,\"numerics\":10,\"clarity\":10,\"efficiency\":9,\"overall\":94,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct, clear, shape-preserving implementation with accurate complexity and no n-by-n allocation.\",\"confidence\":0.97},\"C\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":92,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Flattens multi-dimensional freqs via np.outer; fine for 1-D.\"],\"summary\":\"Correct vectorized implementation with accurate complexity and no n-by-n allocation; minor shape limitation for non-1-D freqs.\",\"confidence\":0.95},\"D\":{\"correctness\":10,\"numerics\":9,\"clarity\":8,\"efficiency\":9,\"overall\":89,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Doc memory claim omits F*L cosine matrix; flattens freqs; casts dates to float.\"],\"summary\":\"Correct vectorized implementation; minor documentation, shape, and date-casting issues.\",\"confidence\":0.94},\"E\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":9,\"overall\":90,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"No complexity explanation; allocates F x L broadcast matrix.\"],\"summary\":\"Correct implementation preserving freqs shape; lacks complexity explanation and uses O(F*L) temporary memory.\",\"confidence\":0.94},\"F\":{\"correctness\":10,\"numerics\":9,\"clarity\":7,\"efficiency\":9,\"overall\":87,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"No docstring/complexity explanation; flattens freqs; casts dates to float.\"],\"summary\":\"Correct vectorized implementation but with minimal documentation and minor shape/date-casting issues.\",\"confidence\":0.93},\"G\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":92,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Returns flat array for multi-dimensional freqs.\"],\"summary\":\"Correct vectorized implementation with accurate complexity and no n-by-n allocation; minor shape limitation.\",\"confidence\":0.95},\"H\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":9,\"overall\":89,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"No complexity explanation; flattens freqs.\"],\"summary\":\"Correct dictionary-based implementation; lacks complexity explanation and flattens freqs.\",\"confidence\":0.94},\"I\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":9,\"overall\":90,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Docstring exceeds three sentences and states O(nL) time while also noting F*L cost.\"],\"summary\":\"Correct implementation preserving freqs shape; documentation is slightly verbose and imprecise about complexity.\",\"confidence\":0.94},\"J\":{\"correctness\":10,\"numerics\":9,\"clarity\":7,\"efficiency\":9,\"overall\":87,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"No docstring/complexity explanation; flattens freqs; casts dates to float.\"],\"summary\":\"Correct vectorized implementation with phase reduction; minimal documentation and minor shape/date-casting issues.\",\"confidence\":0.93},\"K\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":9,\"overall\":89,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"No complexity explanation; flattens freqs.\"],\"summary\":\"Correct vectorized implementation; lacks complexity explanation and flattens freqs.\",\"confidence\":0.94},\"L\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":9,\"overall\":90,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Complexity doc omits F*L time and O(F) memory; docstring exceeds three sentences.\"],\"summary\":\"Correct dictionary-based implementation preserving freqs shape; complexity documentation is incomplete.\",\"confidence\":0.94},\"M\":{\"correctness\":10,\"numerics\":10,\"clarity\":7,\"efficiency\":9,\"overall\":87,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"No docstring/complexity explanation; n=0/n=1/L=0 branches use len(freqs), wrong for multi-dimensional freqs.\"],\"summary\":\"Correct vectorized implementation for 1-D freqs; minimal documentation and minor shape handling issue.\",\"confidence\":0.93}},\"ranking\":[[\"B\"],[\"C\",\"G\"],[\"A\"],[\"E\",\"I\",\"L\"],[\"D\",\"H\",\"K\"],[\"F\",\"J\",\"M\"]],\"notes\":\"All submissions are numerically correct for the specified 1-D inputs and avoid n-by-n allocation; ranking reflects minor differences in documentation, shape preservation, and date-casting robustness.\"}"
+}

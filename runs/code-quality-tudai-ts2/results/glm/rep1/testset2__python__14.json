@@ -1,0 +1,259 @@
+{
+  "judge": "glm",
+  "model": "zai-org/GLM-5.3",
+  "question_key": "testset2/python/14",
+  "repeat": 1,
+  "timestamp_utc": "2026-12-15T12:40:04.907010+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "B": {
+        "correctness": 9,
+        "numerics": 7,
+        "clarity": 8,
+        "efficiency": 8,
+        "overall": 79,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Solving the 3x3 Vandermonde system is ill-conditioned for large-magnitude or tightly clustered frequencies, silently degrading the leading coefficient and vertex relative to divided-difference forms",
+          "1/xv with xv == 0 returns inf with an unsuppressed RuntimeWarning"
+        ],
+        "summary": "Contract-faithful implementation using np.linalg.solve on the Vandermonde system, with correct fallbacks and first-max/endpoint handling. Numerical conditioning of the matrix solve is the main weakness versus closed-form differencing.",
+        "confidence": 0.85
+      },
+      "C": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "D": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 90,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Clean divided-difference parabola fit with correct first-max, endpoint, sign, finiteness, and interval fallbacks, plus a guard against degenerate abscissas. Global-coefficient vertex computation has only negligible cancellation for realistic grids.",
+        "confidence": 0.9
+      },
+      "E": {
+        "correctness": 9,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 84,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Returns periods[i] when the vertex frequency is exactly 0 instead of the spec-mandated reciprocal (IEEE inf)"
+        ],
+        "summary": "Correct divided-difference implementation with all specified fallbacks and degenerate-frequency guards. One small contract deviation: a zero vertex frequency falls back to periods[i] rather than returning 1/0.",
+        "confidence": 0.85
+      },
+      "F": {
+        "correctness": 9,
+        "numerics": 9,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 84,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Final 1/vtx division lies outside the errstate block, so a zero vertex emits an unsuppressed warning (value inf is still the literal reciprocal)",
+          "No explicit vertex finiteness check, though overflow to +/-inf is caught by the interval test and NaN is unreachable"
+        ],
+        "summary": "Correct divided-difference fit with proper fallbacks; the interval test uses the monotone endpoints f0/f2, which is valid. Minor cosmetic issues with errstate scoping and an implicit rather than explicit vertex finiteness check.",
+        "confidence": 0.85
+      },
+      "G": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "H": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 88,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct fit in coordinates centered on the peak sample, which avoids cancellation and handles degenerate spacing via the finiteness check on the leading coefficient. Formulas verified against the shifted two-equation system; interval and fallback logic match the spec.",
+        "confidence": 0.9
+      },
+      "I": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 91,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct, numerically stable peak-centered closed-form fit with explicit determinant, finiteness, sign, and interval guards, and an accurate docstring. Returns the literal IEEE reciprocal (inf) for a zero vertex frequency, consistent with the spec text.",
+        "confidence": 0.9
+      },
+      "J": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 87,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct fit using the shifted coefficient b = s_left + a*h1 so the vertex is computed as x1 - b/(2a), avoiding large-offset cancellation; degenerate spacings and all fallback conditions are handled. Slightly terse presentation with no explanatory docstring.",
+        "confidence": 0.9
+      },
+      "K": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "L": {
+        "correctness": 5,
+        "numerics": 6,
+        "clarity": 7,
+        "efficiency": 8,
+        "overall": 52,
+        "defect_level": "major",
+        "major_defects": [
+          "Interval check 'vertex < x0 or vertex > x2' assumes increasing freqs; for decreasing freqs (explicitly allowed by the spec) any interior vertex triggers the fallback, so refinement is never applied"
+        ],
+        "minor_defects": [
+          "No guard against zero frequency spacing (division warnings) if freqs are only weakly monotone"
+        ],
+        "summary": "The divided-difference algebra and fallback conditions are correct for increasing grids, but the vertex-interval test uses x0/x2 directly instead of min/max, breaking refinement for decreasing frequency arrays. First-max detection via nonzero(P == max(P)) is correct.",
+        "confidence": 0.9
+      },
+      "M": {
+        "correctness": 10,
+        "numerics": 8,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 85,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct Lagrange-form interpolation with all specified fallbacks; denominators are frequency differences so conditioning is reasonable, though the global b coefficient has mild large-offset cancellation and degenerate spacing would emit division warnings (excluded by strict monotonicity).",
+        "confidence": 0.85
+      }
+    },
+    "ranking": [
+      [
+        "I"
+      ],
+      [
+        "D"
+      ],
+      [
+        "H"
+      ],
+      [
+        "J"
+      ],
+      [
+        "M"
+      ],
+      [
+        "E",
+        "F"
+      ],
+      [
+        "B"
+      ],
+      [
+        "L"
+      ],
+      [
+        "A",
+        "C",
+        "G",
+        "K"
+      ]
+    ],
+    "notes": "All non-empty submissions handle first-max, endpoints, and the a<0/interval fallbacks correctly except L, whose interval test hard-codes increasing freqs. I, H, and J compute the vertex in peak-centered coordinates and are the most numerically robust; B's Vandermonde solve is the weakest numerically; E deviates slightly by falling back when the vertex frequency is exactly zero."
+  },
+  "transport": {
+    "latency_s": 211.66638016700745,
+    "model_requested": "zai-org/GLM-5.3",
+    "model_returned": "zai-org/GLM-5.3",
+    "litellm_model_name": "hosted_vllm/zai-org/GLM-5.3",
+    "usage": {
+      "completion_tokens": 13773,
+      "prompt_tokens": 4661,
+      "total_tokens": 18434,
+      "completion_tokens_details": {
+        "reasoning_tokens": 11831
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 704,
+        "created_cache_tokens": 3904
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.06632404",
+      "x-litellm-response-cost-original": "0.06632404",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "0.0055398",
+      "x-litellm-response-cost-output": "0.0606012",
+      "x-litellm-response-cost-cache-read": "0.00018304",
+      "x-litellm-response-cost-reasoning": "0.0520564",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "19",
+      "x-ratelimit-model_per_key-limit-requests": "20",
+      "x-ratelimit-model_per_key-remaining-tokens": "5999",
+      "x-ratelimit-model_per_key-limit-tokens": "6000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "1",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "4"
+    }
+  },
+  "raw_content": "{\n  \"samples\": {\n    \"A\": {\n      \"correctness\": 0,\n      \"numerics\": 0,\n      \"clarity\": 0,\n      \"efficiency\": 0,\n      \"overall\": 0,\n      \"defect_level\": \"critical\",\n      \"major_defects\": [\"No code submitted\"],\n      \"minor_defects\": [],\n      \"summary\": \"No submission.\",\n      \"confidence\": 1.0\n    },\n    \"B\": {\n      \"correctness\": 9,\n      \"numerics\": 7,\n      \"clarity\": 8,\n      \"efficiency\": 8,\n      \"overall\": 79,\n      \"defect_level\": \"minor\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"Solving the 3x3 Vandermonde system is ill-conditioned for large-magnitude or tightly clustered frequencies, silently degrading the leading coefficient and vertex relative to divided-difference forms\",\n        \"1/xv with xv == 0 returns inf with an unsuppressed RuntimeWarning\"\n      ],\n      \"summary\": \"Contract-faithful implementation using np.linalg.solve on the Vandermonde system, with correct fallbacks and first-max/endpoint handling. Numerical conditioning of the matrix solve is the main weakness versus closed-form differencing.\",\n      \"confidence\": 0.85\n    },\n    \"C\": {\n      \"correctness\": 0,\n      \"numerics\": 0,\n      \"clarity\": 0,\n      \"efficiency\": 0,\n      \"overall\": 0,\n      \"defect_level\": \"critical\",\n      \"major_defects\": [\"No code submitted\"],\n      \"minor_defects\": [],\n      \"summary\": \"No submission.\",\n      \"confidence\": 1.0\n    },\n    \"D\": {\n      \"correctness\": 10,\n      \"numerics\": 9,\n      \"clarity\": 9,\n      \"efficiency\": 9,\n      \"overall\": 90,\n      \"defect_level\": \"none\",\n      \"major_defects\": [],\n      \"minor_defects\": [],\n      \"summary\": \"Clean divided-difference parabola fit with correct first-max, endpoint, sign, finiteness, and interval fallbacks, plus a guard against degenerate abscissas. Global-coefficient vertex computation has only negligible cancellation for realistic grids.\",\n      \"confidence\": 0.9\n    },\n    \"E\": {\n      \"correctness\": 9,\n      \"numerics\": 9,\n      \"clarity\": 9,\n      \"efficiency\": 9,\n      \"overall\": 84,\n      \"defect_level\": \"minor\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"Returns periods[i] when the vertex frequency is exactly 0 instead of the spec-mandated reciprocal (IEEE inf)\"\n      ],\n      \"summary\": \"Correct divided-difference implementation with all specified fallbacks and degenerate-frequency guards. One small contract deviation: a zero vertex frequency falls back to periods[i] rather than returning 1/0.\",\n      \"confidence\": 0.85\n    },\n    \"F\": {\n      \"correctness\": 9,\n      \"numerics\": 9,\n      \"clarity\": 8,\n      \"efficiency\": 9,\n      \"overall\": 84,\n      \"defect_level\": \"minor\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"Final 1/vtx division lies outside the errstate block, so a zero vertex emits an unsuppressed warning (value inf is still the literal reciprocal)\",\n        \"No explicit vertex finiteness check, though overflow to +/-inf is caught by the interval test and NaN is unreachable\"\n      ],\n      \"summary\": \"Correct divided-difference fit with proper fallbacks; the interval test uses the monotone endpoints f0/f2, which is valid. Minor cosmetic issues with errstate scoping and an implicit rather than explicit vertex finiteness check.\",\n      \"confidence\": 0.85\n    },\n    \"G\": {\n      \"correctness\": 0,\n      \"numerics\": 0,\n      \"clarity\": 0,\n      \"efficiency\": 0,\n      \"overall\": 0,\n      \"defect_level\": \"critical\",\n      \"major_defects\": [\"No code submitted\"],\n      \"minor_defects\": [],\n      \"summary\": \"No submission.\",\n      \"confidence\": 1.0\n    },\n    \"H\": {\n      \"correctness\": 10,\n      \"numerics\": 10,\n      \"clarity\": 8,\n      \"efficiency\": 9,\n      \"overall\": 88,\n      \"defect_level\": \"none\",\n      \"major_defects\": [],\n      \"minor_defects\": [],\n      \"summary\": \"Correct fit in coordinates centered on the peak sample, which avoids cancellation and handles degenerate spacing via the finiteness check on the leading coefficient. Formulas verified against the shifted two-equation system; interval and fallback logic match the spec.\",\n      \"confidence\": 0.9\n    },\n    \"I\": {\n      \"correctness\": 10,\n      \"numerics\": 10,\n      \"clarity\": 9,\n      \"efficiency\": 9,\n      \"overall\": 91,\n      \"defect_level\": \"none\",\n      \"major_defects\": [],\n      \"minor_defects\": [],\n      \"summary\": \"Correct, numerically stable peak-centered closed-form fit with explicit determinant, finiteness, sign, and interval guards, and an accurate docstring. Returns the literal IEEE reciprocal (inf) for a zero vertex frequency, consistent with the spec text.\",\n      \"confidence\": 0.9\n    },\n    \"J\": {\n      \"correctness\": 10,\n      \"numerics\": 9,\n      \"clarity\": 8,\n      \"efficiency\": 9,\n      \"overall\": 87,\n      \"defect_level\": \"none\",\n      \"major_defects\": [],\n      \"minor_defects\": [],\n      \"summary\": \"Correct fit using the shifted coefficient b = s_left + a*h1 so the vertex is computed as x1 - b/(2a), avoiding large-offset cancellation; degenerate spacings and all fallback conditions are handled. Slightly terse presentation with no explanatory docstring.\",\n      \"confidence\": 0.9\n    },\n    \"K\": {\n      \"correctness\": 0,\n      \"numerics\": 0,\n      \"clarity\": 0,\n      \"efficiency\": 0,\n      \"overall\": 0,\n      \"defect_level\": \"critical\",\n      \"major_defects\": [\"No code submitted\"],\n      \"minor_defects\": [],\n      \"summary\": \"No submission.\",\n      \"confidence\": 1.0\n    },\n    \"L\": {\n      \"correctness\": 5,\n      \"numerics\": 6,\n      \"clarity\": 7,\n      \"efficiency\": 8,\n      \"overall\": 52,\n      \"defect_level\": \"major\",\n      \"major_defects\": [\n        \"Interval check 'vertex < x0 or vertex > x2' assumes increasing freqs; for decreasing freqs (explicitly allowed by the spec) any interior vertex triggers the fallback, so refinement is never applied\"\n      ],\n      \"minor_defects\": [\n        \"No guard against zero frequency spacing (division warnings) if freqs are only weakly monotone\"\n      ],\n      \"summary\": \"The divided-difference algebra and fallback conditions are correct for increasing grids, but the vertex-interval test uses x0/x2 directly instead of min/max, breaking refinement for decreasing frequency arrays. First-max detection via nonzero(P == max(P)) is correct.\",\n      \"confidence\": 0.9\n    },\n    \"M\": {\n      \"correctness\": 10,\n      \"numerics\": 8,\n      \"clarity\": 8,\n      \"efficiency\": 9,\n      \"overall\": 85,\n      \"defect_level\": \"none\",\n      \"major_defects\": [],\n      \"minor_defects\": [],\n      \"summary\": \"Correct Lagrange-form interpolation with all specified fallbacks; denominators are frequency differences so conditioning is reasonable, though the global b coefficient has mild large-offset cancellation and degenerate spacing would emit division warnings (excluded by strict monotonicity).\",\n      \"confidence\": 0.85\n    }\n  },\n  \"ranking\": [\n    [\"I\"],\n    [\"D\"],\n    [\"H\"],\n    [\"J\"],\n    [\"M\"],\n    [\"E\", \"F\"],\n    [\"B\"],\n    [\"L\"],\n    [\"A\", \"C\", \"G\", \"K\"]\n  ],\n  \"notes\": \"All non-empty submissions handle first-max, endpoints, and the a<0/interval fallbacks correctly except L, whose interval test hard-codes increasing freqs. I, H, and J compute the vertex in peak-centered coordinates and are the most numerically robust; B's Vandermonde solve is the weakest numerically; E deviates slightly by falling back when the vertex frequency is exactly zero.\"\n}"
+}

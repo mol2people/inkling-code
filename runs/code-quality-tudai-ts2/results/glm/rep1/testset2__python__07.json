@@ -1,0 +1,257 @@
+{
+  "judge": "glm",
+  "model": "zai-org/GLM-5.3",
+  "question_key": "testset2/python/07",
+  "repeat": 1,
+  "timestamp_utc": "2026-12-15T12:27:23.097881+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 92,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "No docstring stating method/complexity"
+        ],
+        "summary": "Fully correct vectorized solution: per-block and total counts via six searchsorted passes, then a greedy jump using index search that exactly implements the >=180-day spacing rule. Exact integer arithmetic, O(n log n), input preserved.",
+        "confidence": 0.95
+      },
+      "B": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "C": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 90,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "No docstring; reshape(-1) is a harmless extra"
+        ],
+        "summary": "Correct vectorized (n,7) edge-matrix formulation with diff for block counts and a simple greedy scan over valid days. Exact integer counts, O(n log n) time and O(n) memory.",
+        "confidence": 0.95
+      },
+      "D": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 8,
+        "overall": 88,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "Python-level loop with up to 8 binary searches per candidate (slower constant factor than vectorized)"
+        ],
+        "summary": "Correct per-candidate loop using exact searchsorted counts with early break; docstring honestly states O(n log n) time and O(1) extra space. Logic matches the spec including the greedy spacing rule.",
+        "confidence": 0.95
+      },
+      "E": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 8,
+        "overall": 87,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "Per-candidate binary searches in a Python loop; no complexity note"
+        ],
+        "summary": "Correct straightforward implementation: gap check, total >=90, then per-block >=10 with early exit, exact integer counting. Slightly less efficient than vectorized variants but same asymptotic complexity.",
+        "confidence": 0.95
+      },
+      "F": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 8,
+        "overall": 87,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "Unneeded dtype-branching logic; Python-loop binary searches"
+        ],
+        "summary": "Correct implementation matching the spec (gap, total, per-block counts all exact via searchsorted). The conditional int64 cast is harmless given valid integer inputs.",
+        "confidence": 0.95
+      },
+      "G": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 8,
+        "overall": 88,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "Python-loop binary searches per candidate"
+        ],
+        "summary": "Correct solution; validity checked before the spacing check, which yields the same greedy result. Clear docstring with honest O(n log n)/O(1) claims and exact integer counting.",
+        "confidence": 0.95
+      },
+      "H": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 92,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct vectorized six-pass formulation identical in spirit to A, with an accurate docstring covering complexity, memory, greedy jump logic, and input preservation. Exact integer arithmetic throughout.",
+        "confidence": 0.95
+      },
+      "I": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 8,
+        "overall": 87,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "Python-loop binary searches; docstring slightly terse"
+        ],
+        "summary": "Correct implementation with exact searchsorted counts and the proper greedy spacing rule; zero handled naturally. Standard per-candidate loop efficiency.",
+        "confidence": 0.95
+      },
+      "J": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 8,
+        "efficiency": 8,
+        "overall": 84,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Casts integer days to float64 and applies np.rint before converting back to int64, losing exactness for integers beyond 2^53 and adding pointless float round-trip"
+        ],
+        "summary": "Logically correct greedy implementation, but the gratuitous float64 conversion of integer inputs is a numerical-cleanliness wart (exact for typical date-scale values). Otherwise exact integer counting and correct spec behavior.",
+        "confidence": 0.9
+      },
+      "K": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 90,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "Redundant searchsorted(arr, arr) for start indices (equals arange since days are distinct); terse docstring"
+        ],
+        "summary": "Correct vectorized solution computing per-block and total counts via searchsorted, then a greedy scan over valid days. Exact integer arithmetic, O(n log n) time, O(n) memory.",
+        "confidence": 0.95
+      },
+      "L": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 8,
+        "overall": 88,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "Python-loop binary searches per candidate"
+        ],
+        "summary": "Correct per-candidate implementation with exact integer counts and the proper greedy acceptance rule; clear docstring noting complexity and input preservation.",
+        "confidence": 0.95
+      },
+      "M": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 90,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "No docstring"
+        ],
+        "summary": "Correct vectorized (n,7) edge-matrix solution with diff-based block counts, total >=90 check, and a simple greedy scan. Exact integer arithmetic, O(n log n) time and O(n) memory.",
+        "confidence": 0.95
+      }
+    },
+    "ranking": [
+      [
+        "A",
+        "H"
+      ],
+      [
+        "C",
+        "K",
+        "M"
+      ],
+      [
+        "D",
+        "G",
+        "L"
+      ],
+      [
+        "E",
+        "F",
+        "I"
+      ],
+      [
+        "J"
+      ],
+      [
+        "B"
+      ]
+    ],
+    "notes": "All submitted candidates implement the spec correctly with exact integer searchsorted counting; differences are vectorization (A/H/C/K/M) vs per-candidate loops, and J's unnecessary float64 round-trip. B is a no-submission."
+  },
+  "transport": {
+    "latency_s": 87.75679993629456,
+    "model_requested": "zai-org/GLM-5.3",
+    "model_returned": "zai-org/GLM-5.3",
+    "litellm_model_name": "hosted_vllm/zai-org/GLM-5.3",
+    "usage": {
+      "completion_tokens": 3930,
+      "prompt_tokens": 4494,
+      "total_tokens": 8424,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2568
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 704,
+        "created_cache_tokens": 3776
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.022781040000000002",
+      "x-litellm-response-cost-original": "0.022781040000000002",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "0.005306",
+      "x-litellm-response-cost-output": "0.017292000000000002",
+      "x-litellm-response-cost-cache-read": "0.00018304",
+      "x-litellm-response-cost-reasoning": "0.0112992",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "19",
+      "x-ratelimit-model_per_key-limit-requests": "20",
+      "x-ratelimit-model_per_key-remaining-tokens": "5999",
+      "x-ratelimit-model_per_key-limit-tokens": "6000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "3",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "4"
+    }
+  },
+  "raw_content": "{\"samples\":{\"A\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":10,\"overall\":92,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"No docstring stating method/complexity\"],\"summary\":\"Fully correct vectorized solution: per-block and total counts via six searchsorted passes, then a greedy jump using index search that exactly implements the >=180-day spacing rule. Exact integer arithmetic, O(n log n), input preserved.\",\"confidence\":0.95},\"B\":{\"correctness\":0,\"numerics\":0,\"clarity\":0,\"efficiency\":0,\"overall\":0,\"defect_level\":\"critical\",\"major_defects\":[\"No code submitted\"],\"minor_defects\":[],\"summary\":\"No submission.\",\"confidence\":1.0},\"C\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":90,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"No docstring; reshape(-1) is a harmless extra\"],\"summary\":\"Correct vectorized (n,7) edge-matrix formulation with diff for block counts and a simple greedy scan over valid days. Exact integer counts, O(n log n) time and O(n) memory.\",\"confidence\":0.95},\"D\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":8,\"overall\":88,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"Python-level loop with up to 8 binary searches per candidate (slower constant factor than vectorized)\"],\"summary\":\"Correct per-candidate loop using exact searchsorted counts with early break; docstring honestly states O(n log n) time and O(1) extra space. Logic matches the spec including the greedy spacing rule.\",\"confidence\":0.95},\"E\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":8,\"overall\":87,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"Per-candidate binary searches in a Python loop; no complexity note\"],\"summary\":\"Correct straightforward implementation: gap check, total >=90, then per-block >=10 with early exit, exact integer counting. Slightly less efficient than vectorized variants but same asymptotic complexity.\",\"confidence\":0.95},\"F\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":8,\"overall\":87,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"Unneeded dtype-branching logic; Python-loop binary searches\"],\"summary\":\"Correct implementation matching the spec (gap, total, per-block counts all exact via searchsorted). The conditional int64 cast is harmless given valid integer inputs.\",\"confidence\":0.95},\"G\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":8,\"overall\":88,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"Python-loop binary searches per candidate\"],\"summary\":\"Correct solution; validity checked before the spacing check, which yields the same greedy result. Clear docstring with honest O(n log n)/O(1) claims and exact integer counting.\",\"confidence\":0.95},\"H\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":10,\"overall\":92,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct vectorized six-pass formulation identical in spirit to A, with an accurate docstring covering complexity, memory, greedy jump logic, and input preservation. Exact integer arithmetic throughout.\",\"confidence\":0.95},\"I\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":8,\"overall\":87,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"Python-loop binary searches; docstring slightly terse\"],\"summary\":\"Correct implementation with exact searchsorted counts and the proper greedy spacing rule; zero handled naturally. Standard per-candidate loop efficiency.\",\"confidence\":0.95},\"J\":{\"correctness\":10,\"numerics\":9,\"clarity\":8,\"efficiency\":8,\"overall\":84,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Casts integer days to float64 and applies np.rint before converting back to int64, losing exactness for integers beyond 2^53 and adding pointless float round-trip\"],\"summary\":\"Logically correct greedy implementation, but the gratuitous float64 conversion of integer inputs is a numerical-cleanliness wart (exact for typical date-scale values). Otherwise exact integer counting and correct spec behavior.\",\"confidence\":0.9},\"K\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":90,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"Redundant searchsorted(arr, arr) for start indices (equals arange since days are distinct); terse docstring\"],\"summary\":\"Correct vectorized solution computing per-block and total counts via searchsorted, then a greedy scan over valid days. Exact integer arithmetic, O(n log n) time, O(n) memory.\",\"confidence\":0.95},\"L\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":8,\"overall\":88,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"Python-loop binary searches per candidate\"],\"summary\":\"Correct per-candidate implementation with exact integer counts and the proper greedy acceptance rule; clear docstring noting complexity and input preservation.\",\"confidence\":0.95},\"M\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":90,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"No docstring\"],\"summary\":\"Correct vectorized (n,7) edge-matrix solution with diff-based block counts, total >=90 check, and a simple greedy scan. Exact integer arithmetic, O(n log n) time and O(n) memory.\",\"confidence\":0.95}},\"ranking\":[[\"A\",\"H\"],[\"C\",\"K\",\"M\"],[\"D\",\"G\",\"L\"],[\"E\",\"F\",\"I\"],[\"J\"],[\"B\"]],\"notes\":\"All submitted candidates implement the spec correctly with exact integer searchsorted counting; differences are vectorization (A/H/C/K/M) vs per-candidate loops, and J's unnecessary float64 round-trip. B is a no-submission.\"}"
+}

@@ -1,0 +1,293 @@
+{
+  "judge": "deepseek",
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+  "question_key": "testset2/python/11",
+  "repeat": 1,
+  "timestamp_utc": "2026-12-15T12:45:14.080137+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 9,
+        "numerics": 10,
+        "clarity": 7,
+        "efficiency": 10,
+        "overall": 88,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "No complexity or numerical-guarantee explanation",
+          "Returns +inf for n=0",
+          "Rejects negative phi even when signed powers would be defined for integer dates"
+        ],
+        "summary": "Correct O(nr) recurrence implementation with good numerical behavior for nonnegative phi, but lacks the requested explanation and has minor edge-case limitations.",
+        "confidence": 0.88
+      },
+      "B": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 5,
+        "overall": 84,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "O(n^2) time rather than O(nr) despite n up to 6000",
+          "No explicit numerical accuracy guarantee stated"
+        ],
+        "summary": "Correct blockwise dense-kernel computation with linear memory and robust Cholesky handling, but unnecessarily quadratic in n.",
+        "confidence": 0.9
+      },
+      "C": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 7,
+        "efficiency": 5,
+        "overall": 81,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "O(n^2) time rather than O(nr)",
+          "No complexity or numerical-guarantee explanation",
+          "z is not raveled"
+        ],
+        "summary": "Correct blockwise implementation with linear memory, but quadratic time and no requested explanation.",
+        "confidence": 0.9
+      },
+      "D": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 90,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "No docstring or explicit numerical-guarantee statement",
+          "z is not raveled",
+          "Both kernel terms are computed even when v1 or v2 is zero"
+        ],
+        "summary": "Correct and stable O(nr) recurrence implementation with clear inline comments, but minor clarity and input-shape polish issues.",
+        "confidence": 0.9
+      },
+      "E": {
+        "correctness": 6,
+        "numerics": 4,
+        "clarity": 8,
+        "efficiency": 10,
+        "overall": 58,
+        "defect_level": "major",
+        "major_defects": [
+          "Thomas solve of the OU precision matrix suffers catastrophic cancellation when phi is close to 1, violating the 1e-10 relative-error requirement"
+        ],
+        "minor_defects": [
+          "Docstring claims ~1e-12 relative error, which is false near phi=1",
+          "Returns +inf for n=0",
+          "Rejects negative phi",
+          "Broad exception catch"
+        ],
+        "summary": "Elegant O(nr) OU-precision approach, but numerically unstable for phi near 1 and therefore fails the required accuracy guarantee.",
+        "confidence": 0.9
+      },
+      "F": {
+        "correctness": 5,
+        "numerics": 8,
+        "clarity": 8,
+        "efficiency": 5,
+        "overall": 55,
+        "defect_level": "major",
+        "major_defects": [
+          "Casts dates to int64, truncating non-integer dates and computing the wrong kernel"
+        ],
+        "minor_defects": [
+          "Fails for n=0",
+          "O(n^2) time rather than O(nr)",
+          "Docstring claims ~1e-15 accuracy without noting the integer-date assumption"
+        ],
+        "summary": "Correct only for integer-valued dates; truncating dates to int64 is a substantive correctness bug for general increasing dates.",
+        "confidence": 0.9
+      },
+      "G": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 93,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Docstring omits time complexity and explicit numerical accuracy guarantee"
+        ],
+        "summary": "Clean, correct, stable O(nr) recurrence implementation with linear memory and good edge-case handling.",
+        "confidence": 0.95
+      },
+      "H": {
+        "correctness": 9,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 89,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Negative phi is silently treated as zero (K=I) rather than using signed powers",
+          "No explicit numerical accuracy guarantee stated",
+          "z is not raveled",
+          "Both kernel terms are computed even when v1 or v2 is zero"
+        ],
+        "summary": "Correct and efficient O(nr) implementation for nonnegative phi, with minor edge-case and documentation limitations.",
+        "confidence": 0.88
+      },
+      "I": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 7,
+        "efficiency": 10,
+        "overall": 89,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "No complexity or numerical-guarantee explanation",
+          "z is not raveled",
+          "Both kernel terms are computed even when v1 or v2 is zero"
+        ],
+        "summary": "Correct, stable, and efficient O(nr) recurrence implementation, but lacks the requested explanatory text.",
+        "confidence": 0.9
+      },
+      "J": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "K": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "L": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 5,
+        "overall": 83,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "O(n^2) time rather than O(nr)",
+          "Computes kernel terms even when v1 or v2 is zero",
+          "No explicit numerical accuracy guarantee stated"
+        ],
+        "summary": "Correct blockwise implementation with linear memory, but quadratic time and minor unnecessary work.",
+        "confidence": 0.9
+      },
+      "M": {
+        "correctness": 9,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 90,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Fails with IndexError for n=0",
+          "No explicit numerical accuracy guarantee stated",
+          "z is not raveled",
+          "Both kernel terms are computed even when v1 or v2 is zero"
+        ],
+        "summary": "Correct and efficient O(nr) recurrence implementation with good documentation, but minor n=0 and input-shape edge cases.",
+        "confidence": 0.9
+      }
+    },
+    "ranking": [
+      [
+        "G"
+      ],
+      [
+        "M",
+        "D"
+      ],
+      [
+        "I",
+        "H"
+      ],
+      [
+        "A"
+      ],
+      [
+        "B"
+      ],
+      [
+        "L"
+      ],
+      [
+        "C"
+      ],
+      [
+        "E"
+      ],
+      [
+        "F"
+      ],
+      [
+        "J",
+        "K"
+      ]
+    ],
+    "notes": "G is the cleanest correct O(nr) solution. E and F have major defects: E is numerically unstable near phi=1, and F truncates non-integer dates. B/C/L are correct but O(n^2) in time."
+  },
+  "transport": {
+    "latency_s": 302.56046509742737,
+    "model_requested": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "model_returned": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "litellm_model_name": "hosted_vllm/deepseek-ai/DeepSeek-V4.1-Flash",
+    "usage": {
+      "completion_tokens": 44883,
+      "prompt_tokens": 8491,
+      "total_tokens": 53374,
+      "completion_tokens_details": {
+        "reasoning_tokens": 42905
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 8448,
+        "created_cache_tokens": 0
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.026961594",
+      "x-litellm-response-cost-original": "0.026961594",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "6.450000000000001e-06",
+      "x-litellm-response-cost-output": "0.026929799999999997",
+      "x-litellm-response-cost-cache-read": "2.5344e-05",
+      "x-litellm-response-cost-reasoning": "0.025743",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "59",
+      "x-ratelimit-model_per_key-limit-requests": "60",
+      "x-ratelimit-model_per_key-remaining-tokens": "19999",
+      "x-ratelimit-model_per_key-limit-tokens": "20000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "5",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "6"
+    }
+  },
+  "raw_content": "{\n  \"samples\": {\n    \"A\": {\n      \"correctness\": 9,\n      \"numerics\": 10,\n      \"clarity\": 7,\n      \"efficiency\": 10,\n      \"overall\": 88,\n      \"defect_level\": \"minor\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"No complexity or numerical-guarantee explanation\",\n        \"Returns +inf for n=0\",\n        \"Rejects negative phi even when signed powers would be defined for integer dates\"\n      ],\n      \"summary\": \"Correct O(nr) recurrence implementation with good numerical behavior for nonnegative phi, but lacks the requested explanation and has minor edge-case limitations.\",\n      \"confidence\": 0.88\n    },\n    \"B\": {\n      \"correctness\": 10,\n      \"numerics\": 10,\n      \"clarity\": 9,\n      \"efficiency\": 5,\n      \"overall\": 84,\n      \"defect_level\": \"minor\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"O(n^2) time rather than O(nr) despite n up to 6000\",\n        \"No explicit numerical accuracy guarantee stated\"\n      ],\n      \"summary\": \"Correct blockwise dense-kernel computation with linear memory and robust Cholesky handling, but unnecessarily quadratic in n.\",\n      \"confidence\": 0.9\n    },\n    \"C\": {\n      \"correctness\": 10,\n      \"numerics\": 10,\n      \"clarity\": 7,\n      \"efficiency\": 5,\n      \"overall\": 81,\n      \"defect_level\": \"minor\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"O(n^2) time rather than O(nr)\",\n        \"No complexity or numerical-guarantee explanation\",\n        \"z is not raveled\"\n      ],\n      \"summary\": \"Correct blockwise implementation with linear memory, but quadratic time and no requested explanation.\",\n      \"confidence\": 0.9\n    },\n    \"D\": {\n      \"correctness\": 10,\n      \"numerics\": 10,\n      \"clarity\": 8,\n      \"efficiency\": 9,\n      \"overall\": 90,\n      \"defect_level\": \"minor\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"No docstring or explicit numerical-guarantee statement\",\n        \"z is not raveled\",\n        \"Both kernel terms are computed even when v1 or v2 is zero\"\n      ],\n      \"summary\": \"Correct and stable O(nr) recurrence implementation with clear inline comments, but minor clarity and input-shape polish issues.\",\n      \"confidence\": 0.9\n    },\n    \"E\": {\n      \"correctness\": 6,\n      \"numerics\": 4,\n      \"clarity\": 8,\n      \"efficiency\": 10,\n      \"overall\": 58,\n      \"defect_level\": \"major\",\n      \"major_defects\": [\n        \"Thomas solve of the OU precision matrix suffers catastrophic cancellation when phi is close to 1, violating the 1e-10 relative-error requirement\"\n      ],\n      \"minor_defects\": [\n        \"Docstring claims ~1e-12 relative error, which is false near phi=1\",\n        \"Returns +inf for n=0\",\n        \"Rejects negative phi\",\n        \"Broad exception catch\"\n      ],\n      \"summary\": \"Elegant O(nr) OU-precision approach, but numerically unstable for phi near 1 and therefore fails the required accuracy guarantee.\",\n      \"confidence\": 0.9\n    },\n    \"F\": {\n      \"correctness\": 5,\n      \"numerics\": 8,\n      \"clarity\": 8,\n      \"efficiency\": 5,\n      \"overall\": 55,\n      \"defect_level\": \"major\",\n      \"major_defects\": [\n        \"Casts dates to int64, truncating non-integer dates and computing the wrong kernel\"\n      ],\n      \"minor_defects\": [\n        \"Fails for n=0\",\n        \"O(n^2) time rather than O(nr)\",\n        \"Docstring claims ~1e-15 accuracy without noting the integer-date assumption\"\n      ],\n      \"summary\": \"Correct only for integer-valued dates; truncating dates to int64 is a substantive correctness bug for general increasing dates.\",\n      \"confidence\": 0.9\n    },\n    \"G\": {\n      \"correctness\": 10,\n      \"numerics\": 10,\n      \"clarity\": 9,\n      \"efficiency\": 10,\n      \"overall\": 93,\n      \"defect_level\": \"minor\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"Docstring omits time complexity and explicit numerical accuracy guarantee\"\n      ],\n      \"summary\": \"Clean, correct, stable O(nr) recurrence implementation with linear memory and good edge-case handling.\",\n      \"confidence\": 0.95\n    },\n    \"H\": {\n      \"correctness\": 9,\n      \"numerics\": 9,\n      \"clarity\": 9,\n      \"efficiency\": 10,\n      \"overall\": 89,\n      \"defect_level\": \"minor\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"Negative phi is silently treated as zero (K=I) rather than using signed powers\",\n        \"No explicit numerical accuracy guarantee stated\",\n        \"z is not raveled\",\n        \"Both kernel terms are computed even when v1 or v2 is zero\"\n      ],\n      \"summary\": \"Correct and efficient O(nr) implementation for nonnegative phi, with minor edge-case and documentation limitations.\",\n      \"confidence\": 0.88\n    },\n    \"I\": {\n      \"correctness\": 10,\n      \"numerics\": 10,\n      \"clarity\": 7,\n      \"efficiency\": 10,\n      \"overall\": 89,\n      \"defect_level\": \"minor\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"No complexity or numerical-guarantee explanation\",\n        \"z is not raveled\",\n        \"Both kernel terms are computed even when v1 or v2 is zero\"\n      ],\n      \"summary\": \"Correct, stable, and efficient O(nr) recurrence implementation, but lacks the requested explanatory text.\",\n      \"confidence\": 0.9\n    },\n    \"J\": {\n      \"correctness\": 0,\n      \"numerics\": 0,\n      \"clarity\": 0,\n      \"efficiency\": 0,\n      \"overall\": 0,\n      \"defect_level\": \"critical\",\n      \"major_defects\": [\n        \"No code submitted\"\n      ],\n      \"minor_defects\": [],\n      \"summary\": \"No submission.\",\n      \"confidence\": 1.0\n    },\n    \"K\": {\n      \"correctness\": 0,\n      \"numerics\": 0,\n      \"clarity\": 0,\n      \"efficiency\": 0,\n      \"overall\": 0,\n      \"defect_level\": \"critical\",\n      \"major_defects\": [\n        \"No code submitted\"\n      ],\n      \"minor_defects\": [],\n      \"summary\": \"No submission.\",\n      \"confidence\": 1.0\n    },\n    \"L\": {\n      \"correctness\": 10,\n      \"numerics\": 10,\n      \"clarity\": 9,\n      \"efficiency\": 5,\n      \"overall\": 83,\n      \"defect_level\": \"minor\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"O(n^2) time rather than O(nr)\",\n        \"Computes kernel terms even when v1 or v2 is zero\",\n        \"No explicit numerical accuracy guarantee stated\"\n      ],\n      \"summary\": \"Correct blockwise implementation with linear memory, but quadratic time and minor unnecessary work.\",\n      \"confidence\": 0.9\n    },\n    \"M\": {\n      \"correctness\": 9,\n      \"numerics\": 10,\n      \"clarity\": 9,\n      \"efficiency\": 10,\n      \"overall\": 90,\n      \"defect_level\": \"minor\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"Fails with IndexError for n=0\",\n        \"No explicit numerical accuracy guarantee stated\",\n        \"z is not raveled\",\n        \"Both kernel terms are computed even when v1 or v2 is zero\"\n      ],\n      \"summary\": \"Correct and efficient O(nr) recurrence implementation with good documentation, but minor n=0 and input-shape edge cases.\",\n      \"confidence\": 0.9\n    }\n  },\n  \"ranking\": [\n    [\"G\"],\n    [\"M\", \"D\"],\n    [\"I\", \"H\"],\n    [\"A\"],\n    [\"B\"],\n    [\"L\"],\n    [\"C\"],\n    [\"E\"],\n    [\"F\"],\n    [\"J\", \"K\"]\n  ],\n  \"notes\": \"G is the cleanest correct O(nr) solution. E and F have major defects: E is numerically unstable near phi=1, and F truncates non-integer dates. B/C/L are correct but O(n^2) in time.\"\n}"
+}

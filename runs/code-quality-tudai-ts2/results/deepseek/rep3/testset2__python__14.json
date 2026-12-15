@@ -1,0 +1,260 @@
+{
+  "judge": "deepseek",
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+  "question_key": "testset2/python/14",
+  "repeat": 3,
+  "timestamp_utc": "2026-12-15T13:17:39.926289+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 9,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 89,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Returns periods[i] when the fitted vertex frequency is exactly zero instead of the reciprocal/infinite result implied by the spec."
+        ],
+        "summary": "Correct closed-form parabola refinement with guards and input preservation; only a zero-vertex edge case deviates from the stated reciprocal rule.",
+        "confidence": 0.9
+      },
+      "B": {
+        "correctness": 8,
+        "numerics": 5,
+        "clarity": 8,
+        "efficiency": 8,
+        "overall": 70,
+        "defect_level": "major",
+        "major_defects": [
+          "Uses an absolute-coordinate Vandermonde solve, which is ill-conditioned for large frequency offsets and can give inaccurate parabola coefficients/vertex."
+        ],
+        "minor_defects": [
+          "No explicit duplicate-frequency guard beyond LinAlgError."
+        ],
+        "summary": "Handles the basic contract and decreasing frequencies, but the Vandermonde solve is numerically fragile for valid large-offset frequency grids.",
+        "confidence": 0.85
+      },
+      "C": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "D": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 94,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct centered closed-form fit, handles increasing/decreasing frequencies and degenerate spacing, and preserves inputs.",
+        "confidence": 0.95
+      },
+      "E": {
+        "correctness": 5,
+        "numerics": 7,
+        "clarity": 7,
+        "efficiency": 8,
+        "overall": 58,
+        "defect_level": "major",
+        "major_defects": [
+          "Interval check `vertex < x0 or vertex > x2` assumes increasing frequencies; for decreasing frequencies it rejects every vertex and always returns periods[i]."
+        ],
+        "minor_defects": [
+          "No explicit duplicate-frequency guard, though non-finite coefficients usually fall back."
+        ],
+        "summary": "Correct for increasing frequency grids but fails the required decreasing-frequency case due to the interval test.",
+        "confidence": 0.95
+      },
+      "F": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 95,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct centered closed-form parabola fit with robust degeneracy checks, decreasing-frequency support, and explicit zero-vertex handling.",
+        "confidence": 0.95
+      },
+      "G": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 92,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct closed-form refinement with guards, decreasing-frequency support, and input preservation.",
+        "confidence": 0.9
+      },
+      "H": {
+        "correctness": 9,
+        "numerics": 9,
+        "clarity": 8,
+        "efficiency": 10,
+        "overall": 89,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Does not explicitly check vertex finiteness (though interval checks catch infinities) and performs the final reciprocal outside errstate, which can emit a warning for zero vertex."
+        ],
+        "summary": "Correct and stable closed-form implementation; only minor robustness/cleanliness issues around the final reciprocal.",
+        "confidence": 0.9
+      },
+      "I": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 94,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct centered closed-form fit, handles decreasing frequencies and zero vertex, and preserves inputs.",
+        "confidence": 0.95
+      },
+      "J": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "K": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "L": {
+        "correctness": 7,
+        "numerics": 4,
+        "clarity": 7,
+        "efficiency": 8,
+        "overall": 60,
+        "defect_level": "critical",
+        "major_defects": [
+          "Lagrange-form b coefficient suffers severe cancellation for large frequency offsets, producing inaccurate vertices.",
+          "Raises ZeroDivisionError when the fitted vertex frequency is zero (and when duplicate frequencies occur) instead of returning a reciprocal/infinite result or fallback."
+        ],
+        "minor_defects": [],
+        "summary": "Algebraically correct for moderate grids, but numerically unstable for large offsets and can crash on valid zero-vertex or duplicate-frequency inputs.",
+        "confidence": 0.85
+      },
+      "M": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      }
+    },
+    "ranking": [
+      [
+        "F"
+      ],
+      [
+        "D",
+        "I"
+      ],
+      [
+        "G"
+      ],
+      [
+        "A",
+        "H"
+      ],
+      [
+        "B"
+      ],
+      [
+        "L"
+      ],
+      [
+        "E"
+      ],
+      [
+        "C",
+        "J",
+        "K",
+        "M"
+      ]
+    ],
+    "notes": "Centered closed-form implementations (F, D, I) are most numerically robust; E fails decreasing frequencies; L has cancellation and zero-vertex crash; B uses an ill-conditioned Vandermonde solve."
+  },
+  "transport": {
+    "latency_s": 211.29459190368652,
+    "model_requested": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "model_returned": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "litellm_model_name": "hosted_vllm/deepseek-ai/DeepSeek-V4.1-Flash",
+    "usage": {
+      "completion_tokens": 27707,
+      "prompt_tokens": 4890,
+      "total_tokens": 32597,
+      "completion_tokens_details": {
+        "reasoning_tokens": 26495
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 960,
+        "created_cache_tokens": 3904
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.01721658",
+      "x-litellm-response-cost-original": "0.01721658",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "0.0005895",
+      "x-litellm-response-cost-output": "0.0166242",
+      "x-litellm-response-cost-cache-read": "2.88e-06",
+      "x-litellm-response-cost-reasoning": "0.015896999999999998",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "59",
+      "x-ratelimit-model_per_key-limit-requests": "60",
+      "x-ratelimit-model_per_key-remaining-tokens": "19999",
+      "x-ratelimit-model_per_key-limit-tokens": "20000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "2",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "6"
+    }
+  },
+  "raw_content": "{\"samples\":{\"A\":{\"correctness\":9,\"numerics\":9,\"clarity\":9,\"efficiency\":10,\"overall\":89,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Returns periods[i] when the fitted vertex frequency is exactly zero instead of the reciprocal/infinite result implied by the spec.\"],\"summary\":\"Correct closed-form parabola refinement with guards and input preservation; only a zero-vertex edge case deviates from the stated reciprocal rule.\",\"confidence\":0.9},\"B\":{\"correctness\":8,\"numerics\":5,\"clarity\":8,\"efficiency\":8,\"overall\":70,\"defect_level\":\"major\",\"major_defects\":[\"Uses an absolute-coordinate Vandermonde solve, which is ill-conditioned for large frequency offsets and can give inaccurate parabola coefficients/vertex.\"],\"minor_defects\":[\"No explicit duplicate-frequency guard beyond LinAlgError.\"],\"summary\":\"Handles the basic contract and decreasing frequencies, but the Vandermonde solve is numerically fragile for valid large-offset frequency grids.\",\"confidence\":0.85},\"C\":{\"correctness\":0,\"numerics\":0,\"clarity\":0,\"efficiency\":0,\"overall\":0,\"defect_level\":\"critical\",\"major_defects\":[\"No code submitted\"],\"minor_defects\":[],\"summary\":\"No submission.\",\"confidence\":1.0},\"D\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":10,\"overall\":94,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct centered closed-form fit, handles increasing/decreasing frequencies and degenerate spacing, and preserves inputs.\",\"confidence\":0.95},\"E\":{\"correctness\":5,\"numerics\":7,\"clarity\":7,\"efficiency\":8,\"overall\":58,\"defect_level\":\"major\",\"major_defects\":[\"Interval check `vertex < x0 or vertex > x2` assumes increasing frequencies; for decreasing frequencies it rejects every vertex and always returns periods[i].\"],\"minor_defects\":[\"No explicit duplicate-frequency guard, though non-finite coefficients usually fall back.\"],\"summary\":\"Correct for increasing frequency grids but fails the required decreasing-frequency case due to the interval test.\",\"confidence\":0.95},\"F\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":10,\"overall\":95,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct centered closed-form parabola fit with robust degeneracy checks, decreasing-frequency support, and explicit zero-vertex handling.\",\"confidence\":0.95},\"G\":{\"correctness\":10,\"numerics\":9,\"clarity\":9,\"efficiency\":10,\"overall\":92,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct closed-form refinement with guards, decreasing-frequency support, and input preservation.\",\"confidence\":0.9},\"H\":{\"correctness\":9,\"numerics\":9,\"clarity\":8,\"efficiency\":10,\"overall\":89,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Does not explicitly check vertex finiteness (though interval checks catch infinities) and performs the final reciprocal outside errstate, which can emit a warning for zero vertex.\"],\"summary\":\"Correct and stable closed-form implementation; only minor robustness/cleanliness issues around the final reciprocal.\",\"confidence\":0.9},\"I\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":10,\"overall\":94,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct centered closed-form fit, handles decreasing frequencies and zero vertex, and preserves inputs.\",\"confidence\":0.95},\"J\":{\"correctness\":0,\"numerics\":0,\"clarity\":0,\"efficiency\":0,\"overall\":0,\"defect_level\":\"critical\",\"major_defects\":[\"No code submitted\"],\"minor_defects\":[],\"summary\":\"No submission.\",\"confidence\":1.0},\"K\":{\"correctness\":0,\"numerics\":0,\"clarity\":0,\"efficiency\":0,\"overall\":0,\"defect_level\":\"critical\",\"major_defects\":[\"No code submitted\"],\"minor_defects\":[],\"summary\":\"No submission.\",\"confidence\":1.0},\"L\":{\"correctness\":7,\"numerics\":4,\"clarity\":7,\"efficiency\":8,\"overall\":60,\"defect_level\":\"critical\",\"major_defects\":[\"Lagrange-form b coefficient suffers severe cancellation for large frequency offsets, producing inaccurate vertices.\",\"Raises ZeroDivisionError when the fitted vertex frequency is zero (and when duplicate frequencies occur) instead of returning a reciprocal/infinite result or fallback.\"],\"minor_defects\":[],\"summary\":\"Algebraically correct for moderate grids, but numerically unstable for large offsets and can crash on valid zero-vertex or duplicate-frequency inputs.\",\"confidence\":0.85},\"M\":{\"correctness\":0,\"numerics\":0,\"clarity\":0,\"efficiency\":0,\"overall\":0,\"defect_level\":\"critical\",\"major_defects\":[\"No code submitted\"],\"minor_defects\":[],\"summary\":\"No submission.\",\"confidence\":1.0}},\"ranking\":[[\"F\"],[\"D\",\"I\"],[\"G\"],[\"A\",\"H\"],[\"B\"],[\"L\"],[\"E\"],[\"C\",\"J\",\"K\",\"M\"]],\"notes\":\"Centered closed-form implementations (F, D, I) are most numerically robust; E fails decreasing frequencies; L has cancellation and zero-vertex crash; B uses an ill-conditioned Vandermonde solve.\"}"
+}

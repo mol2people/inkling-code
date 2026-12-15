@@ -51,6 +51,14 @@ The [hosted Qwen3.8 27B run](runs/api-arms-protocol.md) also passed 20/21
 (5/6 and 15/15) under a separate protocol. The [blind code review](runs/code-quality-tudai/report.md)
 covers the two Inklings and two Qwen4 variants only.
 
+An expanded [blind testset2 review](runs/code-quality-tudai-ts2/report.md)
+covers all 15 `testset2/python` questions and all 13 run arms that submitted
+answers, with three randomized repetitions each by GLM-5.3 full and
+DeepSeek-V4.1-Flash. Complete-arm means cluster at the top (`sonnet55_low`
+89.3, `glm53-flash-ck` 88.6, `ud-14g-ck` 87.8, `dsv41-flash-ck` 87.5,
+`qwen38-27b-ck` 87.3); `ud-14g-ck` is the strongest complete local arm, while
+`qwen4-12g-ck` scores 86.2 on answered-only (14/15 submitted, missing q04).
+
 ## First foreground trial on this Mac
 
 The Pi-adapted NanoPlus GGUF passed its SHA-256 check. Pi 1.10.0 runs via

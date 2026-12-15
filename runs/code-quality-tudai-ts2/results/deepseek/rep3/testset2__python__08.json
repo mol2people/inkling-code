@@ -1,0 +1,241 @@
+{
+  "judge": "deepseek",
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+  "question_key": "testset2/python/08",
+  "repeat": 3,
+  "timestamp_utc": "2026-12-15T13:12:06.745632+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 94,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct, clean implementation with proper masking, clipping, sorting, and inverse mapping; handles empty/all-NaN and non-contiguous inputs.",
+        "confidence": 0.99
+      },
+      "B": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 10,
+        "efficiency": 10,
+        "overall": 95,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct and well-documented implementation; explicit float64 outputs, proper inverse mapping, and handles all edge cases.",
+        "confidence": 0.99
+      },
+      "C": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 93,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct implementation using flat indices and in-place accumulations; handles edge cases and non-contiguous inputs.",
+        "confidence": 0.99
+      },
+      "D": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 94,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct implementation with accurate docstring and proper inverse mapping; handles edge cases.",
+        "confidence": 0.99
+      },
+      "E": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 93,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct concise implementation with proper masking and inverse mapping; handles edge cases.",
+        "confidence": 0.99
+      },
+      "F": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "G": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 10,
+        "efficiency": 10,
+        "overall": 95,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct, well-documented implementation with proper inverse mapping and edge-case handling.",
+        "confidence": 0.99
+      },
+      "H": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 10,
+        "efficiency": 10,
+        "overall": 95,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct, well-documented implementation with proper inverse mapping and edge-case handling.",
+        "confidence": 0.99
+      },
+      "I": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 8,
+        "overall": 90,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Redundant tie-group pass using np.unique adds an extra O(m log m) sort, though overall complexity remains O(m log m)."
+        ],
+        "summary": "Correct implementation with explicit tie handling; the extra np.unique pass is redundant because the running min/max already equalizes ties, but results are correct.",
+        "confidence": 0.98
+      },
+      "J": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 93,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct concise implementation with proper inverse mapping and edge-case handling.",
+        "confidence": 0.99
+      },
+      "K": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 92,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct implementation; copies input via np.array and maps sorted results back correctly, handling non-contiguous inputs.",
+        "confidence": 0.99
+      },
+      "L": {
+        "correctness": 3,
+        "numerics": 7,
+        "clarity": 7,
+        "efficiency": 8,
+        "overall": 40,
+        "defect_level": "major",
+        "major_defects": [
+          "Sorted adjusted values are assigned back to finite positions in original order without inverse permutation, so unsorted inputs get wrong positions."
+        ],
+        "minor_defects": [],
+        "summary": "Correct formulas and edge handling, but fails to map sorted results back to original positions, producing wrong outputs for unsorted p.",
+        "confidence": 0.99
+      },
+      "M": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 10,
+        "efficiency": 10,
+        "overall": 94,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct, well-documented implementation with proper inverse mapping and edge-case handling.",
+        "confidence": 0.99
+      }
+    },
+    "ranking": [
+      [
+        "B",
+        "G",
+        "H"
+      ],
+      [
+        "A",
+        "D",
+        "M"
+      ],
+      [
+        "C",
+        "E",
+        "J"
+      ],
+      [
+        "K"
+      ],
+      [
+        "I"
+      ],
+      [
+        "L"
+      ],
+      [
+        "F"
+      ]
+    ],
+    "notes": "All correct submissions implement the BH/Holm running extrema and inverse mapping properly; L omits the inverse permutation and is therefore wrong for unsorted inputs."
+  },
+  "transport": {
+    "latency_s": 90.20936703681946,
+    "model_requested": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "model_returned": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "litellm_model_name": "hosted_vllm/deepseek-ai/DeepSeek-V4.1-Flash",
+    "usage": {
+      "completion_tokens": 23934,
+      "prompt_tokens": 5973,
+      "total_tokens": 29907,
+      "completion_tokens_details": {
+        "reasoning_tokens": 22850
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 960,
+        "created_cache_tokens": 4992
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.01511523",
+      "x-litellm-response-cost-original": "0.01511523",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "0.0007519499999999999",
+      "x-litellm-response-cost-output": "0.0143604",
+      "x-litellm-response-cost-cache-read": "2.88e-06",
+      "x-litellm-response-cost-reasoning": "0.01371",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "59",
+      "x-ratelimit-model_per_key-limit-requests": "60",
+      "x-ratelimit-model_per_key-remaining-tokens": "19999",
+      "x-ratelimit-model_per_key-limit-tokens": "20000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "3",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "6"
+    }
+  },
+  "raw_content": "{\"samples\":{\"A\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":10,\"overall\":94,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct, clean implementation with proper masking, clipping, sorting, and inverse mapping; handles empty/all-NaN and non-contiguous inputs.\",\"confidence\":0.99},\"B\":{\"correctness\":10,\"numerics\":10,\"clarity\":10,\"efficiency\":10,\"overall\":95,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct and well-documented implementation; explicit float64 outputs, proper inverse mapping, and handles all edge cases.\",\"confidence\":0.99},\"C\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":10,\"overall\":93,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct implementation using flat indices and in-place accumulations; handles edge cases and non-contiguous inputs.\",\"confidence\":0.99},\"D\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":10,\"overall\":94,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct implementation with accurate docstring and proper inverse mapping; handles edge cases.\",\"confidence\":0.99},\"E\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":10,\"overall\":93,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct concise implementation with proper masking and inverse mapping; handles edge cases.\",\"confidence\":0.99},\"F\":{\"correctness\":0,\"numerics\":0,\"clarity\":0,\"efficiency\":0,\"overall\":0,\"defect_level\":\"critical\",\"major_defects\":[\"No code submitted\"],\"minor_defects\":[],\"summary\":\"No submission.\",\"confidence\":1.0},\"G\":{\"correctness\":10,\"numerics\":10,\"clarity\":10,\"efficiency\":10,\"overall\":95,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct, well-documented implementation with proper inverse mapping and edge-case handling.\",\"confidence\":0.99},\"H\":{\"correctness\":10,\"numerics\":10,\"clarity\":10,\"efficiency\":10,\"overall\":95,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct, well-documented implementation with proper inverse mapping and edge-case handling.\",\"confidence\":0.99},\"I\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":8,\"overall\":90,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Redundant tie-group pass using np.unique adds an extra O(m log m) sort, though overall complexity remains O(m log m).\"],\"summary\":\"Correct implementation with explicit tie handling; the extra np.unique pass is redundant because the running min/max already equalizes ties, but results are correct.\",\"confidence\":0.98},\"J\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":10,\"overall\":93,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct concise implementation with proper inverse mapping and edge-case handling.\",\"confidence\":0.99},\"K\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":92,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct implementation; copies input via np.array and maps sorted results back correctly, handling non-contiguous inputs.\",\"confidence\":0.99},\"L\":{\"correctness\":3,\"numerics\":7,\"clarity\":7,\"efficiency\":8,\"overall\":40,\"defect_level\":\"major\",\"major_defects\":[\"Sorted adjusted values are assigned back to finite positions in original order without inverse permutation, so unsorted inputs get wrong positions.\"],\"minor_defects\":[],\"summary\":\"Correct formulas and edge handling, but fails to map sorted results back to original positions, producing wrong outputs for unsorted p.\",\"confidence\":0.99},\"M\":{\"correctness\":10,\"numerics\":10,\"clarity\":10,\"efficiency\":10,\"overall\":94,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct, well-documented implementation with proper inverse mapping and edge-case handling.\",\"confidence\":0.99}},\"ranking\":[[\"B\",\"G\",\"H\"],[\"A\",\"D\",\"M\"],[\"C\",\"E\",\"J\"],[\"K\"],[\"I\"],[\"L\"],[\"F\"]],\"notes\":\"All correct submissions implement the BH/Holm running extrema and inverse mapping properly; L omits the inverse permutation and is therefore wrong for unsorted inputs.\"}"
+}

@@ -1,0 +1,259 @@
+{
+  "judge": "glm",
+  "model": "zai-org/GLM-5.3",
+  "question_key": "testset2/python/06",
+  "repeat": 2,
+  "timestamp_utc": "2026-12-15T12:47:01.750534+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 93,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "Slightly redundant validity checks (band bounds duplicate range checks); searchsorted run on unfiltered ages including NaN (still safe)"
+        ],
+        "summary": "Correct, well-documented implementation with exact sex comparison, proper half-open banding via searchsorted(side='right')-1, correct female/male column order, and graceful p<=0 handling. Integer counts are exact and deterministic.",
+        "confidence": 0.95
+      },
+      "B": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 90,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "No docstring; relies on bincount default dtype before astype (explicitly cast, so fine)"
+        ],
+        "summary": "Correct and concise: male (sex==0) maps to column 1 and female to column 0 via band*2+col flattening, with all required filters applied. Single bincount pass is efficient.",
+        "confidence": 0.93
+      },
+      "C": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 89,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "On the nonempty path, counts dtype inherits bincount's platform default (intp) rather than being explicitly int64; only differs on 32-bit builds"
+        ],
+        "summary": "Correct column mapping (female col 0 via 1-s flattening) and filtering, with clear docstring. The reshape path does not force int64 dtype, a platform-dependent nit otherwise harmless.",
+        "confidence": 0.9
+      },
+      "D": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 7,
+        "efficiency": 8,
+        "overall": 87,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "np.add.at is significantly slower than bincount; no docstring"
+        ],
+        "summary": "Correct counts and column ordering using np.add.at on an int64 array; all filters and half-open semantics are right. np.add.at is a needlessly slow accumulation path for this task.",
+        "confidence": 0.92
+      },
+      "E": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 92,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "Defensive [:p] truncation is unnecessary given range filtering"
+        ],
+        "summary": "Clean, correct implementation with docstring stating complexity; female (sex==1) to column 0, exact filtering of non-finite and out-of-range values, int64 output preserved by slice assignment.",
+        "confidence": 0.94
+      },
+      "F": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 90,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "No docstring; range filtering done indirectly via band-index bounds (correct but less transparent)"
+        ],
+        "summary": "Correct handling of half-open bands (bounds enforced via idx in [0,p)), exact sex filtering with sensible int/float dtype awareness, and correct column order. Lacks a docstring but logic is sound.",
+        "confidence": 0.92
+      },
+      "G": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 89,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "No docstring; early-return path duplicates zero-count construction"
+        ],
+        "summary": "Correct implementation with explicit int64 casts, p==0 edge handling, and proper female/male column stacking. All required filters and half-open semantics are honored.",
+        "confidence": 0.92
+      },
+      "H": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 92,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "None significant"
+        ],
+        "summary": "Correct, well-documented solution with exact comparisons, correct column ordering, and empty-input guards. bincount results are cast into int64 slices, guaranteeing the return dtype.",
+        "confidence": 0.94
+      },
+      "I": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 7,
+        "efficiency": 8,
+        "overall": 87,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "np.add.at is slow relative to bincount; no docstring"
+        ],
+        "summary": "Correct counts and column assignment via np.add.at on column views (which correctly write through to the base array). All filters and band semantics are right, but the accumulation method is inefficient.",
+        "confidence": 0.9
+      },
+      "J": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 92,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "fem.any()/mal.any() guards are unnecessary since bincount handles empty inputs"
+        ],
+        "summary": "Correct, clearly documented implementation with proper filtering, half-open banding, and female-first column order; int64 dtype preserved via slice assignment. Minor redundant guards only.",
+        "confidence": 0.94
+      },
+      "K": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 90,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "Uses ~female for male, safe only because validity already restricts sex to {0,1} (it does, but it is implicit)"
+        ],
+        "summary": "Correct implementation with docstring; the ~female complement for the male column is valid given the prior sex filter, and dtype is preserved by int64 slice assignment. Truncating [:p] is harmless.",
+        "confidence": 0.92
+      },
+      "L": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 92,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "Sex validity (==0|==1) not applied before searchsorted; harmless since only s==0/s==1 entries are counted"
+        ],
+        "summary": "Correct and well-documented, including honest complexity and memory claims; non-{0,1} sexes are effectively dropped by only bincounting s==1 and s==0 subsets, and int64 is preserved by slice assignment.",
+        "confidence": 0.93
+      },
+      "M": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      }
+    },
+    "ranking": [
+      [
+        "A"
+      ],
+      [
+        "E",
+        "H",
+        "J",
+        "L"
+      ],
+      [
+        "B",
+        "F",
+        "K"
+      ],
+      [
+        "C",
+        "G"
+      ],
+      [
+        "D",
+        "I"
+      ],
+      [
+        "M"
+      ]
+    ],
+    "notes": "All eleven submitted candidates are functionally correct (right column order, half-open semantics, exact sex filtering, non-finite/out-of-range exclusion); differences are clarity, docstrings, and accumulation strategy (bincount vs np.add.at). C has a platform-dependent dtype nit; M is a no-submission."
+  },
+  "transport": {
+    "latency_s": 105.33043599128723,
+    "model_requested": "zai-org/GLM-5.3",
+    "model_returned": "zai-org/GLM-5.3",
+    "litellm_model_name": "hosted_vllm/zai-org/GLM-5.3",
+    "usage": {
+      "completion_tokens": 7196,
+      "prompt_tokens": 5048,
+      "total_tokens": 12244,
+      "completion_tokens_details": {
+        "reasoning_tokens": 5719
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 896,
+        "created_cache_tokens": 4096
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.03770816",
+      "x-litellm-response-cost-original": "0.03770816",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "0.0058128",
+      "x-litellm-response-cost-output": "0.0316624",
+      "x-litellm-response-cost-cache-read": "0.00023296",
+      "x-litellm-response-cost-reasoning": "0.0251636",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "17",
+      "x-ratelimit-model_per_key-limit-requests": "20",
+      "x-ratelimit-model_per_key-remaining-tokens": "5997",
+      "x-ratelimit-model_per_key-limit-tokens": "6000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "0",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "4"
+    }
+  },
+  "raw_content": "{\"samples\":{\"A\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":93,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"Slightly redundant validity checks (band bounds duplicate range checks); searchsorted run on unfiltered ages including NaN (still safe)\"],\"summary\":\"Correct, well-documented implementation with exact sex comparison, proper half-open banding via searchsorted(side='right')-1, correct female/male column order, and graceful p<=0 handling. Integer counts are exact and deterministic.\",\"confidence\":0.95},\"B\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":9,\"overall\":90,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"No docstring; relies on bincount default dtype before astype (explicitly cast, so fine)\"],\"summary\":\"Correct and concise: male (sex==0) maps to column 1 and female to column 0 via band*2+col flattening, with all required filters applied. Single bincount pass is efficient.\",\"confidence\":0.93},\"C\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":9,\"overall\":89,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"On the nonempty path, counts dtype inherits bincount's platform default (intp) rather than being explicitly int64; only differs on 32-bit builds\"],\"summary\":\"Correct column mapping (female col 0 via 1-s flattening) and filtering, with clear docstring. The reshape path does not force int64 dtype, a platform-dependent nit otherwise harmless.\",\"confidence\":0.9},\"D\":{\"correctness\":10,\"numerics\":10,\"clarity\":7,\"efficiency\":8,\"overall\":87,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"np.add.at is significantly slower than bincount; no docstring\"],\"summary\":\"Correct counts and column ordering using np.add.at on an int64 array; all filters and half-open semantics are right. np.add.at is a needlessly slow accumulation path for this task.\",\"confidence\":0.92},\"E\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":92,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"Defensive [:p] truncation is unnecessary given range filtering\"],\"summary\":\"Clean, correct implementation with docstring stating complexity; female (sex==1) to column 0, exact filtering of non-finite and out-of-range values, int64 output preserved by slice assignment.\",\"confidence\":0.94},\"F\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":9,\"overall\":90,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"No docstring; range filtering done indirectly via band-index bounds (correct but less transparent)\"],\"summary\":\"Correct handling of half-open bands (bounds enforced via idx in [0,p)), exact sex filtering with sensible int/float dtype awareness, and correct column order. Lacks a docstring but logic is sound.\",\"confidence\":0.92},\"G\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":9,\"overall\":89,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"No docstring; early-return path duplicates zero-count construction\"],\"summary\":\"Correct implementation with explicit int64 casts, p==0 edge handling, and proper female/male column stacking. All required filters and half-open semantics are honored.\",\"confidence\":0.92},\"H\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":92,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"None significant\"],\"summary\":\"Correct, well-documented solution with exact comparisons, correct column ordering, and empty-input guards. bincount results are cast into int64 slices, guaranteeing the return dtype.\",\"confidence\":0.94},\"I\":{\"correctness\":10,\"numerics\":10,\"clarity\":7,\"efficiency\":8,\"overall\":87,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"np.add.at is slow relative to bincount; no docstring\"],\"summary\":\"Correct counts and column assignment via np.add.at on column views (which correctly write through to the base array). All filters and band semantics are right, but the accumulation method is inefficient.\",\"confidence\":0.9},\"J\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":92,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"fem.any()/mal.any() guards are unnecessary since bincount handles empty inputs\"],\"summary\":\"Correct, clearly documented implementation with proper filtering, half-open banding, and female-first column order; int64 dtype preserved via slice assignment. Minor redundant guards only.\",\"confidence\":0.94},\"K\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":9,\"overall\":90,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"Uses ~female for male, safe only because validity already restricts sex to {0,1} (it does, but it is implicit)\"],\"summary\":\"Correct implementation with docstring; the ~female complement for the male column is valid given the prior sex filter, and dtype is preserved by int64 slice assignment. Truncating [:p] is harmless.\",\"confidence\":0.92},\"L\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":92,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"Sex validity (==0|==1) not applied before searchsorted; harmless since only s==0/s==1 entries are counted\"],\"summary\":\"Correct and well-documented, including honest complexity and memory claims; non-{0,1} sexes are effectively dropped by only bincounting s==1 and s==0 subsets, and int64 is preserved by slice assignment.\",\"confidence\":0.93},\"M\":{\"correctness\":0,\"numerics\":0,\"clarity\":0,\"efficiency\":0,\"overall\":0,\"defect_level\":\"critical\",\"major_defects\":[\"No code submitted\"],\"minor_defects\":[],\"summary\":\"No submission.\",\"confidence\":1.0}},\"ranking\":[[\"A\"],[\"E\",\"H\",\"J\",\"L\"],[\"B\",\"F\",\"K\"],[\"C\",\"G\"],[\"D\",\"I\"],[\"M\"]],\"notes\":\"All eleven submitted candidates are functionally correct (right column order, half-open semantics, exact sex filtering, non-finite/out-of-range exclusion); differences are clarity, docstrings, and accumulation strategy (bincount vs np.add.at). C has a platform-dependent dtype nit; M is a no-submission.\"}"
+}

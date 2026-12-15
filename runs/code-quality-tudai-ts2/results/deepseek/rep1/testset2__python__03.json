@@ -1,0 +1,260 @@
+{
+  "judge": "deepseek",
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+  "question_key": "testset2/python/03",
+  "repeat": 1,
+  "timestamp_utc": "2026-12-15T12:22:09.539052+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 92,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct implementation with validation, NaN-aware type-7 percentiles, warning suppression, and input preservation.",
+        "confidence": 0.95
+      },
+      "B": {
+        "correctness": 4,
+        "numerics": 9,
+        "clarity": 7,
+        "efficiency": 8,
+        "overall": 50,
+        "defect_level": "major",
+        "major_defects": [
+          "Returns only (lower, upper, n_rows) instead of the required (diff, lo, hi, nb); diff is computed but discarded."
+        ],
+        "minor_defects": [],
+        "summary": "Percentile logic is sound, but the required diff output is missing from the return tuple.",
+        "confidence": 0.95
+      },
+      "C": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 93,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct implementation with robust validation, float64 arithmetic, warning suppression, and input preservation.",
+        "confidence": 0.95
+      },
+      "D": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 8,
+        "efficiency": 8,
+        "overall": 90,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Filters with np.isfinite, so Inf values are ignored rather than included in percentiles."
+        ],
+        "summary": "Correct type-7 percentile implementation for NaN-containing data; only Inf handling is questionable.",
+        "confidence": 0.9
+      },
+      "E": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 94,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct vectorized type-7 percentile implementation; handles NaNs and all-NaN columns without warnings and preserves inputs.",
+        "confidence": 0.95
+      },
+      "F": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 91,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct implementation using nanpercentile with warning suppression and proper validation.",
+        "confidence": 0.95
+      },
+      "G": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 8,
+        "efficiency": 8,
+        "overall": 88,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Docstring claims O(nb*m) time, but per-column percentile sorting is O(nb*m*log nb).",
+          "Filters with np.isfinite, ignoring Inf values."
+        ],
+        "summary": "Correct for NaN data, but the stated complexity is inaccurate and Inf values are filtered out.",
+        "confidence": 0.9
+      },
+      "H": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 91,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct implementation that excludes all-NaN columns before nanpercentile, avoiding warnings.",
+        "confidence": 0.95
+      },
+      "I": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 90,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Treats Inf-only columns as all-NaN via np.isfinite, returning NaN instead of an Inf-based percentile."
+        ],
+        "summary": "Correct for NaN data and avoids all-NaN warnings, with a minor Inf-only edge case.",
+        "confidence": 0.9
+      },
+      "J": {
+        "correctness": 8,
+        "numerics": 6,
+        "clarity": 8,
+        "efficiency": 8,
+        "overall": 70,
+        "defect_level": "major",
+        "major_defects": [
+          "Does not cast inputs to float64; diff and intermediate arithmetic can be integer or float32, violating the double-precision requirement."
+        ],
+        "minor_defects": [
+          "Manual interpolation can produce NaN when Inf values are involved."
+        ],
+        "summary": "Returns the correct tuple and handles NaNs, but fails the explicit double-precision requirement for non-float64 inputs.",
+        "confidence": 0.9
+      },
+      "K": {
+        "correctness": 4,
+        "numerics": 9,
+        "clarity": 7,
+        "efficiency": 8,
+        "overall": 48,
+        "defect_level": "major",
+        "major_defects": [
+          "Returns only (lower, upper, n_rows) instead of the required (diff, lo, hi, nb); diff is computed but discarded."
+        ],
+        "minor_defects": [
+          "Docstring claims O(nb*m) time despite per-column sorting being O(nb*m*log nb)."
+        ],
+        "summary": "Percentile logic is sound, but the required diff output is missing and the complexity claim is inaccurate.",
+        "confidence": 0.95
+      },
+      "L": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 8,
+        "overall": 90,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Interpolation with Inf values can produce NaN (e.g., Inf-Inf), though NaN handling is correct."
+        ],
+        "summary": "Correct type-7 percentile implementation for NaN data; only Inf interpolation is fragile.",
+        "confidence": 0.9
+      },
+      "M": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 8,
+        "overall": 90,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Filters with np.isfinite, ignoring Inf values."
+        ],
+        "summary": "Correct implementation for NaN data with proper validation and warning-free all-NaN handling.",
+        "confidence": 0.9
+      }
+    },
+    "ranking": [
+      [
+        "E"
+      ],
+      [
+        "C"
+      ],
+      [
+        "A"
+      ],
+      [
+        "F",
+        "H"
+      ],
+      [
+        "D",
+        "I",
+        "L",
+        "M"
+      ],
+      [
+        "G"
+      ],
+      [
+        "J"
+      ],
+      [
+        "B"
+      ],
+      [
+        "K"
+      ]
+    ],
+    "notes": "B and K omit the required diff output; J lacks float64 casting. Other submissions are correct for NaN data, with minor Inf-handling or complexity-claim issues."
+  },
+  "transport": {
+    "latency_s": 102.03724908828735,
+    "model_requested": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "model_returned": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "litellm_model_name": "hosted_vllm/deepseek-ai/DeepSeek-V4.1-Flash",
+    "usage": {
+      "completion_tokens": 20884,
+      "prompt_tokens": 8550,
+      "total_tokens": 29434,
+      "completion_tokens_details": {
+        "reasoning_tokens": 19616
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 704,
+        "created_cache_tokens": 7808
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.013709412",
+      "x-litellm-response-cost-original": "0.013709412",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "0.0011769",
+      "x-litellm-response-cost-output": "0.0125304",
+      "x-litellm-response-cost-cache-read": "2.112e-06",
+      "x-litellm-response-cost-reasoning": "0.0117696",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "59",
+      "x-ratelimit-model_per_key-limit-requests": "60",
+      "x-ratelimit-model_per_key-remaining-tokens": "19999",
+      "x-ratelimit-model_per_key-limit-tokens": "20000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "4",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "6"
+    }
+  },
+  "raw_content": "{\"samples\":{\"A\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":92,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct implementation with validation, NaN-aware type-7 percentiles, warning suppression, and input preservation.\",\"confidence\":0.95},\"B\":{\"correctness\":4,\"numerics\":9,\"clarity\":7,\"efficiency\":8,\"overall\":50,\"defect_level\":\"major\",\"major_defects\":[\"Returns only (lower, upper, n_rows) instead of the required (diff, lo, hi, nb); diff is computed but discarded.\"],\"minor_defects\":[],\"summary\":\"Percentile logic is sound, but the required diff output is missing from the return tuple.\",\"confidence\":0.95},\"C\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":93,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct implementation with robust validation, float64 arithmetic, warning suppression, and input preservation.\",\"confidence\":0.95},\"D\":{\"correctness\":10,\"numerics\":9,\"clarity\":8,\"efficiency\":8,\"overall\":90,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Filters with np.isfinite, so Inf values are ignored rather than included in percentiles.\"],\"summary\":\"Correct type-7 percentile implementation for NaN-containing data; only Inf handling is questionable.\",\"confidence\":0.9},\"E\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":10,\"overall\":94,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct vectorized type-7 percentile implementation; handles NaNs and all-NaN columns without warnings and preserves inputs.\",\"confidence\":0.95},\"F\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":91,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct implementation using nanpercentile with warning suppression and proper validation.\",\"confidence\":0.95},\"G\":{\"correctness\":10,\"numerics\":9,\"clarity\":8,\"efficiency\":8,\"overall\":88,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Docstring claims O(nb*m) time, but per-column percentile sorting is O(nb*m*log nb).\",\"Filters with np.isfinite, ignoring Inf values.\"],\"summary\":\"Correct for NaN data, but the stated complexity is inaccurate and Inf values are filtered out.\",\"confidence\":0.9},\"H\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":91,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct implementation that excludes all-NaN columns before nanpercentile, avoiding warnings.\",\"confidence\":0.95},\"I\":{\"correctness\":10,\"numerics\":9,\"clarity\":9,\"efficiency\":9,\"overall\":90,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Treats Inf-only columns as all-NaN via np.isfinite, returning NaN instead of an Inf-based percentile.\"],\"summary\":\"Correct for NaN data and avoids all-NaN warnings, with a minor Inf-only edge case.\",\"confidence\":0.9},\"J\":{\"correctness\":8,\"numerics\":6,\"clarity\":8,\"efficiency\":8,\"overall\":70,\"defect_level\":\"major\",\"major_defects\":[\"Does not cast inputs to float64; diff and intermediate arithmetic can be integer or float32, violating the double-precision requirement.\"],\"minor_defects\":[\"Manual interpolation can produce NaN when Inf values are involved.\"],\"summary\":\"Returns the correct tuple and handles NaNs, but fails the explicit double-precision requirement for non-float64 inputs.\",\"confidence\":0.9},\"K\":{\"correctness\":4,\"numerics\":9,\"clarity\":7,\"efficiency\":8,\"overall\":48,\"defect_level\":\"major\",\"major_defects\":[\"Returns only (lower, upper, n_rows) instead of the required (diff, lo, hi, nb); diff is computed but discarded.\"],\"minor_defects\":[\"Docstring claims O(nb*m) time despite per-column sorting being O(nb*m*log nb).\"],\"summary\":\"Percentile logic is sound, but the required diff output is missing and the complexity claim is inaccurate.\",\"confidence\":0.95},\"L\":{\"correctness\":10,\"numerics\":9,\"clarity\":9,\"efficiency\":8,\"overall\":90,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Interpolation with Inf values can produce NaN (e.g., Inf-Inf), though NaN handling is correct.\"],\"summary\":\"Correct type-7 percentile implementation for NaN data; only Inf interpolation is fragile.\",\"confidence\":0.9},\"M\":{\"correctness\":10,\"numerics\":9,\"clarity\":9,\"efficiency\":8,\"overall\":90,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Filters with np.isfinite, ignoring Inf values.\"],\"summary\":\"Correct implementation for NaN data with proper validation and warning-free all-NaN handling.\",\"confidence\":0.9}},\"ranking\":[[\"E\"],[\"C\"],[\"A\"],[\"F\",\"H\"],[\"D\",\"I\",\"L\",\"M\"],[\"G\"],[\"J\"],[\"B\"],[\"K\"]],\"notes\":\"B and K omit the required diff output; J lacks float64 casting. Other submissions are correct for NaN data, with minor Inf-handling or complexity-claim issues.\"}"
+}

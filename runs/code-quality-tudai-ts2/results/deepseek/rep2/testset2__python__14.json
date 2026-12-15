@@ -1,0 +1,261 @@
+{
+  "judge": "deepseek",
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+  "question_key": "testset2/python/14",
+  "repeat": 2,
+  "timestamp_utc": "2026-12-15T13:01:01.724496+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 93,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Docstring calls the closed-form fit 'exact' though floating-point arithmetic is not exact."
+        ],
+        "summary": "Correct centered closed-form parabola refinement; handles increasing/decreasing frequencies, endpoints, non-finite/nonnegative curvature, interval checks, and zero vertex. Only a minor documentation overclaim.",
+        "confidence": 0.95
+      },
+      "B": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "C": {
+        "correctness": 9,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 85,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Returns periods[i] when the vertex frequency is exactly zero, whereas the spec's fallback list does not include zero and otherwise asks for the reciprocal.",
+          "Docstring omits the zero-vertex fallback."
+        ],
+        "summary": "Correct stable parabola fit and interval handling, but adds an unrequested zero-vertex fallback to periods[i] instead of returning the reciprocal.",
+        "confidence": 0.9
+      },
+      "D": {
+        "correctness": 6,
+        "numerics": 8,
+        "clarity": 8,
+        "efficiency": 8,
+        "overall": 60,
+        "defect_level": "major",
+        "major_defects": [
+          "Interval check uses vertex < x0 or vertex > x2, assuming increasing freqs; for decreasing freqs it always rejects a valid interior vertex and returns periods[i]."
+        ],
+        "minor_defects": [
+          "Uses np.nonzero(P == maxv) allocating O(n) extra memory instead of np.argmax.",
+          "Returns np.float64 rather than Python float in some paths."
+        ],
+        "summary": "Algebraically correct parabola fit, but the vertex interval test is wrong for decreasing frequency arrays, causing valid refinements to be discarded.",
+        "confidence": 0.98
+      },
+      "E": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 10,
+        "overall": 91,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct centered parabola refinement with duplicate-frequency guard and proper increasing/decreasing interval handling; no substantive defects.",
+        "confidence": 0.95
+      },
+      "F": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "G": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "H": {
+        "correctness": 9,
+        "numerics": 6,
+        "clarity": 8,
+        "efficiency": 8,
+        "overall": 65,
+        "defect_level": "major",
+        "major_defects": [
+          "Uses a raw Vandermonde np.linalg.solve, which is ill-conditioned for large frequency offsets and can lose precision or produce a wrong vertex on valid inputs."
+        ],
+        "minor_defects": [],
+        "summary": "Algebraically correct parabola fit, but the raw Vandermonde solve is numerically unstable for large frequency offsets and can return inaccurate results.",
+        "confidence": 0.85
+      },
+      "I": {
+        "correctness": 10,
+        "numerics": 8,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 86,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Lagrange formula uses raw P values rather than differences, so large constant baselines can cause cancellation in a and b."
+        ],
+        "summary": "Correct Lagrange-based parabola fit with proper interval handling, but less numerically robust than centered/difference formulations for large P baselines.",
+        "confidence": 0.9
+      },
+      "J": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "K": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 10,
+        "overall": 92,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct centered closed-form refinement with errstate handling, proper interval check for both frequency directions, and no substantive defects.",
+        "confidence": 0.95
+      },
+      "L": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 94,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct stable slope-based parabola refinement, handles both frequency directions, duplicates, non-finite/nonnegative curvature, interval, and zero vertex; clean and efficient.",
+        "confidence": 0.95
+      },
+      "M": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 93,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct centered/difference parabola refinement with proper interval handling and input preservation; no substantive defects.",
+        "confidence": 0.95
+      }
+    },
+    "ranking": [
+      [
+        "L"
+      ],
+      [
+        "A",
+        "M"
+      ],
+      [
+        "K"
+      ],
+      [
+        "E"
+      ],
+      [
+        "I"
+      ],
+      [
+        "C"
+      ],
+      [
+        "H"
+      ],
+      [
+        "D"
+      ],
+      [
+        "B",
+        "F",
+        "G",
+        "J"
+      ]
+    ],
+    "notes": "B, F, G, and J have no submissions. D fails decreasing-frequency inputs; H has a significant Vandermonde conditioning issue."
+  },
+  "transport": {
+    "latency_s": 181.83794403076172,
+    "model_requested": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "model_returned": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "litellm_model_name": "hosted_vllm/deepseek-ai/DeepSeek-V4.1-Flash",
+    "usage": {
+      "completion_tokens": 27603,
+      "prompt_tokens": 4890,
+      "total_tokens": 32493,
+      "completion_tokens_details": {
+        "reasoning_tokens": 25928
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 960,
+        "created_cache_tokens": 3904
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.017154179999999998",
+      "x-litellm-response-cost-original": "0.017154179999999998",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "0.0005895",
+      "x-litellm-response-cost-output": "0.016561799999999998",
+      "x-litellm-response-cost-cache-read": "2.88e-06",
+      "x-litellm-response-cost-reasoning": "0.015556799999999999",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "58",
+      "x-ratelimit-model_per_key-limit-requests": "60",
+      "x-ratelimit-model_per_key-remaining-tokens": "19998",
+      "x-ratelimit-model_per_key-limit-tokens": "20000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "2",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "6"
+    }
+  },
+  "raw_content": "{\n  \"samples\": {\n    \"A\": {\n      \"correctness\": 10,\n      \"numerics\": 10,\n      \"clarity\": 9,\n      \"efficiency\": 10,\n      \"overall\": 93,\n      \"defect_level\": \"minor\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"Docstring calls the closed-form fit 'exact' though floating-point arithmetic is not exact.\"\n      ],\n      \"summary\": \"Correct centered closed-form parabola refinement; handles increasing/decreasing frequencies, endpoints, non-finite/nonnegative curvature, interval checks, and zero vertex. Only a minor documentation overclaim.\",\n      \"confidence\": 0.95\n    },\n    \"B\": {\n      \"correctness\": 0,\n      \"numerics\": 0,\n      \"clarity\": 0,\n      \"efficiency\": 0,\n      \"overall\": 0,\n      \"defect_level\": \"critical\",\n      \"major_defects\": [\"No code submitted\"],\n      \"minor_defects\": [],\n      \"summary\": \"No submission.\",\n      \"confidence\": 1.0\n    },\n    \"C\": {\n      \"correctness\": 9,\n      \"numerics\": 9,\n      \"clarity\": 9,\n      \"efficiency\": 10,\n      \"overall\": 85,\n      \"defect_level\": \"minor\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"Returns periods[i] when the vertex frequency is exactly zero, whereas the spec's fallback list does not include zero and otherwise asks for the reciprocal.\",\n        \"Docstring omits the zero-vertex fallback.\"\n      ],\n      \"summary\": \"Correct stable parabola fit and interval handling, but adds an unrequested zero-vertex fallback to periods[i] instead of returning the reciprocal.\",\n      \"confidence\": 0.9\n    },\n    \"D\": {\n      \"correctness\": 6,\n      \"numerics\": 8,\n      \"clarity\": 8,\n      \"efficiency\": 8,\n      \"overall\": 60,\n      \"defect_level\": \"major\",\n      \"major_defects\": [\n        \"Interval check uses vertex < x0 or vertex > x2, assuming increasing freqs; for decreasing freqs it always rejects a valid interior vertex and returns periods[i].\"\n      ],\n      \"minor_defects\": [\n        \"Uses np.nonzero(P == maxv) allocating O(n) extra memory instead of np.argmax.\",\n        \"Returns np.float64 rather than Python float in some paths.\"\n      ],\n      \"summary\": \"Algebraically correct parabola fit, but the vertex interval test is wrong for decreasing frequency arrays, causing valid refinements to be discarded.\",\n      \"confidence\": 0.98\n    },\n    \"E\": {\n      \"correctness\": 10,\n      \"numerics\": 10,\n      \"clarity\": 8,\n      \"efficiency\": 10,\n      \"overall\": 91,\n      \"defect_level\": \"none\",\n      \"major_defects\": [],\n      \"minor_defects\": [],\n      \"summary\": \"Correct centered parabola refinement with duplicate-frequency guard and proper increasing/decreasing interval handling; no substantive defects.\",\n      \"confidence\": 0.95\n    },\n    \"F\": {\n      \"correctness\": 0,\n      \"numerics\": 0,\n      \"clarity\": 0,\n      \"efficiency\": 0,\n      \"overall\": 0,\n      \"defect_level\": \"critical\",\n      \"major_defects\": [\"No code submitted\"],\n      \"minor_defects\": [],\n      \"summary\": \"No submission.\",\n      \"confidence\": 1.0\n    },\n    \"G\": {\n      \"correctness\": 0,\n      \"numerics\": 0,\n      \"clarity\": 0,\n      \"efficiency\": 0,\n      \"overall\": 0,\n      \"defect_level\": \"critical\",\n      \"major_defects\": [\"No code submitted\"],\n      \"minor_defects\": [],\n      \"summary\": \"No submission.\",\n      \"confidence\": 1.0\n    },\n    \"H\": {\n      \"correctness\": 9,\n      \"numerics\": 6,\n      \"clarity\": 8,\n      \"efficiency\": 8,\n      \"overall\": 65,\n      \"defect_level\": \"major\",\n      \"major_defects\": [\n        \"Uses a raw Vandermonde np.linalg.solve, which is ill-conditioned for large frequency offsets and can lose precision or produce a wrong vertex on valid inputs.\"\n      ],\n      \"minor_defects\": [],\n      \"summary\": \"Algebraically correct parabola fit, but the raw Vandermonde solve is numerically unstable for large frequency offsets and can return inaccurate results.\",\n      \"confidence\": 0.85\n    },\n    \"I\": {\n      \"correctness\": 10,\n      \"numerics\": 8,\n      \"clarity\": 8,\n      \"efficiency\": 9,\n      \"overall\": 86,\n      \"defect_level\": \"minor\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"Lagrange formula uses raw P values rather than differences, so large constant baselines can cause cancellation in a and b.\"\n      ],\n      \"summary\": \"Correct Lagrange-based parabola fit with proper interval handling, but less numerically robust than centered/difference formulations for large P baselines.\",\n      \"confidence\": 0.9\n    },\n    \"J\": {\n      \"correctness\": 0,\n      \"numerics\": 0,\n      \"clarity\": 0,\n      \"efficiency\": 0,\n      \"overall\": 0,\n      \"defect_level\": \"critical\",\n      \"major_defects\": [\"No code submitted\"],\n      \"minor_defects\": [],\n      \"summary\": \"No submission.\",\n      \"confidence\": 1.0\n    },\n    \"K\": {\n      \"correctness\": 10,\n      \"numerics\": 10,\n      \"clarity\": 8,\n      \"efficiency\": 10,\n      \"overall\": 92,\n      \"defect_level\": \"none\",\n      \"major_defects\": [],\n      \"minor_defects\": [],\n      \"summary\": \"Correct centered closed-form refinement with errstate handling, proper interval check for both frequency directions, and no substantive defects.\",\n      \"confidence\": 0.95\n    },\n    \"L\": {\n      \"correctness\": 10,\n      \"numerics\": 10,\n      \"clarity\": 9,\n      \"efficiency\": 10,\n      \"overall\": 94,\n      \"defect_level\": \"none\",\n      \"major_defects\": [],\n      \"minor_defects\": [],\n      \"summary\": \"Correct stable slope-based parabola refinement, handles both frequency directions, duplicates, non-finite/nonnegative curvature, interval, and zero vertex; clean and efficient.\",\n      \"confidence\": 0.95\n    },\n    \"M\": {\n      \"correctness\": 10,\n      \"numerics\": 10,\n      \"clarity\": 9,\n      \"efficiency\": 10,\n      \"overall\": 93,\n      \"defect_level\": \"none\",\n      \"major_defects\": [],\n      \"minor_defects\": [],\n      \"summary\": \"Correct centered/difference parabola refinement with proper interval handling and input preservation; no substantive defects.\",\n      \"confidence\": 0.95\n    }\n  },\n  \"ranking\": [\n    [\"L\"],\n    [\"A\", \"M\"],\n    [\"K\"],\n    [\"E\"],\n    [\"I\"],\n    [\"C\"],\n    [\"H\"],\n    [\"D\"],\n    [\"B\", \"F\", \"G\", \"J\"]\n  ],\n  \"notes\": \"B, F, G, and J have no submissions. D fails decreasing-frequency inputs; H has a significant Vandermonde conditioning issue.\"\n}"
+}

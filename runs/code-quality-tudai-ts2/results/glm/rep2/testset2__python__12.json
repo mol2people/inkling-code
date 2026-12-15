@@ -1,0 +1,239 @@
+{
+  "judge": "glm",
+  "model": "zai-org/GLM-5.3",
+  "question_key": "testset2/python/12",
+  "repeat": 2,
+  "timestamp_utc": "2026-12-15T12:52:22.236552+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 9,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 10,
+        "overall": 87,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "No common-length alignment/truncation of the three inputs; assumes equal lengths (crashes if dates shorter than s/e)"
+        ],
+        "summary": "Correct implementation of the full contract with proper ddof=1 moments, gap filtering, and clipping, but it does not align vectors to a common length as the spec suggests. Numerically sound two-pass covariance.",
+        "confidence": null
+      },
+      "B": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 92,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct, well-documented implementation that aligns via broadcasting (superset of truncation) and preserves inputs by copying broadcast views. All thresholds, ddof=1 moments, and NaN guards match the spec.",
+        "confidence": null
+      },
+      "C": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 93,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Clean, correct implementation with accurate docstring; indexing via flatnonzero keeps kept-point deltas and gap masks consistent, and ddof=1 variance/covariance and NaN guards match the spec exactly.",
+        "confidence": null
+      },
+      "D": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 10,
+        "overall": 90,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct implementation with min-length alignment, explicit centered dot-product moments (ddof=1), and errstate guards. Slightly denser style and no docstring, but logic and numerics are sound.",
+        "confidence": null
+      },
+      "E": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 93,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct, concise implementation matching every contract detail (>=6 kept points, >=5 gaps in 1..3, sqrt(dt) scaling, ddof=1 moments, 1e-10 denominator guard, clipping). Docstring honestly states O(n)/O(g) complexity.",
+        "confidence": null
+      },
+      "F": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 93,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct implementation with common-length alignment, proper kept-index and gap filtering, ddof=1 variance and centered covariance, and all NaN guards. Clear docstring; integer date diffs handled correctly.",
+        "confidence": null
+      },
+      "G": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 92,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct implementation; np.cov(de, dp, ddof=1)[0,1] correctly yields the N-1 covariance, and all count thresholds and NaN guards match the spec. Assumes equal-length inputs (no truncation), which is acceptable for valid inputs.",
+        "confidence": null
+      },
+      "H": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "I": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 93,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct implementation that computes consecutive kept-point deltas via index pairs, matching the spec's gap filtering, sqrt(dt) scaling, ddof=1 moments, denominator guard, and clipping. Clear docstring.",
+        "confidence": null
+      },
+      "J": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 10,
+        "overall": 91,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct implementation with explicit centered moments and all spec guards; adds a harmless extra finite-dates check for float date inputs that never triggers for the specified integer dates. Slightly more branching than needed.",
+        "confidence": null
+      },
+      "K": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "L": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 93,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct implementation with min-length alignment, raveling, proper gap selection, dot-product ddof=1 moments, and all NaN guards; docstring accurately describes the method and failure conditions.",
+        "confidence": null
+      },
+      "M": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 10,
+        "overall": 90,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct implementation using np.var(ddof=1) and np.cov(ddof=1) with all required count thresholds and NaN guards. No docstring and slightly redundant recomputation of diffs, but logic is sound.",
+        "confidence": null
+      }
+    },
+    "ranking": [
+      [
+        "C",
+        "E",
+        "F",
+        "I",
+        "L"
+      ],
+      [
+        "B",
+        "G"
+      ],
+      [
+        "J"
+      ],
+      [
+        "D",
+        "M"
+      ],
+      [
+        "A"
+      ],
+      [
+        "H",
+        "K"
+      ]
+    ],
+    "notes": "All submitted candidates implement the contract correctly; differences are alignment robustness (A assumes equal lengths), documentation quality, and minor stylistic choices (np.cov vs manual centered sums). H and K are no-submissions."
+  },
+  "transport": {
+    "latency_s": 70.70090913772583,
+    "model_requested": "zai-org/GLM-5.3",
+    "model_returned": "zai-org/GLM-5.3",
+    "litellm_model_name": "hosted_vllm/zai-org/GLM-5.3",
+    "usage": {
+      "completion_tokens": 4088,
+      "prompt_tokens": 5614,
+      "total_tokens": 9702,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2873
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 960,
+        "created_cache_tokens": 4608
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.0247524",
+      "x-litellm-response-cost-original": "0.0247524",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "0.0065156",
+      "x-litellm-response-cost-output": "0.017987200000000002",
+      "x-litellm-response-cost-cache-read": "0.0002496",
+      "x-litellm-response-cost-reasoning": "0.0126412",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "19",
+      "x-ratelimit-model_per_key-limit-requests": "20",
+      "x-ratelimit-model_per_key-remaining-tokens": "5999",
+      "x-ratelimit-model_per_key-limit-tokens": "6000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "0",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "4"
+    }
+  },
+  "raw_content": "{\"samples\":{\"A\":{\"correctness\":9,\"numerics\":10,\"clarity\":8,\"efficiency\":10,\"overall\":87,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"No common-length alignment/truncation of the three inputs; assumes equal lengths (crashes if dates shorter than s/e)\"],\"summary\":\"Correct implementation of the full contract with proper ddof=1 moments, gap filtering, and clipping, but it does not align vectors to a common length as the spec suggests. Numerically sound two-pass covariance.\"},\"B\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":92,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct, well-documented implementation that aligns via broadcasting (superset of truncation) and preserves inputs by copying broadcast views. All thresholds, ddof=1 moments, and NaN guards match the spec.\"},\"C\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":10,\"overall\":93,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Clean, correct implementation with accurate docstring; indexing via flatnonzero keeps kept-point deltas and gap masks consistent, and ddof=1 variance/covariance and NaN guards match the spec exactly.\"},\"D\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":10,\"overall\":90,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct implementation with min-length alignment, explicit centered dot-product moments (ddof=1), and errstate guards. Slightly denser style and no docstring, but logic and numerics are sound.\"},\"E\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":10,\"overall\":93,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct, concise implementation matching every contract detail (>=6 kept points, >=5 gaps in 1..3, sqrt(dt) scaling, ddof=1 moments, 1e-10 denominator guard, clipping). Docstring honestly states O(n)/O(g) complexity.\"},\"F\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":10,\"overall\":93,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct implementation with common-length alignment, proper kept-index and gap filtering, ddof=1 variance and centered covariance, and all NaN guards. Clear docstring; integer date diffs handled correctly.\"},\"G\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":92,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct implementation; np.cov(de, dp, ddof=1)[0,1] correctly yields the N-1 covariance, and all count thresholds and NaN guards match the spec. Assumes equal-length inputs (no truncation), which is acceptable for valid inputs.\"},\"H\":{\"correctness\":0,\"numerics\":0,\"clarity\":0,\"efficiency\":0,\"overall\":0,\"defect_level\":\"critical\",\"major_defects\":[\"No code submitted\"],\"minor_defects\":[],\"summary\":\"No submission.\",\"confidence\":1.0},\"I\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":10,\"overall\":93,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct implementation that computes consecutive kept-point deltas via index pairs, matching the spec's gap filtering, sqrt(dt) scaling, ddof=1 moments, denominator guard, and clipping. Clear docstring.\"},\"J\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":10,\"overall\":91,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct implementation with explicit centered moments and all spec guards; adds a harmless extra finite-dates check for float date inputs that never triggers for the specified integer dates. Slightly more branching than needed.\"},\"K\":{\"correctness\":0,\"numerics\":0,\"clarity\":0,\"efficiency\":0,\"overall\":0,\"defect_level\":\"critical\",\"major_defects\":[\"No code submitted\"],\"minor_defects\":[],\"summary\":\"No submission.\",\"confidence\":1.0},\"L\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":10,\"overall\":93,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct implementation with min-length alignment, raveling, proper gap selection, dot-product ddof=1 moments, and all NaN guards; docstring accurately describes the method and failure conditions.\"},\"M\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":10,\"overall\":90,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct implementation using np.var(ddof=1) and np.cov(ddof=1) with all required count thresholds and NaN guards. No docstring and slightly redundant recomputation of diffs, but logic is sound.\"}},\"ranking\":[[\"C\",\"E\",\"F\",\"I\",\"L\"],[\"B\",\"G\"],[\"J\"],[\"D\",\"M\"],[\"A\"],[\"H\",\"K\"]],\"notes\":\"All submitted candidates implement the contract correctly; differences are alignment robustness (A assumes equal lengths), documentation quality, and minor stylistic choices (np.cov vs manual centered sums). H and K are no-submissions.\"}"
+}

@@ -1,0 +1,275 @@
+{
+  "judge": "deepseek",
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+  "question_key": "testset2/python/12",
+  "repeat": 2,
+  "timestamp_utc": "2026-12-15T12:56:59.024191+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 6,
+        "numerics": 9,
+        "clarity": 8,
+        "efficiency": 10,
+        "overall": 65,
+        "defect_level": "major",
+        "major_defects": [
+          "Does not align/truncate the three vectors to a common length; boolean mask indexing fails when lengths differ."
+        ],
+        "minor_defects": [
+          "Converts integer dates to float64, risking precision loss for very large dates."
+        ],
+        "summary": "Correct for equal-length inputs but fails the required alignment when vector lengths differ; otherwise uses the specified formulas.",
+        "confidence": 0.9
+      },
+      "B": {
+        "correctness": 6,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 68,
+        "defect_level": "major",
+        "major_defects": [
+          "Uses broadcasting rather than truncating to a common length; differing lengths can raise or produce a result inconsistent with alignment."
+        ],
+        "minor_defects": [
+          "Converts integer dates to float64."
+        ],
+        "summary": "Implements the statistical formula correctly for equal-length inputs, but its broadcast-based alignment is not the specified common-length alignment.",
+        "confidence": 0.85
+      },
+      "C": {
+        "correctness": 7,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 72,
+        "defect_level": "major",
+        "major_defects": [
+          "Does not truncate all three vectors to the common minimum length; fails if dates are shorter than s/e or if s/e lengths differ."
+        ],
+        "minor_defects": [],
+        "summary": "Correct for equal lengths and when dates are longer, but incomplete alignment handling.",
+        "confidence": 0.85
+      },
+      "D": {
+        "correctness": 9,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 90,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Converts integer dates to float64, risking precision loss for very large dates."
+        ],
+        "summary": "Correctly truncates to common length and implements the specified covariance/variance ratio; only minor date-precision concern.",
+        "confidence": 0.9
+      },
+      "E": {
+        "correctness": 6,
+        "numerics": 9,
+        "clarity": 7,
+        "efficiency": 10,
+        "overall": 63,
+        "defect_level": "major",
+        "major_defects": [
+          "Does not align/truncate the three vectors to a common length; boolean mask indexing fails when lengths differ."
+        ],
+        "minor_defects": [
+          "Claims O(g) memory although O(n) arrays are allocated; converts integer dates to float64."
+        ],
+        "summary": "Formula is correct for equal-length inputs, but alignment is missing and the stated memory complexity is inaccurate.",
+        "confidence": 0.9
+      },
+      "F": {
+        "correctness": 9,
+        "numerics": 10,
+        "clarity": 10,
+        "efficiency": 10,
+        "overall": 93,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Returns NaN if num/denom overflows to non-finite, whereas the spec clips after a finite numerator; edge case."
+        ],
+        "summary": "Clean, aligned implementation with correct formulas; only a minor edge-case deviation on non-finite ratio.",
+        "confidence": 0.9
+      },
+      "G": {
+        "correctness": 6,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 66,
+        "defect_level": "major",
+        "major_defects": [
+          "Does not align/truncate the three vectors to a common length; boolean mask indexing fails when lengths differ."
+        ],
+        "minor_defects": [
+          "Converts integer dates to float64."
+        ],
+        "summary": "Correct for equal-length inputs but fails required alignment for differing lengths.",
+        "confidence": 0.9
+      },
+      "H": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "I": {
+        "correctness": 9,
+        "numerics": 9,
+        "clarity": 10,
+        "efficiency": 10,
+        "overall": 91,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Converts integer dates to float64, risking precision loss for very large dates."
+        ],
+        "summary": "Correctly aligns to common length and implements the specified ratio; minor date-precision concern.",
+        "confidence": 0.9
+      },
+      "J": {
+        "correctness": 9,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 92,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Additionally drops non-finite dates (irrelevant for valid integer dates) and returns NaN if the ratio is non-finite."
+        ],
+        "summary": "Correctly aligns and computes the specified moments; minor extra guards do not affect valid integer-date inputs.",
+        "confidence": 0.9
+      },
+      "K": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "L": {
+        "correctness": 9,
+        "numerics": 9,
+        "clarity": 10,
+        "efficiency": 10,
+        "overall": 90,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Converts integer dates to float64, risking precision loss for very large dates."
+        ],
+        "summary": "Correctly aligns to common length and implements the specified ratio; minor date-precision concern.",
+        "confidence": 0.9
+      },
+      "M": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 95,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correctly aligns to common length, preserves integer dates, and implements the specified covariance/variance ratio with all guards.",
+        "confidence": 0.95
+      }
+    },
+    "ranking": [
+      [
+        "M"
+      ],
+      [
+        "F"
+      ],
+      [
+        "J"
+      ],
+      [
+        "I"
+      ],
+      [
+        "D",
+        "L"
+      ],
+      [
+        "C"
+      ],
+      [
+        "B"
+      ],
+      [
+        "G"
+      ],
+      [
+        "A"
+      ],
+      [
+        "E"
+      ],
+      [
+        "H",
+        "K"
+      ]
+    ],
+    "notes": "Most candidates implement the statistical formula correctly; the main differentiator is common-length alignment. M, F, J, I, D, and L truncate to the minimum length, while A, C, E, G, and B do not handle arbitrary differing lengths correctly."
+  },
+  "transport": {
+    "latency_s": 153.27935004234314,
+    "model_requested": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "model_returned": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "litellm_model_name": "hosted_vllm/deepseek-ai/DeepSeek-V4.1-Flash",
+    "usage": {
+      "completion_tokens": 20357,
+      "prompt_tokens": 5982,
+      "total_tokens": 26339,
+      "completion_tokens_details": {
+        "reasoning_tokens": 19037
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 960,
+        "created_cache_tokens": 4992
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.012970379999999998",
+      "x-litellm-response-cost-original": "0.012970379999999998",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "0.0007532999999999999",
+      "x-litellm-response-cost-output": "0.012214199999999998",
+      "x-litellm-response-cost-cache-read": "2.88e-06",
+      "x-litellm-response-cost-reasoning": "0.011422199999999999",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "59",
+      "x-ratelimit-model_per_key-limit-requests": "60",
+      "x-ratelimit-model_per_key-remaining-tokens": "19999",
+      "x-ratelimit-model_per_key-limit-tokens": "20000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "2",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "6"
+    }
+  },
+  "raw_content": "{\"samples\":{\"A\":{\"correctness\":6,\"numerics\":9,\"clarity\":8,\"efficiency\":10,\"overall\":65,\"defect_level\":\"major\",\"major_defects\":[\"Does not align/truncate the three vectors to a common length; boolean mask indexing fails when lengths differ.\"],\"minor_defects\":[\"Converts integer dates to float64, risking precision loss for very large dates.\"],\"summary\":\"Correct for equal-length inputs but fails the required alignment when vector lengths differ; otherwise uses the specified formulas.\",\"confidence\":0.9},\"B\":{\"correctness\":6,\"numerics\":9,\"clarity\":9,\"efficiency\":9,\"overall\":68,\"defect_level\":\"major\",\"major_defects\":[\"Uses broadcasting rather than truncating to a common length; differing lengths can raise or produce a result inconsistent with alignment.\"],\"minor_defects\":[\"Converts integer dates to float64.\"],\"summary\":\"Implements the statistical formula correctly for equal-length inputs, but its broadcast-based alignment is not the specified common-length alignment.\",\"confidence\":0.85},\"C\":{\"correctness\":7,\"numerics\":9,\"clarity\":9,\"efficiency\":10,\"overall\":72,\"defect_level\":\"major\",\"major_defects\":[\"Does not truncate all three vectors to the common minimum length; fails if dates are shorter than s/e or if s/e lengths differ.\"],\"minor_defects\":[],\"summary\":\"Correct for equal lengths and when dates are longer, but incomplete alignment handling.\",\"confidence\":0.85},\"D\":{\"correctness\":9,\"numerics\":9,\"clarity\":9,\"efficiency\":10,\"overall\":90,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Converts integer dates to float64, risking precision loss for very large dates.\"],\"summary\":\"Correctly truncates to common length and implements the specified covariance/variance ratio; only minor date-precision concern.\",\"confidence\":0.9},\"E\":{\"correctness\":6,\"numerics\":9,\"clarity\":7,\"efficiency\":10,\"overall\":63,\"defect_level\":\"major\",\"major_defects\":[\"Does not align/truncate the three vectors to a common length; boolean mask indexing fails when lengths differ.\"],\"minor_defects\":[\"Claims O(g) memory although O(n) arrays are allocated; converts integer dates to float64.\"],\"summary\":\"Formula is correct for equal-length inputs, but alignment is missing and the stated memory complexity is inaccurate.\",\"confidence\":0.9},\"F\":{\"correctness\":9,\"numerics\":10,\"clarity\":10,\"efficiency\":10,\"overall\":93,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Returns NaN if num/denom overflows to non-finite, whereas the spec clips after a finite numerator; edge case.\"],\"summary\":\"Clean, aligned implementation with correct formulas; only a minor edge-case deviation on non-finite ratio.\",\"confidence\":0.9},\"G\":{\"correctness\":6,\"numerics\":9,\"clarity\":9,\"efficiency\":10,\"overall\":66,\"defect_level\":\"major\",\"major_defects\":[\"Does not align/truncate the three vectors to a common length; boolean mask indexing fails when lengths differ.\"],\"minor_defects\":[\"Converts integer dates to float64.\"],\"summary\":\"Correct for equal-length inputs but fails required alignment for differing lengths.\",\"confidence\":0.9},\"H\":{\"correctness\":0,\"numerics\":0,\"clarity\":0,\"efficiency\":0,\"overall\":0,\"defect_level\":\"critical\",\"major_defects\":[\"No code submitted\"],\"minor_defects\":[],\"summary\":\"No submission.\",\"confidence\":1.0},\"I\":{\"correctness\":9,\"numerics\":9,\"clarity\":10,\"efficiency\":10,\"overall\":91,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Converts integer dates to float64, risking precision loss for very large dates.\"],\"summary\":\"Correctly aligns to common length and implements the specified ratio; minor date-precision concern.\",\"confidence\":0.9},\"J\":{\"correctness\":9,\"numerics\":10,\"clarity\":9,\"efficiency\":10,\"overall\":92,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Additionally drops non-finite dates (irrelevant for valid integer dates) and returns NaN if the ratio is non-finite.\"],\"summary\":\"Correctly aligns and computes the specified moments; minor extra guards do not affect valid integer-date inputs.\",\"confidence\":0.9},\"K\":{\"correctness\":0,\"numerics\":0,\"clarity\":0,\"efficiency\":0,\"overall\":0,\"defect_level\":\"critical\",\"major_defects\":[\"No code submitted\"],\"minor_defects\":[],\"summary\":\"No submission.\",\"confidence\":1.0},\"L\":{\"correctness\":9,\"numerics\":9,\"clarity\":10,\"efficiency\":10,\"overall\":90,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Converts integer dates to float64, risking precision loss for very large dates.\"],\"summary\":\"Correctly aligns to common length and implements the specified ratio; minor date-precision concern.\",\"confidence\":0.9},\"M\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":10,\"overall\":95,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correctly aligns to common length, preserves integer dates, and implements the specified covariance/variance ratio with all guards.\",\"confidence\":0.95}},\"ranking\":[[\"M\"],[\"F\"],[\"J\"],[\"I\"],[\"D\",\"L\"],[\"C\"],[\"B\"],[\"G\"],[\"A\"],[\"E\"],[\"H\",\"K\"]],\"notes\":\"Most candidates implement the statistical formula correctly; the main differentiator is common-length alignment. M, F, J, I, D, and L truncate to the minimum length, while A, C, E, G, and B do not handle arbitrary differing lengths correctly.\"}"
+}

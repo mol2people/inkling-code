@@ -1,0 +1,246 @@
+{
+  "judge": "deepseek",
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+  "question_key": "testset2/python/13",
+  "repeat": 3,
+  "timestamp_utc": "2026-12-15T13:14:08.627918+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 10,
+        "efficiency": 10,
+        "overall": 95,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Clean vectorized implementation; all formulas, masking, NaN handling, and return contract match the specification.",
+        "confidence": 0.99
+      },
+      "B": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "C": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 8,
+        "overall": 90,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Recomputes np.diff(f) inside each row integration and uses a Python loop; minor inefficiency."
+        ],
+        "summary": "Correct results and contract, but row-wise Python loop and repeated diff reduce efficiency.",
+        "confidence": 0.98
+      },
+      "D": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 93,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct implementation with NumPy trapezoid fallback; extra non-spec 2D P_obs branch is harmless.",
+        "confidence": 0.98
+      },
+      "E": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 10,
+        "efficiency": 10,
+        "overall": 94,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct vectorized implementation using manual trapezoid; matches contract.",
+        "confidence": 0.99
+      },
+      "F": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 7,
+        "overall": 88,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Python loop over null rows is less efficient than vectorized integration.",
+          "Complexity note claims O(b) extra memory, but per-row band slices require O(m) temporary memory."
+        ],
+        "summary": "Correct and readable, but row-wise loop and slightly inaccurate complexity note are minor drawbacks.",
+        "confidence": 0.97
+      },
+      "G": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 10,
+        "efficiency": 10,
+        "overall": 94,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct vectorized implementation with NumPy trapezoid fallback; matches contract.",
+        "confidence": 0.99
+      },
+      "H": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 90,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Uses np.trapezoid without a fallback for NumPy < 2.0."
+        ],
+        "summary": "Correct vectorized implementation; only minor compatibility risk from requiring np.trapezoid.",
+        "confidence": 0.95
+      },
+      "I": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "J": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 90,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Uses np.trapezoid without a fallback for NumPy < 2.0."
+        ],
+        "summary": "Correct implementation; minor compatibility risk from requiring np.trapezoid.",
+        "confidence": 0.95
+      },
+      "K": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 10,
+        "efficiency": 10,
+        "overall": 94,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct vectorized implementation using manual trapezoid; matches contract.",
+        "confidence": 0.99
+      },
+      "L": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 10,
+        "efficiency": 10,
+        "overall": 94,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct vectorized implementation using manual trapezoid; matches contract.",
+        "confidence": 0.99
+      },
+      "M": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 10,
+        "efficiency": 10,
+        "overall": 95,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Clean vectorized implementation with manual trapezoid; all formulas, masking, NaN handling, and return contract match the specification.",
+        "confidence": 0.99
+      }
+    },
+    "ranking": [
+      [
+        "A",
+        "M"
+      ],
+      [
+        "E",
+        "G",
+        "K",
+        "L"
+      ],
+      [
+        "D"
+      ],
+      [
+        "C",
+        "H",
+        "J"
+      ],
+      [
+        "F"
+      ],
+      [
+        "B",
+        "I"
+      ]
+    ],
+    "notes": "All submitted implementations are functionally correct; differences are minor efficiency and NumPy-version compatibility considerations."
+  },
+  "transport": {
+    "latency_s": 50.477473974227905,
+    "model_requested": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "model_returned": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "litellm_model_name": "hosted_vllm/deepseek-ai/DeepSeek-V4.1-Flash",
+    "usage": {
+      "completion_tokens": 8511,
+      "prompt_tokens": 5816,
+      "total_tokens": 14327,
+      "completion_tokens_details": {
+        "reasoning_tokens": 7438
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 1024,
+        "created_cache_tokens": 4736
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.0058284719999999995",
+      "x-litellm-response-cost-original": "0.0058284719999999995",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "0.0007188",
+      "x-litellm-response-cost-output": "0.005106599999999999",
+      "x-litellm-response-cost-cache-read": "3.072e-06",
+      "x-litellm-response-cost-reasoning": "0.004462799999999999",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "58",
+      "x-ratelimit-model_per_key-limit-requests": "60",
+      "x-ratelimit-model_per_key-remaining-tokens": "1038",
+      "x-ratelimit-model_per_key-limit-tokens": "20000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "4",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "6"
+    }
+  },
+  "raw_content": "{\"samples\":{\"A\":{\"correctness\":10,\"numerics\":10,\"clarity\":10,\"efficiency\":10,\"overall\":95,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Clean vectorized implementation; all formulas, masking, NaN handling, and return contract match the specification.\",\"confidence\":0.99},\"B\":{\"correctness\":0,\"numerics\":0,\"clarity\":0,\"efficiency\":0,\"overall\":0,\"defect_level\":\"critical\",\"major_defects\":[\"No code submitted\"],\"minor_defects\":[],\"summary\":\"No submission.\",\"confidence\":1.0},\"C\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":8,\"overall\":90,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Recomputes np.diff(f) inside each row integration and uses a Python loop; minor inefficiency.\"],\"summary\":\"Correct results and contract, but row-wise Python loop and repeated diff reduce efficiency.\",\"confidence\":0.98},\"D\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":93,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct implementation with NumPy trapezoid fallback; extra non-spec 2D P_obs branch is harmless.\",\"confidence\":0.98},\"E\":{\"correctness\":10,\"numerics\":10,\"clarity\":10,\"efficiency\":10,\"overall\":94,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct vectorized implementation using manual trapezoid; matches contract.\",\"confidence\":0.99},\"F\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":7,\"overall\":88,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Python loop over null rows is less efficient than vectorized integration.\",\"Complexity note claims O(b) extra memory, but per-row band slices require O(m) temporary memory.\"],\"summary\":\"Correct and readable, but row-wise loop and slightly inaccurate complexity note are minor drawbacks.\",\"confidence\":0.97},\"G\":{\"correctness\":10,\"numerics\":10,\"clarity\":10,\"efficiency\":10,\"overall\":94,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct vectorized implementation with NumPy trapezoid fallback; matches contract.\",\"confidence\":0.99},\"H\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":10,\"overall\":90,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Uses np.trapezoid without a fallback for NumPy < 2.0.\"],\"summary\":\"Correct vectorized implementation; only minor compatibility risk from requiring np.trapezoid.\",\"confidence\":0.95},\"I\":{\"correctness\":0,\"numerics\":0,\"clarity\":0,\"efficiency\":0,\"overall\":0,\"defect_level\":\"critical\",\"major_defects\":[\"No code submitted\"],\"minor_defects\":[],\"summary\":\"No submission.\",\"confidence\":1.0},\"J\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":10,\"overall\":90,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Uses np.trapezoid without a fallback for NumPy < 2.0.\"],\"summary\":\"Correct implementation; minor compatibility risk from requiring np.trapezoid.\",\"confidence\":0.95},\"K\":{\"correctness\":10,\"numerics\":10,\"clarity\":10,\"efficiency\":10,\"overall\":94,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct vectorized implementation using manual trapezoid; matches contract.\",\"confidence\":0.99},\"L\":{\"correctness\":10,\"numerics\":10,\"clarity\":10,\"efficiency\":10,\"overall\":94,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct vectorized implementation using manual trapezoid; matches contract.\",\"confidence\":0.99},\"M\":{\"correctness\":10,\"numerics\":10,\"clarity\":10,\"efficiency\":10,\"overall\":95,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Clean vectorized implementation with manual trapezoid; all formulas, masking, NaN handling, and return contract match the specification.\",\"confidence\":0.99}},\"ranking\":[[\"A\",\"M\"],[\"E\",\"G\",\"K\",\"L\"],[\"D\"],[\"C\",\"H\",\"J\"],[\"F\"],[\"B\",\"I\"]],\"notes\":\"All submitted implementations are functionally correct; differences are minor efficiency and NumPy-version compatibility considerations.\"}"
+}

@@ -1,0 +1,247 @@
+{
+  "judge": "glm",
+  "model": "zai-org/GLM-5.3",
+  "question_key": "testset2/python/07",
+  "repeat": 2,
+  "timestamp_utc": "2026-12-15T12:45:56.155599+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 8,
+        "overall": 90,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct greedy scan with exact integer searchsorted counts; gap check short-circuits cheaply. Standard O(n log n) per-candidate binary searches.",
+        "confidence": 0.95
+      },
+      "B": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "C": {
+        "correctness": 9,
+        "numerics": 8,
+        "clarity": 9,
+        "efficiency": 8,
+        "overall": 85,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Round-trips integer days through float64 (np.rint on float cast), which is unnecessary and loses exactness for |days| > 2^53"
+        ],
+        "summary": "Logically correct greedy implementation, but converts integer inputs to float and back, an avoidable precision hazard for large day values. Otherwise exact searchsorted counting and correct gap logic.",
+        "confidence": 0.9
+      },
+      "D": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 8,
+        "overall": 90,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct, exact integer implementation with clear docstring and cheap gap short-circuit. Per-candidate binary searches, O(n log n).",
+        "confidence": 0.95
+      },
+      "E": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 7,
+        "efficiency": 9,
+        "overall": 88,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "No docstring explaining method or complexity"
+        ],
+        "summary": "Fully vectorized (n,7) edge/searchsorted computation with correct block, total, and greedy gap logic. O(n) memory for the edge matrix; minimal prose.",
+        "confidence": 0.93
+      },
+      "F": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 8,
+        "overall": 90,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct exact-integer greedy using the candidate index directly for the window count. Honest O(n log n)/O(1) claims; standard per-candidate searches.",
+        "confidence": 0.95
+      },
+      "G": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 8,
+        "overall": 88,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "Odd conditional dtype handling (keeps float arrays as float) that adds complexity without benefit under the stated integer spec"
+        ],
+        "summary": "Correct greedy logic with exact counting; the dtype branch is harmless but unnecessary. Standard per-candidate binary searches.",
+        "confidence": 0.92
+      },
+      "H": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 90,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "Docstring is terse; no complexity statement"
+        ],
+        "summary": "Correct vectorized validity computation (six block passes plus total) followed by a proper greedy gap scan. Clean and efficient; light on explanation.",
+        "confidence": 0.93
+      },
+      "I": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 90,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "Greedy jump via nested searchsorted is correct but less immediately obvious than a linear scan"
+        ],
+        "summary": "Correct vectorized block/total counts and a clever equivalent greedy that jumps directly to the first valid candidate at or beyond s+180. All-integer arithmetic, O(n log n).",
+        "confidence": 0.92
+      },
+      "J": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 8,
+        "overall": 90,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct exact-integer greedy; check ordering (counts before gap) does not affect the result. Clear docstring with honest complexity claims.",
+        "confidence": 0.95
+      },
+      "K": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 8,
+        "overall": 88,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "No empty-input early return (harmless) and no complexity note"
+        ],
+        "summary": "Correct greedy implementation with exact searchsorted counts and proper gap logic. Straightforward and readable; standard per-candidate searches.",
+        "confidence": 0.95
+      },
+      "L": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 7,
+        "efficiency": 9,
+        "overall": 88,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "No docstring or complexity explanation"
+        ],
+        "summary": "Correct vectorized (n,7) edge computation with correct block, total, and greedy conditions. Efficient; minimal documentation.",
+        "confidence": 0.93
+      },
+      "M": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 92,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct vectorized cumulative block counts plus an equivalent greedy jump to the first valid candidate at or beyond s+180, all in exact integer arithmetic. Good docstring with honest complexity and invariance claims.",
+        "confidence": 0.93
+      }
+    },
+    "ranking": [
+      [
+        "M"
+      ],
+      [
+        "A",
+        "D",
+        "F",
+        "H",
+        "I",
+        "J"
+      ],
+      [
+        "E",
+        "K",
+        "L",
+        "G"
+      ],
+      [
+        "C"
+      ],
+      [
+        "B"
+      ]
+    ],
+    "notes": "All submitted implementations are logically correct (exact integer searchsorted counting, correct greedy 180-day gap); they differ mainly in vectorization and documentation. C is docked for routing integers through float64; B is absent."
+  },
+  "transport": {
+    "latency_s": 62.134742975234985,
+    "model_requested": "zai-org/GLM-5.3",
+    "model_returned": "zai-org/GLM-5.3",
+    "litellm_model_name": "hosted_vllm/zai-org/GLM-5.3",
+    "usage": {
+      "completion_tokens": 3988,
+      "prompt_tokens": 4494,
+      "total_tokens": 8482,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2750
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 896,
+        "created_cache_tokens": 3584
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.022817360000000002",
+      "x-litellm-response-cost-original": "0.022817360000000002",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "0.0050371999999999995",
+      "x-litellm-response-cost-output": "0.017547200000000002",
+      "x-litellm-response-cost-cache-read": "0.00023296",
+      "x-litellm-response-cost-reasoning": "0.012100000000000001",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "18",
+      "x-ratelimit-model_per_key-limit-requests": "20",
+      "x-ratelimit-model_per_key-remaining-tokens": "5998",
+      "x-ratelimit-model_per_key-limit-tokens": "6000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "1",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "4"
+    }
+  },
+  "raw_content": "{\"samples\":{\"A\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":8,\"overall\":90,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct greedy scan with exact integer searchsorted counts; gap check short-circuits cheaply. Standard O(n log n) per-candidate binary searches.\",\"confidence\":0.95},\"B\":{\"correctness\":0,\"numerics\":0,\"clarity\":0,\"efficiency\":0,\"overall\":0,\"defect_level\":\"critical\",\"major_defects\":[\"No code submitted\"],\"minor_defects\":[],\"summary\":\"No submission.\",\"confidence\":1.0},\"C\":{\"correctness\":9,\"numerics\":8,\"clarity\":9,\"efficiency\":8,\"overall\":85,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Round-trips integer days through float64 (np.rint on float cast), which is unnecessary and loses exactness for |days| > 2^53\"],\"summary\":\"Logically correct greedy implementation, but converts integer inputs to float and back, an avoidable precision hazard for large day values. Otherwise exact searchsorted counting and correct gap logic.\",\"confidence\":0.9},\"D\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":8,\"overall\":90,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct, exact integer implementation with clear docstring and cheap gap short-circuit. Per-candidate binary searches, O(n log n).\",\"confidence\":0.95},\"E\":{\"correctness\":10,\"numerics\":10,\"clarity\":7,\"efficiency\":9,\"overall\":88,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"No docstring explaining method or complexity\"],\"summary\":\"Fully vectorized (n,7) edge/searchsorted computation with correct block, total, and greedy gap logic. O(n) memory for the edge matrix; minimal prose.\",\"confidence\":0.93},\"F\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":8,\"overall\":90,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct exact-integer greedy using the candidate index directly for the window count. Honest O(n log n)/O(1) claims; standard per-candidate searches.\",\"confidence\":0.95},\"G\":{\"correctness\":10,\"numerics\":9,\"clarity\":9,\"efficiency\":8,\"overall\":88,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"Odd conditional dtype handling (keeps float arrays as float) that adds complexity without benefit under the stated integer spec\"],\"summary\":\"Correct greedy logic with exact counting; the dtype branch is harmless but unnecessary. Standard per-candidate binary searches.\",\"confidence\":0.92},\"H\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":9,\"overall\":90,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"Docstring is terse; no complexity statement\"],\"summary\":\"Correct vectorized validity computation (six block passes plus total) followed by a proper greedy gap scan. Clean and efficient; light on explanation.\",\"confidence\":0.93},\"I\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":9,\"overall\":90,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"Greedy jump via nested searchsorted is correct but less immediately obvious than a linear scan\"],\"summary\":\"Correct vectorized block/total counts and a clever equivalent greedy that jumps directly to the first valid candidate at or beyond s+180. All-integer arithmetic, O(n log n).\",\"confidence\":0.92},\"J\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":8,\"overall\":90,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct exact-integer greedy; check ordering (counts before gap) does not affect the result. Clear docstring with honest complexity claims.\",\"confidence\":0.95},\"K\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":8,\"overall\":88,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"No empty-input early return (harmless) and no complexity note\"],\"summary\":\"Correct greedy implementation with exact searchsorted counts and proper gap logic. Straightforward and readable; standard per-candidate searches.\",\"confidence\":0.95},\"L\":{\"correctness\":10,\"numerics\":10,\"clarity\":7,\"efficiency\":9,\"overall\":88,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"No docstring or complexity explanation\"],\"summary\":\"Correct vectorized (n,7) edge computation with correct block, total, and greedy conditions. Efficient; minimal documentation.\",\"confidence\":0.93},\"M\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":92,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct vectorized cumulative block counts plus an equivalent greedy jump to the first valid candidate at or beyond s+180, all in exact integer arithmetic. Good docstring with honest complexity and invariance claims.\",\"confidence\":0.93}},\"ranking\":[[\"M\"],[\"A\",\"D\",\"F\",\"H\",\"I\",\"J\"],[\"E\",\"K\",\"L\",\"G\"],[\"C\"],[\"B\"]],\"notes\":\"All submitted implementations are logically correct (exact integer searchsorted counting, correct greedy 180-day gap); they differ mainly in vectorization and documentation. C is docked for routing integers through float64; B is absent.\"}"
+}

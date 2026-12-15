@@ -1,0 +1,243 @@
+{
+  "judge": "deepseek",
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+  "question_key": "testset2/python/06",
+  "repeat": 3,
+  "timestamp_utc": "2026-12-15T13:10:41.691552+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 94,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct, vectorized implementation using searchsorted and bincount; filtering, column order, and return types are correct.",
+        "confidence": 0.99
+      },
+      "B": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "C": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 93,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct and efficient; filters before searchsorted and returns proper int64 counts and boolean mask.",
+        "confidence": 0.99
+      },
+      "D": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 93,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct flattened bincount implementation with proper female/male column mapping.",
+        "confidence": 0.99
+      },
+      "E": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 8,
+        "overall": 90,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Uses np.add.at instead of bincount, which is correct but slower."
+        ],
+        "summary": "Correct implementation; main drawback is slower accumulation via np.add.at.",
+        "confidence": 0.99
+      },
+      "F": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 10,
+        "efficiency": 10,
+        "overall": 95,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct, clear, and efficient; robustly handles sex dtype and non-finite values.",
+        "confidence": 0.99
+      },
+      "G": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 91,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Complexity statement is imprecise and searchsorted is applied to all ages before filtering."
+        ],
+        "summary": "Correct implementation; minor inefficiency and imprecise complexity note.",
+        "confidence": 0.99
+      },
+      "H": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 10,
+        "efficiency": 10,
+        "overall": 94,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct, clear, and efficient bincount implementation.",
+        "confidence": 0.99
+      },
+      "I": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 8,
+        "overall": 90,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Uses np.add.at instead of bincount, which is correct but slower."
+        ],
+        "summary": "Correct implementation; slower accumulation via np.add.at.",
+        "confidence": 0.99
+      },
+      "J": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 10,
+        "efficiency": 10,
+        "overall": 94,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct, clear, and efficient; filters before searchsorted and uses bincount.",
+        "confidence": 0.99
+      },
+      "K": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 10,
+        "efficiency": 10,
+        "overall": 94,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct, clear, and efficient bincount implementation.",
+        "confidence": 0.99
+      },
+      "L": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 10,
+        "overall": 90,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Docstring claims O(p) extra memory though temporary arrays are O(n); also claims all real comparisons are float64 while sex is not cast."
+        ],
+        "summary": "Correct and efficient, but complexity/memory documentation is inaccurate.",
+        "confidence": 0.99
+      },
+      "M": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 10,
+        "efficiency": 10,
+        "overall": 94,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct, clear, and efficient flattened bincount implementation.",
+        "confidence": 0.99
+      }
+    },
+    "ranking": [
+      [
+        "F"
+      ],
+      [
+        "A",
+        "H",
+        "J",
+        "K",
+        "M"
+      ],
+      [
+        "C",
+        "D"
+      ],
+      [
+        "G"
+      ],
+      [
+        "E",
+        "I",
+        "L"
+      ],
+      [
+        "B"
+      ]
+    ],
+    "notes": "All submitted implementations are functionally correct; ranking reflects minor differences in efficiency and documentation accuracy."
+  },
+  "transport": {
+    "latency_s": 117.17094111442566,
+    "model_requested": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "model_returned": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "litellm_model_name": "hosted_vllm/deepseek-ai/DeepSeek-V4.1-Flash",
+    "usage": {
+      "completion_tokens": 22264,
+      "prompt_tokens": 5364,
+      "total_tokens": 27628,
+      "completion_tokens_details": {
+        "reasoning_tokens": 21227
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 960,
+        "created_cache_tokens": 4352
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.014021879999999999",
+      "x-litellm-response-cost-original": "0.014021879999999999",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "0.0006606",
+      "x-litellm-response-cost-output": "0.0133584",
+      "x-litellm-response-cost-cache-read": "2.88e-06",
+      "x-litellm-response-cost-reasoning": "0.0127362",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "59",
+      "x-ratelimit-model_per_key-limit-requests": "60",
+      "x-ratelimit-model_per_key-remaining-tokens": "19999",
+      "x-ratelimit-model_per_key-limit-tokens": "20000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "3",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "6"
+    }
+  },
+  "raw_content": "{\"samples\":{\"A\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":10,\"overall\":94,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct, vectorized implementation using searchsorted and bincount; filtering, column order, and return types are correct.\",\"confidence\":0.99},\"B\":{\"correctness\":0,\"numerics\":0,\"clarity\":0,\"efficiency\":0,\"overall\":0,\"defect_level\":\"critical\",\"major_defects\":[\"No code submitted\"],\"minor_defects\":[],\"summary\":\"No submission.\",\"confidence\":1.0},\"C\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":10,\"overall\":93,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct and efficient; filters before searchsorted and returns proper int64 counts and boolean mask.\",\"confidence\":0.99},\"D\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":10,\"overall\":93,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct flattened bincount implementation with proper female/male column mapping.\",\"confidence\":0.99},\"E\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":8,\"overall\":90,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Uses np.add.at instead of bincount, which is correct but slower.\"],\"summary\":\"Correct implementation; main drawback is slower accumulation via np.add.at.\",\"confidence\":0.99},\"F\":{\"correctness\":10,\"numerics\":10,\"clarity\":10,\"efficiency\":10,\"overall\":95,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct, clear, and efficient; robustly handles sex dtype and non-finite values.\",\"confidence\":0.99},\"G\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":91,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Complexity statement is imprecise and searchsorted is applied to all ages before filtering.\"],\"summary\":\"Correct implementation; minor inefficiency and imprecise complexity note.\",\"confidence\":0.99},\"H\":{\"correctness\":10,\"numerics\":10,\"clarity\":10,\"efficiency\":10,\"overall\":94,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct, clear, and efficient bincount implementation.\",\"confidence\":0.99},\"I\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":8,\"overall\":90,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Uses np.add.at instead of bincount, which is correct but slower.\"],\"summary\":\"Correct implementation; slower accumulation via np.add.at.\",\"confidence\":0.99},\"J\":{\"correctness\":10,\"numerics\":10,\"clarity\":10,\"efficiency\":10,\"overall\":94,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct, clear, and efficient; filters before searchsorted and uses bincount.\",\"confidence\":0.99},\"K\":{\"correctness\":10,\"numerics\":10,\"clarity\":10,\"efficiency\":10,\"overall\":94,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct, clear, and efficient bincount implementation.\",\"confidence\":0.99},\"L\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":10,\"overall\":90,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Docstring claims O(p) extra memory though temporary arrays are O(n); also claims all real comparisons are float64 while sex is not cast.\"],\"summary\":\"Correct and efficient, but complexity/memory documentation is inaccurate.\",\"confidence\":0.99},\"M\":{\"correctness\":10,\"numerics\":10,\"clarity\":10,\"efficiency\":10,\"overall\":94,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct, clear, and efficient flattened bincount implementation.\",\"confidence\":0.99}},\"ranking\":[[\"F\"],[\"A\",\"H\",\"J\",\"K\",\"M\"],[\"C\",\"D\"],[\"G\"],[\"E\",\"I\",\"L\"],[\"B\"]],\"notes\":\"All submitted implementations are functionally correct; ranking reflects minor differences in efficiency and documentation accuracy.\"}"
+}

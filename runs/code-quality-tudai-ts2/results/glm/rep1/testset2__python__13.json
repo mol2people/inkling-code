@@ -1,0 +1,253 @@
+{
+  "judge": "glm",
+  "model": "zai-org/GLM-5.3",
+  "question_key": "testset2/python/13",
+  "repeat": 1,
+  "timestamp_utc": "2026-12-15T12:37:31.659297+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 93,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Clean, fully vectorized implementation with a correct last-axis trapezoid helper; all contract branches (band size, non-finite row dropping, b<2, se, p) match the spec exactly. Inputs are preserved and results returned as Python floats.",
+        "confidence": 0.95
+      },
+      "B": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 93,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "atleast_2d on P_null is harmless extra robustness beyond the stated 2-D contract"
+        ],
+        "summary": "Correct, vectorized solution using np.trapezoid with an np.trapz fallback for older NumPy; all edge cases and formulas match the spec. Returns proper float scalars and never mutates inputs.",
+        "confidence": 0.95
+      },
+      "C": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 10,
+        "overall": 90,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "Convoluted 2-D P_obs handling (returns array if multiple rows) is dead code for the stated 1-D contract and slightly obscures intent"
+        ],
+        "summary": "Correct for the specified 1-D P_obs case with proper tolerance window, row dropping, ddof=1 SE, and rank p-value. The extra multi-row P_obs branch is unnecessary but harmless.",
+        "confidence": 0.9
+      },
+      "D": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 8,
+        "overall": 88,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "Python loop over null rows instead of vectorized integration",
+          "Odd reshaping of 2-D P_obs inputs that is irrelevant to the 1-D contract"
+        ],
+        "summary": "All numerical results and contract branches are correct, with honest complexity documentation. Row-wise Python loop and unnecessary input reshaping make it less idiomatic and slightly slower than vectorized peers.",
+        "confidence": 0.9
+      },
+      "F": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 10,
+        "overall": 91,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct manual trapezoid implementation, fully vectorized, matching every contract branch including the tolerance window, non-finite row dropping, and p-value formula. Clear and dependency-light.",
+        "confidence": 0.95
+      },
+      "H": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 10,
+        "overall": 91,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct vectorized manual trapezoid with all spec branches handled exactly (band size, row dropping, ddof=1 SE, rank p-value). Straightforward and numerically sound.",
+        "confidence": 0.95
+      },
+      "I": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 10,
+        "overall": 91,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct, vectorized manual trapezoid implementation matching the spec on all branches. No documentation, but the code is simple and transparent.",
+        "confidence": 0.95
+      },
+      "J": {
+        "correctness": 9,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 10,
+        "overall": 86,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Uses np.trapezoid unconditionally, which raises AttributeError on NumPy < 2.0 (no np.trapz fallback)"
+        ],
+        "summary": "Numerically correct and vectorized with all contract branches satisfied, but the hard dependency on NumPy 2.0's np.trapezoid is a portability risk on older environments. Complexity claims in the docstring are accurate.",
+        "confidence": 0.85
+      },
+      "K": {
+        "correctness": 9,
+        "numerics": 10,
+        "clarity": 7,
+        "efficiency": 10,
+        "overall": 85,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Hard dependency on np.trapezoid (NumPy >= 2.0 only, no fallback)",
+          "Returns NumPy scalar types rather than Python floats; ravel of P_obs would silently misalign a genuine 2-D input"
+        ],
+        "summary": "Correct arithmetic and contract handling, but relies unconditionally on np.trapezoid and ravels P_obs, which is fragile if inputs deviate from the strict 1-D contract. Docstring slightly misstates the band as [lo, hi] without noting the tolerance.",
+        "confidence": 0.85
+      },
+      "L": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 10,
+        "overall": 91,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct vectorized manual trapezoid with exact contract fidelity on all branches. Simple, dependency-free, and numerically sound.",
+        "confidence": 0.95
+      },
+      "M": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 8,
+        "overall": 88,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "Per-row Python loop with np.diff(f) recomputed inside each call"
+        ],
+        "summary": "All results and contract branches are correct with a clear docstring. The row-by-row integration loop with repeated diff computation is gratuitously slower than a vectorized trapezoid.",
+        "confidence": 0.9
+      },
+      "E": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "G": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      }
+    },
+    "ranking": [
+      [
+        "A",
+        "B"
+      ],
+      [
+        "F",
+        "H",
+        "I",
+        "L"
+      ],
+      [
+        "C"
+      ],
+      [
+        "D",
+        "M"
+      ],
+      [
+        "J"
+      ],
+      [
+        "K"
+      ],
+      [
+        "E",
+        "G"
+      ]
+    ],
+    "notes": "Most submissions are correct and near-equivalent; the main differentiators are NumPy-version portability (J, K use np.trapezoid without fallback) and vectorization (D, M use Python row loops). E and G submitted nothing."
+  },
+  "transport": {
+    "latency_s": 54.39615607261658,
+    "model_requested": "zai-org/GLM-5.3",
+    "model_returned": "zai-org/GLM-5.3",
+    "litellm_model_name": "hosted_vllm/zai-org/GLM-5.3",
+    "usage": {
+      "completion_tokens": 3438,
+      "prompt_tokens": 5490,
+      "total_tokens": 8928,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2052
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 704,
+        "created_cache_tokens": 4736
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.022010639999999998",
+      "x-litellm-response-cost-original": "0.022010639999999998",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "0.0067004",
+      "x-litellm-response-cost-output": "0.0151272",
+      "x-litellm-response-cost-cache-read": "0.00018304",
+      "x-litellm-response-cost-reasoning": "0.0090288",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "18",
+      "x-ratelimit-model_per_key-limit-requests": "20",
+      "x-ratelimit-model_per_key-remaining-tokens": "5998",
+      "x-ratelimit-model_per_key-limit-tokens": "6000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "0",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "4"
+    }
+  },
+  "raw_content": "{\"samples\":{\"A\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":10,\"overall\":93,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Clean, fully vectorized implementation with a correct last-axis trapezoid helper; all contract branches (band size, non-finite row dropping, b<2, se, p) match the spec exactly. Inputs are preserved and results returned as Python floats.\",\"confidence\":0.95},\"B\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":10,\"overall\":93,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"atleast_2d on P_null is harmless extra robustness beyond the stated 2-D contract\"],\"summary\":\"Correct, vectorized solution using np.trapezoid with an np.trapz fallback for older NumPy; all edge cases and formulas match the spec. Returns proper float scalars and never mutates inputs.\",\"confidence\":0.95},\"C\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":10,\"overall\":90,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"Convoluted 2-D P_obs handling (returns array if multiple rows) is dead code for the stated 1-D contract and slightly obscures intent\"],\"summary\":\"Correct for the specified 1-D P_obs case with proper tolerance window, row dropping, ddof=1 SE, and rank p-value. The extra multi-row P_obs branch is unnecessary but harmless.\",\"confidence\":0.9},\"D\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":8,\"overall\":88,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"Python loop over null rows instead of vectorized integration\",\"Odd reshaping of 2-D P_obs inputs that is irrelevant to the 1-D contract\"],\"summary\":\"All numerical results and contract branches are correct, with honest complexity documentation. Row-wise Python loop and unnecessary input reshaping make it less idiomatic and slightly slower than vectorized peers.\",\"confidence\":0.9},\"F\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":10,\"overall\":91,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct manual trapezoid implementation, fully vectorized, matching every contract branch including the tolerance window, non-finite row dropping, and p-value formula. Clear and dependency-light.\",\"confidence\":0.95},\"H\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":10,\"overall\":91,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct vectorized manual trapezoid with all spec branches handled exactly (band size, row dropping, ddof=1 SE, rank p-value). Straightforward and numerically sound.\",\"confidence\":0.95},\"I\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":10,\"overall\":91,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct, vectorized manual trapezoid implementation matching the spec on all branches. No documentation, but the code is simple and transparent.\",\"confidence\":0.95},\"J\":{\"correctness\":9,\"numerics\":10,\"clarity\":8,\"efficiency\":10,\"overall\":86,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Uses np.trapezoid unconditionally, which raises AttributeError on NumPy < 2.0 (no np.trapz fallback)\"],\"summary\":\"Numerically correct and vectorized with all contract branches satisfied, but the hard dependency on NumPy 2.0's np.trapezoid is a portability risk on older environments. Complexity claims in the docstring are accurate.\",\"confidence\":0.85},\"K\":{\"correctness\":9,\"numerics\":10,\"clarity\":7,\"efficiency\":10,\"overall\":85,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Hard dependency on np.trapezoid (NumPy >= 2.0 only, no fallback)\",\"Returns NumPy scalar types rather than Python floats; ravel of P_obs would silently misalign a genuine 2-D input\"],\"summary\":\"Correct arithmetic and contract handling, but relies unconditionally on np.trapezoid and ravels P_obs, which is fragile if inputs deviate from the strict 1-D contract. Docstring slightly misstates the band as [lo, hi] without noting the tolerance.\",\"confidence\":0.85},\"L\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":10,\"overall\":91,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct vectorized manual trapezoid with exact contract fidelity on all branches. Simple, dependency-free, and numerically sound.\",\"confidence\":0.95},\"M\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":8,\"overall\":88,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"Per-row Python loop with np.diff(f) recomputed inside each call\"],\"summary\":\"All results and contract branches are correct with a clear docstring. The row-by-row integration loop with repeated diff computation is gratuitously slower than a vectorized trapezoid.\",\"confidence\":0.9},\"E\":{\"correctness\":0,\"numerics\":0,\"clarity\":0,\"efficiency\":0,\"overall\":0,\"defect_level\":\"critical\",\"major_defects\":[\"No code submitted\"],\"minor_defects\":[],\"summary\":\"No submission.\",\"confidence\":1.0},\"G\":{\"correctness\":0,\"numerics\":0,\"clarity\":0,\"efficiency\":0,\"overall\":0,\"defect_level\":\"critical\",\"major_defects\":[\"No code submitted\"],\"minor_defects\":[],\"summary\":\"No submission.\",\"confidence\":1.0}},\"ranking\":[[\"A\",\"B\"],[\"F\",\"H\",\"I\",\"L\"],[\"C\"],[\"D\",\"M\"],[\"J\"],[\"K\"],[\"E\",\"G\"]],\"notes\":\"Most submissions are correct and near-equivalent; the main differentiators are NumPy-version portability (J, K use np.trapezoid without fallback) and vectorization (D, M use Python row loops). E and G submitted nothing.\"}"
+}

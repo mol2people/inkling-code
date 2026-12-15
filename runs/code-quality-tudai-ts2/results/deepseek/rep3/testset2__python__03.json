@@ -1,0 +1,251 @@
+{
+  "judge": "deepseek",
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+  "question_key": "testset2/python/03",
+  "repeat": 3,
+  "timestamp_utc": "2026-12-15T13:07:29.445470+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 95,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correctly validates inputs, preserves them, computes kept rows/columns, returns the required tuple, and uses type-7 percentiles with warnings suppressed for all-NaN columns.",
+        "confidence": 0.95
+      },
+      "B": {
+        "correctness": 8,
+        "numerics": 7,
+        "clarity": 8,
+        "efficiency": 8,
+        "overall": 72,
+        "defect_level": "major",
+        "major_defects": [
+          "Does not cast inputs to float64; diff and A-B arithmetic may be float32 or integer, violating the double-precision requirement."
+        ],
+        "minor_defects": [],
+        "summary": "Logic and manual type-7 percentile computation are correct, including NaN handling and no all-NaN warnings, but arithmetic is not forced to double precision.",
+        "confidence": 0.85
+      },
+      "C": {
+        "correctness": 8,
+        "numerics": 8,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 68,
+        "defect_level": "major",
+        "major_defects": [
+          "Filters percentile values with np.isfinite, discarding \u00b1Inf; the specification says to ignore only NaN within a column."
+        ],
+        "minor_defects": [],
+        "summary": "Otherwise clean and correct, with proper validation, float64 casting, return tuple, and type-7 percentiles, but it mishandles infinities in A-B.",
+        "confidence": 0.85
+      },
+      "D": {
+        "correctness": 3,
+        "numerics": 7,
+        "clarity": 6,
+        "efficiency": 8,
+        "overall": 40,
+        "defect_level": "major",
+        "major_defects": [
+          "Returns (lower, upper, n_rows) instead of the required (diff, lo, hi, nb), omitting diff entirely.",
+          "Filters percentile values with np.isfinite, discarding \u00b1Inf; the specification says to ignore only NaN within a column."
+        ],
+        "minor_defects": [],
+        "summary": "Computes type-7 bounds reasonably but violates the required return contract by omitting diff, and also mishandles infinities.",
+        "confidence": 0.95
+      },
+      "E": {
+        "correctness": 8,
+        "numerics": 8,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 68,
+        "defect_level": "major",
+        "major_defects": [
+          "Filters percentile values with np.isfinite, discarding \u00b1Inf; the specification says to ignore only NaN within a column."
+        ],
+        "minor_defects": [],
+        "summary": "Correct validation, float64 arithmetic, return tuple, and type-7 percentiles, but it incorrectly drops infinities from percentile calculations.",
+        "confidence": 0.85
+      },
+      "F": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 95,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correctly implements the full contract, uses float64 and np.nanpercentile type-7 bounds, and suppresses the all-NaN-column warning.",
+        "confidence": 0.95
+      },
+      "G": {
+        "correctness": 9,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 88,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Uses np.isfinite to detect all-NaN columns, so a column containing only \u00b1Inf (no finite values) is incorrectly treated as all-NaN and returns NaN bounds instead of including the infinities."
+        ],
+        "summary": "Mostly correct and efficient, with proper return tuple and warning avoidance, but has an edge-case error for columns containing only infinities.",
+        "confidence": 0.9
+      },
+      "H": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 94,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correctly validates, preserves inputs, computes type-7 percentiles vectorized, ignores only NaN, and avoids all-NaN warnings.",
+        "confidence": 0.9
+      },
+      "I": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 95,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correctly implements the contract, skips all-NaN columns before calling np.nanpercentile, and returns the required tuple with float64 bounds.",
+        "confidence": 0.95
+      },
+      "J": {
+        "correctness": 8,
+        "numerics": 8,
+        "clarity": 8,
+        "efficiency": 8,
+        "overall": 68,
+        "defect_level": "major",
+        "major_defects": [
+          "Filters percentile values with np.isfinite, discarding \u00b1Inf; the specification says to ignore only NaN within a column."
+        ],
+        "minor_defects": [],
+        "summary": "Correct validation, float64 casting, return tuple, and manual type-7 quantiles, but it incorrectly excludes infinities from percentile calculations.",
+        "confidence": 0.85
+      },
+      "K": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 8,
+        "efficiency": 8,
+        "overall": 92,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correctly validates, preserves inputs, ignores only NaN, computes type-7 percentiles manually, and returns the required tuple without all-NaN warnings.",
+        "confidence": 0.9
+      },
+      "L": {
+        "correctness": 3,
+        "numerics": 7,
+        "clarity": 6,
+        "efficiency": 8,
+        "overall": 40,
+        "defect_level": "major",
+        "major_defects": [
+          "Returns (lower, upper, n_rows) instead of the required (diff, lo, hi, nb), omitting diff entirely.",
+          "Filters percentile values with np.isfinite, discarding \u00b1Inf; the specification says to ignore only NaN within a column."
+        ],
+        "minor_defects": [],
+        "summary": "Computes type-7 bounds reasonably but violates the required return contract by omitting diff, and also mishandles infinities.",
+        "confidence": 0.95
+      },
+      "M": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 95,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correctly implements the full contract, uses float64 and np.nanpercentile type-7 bounds, and suppresses the all-NaN-column warning.",
+        "confidence": 0.95
+      }
+    },
+    "ranking": [
+      [
+        "A",
+        "F",
+        "I",
+        "M"
+      ],
+      [
+        "H"
+      ],
+      [
+        "K"
+      ],
+      [
+        "G"
+      ],
+      [
+        "B"
+      ],
+      [
+        "C",
+        "E",
+        "J"
+      ],
+      [
+        "D",
+        "L"
+      ]
+    ],
+    "notes": "D and L omit diff from the return tuple. B fails to enforce float64 arithmetic. C, E, and J incorrectly discard infinities when computing percentiles. G has a narrower infinity-only column edge case."
+  },
+  "transport": {
+    "latency_s": 104.68928003311157,
+    "model_requested": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "model_returned": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "litellm_model_name": "hosted_vllm/deepseek-ai/DeepSeek-V4.1-Flash",
+    "usage": {
+      "completion_tokens": 20946,
+      "prompt_tokens": 8550,
+      "total_tokens": 29496,
+      "completion_tokens_details": {
+        "reasoning_tokens": 19070
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 1024,
+        "created_cache_tokens": 7488
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.013699571999999998",
+      "x-litellm-response-cost-original": "0.013699571999999998",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "0.0011289",
+      "x-litellm-response-cost-output": "0.012567599999999998",
+      "x-litellm-response-cost-cache-read": "3.072e-06",
+      "x-litellm-response-cost-reasoning": "0.011441999999999999",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "57",
+      "x-ratelimit-model_per_key-limit-requests": "60",
+      "x-ratelimit-model_per_key-remaining-tokens": "19997",
+      "x-ratelimit-model_per_key-limit-tokens": "20000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "3",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "6"
+    }
+  },
+  "raw_content": "{\n  \"samples\": {\n    \"A\": {\n      \"correctness\": 10,\n      \"numerics\": 10,\n      \"clarity\": 9,\n      \"efficiency\": 9,\n      \"overall\": 95,\n      \"defect_level\": \"none\",\n      \"major_defects\": [],\n      \"minor_defects\": [],\n      \"summary\": \"Correctly validates inputs, preserves them, computes kept rows/columns, returns the required tuple, and uses type-7 percentiles with warnings suppressed for all-NaN columns.\",\n      \"confidence\": 0.95\n    },\n    \"B\": {\n      \"correctness\": 8,\n      \"numerics\": 7,\n      \"clarity\": 8,\n      \"efficiency\": 8,\n      \"overall\": 72,\n      \"defect_level\": \"major\",\n      \"major_defects\": [\n        \"Does not cast inputs to float64; diff and A-B arithmetic may be float32 or integer, violating the double-precision requirement.\"\n      ],\n      \"minor_defects\": [],\n      \"summary\": \"Logic and manual type-7 percentile computation are correct, including NaN handling and no all-NaN warnings, but arithmetic is not forced to double precision.\",\n      \"confidence\": 0.85\n    },\n    \"C\": {\n      \"correctness\": 8,\n      \"numerics\": 8,\n      \"clarity\": 9,\n      \"efficiency\": 9,\n      \"overall\": 68,\n      \"defect_level\": \"major\",\n      \"major_defects\": [\n        \"Filters percentile values with np.isfinite, discarding \u00b1Inf; the specification says to ignore only NaN within a column.\"\n      ],\n      \"minor_defects\": [],\n      \"summary\": \"Otherwise clean and correct, with proper validation, float64 casting, return tuple, and type-7 percentiles, but it mishandles infinities in A-B.\",\n      \"confidence\": 0.85\n    },\n    \"D\": {\n      \"correctness\": 3,\n      \"numerics\": 7,\n      \"clarity\": 6,\n      \"efficiency\": 8,\n      \"overall\": 40,\n      \"defect_level\": \"major\",\n      \"major_defects\": [\n        \"Returns (lower, upper, n_rows) instead of the required (diff, lo, hi, nb), omitting diff entirely.\",\n        \"Filters percentile values with np.isfinite, discarding \u00b1Inf; the specification says to ignore only NaN within a column.\"\n      ],\n      \"minor_defects\": [],\n      \"summary\": \"Computes type-7 bounds reasonably but violates the required return contract by omitting diff, and also mishandles infinities.\",\n      \"confidence\": 0.95\n    },\n    \"E\": {\n      \"correctness\": 8,\n      \"numerics\": 8,\n      \"clarity\": 9,\n      \"efficiency\": 9,\n      \"overall\": 68,\n      \"defect_level\": \"major\",\n      \"major_defects\": [\n        \"Filters percentile values with np.isfinite, discarding \u00b1Inf; the specification says to ignore only NaN within a column.\"\n      ],\n      \"minor_defects\": [],\n      \"summary\": \"Correct validation, float64 arithmetic, return tuple, and type-7 percentiles, but it incorrectly drops infinities from percentile calculations.\",\n      \"confidence\": 0.85\n    },\n    \"F\": {\n      \"correctness\": 10,\n      \"numerics\": 10,\n      \"clarity\": 9,\n      \"efficiency\": 9,\n      \"overall\": 95,\n      \"defect_level\": \"none\",\n      \"major_defects\": [],\n      \"minor_defects\": [],\n      \"summary\": \"Correctly implements the full contract, uses float64 and np.nanpercentile type-7 bounds, and suppresses the all-NaN-column warning.\",\n      \"confidence\": 0.95\n    },\n    \"G\": {\n      \"correctness\": 9,\n      \"numerics\": 9,\n      \"clarity\": 9,\n      \"efficiency\": 9,\n      \"overall\": 88,\n      \"defect_level\": \"minor\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"Uses np.isfinite to detect all-NaN columns, so a column containing only \u00b1Inf (no finite values) is incorrectly treated as all-NaN and returns NaN bounds instead of including the infinities.\"\n      ],\n      \"summary\": \"Mostly correct and efficient, with proper return tuple and warning avoidance, but has an edge-case error for columns containing only infinities.\",\n      \"confidence\": 0.9\n    },\n    \"H\": {\n      \"correctness\": 10,\n      \"numerics\": 9,\n      \"clarity\": 9,\n      \"efficiency\": 9,\n      \"overall\": 94,\n      \"defect_level\": \"none\",\n      \"major_defects\": [],\n      \"minor_defects\": [],\n      \"summary\": \"Correctly validates, preserves inputs, computes type-7 percentiles vectorized, ignores only NaN, and avoids all-NaN warnings.\",\n      \"confidence\": 0.9\n    },\n    \"I\": {\n      \"correctness\": 10,\n      \"numerics\": 10,\n      \"clarity\": 9,\n      \"efficiency\": 9,\n      \"overall\": 95,\n      \"defect_level\": \"none\",\n      \"major_defects\": [],\n      \"minor_defects\": [],\n      \"summary\": \"Correctly implements the contract, skips all-NaN columns before calling np.nanpercentile, and returns the required tuple with float64 bounds.\",\n      \"confidence\": 0.95\n    },\n    \"J\": {\n      \"correctness\": 8,\n      \"numerics\": 8,\n      \"clarity\": 8,\n      \"efficiency\": 8,\n      \"overall\": 68,\n      \"defect_level\": \"major\",\n      \"major_defects\": [\n        \"Filters percentile values with np.isfinite, discarding \u00b1Inf; the specification says to ignore only NaN within a column.\"\n      ],\n      \"minor_defects\": [],\n      \"summary\": \"Correct validation, float64 casting, return tuple, and manual type-7 quantiles, but it incorrectly excludes infinities from percentile calculations.\",\n      \"confidence\": 0.85\n    },\n    \"K\": {\n      \"correctness\": 10,\n      \"numerics\": 9,\n      \"clarity\": 8,\n      \"efficiency\": 8,\n      \"overall\": 92,\n      \"defect_level\": \"none\",\n      \"major_defects\": [],\n      \"minor_defects\": [],\n      \"summary\": \"Correctly validates, preserves inputs, ignores only NaN, computes type-7 percentiles manually, and returns the required tuple without all-NaN warnings.\",\n      \"confidence\": 0.9\n    },\n    \"L\": {\n      \"correctness\": 3,\n      \"numerics\": 7,\n      \"clarity\": 6,\n      \"efficiency\": 8,\n      \"overall\": 40,\n      \"defect_level\": \"major\",\n      \"major_defects\": [\n        \"Returns (lower, upper, n_rows) instead of the required (diff, lo, hi, nb), omitting diff entirely.\",\n        \"Filters percentile values with np.isfinite, discarding \u00b1Inf; the specification says to ignore only NaN within a column.\"\n      ],\n      \"minor_defects\": [],\n      \"summary\": \"Computes type-7 bounds reasonably but violates the required return contract by omitting diff, and also mishandles infinities.\",\n      \"confidence\": 0.95\n    },\n    \"M\": {\n      \"correctness\": 10,\n      \"numerics\": 10,\n      \"clarity\": 9,\n      \"efficiency\": 9,\n      \"overall\": 95,\n      \"defect_level\": \"none\",\n      \"major_defects\": [],\n      \"minor_defects\": [],\n      \"summary\": \"Correctly implements the full contract, uses float64 and np.nanpercentile type-7 bounds, and suppresses the all-NaN-column warning.\",\n      \"confidence\": 0.95\n    }\n  },\n  \"ranking\": [\n    [\"A\", \"F\", \"I\", \"M\"],\n    [\"H\"],\n    [\"K\"],\n    [\"G\"],\n    [\"B\"],\n    [\"C\", \"E\", \"J\"],\n    [\"D\", \"L\"]\n  ],\n  \"notes\": \"D and L omit diff from the return tuple. B fails to enforce float64 arithmetic. C, E, and J incorrectly discard infinities when computing percentiles. G has a narrower infinity-only column edge case.\"\n}"
+}

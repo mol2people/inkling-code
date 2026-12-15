@@ -1,0 +1,272 @@
+{
+  "judge": "glm",
+  "model": "zai-org/GLM-5.3",
+  "question_key": "testset2/python/10",
+  "repeat": 2,
+  "timestamp_utc": "2026-12-15T12:52:05.810645+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 7,
+        "numerics": 8,
+        "clarity": 7,
+        "efficiency": 9,
+        "overall": 66,
+        "defect_level": "major",
+        "major_defects": [
+          "For block > span, offs = arange(block) revisits calendar positions already covered, duplicating observations instead of selecting each once"
+        ],
+        "minor_defects": [
+          "Docstring explicitly (and falsely) claims correctness for block > span",
+          "np.unique(return_inverse) is 1-D on NumPy<2.0, so inv[r,k] would crash for 2-D starts (version dependence)"
+        ],
+        "summary": "Clever offset-map design that is correct for block <= span (including gaps and wrap) and efficient via per-unique-start caching, but it silently produces duplicated values when block exceeds span and depends on NumPy 2.x inverse-shape behavior. Core in-range inputs are handled correctly.",
+        "confidence": 0.78
+      },
+      "B": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 7,
+        "overall": 88,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "Full argsort of selected offsets per start (O(n log n)) rather than exploiting structure; no early exit once n values are gathered"
+        ],
+        "summary": "Straightforward, fully correct implementation: mask rel < block, stable sort by rel, concatenate in starts order, truncate to n. Handles gaps, wrap, out-of-range starts, and block > span correctly.",
+        "confidence": 0.92
+      },
+      "C": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 6,
+        "efficiency": 9,
+        "overall": 87,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "Terse code; the key invariant (selected indices are contiguous in circular index order from i0) is only hinted at in comments"
+        ],
+        "summary": "Correct and highly efficient vectorized solution using searchsorted counts and the fact that selected indices are contiguous modulo n in increasing-rel order; verified against wrap, gap, block >= span, and boundary cases. Clarity suffers from the subtle, undocumented invariant.",
+        "confidence": 0.85
+      },
+      "D": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "E": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "F": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "G": {
+        "correctness": 10,
+        "numerics": 8,
+        "clarity": 7,
+        "efficiency": 8,
+        "overall": 84,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Dates and starts converted to float64; integer arithmetic is exact only for magnitudes below 2^53, an unnecessary precision risk"
+        ],
+        "summary": "Correct selection, stable rel-ordering, early termination, and truncation, but it does date/start arithmetic in floating point rather than integers. Acceptable for typical date magnitudes but a numerics smell.",
+        "confidence": 0.85
+      },
+      "H": {
+        "correctness": 7,
+        "numerics": 9,
+        "clarity": 7,
+        "efficiency": 8,
+        "overall": 70,
+        "defect_level": "major",
+        "major_defects": [
+          "Starts outside [0, span] (negative or > span) break the ordering: j0 = searchsorted(pos, st) then circular index order no longer equals increasing-rel order, so segments are emitted in the wrong sequence"
+        ],
+        "minor_defects": [],
+        "summary": "Correct for starts within [0, span] (including gaps and wrap) via a circular index rotation, but it never normalizes s modulo span, so out-of-range starts produce wrongly ordered segments. Efficiency is good (no sorting).",
+        "confidence": 0.75
+      },
+      "I": {
+        "correctness": 3,
+        "numerics": 7,
+        "clarity": 6,
+        "efficiency": 6,
+        "overall": 38,
+        "defect_level": "major",
+        "major_defects": [
+          "Defines n = s * block (number of starts times block) instead of n = len(e), so the returned array has shape (B, s*block) rather than the required (B, n)"
+        ],
+        "minor_defects": [
+          "Zero-fills any shortfall instead of relying on the stated guarantee"
+        ],
+        "summary": "Per-start selection and rel-ordering logic is correct, but the truncation length and output shape are wrong (s*block instead of len(e)), violating the core contract. Results are wrong for essentially all inputs where s*block != len(e).",
+        "confidence": 0.95
+      },
+      "J": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 7,
+        "efficiency": 7,
+        "overall": 86,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "No early exit once n values gathered; full argsort per start"
+        ],
+        "summary": "Simple and fully correct: compute rel, mask rel < block, sort selected indices by rel, concatenate in order, truncate to len(e). Handles gaps, wrap, out-of-range starts, and block > span.",
+        "confidence": 0.9
+      },
+      "K": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 7,
+        "overall": 87,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "Raises on rows shorter than n (unreachable per the guarantee); no early exit once n values gathered"
+        ],
+        "summary": "Correct implementation with clear docstring and honest complexity note; stable sort by rel, concatenation in starts order, truncation to len(e). Minor gratuitous validation and no early termination.",
+        "confidence": 0.9
+      },
+      "L": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 92,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "Complexity note omits the per-start searchsorted log factor phrasing slightly loosely (still essentially accurate)"
+        ],
+        "summary": "Clean, fully correct solution: normalizes starts modulo span, slices via searchsorted into at most two contiguous pieces whose concatenation is exactly increasing-rel order, with early termination and accurate docstring. Handles gaps, wrap, block >= span, negative starts, and empty e.",
+        "confidence": 0.9
+      },
+      "M": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 8,
+        "overall": 90,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "NaN-padding branch for short rows is unreachable per the guarantee; validation slightly beyond spec"
+        ],
+        "summary": "Correct implementation with per-segment truncation to the remaining need and early break, giving exact (B, n) float64 output for all valid inputs including gaps, wrap, out-of-range starts, and block > span. Readable and modestly efficient.",
+        "confidence": null
+      }
+    },
+    "ranking": [
+      [
+        "L"
+      ],
+      [
+        "M"
+      ],
+      [
+        "B"
+      ],
+      [
+        "K",
+        "C"
+      ],
+      [
+        "J"
+      ],
+      [
+        "G"
+      ],
+      [
+        "H"
+      ],
+      [
+        "A"
+      ],
+      [
+        "I"
+      ],
+      [
+        "D",
+        "E",
+        "F"
+      ]
+    ],
+    "notes": "Core spec traps were circular (not raw-date) ordering on wrap, gappy calendars, and truncation to n = len(e). B, C, G, J, K, L, M are correct; A fails block > span (plus NumPy-version fragility), H fails starts outside [0, span], and I uses the wrong n entirely."
+  },
+  "transport": {
+    "latency_s": 304.56976890563965,
+    "model_requested": "zai-org/GLM-5.3",
+    "model_returned": "zai-org/GLM-5.3",
+    "litellm_model_name": "hosted_vllm/zai-org/GLM-5.3",
+    "usage": {
+      "completion_tokens": 17188,
+      "prompt_tokens": 4510,
+      "total_tokens": 21698,
+      "completion_tokens_details": {
+        "reasoning_tokens": 15588
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 960,
+        "created_cache_tokens": 3520
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.08084680000000001",
+      "x-litellm-response-cost-original": "0.08084680000000001",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "0.00497",
+      "x-litellm-response-cost-output": "0.0756272",
+      "x-litellm-response-cost-cache-read": "0.0002496",
+      "x-litellm-response-cost-reasoning": "0.0685872",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "18",
+      "x-ratelimit-model_per_key-limit-requests": "20",
+      "x-ratelimit-model_per_key-remaining-tokens": "5998",
+      "x-ratelimit-model_per_key-limit-tokens": "6000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "0",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "4"
+    }
+  },
+  "raw_content": "{\"samples\":{\"A\":{\"correctness\":7,\"numerics\":8,\"clarity\":7,\"efficiency\":9,\"overall\":66,\"defect_level\":\"major\",\"major_defects\":[\"For block > span, offs = arange(block) revisits calendar positions already covered, duplicating observations instead of selecting each once\"],\"minor_defects\":[\"Docstring explicitly (and falsely) claims correctness for block > span\",\"np.unique(return_inverse) is 1-D on NumPy<2.0, so inv[r,k] would crash for 2-D starts (version dependence)\"],\"summary\":\"Clever offset-map design that is correct for block <= span (including gaps and wrap) and efficient via per-unique-start caching, but it silently produces duplicated values when block exceeds span and depends on NumPy 2.x inverse-shape behavior. Core in-range inputs are handled correctly.\",\"confidence\":0.78},\"B\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":7,\"overall\":88,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"Full argsort of selected offsets per start (O(n log n)) rather than exploiting structure; no early exit once n values are gathered\"],\"summary\":\"Straightforward, fully correct implementation: mask rel < block, stable sort by rel, concatenate in starts order, truncate to n. Handles gaps, wrap, out-of-range starts, and block > span correctly.\",\"confidence\":0.92},\"C\":{\"correctness\":10,\"numerics\":10,\"clarity\":6,\"efficiency\":9,\"overall\":87,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"Terse code; the key invariant (selected indices are contiguous in circular index order from i0) is only hinted at in comments\"],\"summary\":\"Correct and highly efficient vectorized solution using searchsorted counts and the fact that selected indices are contiguous modulo n in increasing-rel order; verified against wrap, gap, block >= span, and boundary cases. Clarity suffers from the subtle, undocumented invariant.\",\"confidence\":0.85},\"D\":{\"correctness\":0,\"numerics\":0,\"clarity\":0,\"efficiency\":0,\"overall\":0,\"defect_level\":\"critical\",\"major_defects\":[\"No code submitted\"],\"minor_defects\":[],\"summary\":\"No submission.\",\"confidence\":1.0},\"E\":{\"correctness\":0,\"numerics\":0,\"clarity\":0,\"efficiency\":0,\"overall\":0,\"defect_level\":\"critical\",\"major_defects\":[\"No code submitted\"],\"minor_defects\":[],\"summary\":\"No submission.\",\"confidence\":1.0},\"F\":{\"correctness\":0,\"numerics\":0,\"clarity\":0,\"efficiency\":0,\"overall\":0,\"defect_level\":\"critical\",\"major_defects\":[\"No code submitted\"],\"minor_defects\":[],\"summary\":\"No submission.\",\"confidence\":1.0},\"G\":{\"correctness\":10,\"numerics\":8,\"clarity\":7,\"efficiency\":8,\"overall\":84,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Dates and starts converted to float64; integer arithmetic is exact only for magnitudes below 2^53, an unnecessary precision risk\"],\"summary\":\"Correct selection, stable rel-ordering, early termination, and truncation, but it does date/start arithmetic in floating point rather than integers. Acceptable for typical date magnitudes but a numerics smell.\",\"confidence\":0.85},\"H\":{\"correctness\":7,\"numerics\":9,\"clarity\":7,\"efficiency\":8,\"overall\":70,\"defect_level\":\"major\",\"major_defects\":[\"Starts outside [0, span] (negative or > span) break the ordering: j0 = searchsorted(pos, st) then circular index order no longer equals increasing-rel order, so segments are emitted in the wrong sequence\"],\"minor_defects\":[],\"summary\":\"Correct for starts within [0, span] (including gaps and wrap) via a circular index rotation, but it never normalizes s modulo span, so out-of-range starts produce wrongly ordered segments. Efficiency is good (no sorting).\",\"confidence\":0.75},\"I\":{\"correctness\":3,\"numerics\":7,\"clarity\":6,\"efficiency\":6,\"overall\":38,\"defect_level\":\"major\",\"major_defects\":[\"Defines n = s * block (number of starts times block) instead of n = len(e), so the returned array has shape (B, s*block) rather than the required (B, n)\"],\"minor_defects\":[\"Zero-fills any shortfall instead of relying on the stated guarantee\"],\"summary\":\"Per-start selection and rel-ordering logic is correct, but the truncation length and output shape are wrong (s*block instead of len(e)), violating the core contract. Results are wrong for essentially all inputs where s*block != len(e).\",\"confidence\":0.95},\"J\":{\"correctness\":10,\"numerics\":10,\"clarity\":7,\"efficiency\":7,\"overall\":86,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"No early exit once n values gathered; full argsort per start\"],\"summary\":\"Simple and fully correct: compute rel, mask rel < block, sort selected indices by rel, concatenate in order, truncate to len(e). Handles gaps, wrap, out-of-range starts, and block > span.\",\"confidence\":0.9},\"K\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":7,\"overall\":87,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"Raises on rows shorter than n (unreachable per the guarantee); no early exit once n values gathered\"],\"summary\":\"Correct implementation with clear docstring and honest complexity note; stable sort by rel, concatenation in starts order, truncation to len(e). Minor gratuitous validation and no early termination.\",\"confidence\":0.9},\"L\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":9,\"overall\":92,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"Complexity note omits the per-start searchsorted log factor phrasing slightly loosely (still essentially accurate)\"],\"summary\":\"Clean, fully correct solution: normalizes starts modulo span, slices via searchsorted into at most two contiguous pieces whose concatenation is exactly increasing-rel order, with early termination and accurate docstring. Handles gaps, wrap, block >= span, negative starts, and empty e.\",\"confidence\":0.9},\"M\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":8,\"overall\":90,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"NaN-padding branch for short rows is unreachable per the guarantee; validation slightly beyond spec\"],\"summary\":\"Correct implementation with per-segment truncation to the remaining need and early break, giving exact (B, n) float64 output for all valid inputs including gaps, wrap, out-of-range starts, and block > span. Readable and modestly efficient.\"}},\"ranking\":[[\"L\"],[\"M\"],[\"B\"],[\"K\",\"C\"],[\"J\"],[\"G\"],[\"H\"],[\"A\"],[\"I\"],[\"D\",\"E\",\"F\"]],\"notes\":\"Core spec traps were circular (not raw-date) ordering on wrap, gappy calendars, and truncation to n = len(e). B, C, G, J, K, L, M are correct; A fails block > span (plus NumPy-version fragility), H fails starts outside [0, span], and I uses the wrong n entirely.\"}"
+}

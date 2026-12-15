@@ -1,0 +1,251 @@
+{
+  "judge": "glm",
+  "model": "zai-org/GLM-5.3",
+  "question_key": "testset2/python/03",
+  "repeat": 2,
+  "timestamp_utc": "2026-12-15T12:44:04.503254+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 8,
+        "overall": 89,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Fully correct: proper validation, finite-based row/column masks, per-column finite filtering before np.percentile(method='linear') so all-NaN columns silently yield NaN, and correct 0-kept-row edge handling. Only mild inefficiency is the per-column Python loop.",
+        "confidence": 0.95
+      },
+      "B": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 93,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct and fully vectorized; cleverly replaces all-NaN columns with 0 before nanpercentile to avoid the all-NaN warning, then restores NaN. All edge cases (no rows / no columns) return 0 kept rows with NaN bounds matching diff length.",
+        "confidence": 0.93
+      },
+      "C": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 10,
+        "overall": 90,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "_pct7 comment references a cnt argument that is not in the signature; dense vectorized indexing"
+        ],
+        "summary": "Correct vectorized custom type-7 percentile on NaN-sorted columns with proper index clamping, correct edge-case handling, and warning-free by construction. The helper is dense and its comment slightly mismatches the signature.",
+        "confidence": 0.9
+      },
+      "D": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 8,
+        "overall": 88,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "When no columns survive, lo and hi are the same aliased empty array object"
+        ],
+        "summary": "Correct implementation with a clean hand-rolled type-7 quantile and correct handling of zero rows (empty columns yield NaN bounds, nb=0). Trivial wart: the no-column early return aliases lo and hi to one empty array.",
+        "confidence": 0.93
+      },
+      "E": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 92,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct, vectorized nanpercentile with targeted RuntimeWarning suppression so all-NaN columns never warn, and correct 0-kept-row/NaN-bounds edge behavior. Clean and faithful to the contract.",
+        "confidence": 0.94
+      },
+      "F": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 8,
+        "overall": 87,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Obscure `vals == vals` NaN filter; per-column Python loop"
+        ],
+        "summary": "Correct results including the no-kept-rows case (empty column slices leave NaN bounds and nb=0) and a valid hand-rolled type-7 interpolation. The `vals == vals` idiom is obscure and the per-column loop is slower than vectorized alternatives.",
+        "confidence": 0.88
+      },
+      "G": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 8,
+        "overall": 89,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct hand-rolled type-7 percentiles per column with NaN-only filtering, correct edge cases, and no warnings. Mild inefficiency from the per-column Python loop.",
+        "confidence": 0.93
+      },
+      "H": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 8,
+        "overall": 89,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct implementation: explicit np.percentile(method='linear') on finite-filtered column values (no all-NaN warning), correct 0-row and 0-column branches returning nb=0 with NaN bounds. Per-column loop is the only mild inefficiency.",
+        "confidence": 0.93
+      },
+      "I": {
+        "correctness": 4,
+        "numerics": 8,
+        "clarity": 6,
+        "efficiency": 8,
+        "overall": 42,
+        "defect_level": "major",
+        "major_defects": [
+          "Returns (lo, hi, nb) \u2014 omits diff, violating the required 4-tuple (diff, lo, hi, nb) contract; docstring documents the wrong signature too"
+        ],
+        "minor_defects": [],
+        "summary": "The percentile math and edge-case handling are correct, but the function returns a 3-tuple missing diff, a direct violation of the specified return contract that would break any caller unpacking four values. Everything else is sound.",
+        "confidence": 0.97
+      },
+      "J": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 92,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "Suppresses all warnings rather than just the all-NaN-slice RuntimeWarning"
+        ],
+        "summary": "Correct, vectorized nanpercentile with warning suppression and proper edge-case returns. The blanket simplefilter('ignore') is slightly broader than needed but harmless here.",
+        "confidence": 0.93
+      },
+      "K": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 92,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct and vectorized; excludes all-NaN columns from the nanpercentile call so no warning is emitted, then leaves them NaN, and handles the no-row/no-column cases per spec. Clean and efficient.",
+        "confidence": 0.93
+      },
+      "L": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 91,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "Blanket errstate and ascontiguousarray calls are unnecessary noise"
+        ],
+        "summary": "Correct vectorized solution with suppressed nanpercentile warnings and proper edge-case returns. The blanket np.errstate wrapper and no-op ascontiguousarray calls add slight clutter without effect.",
+        "confidence": 0.92
+      },
+      "M": {
+        "correctness": 4,
+        "numerics": 8,
+        "clarity": 6,
+        "efficiency": 8,
+        "overall": 42,
+        "defect_level": "major",
+        "major_defects": [
+          "Returns (lo, hi, nb) \u2014 omits diff, violating the required 4-tuple (diff, lo, hi, nb) contract; docstring documents the wrong signature too"
+        ],
+        "minor_defects": [],
+        "summary": "Percentile computation and edge-case NaN handling are correct, but the function returns a 3-tuple that omits diff entirely, violating the mandated return contract (the docstring also documents the wrong signature). Core math is otherwise sound.",
+        "confidence": 0.97
+      }
+    },
+    "ranking": [
+      [
+        "B"
+      ],
+      [
+        "E",
+        "J",
+        "K"
+      ],
+      [
+        "L"
+      ],
+      [
+        "C"
+      ],
+      [
+        "A",
+        "G",
+        "H"
+      ],
+      [
+        "D"
+      ],
+      [
+        "F"
+      ],
+      [
+        "I",
+        "M"
+      ]
+    ],
+    "notes": "All candidates except I and M implement the contract correctly; I and M compute correct bounds but return (lo, hi, nb) without diff, a fatal API violation. Vectorized nanpercentile variants (B, E, J, K, L) edge out per-column-loop variants on efficiency; all handle the all-NaN-column no-warning requirement correctly."
+  },
+  "transport": {
+    "latency_s": 151.1755199432373,
+    "model_requested": "zai-org/GLM-5.3",
+    "model_returned": "zai-org/GLM-5.3",
+    "litellm_model_name": "hosted_vllm/zai-org/GLM-5.3",
+    "usage": {
+      "completion_tokens": 10815,
+      "prompt_tokens": 7973,
+      "total_tokens": 18788,
+      "completion_tokens_details": {
+        "reasoning_tokens": 9292
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 960,
+        "created_cache_tokens": 6976
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.05765379999999999",
+      "x-litellm-response-cost-original": "0.05765379999999999",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "0.0098182",
+      "x-litellm-response-cost-output": "0.047585999999999996",
+      "x-litellm-response-cost-cache-read": "0.0002496",
+      "x-litellm-response-cost-reasoning": "0.0408848",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "17",
+      "x-ratelimit-model_per_key-limit-requests": "20",
+      "x-ratelimit-model_per_key-remaining-tokens": "5997",
+      "x-ratelimit-model_per_key-limit-tokens": "6000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "0",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "4"
+    }
+  },
+  "raw_content": "{\"samples\":{\"A\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":8,\"overall\":89,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Fully correct: proper validation, finite-based row/column masks, per-column finite filtering before np.percentile(method='linear') so all-NaN columns silently yield NaN, and correct 0-kept-row edge handling. Only mild inefficiency is the per-column Python loop.\",\"confidence\":0.95},\"B\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":10,\"overall\":93,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct and fully vectorized; cleverly replaces all-NaN columns with 0 before nanpercentile to avoid the all-NaN warning, then restores NaN. All edge cases (no rows / no columns) return 0 kept rows with NaN bounds matching diff length.\",\"confidence\":0.93},\"C\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":10,\"overall\":90,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"_pct7 comment references a cnt argument that is not in the signature; dense vectorized indexing\"],\"summary\":\"Correct vectorized custom type-7 percentile on NaN-sorted columns with proper index clamping, correct edge-case handling, and warning-free by construction. The helper is dense and its comment slightly mismatches the signature.\",\"confidence\":0.9},\"D\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":8,\"overall\":88,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"When no columns survive, lo and hi are the same aliased empty array object\"],\"summary\":\"Correct implementation with a clean hand-rolled type-7 quantile and correct handling of zero rows (empty columns yield NaN bounds, nb=0). Trivial wart: the no-column early return aliases lo and hi to one empty array.\",\"confidence\":0.93},\"E\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":10,\"overall\":92,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct, vectorized nanpercentile with targeted RuntimeWarning suppression so all-NaN columns never warn, and correct 0-kept-row/NaN-bounds edge behavior. Clean and faithful to the contract.\",\"confidence\":0.94},\"F\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":8,\"overall\":87,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Obscure `vals == vals` NaN filter; per-column Python loop\"],\"summary\":\"Correct results including the no-kept-rows case (empty column slices leave NaN bounds and nb=0) and a valid hand-rolled type-7 interpolation. The `vals == vals` idiom is obscure and the per-column loop is slower than vectorized alternatives.\",\"confidence\":0.88},\"G\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":8,\"overall\":89,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct hand-rolled type-7 percentiles per column with NaN-only filtering, correct edge cases, and no warnings. Mild inefficiency from the per-column Python loop.\",\"confidence\":0.93},\"H\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":8,\"overall\":89,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct implementation: explicit np.percentile(method='linear') on finite-filtered column values (no all-NaN warning), correct 0-row and 0-column branches returning nb=0 with NaN bounds. Per-column loop is the only mild inefficiency.\",\"confidence\":0.93},\"I\":{\"correctness\":4,\"numerics\":8,\"clarity\":6,\"efficiency\":8,\"overall\":42,\"defect_level\":\"major\",\"major_defects\":[\"Returns (lo, hi, nb) \u2014 omits diff, violating the required 4-tuple (diff, lo, hi, nb) contract; docstring documents the wrong signature too\"],\"minor_defects\":[],\"summary\":\"The percentile math and edge-case handling are correct, but the function returns a 3-tuple missing diff, a direct violation of the specified return contract that would break any caller unpacking four values. Everything else is sound.\",\"confidence\":0.97},\"J\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":10,\"overall\":92,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"Suppresses all warnings rather than just the all-NaN-slice RuntimeWarning\"],\"summary\":\"Correct, vectorized nanpercentile with warning suppression and proper edge-case returns. The blanket simplefilter('ignore') is slightly broader than needed but harmless here.\",\"confidence\":0.93},\"K\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":10,\"overall\":92,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct and vectorized; excludes all-NaN columns from the nanpercentile call so no warning is emitted, then leaves them NaN, and handles the no-row/no-column cases per spec. Clean and efficient.\",\"confidence\":0.93},\"L\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":10,\"overall\":91,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"Blanket errstate and ascontiguousarray calls are unnecessary noise\"],\"summary\":\"Correct vectorized solution with suppressed nanpercentile warnings and proper edge-case returns. The blanket np.errstate wrapper and no-op ascontiguousarray calls add slight clutter without effect.\",\"confidence\":0.92},\"M\":{\"correctness\":4,\"numerics\":8,\"clarity\":6,\"efficiency\":8,\"overall\":42,\"defect_level\":\"major\",\"major_defects\":[\"Returns (lo, hi, nb) \u2014 omits diff, violating the required 4-tuple (diff, lo, hi, nb) contract; docstring documents the wrong signature too\"],\"minor_defects\":[],\"summary\":\"Percentile computation and edge-case NaN handling are correct, but the function returns a 3-tuple that omits diff entirely, violating the mandated return contract (the docstring also documents the wrong signature). Core math is otherwise sound.\",\"confidence\":0.97}},\"ranking\":[[\"B\"],[\"E\",\"J\",\"K\"],[\"L\"],[\"C\"],[\"A\",\"G\",\"H\"],[\"D\"],[\"F\"],[\"I\",\"M\"]],\"notes\":\"All candidates except I and M implement the contract correctly; I and M compute correct bounds but return (lo, hi, nb) without diff, a fatal API violation. Vectorized nanpercentile variants (B, E, J, K, L) edge out per-column-loop variants on efficiency; all handle the all-NaN-column no-warning requirement correctly.\"}"
+}

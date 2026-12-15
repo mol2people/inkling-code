@@ -1,0 +1,16 @@
+deepseek rep1: 15 questions to run, parallel=2
+[1/15] deepseek r1 testset2/python/01: calling deepseek-ai/DeepSeek-V4.1-Flash
+[2/15] deepseek r1 testset2/python/02: calling deepseek-ai/DeepSeek-V4.1-Flash
+  [deepseek] attempt 1 empty content; retrying with max_tokens=120000
+[1/15] deepseek r1 testset2/python/01: ok in 97.8s; ranking=[['A', 'J'], ['B', 'C', 'D', 'I', 'M'], ['E'], ['F', 'K', 'L'], ['H'], ['G']]; scores={'A': 94, 'B': 93, 'C': 93, 'D': 93, 'E': 92, 'F': 90, 'G': 5, 'H': 40, 'I': 93, 'J': 94, 'K': 90, 'L': 90, 'M': 93}
+[3/15] deepseek r1 testset2/python/03: calling deepseek-ai/DeepSeek-V4.1-Flash
+[3/15] deepseek r1 testset2/python/03: ok in 102.0s; ranking=[['E'], ['C'], ['A'], ['F', 'H'], ['D', 'I', 'L', 'M'], ['G'], ['J'], ['B'], ['K']]; scores={'A': 92, 'B': 50, 'C': 93, 'D': 90, 'E': 94, 'F': 91, 'G': 88, 'H': 91, 'I': 90, 'J': 70, 'K': 48, 'L': 90, 'M': 90}
+[4/15] deepseek r1 testset2/python/04: calling deepseek-ai/DeepSeek-V4.1-Flash
+[2/15] deepseek r1 testset2/python/02: parse/validate failed (try 1): JSONDecodeError: Expecting ',' delimiter: line 166 column 6 (char 6200)
+  [deepseek] attempt 1 HTTP 429; waiting 61.3s
+[4/15] deepseek r1 testset2/python/04: ok in 174.1s; ranking=[['D', 'F'], ['A', 'C', 'E', 'G', 'H', 'K', 'L', 'M'], ['B'], ['I'], ['J']]; scores={'A': 92, 'B': 91, 'C': 92, 'D': 96, 'E': 92, 'F': 96, 'G': 92, 'H': 92, 'I': 90, 'J': 0, 'K': 92, 'L': 92, 'M': 92}
+[5/15] deepseek r1 testset2/python/05: calling deepseek-ai/DeepSeek-V4.1-Flash
+  [deepseek] attempt 2 empty content; retrying with max_tokens=120000
+[5/15] deepseek r1 testset2/python/05: ok in 172.6s; ranking=[['M'], ['A'], ['L'], ['D', 'E', 'I'], ['C', 'B'], ['J', 'G'], ['H', 'K'], ['F']]; scores={'A': 92, 'B': 88, 'C': 88, 'D': 89, 'E': 89, 'F': 85, 'G': 87, 'H': 86, 'I': 89, 'J': 87, 'K': 86, 'L': 90, 'M': 94}
+[6/15] deepseek r1 testset2/python/06: calling deepseek-ai/DeepSeek-V4.1-Flash
+  [deepseek] attempt 1 HTTP 429; waiting 60.4s

@@ -47,4 +47,21 @@ UD had the fewest major flags across the two judges. Qwen4 ranked first most oft
 
 G/D gives counts for GLM-5.3 and DeepSeek-V4.1-Flash, respectively. Mean rank uses tied ranks, with 1 best.
 
-[Benchmark results](README.md#python-coding-results-1415-december-2026) · [Blind quality assessment](runs/code-quality-tudai/report.md) · [Failure analysis](runs/scorecard-14g.md)
+### Expanded testset2 check
+
+A second blind assessment covers all 15 `testset2/python` questions and all 13 run arms that submitted answers (172/195 answers; missing answers score zero), with three independent label-randomized repetitions by GLM-5.3 full and DeepSeek-V4.1-Flash. The full rubric, defects and repeat statistics are in the [expanded testset2 report](runs/code-quality-tudai-ts2/report.md).
+
+| Complete arm | Checker | Pooled /100 |
+|---|---:|---:|
+| `sonnet55_low` | 15/15 | 89.3 |
+| `glm53-flash-ck` | 14/15 | 88.6 |
+| `ud-14g-ck` | 14/15 | **87.8** |
+| `dsv41-flash-ck` | 15/15 | 87.5 |
+| `qwen38-27b-ck` | 15/15 | 87.3 |
+| `apex-14g-ck` | 14/15 | 83.4 |
+| `swift-qwen4-12g-ck` | 13/15 | 78.9 |
+| `apex-14g` (legacy wording) | 11/15 | 77.6 |
+
+The top five complete arms lie within 2.1 points and swap positions across repetitions; treat them as a near-tied cluster. `ud-14g-ck` remains the strongest complete local arm. `qwen4-12g-ck` scores **86.2** on answered-only (14/14 checker, 14/15 submitted, missing q04); `opus55-medium` scored 89.5 but attempted only 8 questions. The expanded result supports Inkling UD as the complete local default, with Qwen4 as the second-opinion option.
+
+[Benchmark results](README.md#python-coding-results-1415-december-2026) · [Blind quality assessment](runs/code-quality-tudai/report.md) · [Expanded testset2 assessment](runs/code-quality-tudai-ts2/report.md) · [Failure analysis](runs/scorecard-14g.md)

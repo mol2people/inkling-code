@@ -1,0 +1,273 @@
+{
+  "judge": "deepseek",
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+  "question_key": "testset2/python/02",
+  "repeat": 1,
+  "timestamp_utc": "2026-12-15T12:34:54.844315+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 89,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Converts t to float64 before differencing, which can lose integer gap precision for very large t.",
+          "Uses direct residual y_i - q*y_{i-1}, which can lose relative accuracy for near-cancelling innovations, though such terms are negligible in S."
+        ],
+        "summary": "Correct, vectorized implementation with max-scaling and stable 1-q^2; minor precision caveats for very large t and near-cancelling residuals.",
+        "confidence": 0.95
+      },
+      "B": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "C": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 10,
+        "efficiency": 9,
+        "overall": 95,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Uses direct residual y_i - q*y_{i-1}, which can lose relative accuracy for near-cancelling innovations, though such terms are negligible in S."
+        ],
+        "summary": "Very accurate implementation using max-scaling, expm1 for 1-q^2, and math.fsum for sums; only a minor direct-residual caveat.",
+        "confidence": 0.97
+      },
+      "D": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 10,
+        "efficiency": 9,
+        "overall": 96,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Excellent implementation with exact power-of-two scaling, stable log(phi) and 1-q^2 handling, and cancellation-safe residuals near q=1.",
+        "confidence": 0.98
+      },
+      "E": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 89,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Uses log1p(phi-1) for all phi>0, which loses accuracy for very small phi, though q is then negligible.",
+          "Uses direct residual y_i - q*y_{i-1}, which can lose relative accuracy for near-cancelling innovations."
+        ],
+        "summary": "Correct log-domain implementation with stable 1-q^2 and good magnitude handling; minor small-phi and direct-residual caveats.",
+        "confidence": 0.94
+      },
+      "F": {
+        "correctness": 10,
+        "numerics": 8,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 86,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Converts t to float before differencing, which can lose integer gap precision for very large t.",
+          "Computes log(1-q^2) as log(1-q)+log(1+q), which can suffer cancellation for small q."
+        ],
+        "summary": "Correct log-domain implementation with cancellation-safe residuals; minor precision issues for large t and small q in the log-determinant term.",
+        "confidence": 0.93
+      },
+      "G": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 89,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Uses log1p(phi-1) for all phi>0, which loses accuracy for very small phi, though q is then negligible.",
+          "Uses direct residual y_i - q*y_{i-1}, which can lose relative accuracy for near-cancelling innovations."
+        ],
+        "summary": "Correct implementation with max-scaling and math.fsum; minor small-phi and direct-residual caveats.",
+        "confidence": 0.94
+      },
+      "H": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 91,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Computes log(1-q^2) as log(1-q)+log(1+q), which can suffer cancellation for small q."
+        ],
+        "summary": "Strong implementation with exact power-of-two scaling and cancellation-safe residuals near q=1; minor small-q log-determinant cancellation.",
+        "confidence": 0.95
+      },
+      "I": {
+        "correctness": 10,
+        "numerics": 8,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 86,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Uses direct residual y_i - q*y_{i-1}, which can lose relative accuracy for near-cancelling innovations, though such terms are negligible in S."
+        ],
+        "summary": "Correct log-domain implementation with stable 1-q^2; minor direct-residual caveat.",
+        "confidence": 0.93
+      },
+      "J": {
+        "correctness": 10,
+        "numerics": 7,
+        "clarity": 8,
+        "efficiency": 6,
+        "overall": 76,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Converts t to float before differencing, which can lose integer gap precision for very large t.",
+          "Simple sequential summation in _logsumexp and sum_log_d can lose accuracy for large n.",
+          "Python loop and per-element FMA helper are slower than vectorized alternatives."
+        ],
+        "summary": "Correct and cancellation-safe residual computation, but sequential summation and Python loops reduce numerical robustness and efficiency for large n.",
+        "confidence": 0.9
+      },
+      "K": {
+        "correctness": 10,
+        "numerics": 7,
+        "clarity": 8,
+        "efficiency": 7,
+        "overall": 78,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Sequential accumulation of sum_log_den can lose accuracy for large n.",
+          "Python loop is slower than vectorized alternatives.",
+          "Uses direct residual y_i - q*y_{i-1}, which can lose relative accuracy for near-cancelling innovations."
+        ],
+        "summary": "Correct log-domain implementation, but sequential summation and Python looping reduce numerical robustness and efficiency for large n.",
+        "confidence": 0.9
+      },
+      "L": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 92,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Computes log(1-q^2) as log(1-q)+log(1+q), which can suffer cancellation for small q."
+        ],
+        "summary": "Very good implementation with exact power-of-two scaling, conditional log(phi), and cancellation-safe residuals; minor small-q log-determinant cancellation.",
+        "confidence": 0.95
+      },
+      "M": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 90,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Uses log1p(phi-1) for all phi>0, which loses accuracy for very small phi, though q is then negligible."
+        ],
+        "summary": "Correct implementation with residual-based scaling and stable 1-q^2; minor small-phi log(phi) accuracy caveat.",
+        "confidence": 0.94
+      }
+    },
+    "ranking": [
+      [
+        "D"
+      ],
+      [
+        "C"
+      ],
+      [
+        "L"
+      ],
+      [
+        "H"
+      ],
+      [
+        "M"
+      ],
+      [
+        "A",
+        "E",
+        "G"
+      ],
+      [
+        "F",
+        "I"
+      ],
+      [
+        "K"
+      ],
+      [
+        "J"
+      ],
+      [
+        "B"
+      ]
+    ],
+    "notes": "All submitted candidates implement the required profile likelihood correctly; differences are in numerical safeguards, summation accuracy, and vectorization. D is the most robust overall."
+  },
+  "transport": {
+    "latency_s": 297.07942295074463,
+    "model_requested": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "model_returned": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "litellm_model_name": "hosted_vllm/deepseek-ai/DeepSeek-V4.1-Flash",
+    "usage": {
+      "completion_tokens": 48691,
+      "prompt_tokens": 7613,
+      "total_tokens": 56304,
+      "completion_tokens_details": {
+        "reasoning_tokens": 46638
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 7552,
+        "created_cache_tokens": 0
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.029246406",
+      "x-litellm-response-cost-original": "0.029246406",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "9.149999999999999e-06",
+      "x-litellm-response-cost-output": "0.0292146",
+      "x-litellm-response-cost-cache-read": "2.2656e-05",
+      "x-litellm-response-cost-reasoning": "0.0279828",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "59",
+      "x-ratelimit-model_per_key-limit-requests": "60",
+      "x-ratelimit-model_per_key-remaining-tokens": "19999",
+      "x-ratelimit-model_per_key-limit-tokens": "20000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "4",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "6"
+    }
+  },
+  "raw_content": "{\n  \"samples\": {\n    \"A\": {\n      \"correctness\": 10,\n      \"numerics\": 9,\n      \"clarity\": 9,\n      \"efficiency\": 9,\n      \"overall\": 89,\n      \"defect_level\": \"minor\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"Converts t to float64 before differencing, which can lose integer gap precision for very large t.\",\n        \"Uses direct residual y_i - q*y_{i-1}, which can lose relative accuracy for near-cancelling innovations, though such terms are negligible in S.\"\n      ],\n      \"summary\": \"Correct, vectorized implementation with max-scaling and stable 1-q^2; minor precision caveats for very large t and near-cancelling residuals.\",\n      \"confidence\": 0.95\n    },\n    \"B\": {\n      \"correctness\": 0,\n      \"numerics\": 0,\n      \"clarity\": 0,\n      \"efficiency\": 0,\n      \"overall\": 0,\n      \"defect_level\": \"critical\",\n      \"major_defects\": [\n        \"No code submitted\"\n      ],\n      \"minor_defects\": [],\n      \"summary\": \"No submission.\",\n      \"confidence\": 1.0\n    },\n    \"C\": {\n      \"correctness\": 10,\n      \"numerics\": 10,\n      \"clarity\": 10,\n      \"efficiency\": 9,\n      \"overall\": 95,\n      \"defect_level\": \"minor\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"Uses direct residual y_i - q*y_{i-1}, which can lose relative accuracy for near-cancelling innovations, though such terms are negligible in S.\"\n      ],\n      \"summary\": \"Very accurate implementation using max-scaling, expm1 for 1-q^2, and math.fsum for sums; only a minor direct-residual caveat.\",\n      \"confidence\": 0.97\n    },\n    \"D\": {\n      \"correctness\": 10,\n      \"numerics\": 10,\n      \"clarity\": 10,\n      \"efficiency\": 9,\n      \"overall\": 96,\n      \"defect_level\": \"none\",\n      \"major_defects\": [],\n      \"minor_defects\": [],\n      \"summary\": \"Excellent implementation with exact power-of-two scaling, stable log(phi) and 1-q^2 handling, and cancellation-safe residuals near q=1.\",\n      \"confidence\": 0.98\n    },\n    \"E\": {\n      \"correctness\": 10,\n      \"numerics\": 9,\n      \"clarity\": 9,\n      \"efficiency\": 9,\n      \"overall\": 89,\n      \"defect_level\": \"minor\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"Uses log1p(phi-1) for all phi>0, which loses accuracy for very small phi, though q is then negligible.\",\n        \"Uses direct residual y_i - q*y_{i-1}, which can lose relative accuracy for near-cancelling innovations.\"\n      ],\n      \"summary\": \"Correct log-domain implementation with stable 1-q^2 and good magnitude handling; minor small-phi and direct-residual caveats.\",\n      \"confidence\": 0.94\n    },\n    \"F\": {\n      \"correctness\": 10,\n      \"numerics\": 8,\n      \"clarity\": 9,\n      \"efficiency\": 9,\n      \"overall\": 86,\n      \"defect_level\": \"minor\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"Converts t to float before differencing, which can lose integer gap precision for very large t.\",\n        \"Computes log(1-q^2) as log(1-q)+log(1+q), which can suffer cancellation for small q.\"\n      ],\n      \"summary\": \"Correct log-domain implementation with cancellation-safe residuals; minor precision issues for large t and small q in the log-determinant term.\",\n      \"confidence\": 0.93\n    },\n    \"G\": {\n      \"correctness\": 10,\n      \"numerics\": 9,\n      \"clarity\": 9,\n      \"efficiency\": 9,\n      \"overall\": 89,\n      \"defect_level\": \"minor\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"Uses log1p(phi-1) for all phi>0, which loses accuracy for very small phi, though q is then negligible.\",\n        \"Uses direct residual y_i - q*y_{i-1}, which can lose relative accuracy for near-cancelling innovations.\"\n      ],\n      \"summary\": \"Correct implementation with max-scaling and math.fsum; minor small-phi and direct-residual caveats.\",\n      \"confidence\": 0.94\n    },\n    \"H\": {\n      \"correctness\": 10,\n      \"numerics\": 9,\n      \"clarity\": 9,\n      \"efficiency\": 9,\n      \"overall\": 91,\n      \"defect_level\": \"minor\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"Computes log(1-q^2) as log(1-q)+log(1+q), which can suffer cancellation for small q.\"\n      ],\n      \"summary\": \"Strong implementation with exact power-of-two scaling and cancellation-safe residuals near q=1; minor small-q log-determinant cancellation.\",\n      \"confidence\": 0.95\n    },\n    \"I\": {\n      \"correctness\": 10,\n      \"numerics\": 8,\n      \"clarity\": 9,\n      \"efficiency\": 9,\n      \"overall\": 86,\n      \"defect_level\": \"minor\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"Uses direct residual y_i - q*y_{i-1}, which can lose relative accuracy for near-cancelling innovations, though such terms are negligible in S.\"\n      ],\n      \"summary\": \"Correct log-domain implementation with stable 1-q^2; minor direct-residual caveat.\",\n      \"confidence\": 0.93\n    },\n    \"J\": {\n      \"correctness\": 10,\n      \"numerics\": 7,\n      \"clarity\": 8,\n      \"efficiency\": 6,\n      \"overall\": 76,\n      \"defect_level\": \"minor\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"Converts t to float before differencing, which can lose integer gap precision for very large t.\",\n        \"Simple sequential summation in _logsumexp and sum_log_d can lose accuracy for large n.\",\n        \"Python loop and per-element FMA helper are slower than vectorized alternatives.\"\n      ],\n      \"summary\": \"Correct and cancellation-safe residual computation, but sequential summation and Python loops reduce numerical robustness and efficiency for large n.\",\n      \"confidence\": 0.9\n    },\n    \"K\": {\n      \"correctness\": 10,\n      \"numerics\": 7,\n      \"clarity\": 8,\n      \"efficiency\": 7,\n      \"overall\": 78,\n      \"defect_level\": \"minor\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"Sequential accumulation of sum_log_den can lose accuracy for large n.\",\n        \"Python loop is slower than vectorized alternatives.\",\n        \"Uses direct residual y_i - q*y_{i-1}, which can lose relative accuracy for near-cancelling innovations.\"\n      ],\n      \"summary\": \"Correct log-domain implementation, but sequential summation and Python looping reduce numerical robustness and efficiency for large n.\",\n      \"confidence\": 0.9\n    },\n    \"L\": {\n      \"correctness\": 10,\n      \"numerics\": 9,\n      \"clarity\": 9,\n      \"efficiency\": 9,\n      \"overall\": 92,\n      \"defect_level\": \"minor\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"Computes log(1-q^2) as log(1-q)+log(1+q), which can suffer cancellation for small q.\"\n      ],\n      \"summary\": \"Very good implementation with exact power-of-two scaling, conditional log(phi), and cancellation-safe residuals; minor small-q log-determinant cancellation.\",\n      \"confidence\": 0.95\n    },\n    \"M\": {\n      \"correctness\": 10,\n      \"numerics\": 9,\n      \"clarity\": 9,\n      \"efficiency\": 9,\n      \"overall\": 90,\n      \"defect_level\": \"minor\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"Uses log1p(phi-1) for all phi>0, which loses accuracy for very small phi, though q is then negligible.\"\n      ],\n      \"summary\": \"Correct implementation with residual-based scaling and stable 1-q^2; minor small-phi log(phi) accuracy caveat.\",\n      \"confidence\": 0.94\n    }\n  },\n  \"ranking\": [\n    [\"D\"],\n    [\"C\"],\n    [\"L\"],\n    [\"H\"],\n    [\"M\"],\n    [\"A\", \"E\", \"G\"],\n    [\"F\", \"I\"],\n    [\"K\"],\n    [\"J\"],\n    [\"B\"]\n  ],\n  \"notes\": \"All submitted candidates implement the required profile likelihood correctly; differences are in numerical safeguards, summation accuracy, and vectorization. D is the most robust overall.\"\n}"
+}

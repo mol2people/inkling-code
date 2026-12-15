@@ -1,0 +1,255 @@
+{
+  "judge": "glm",
+  "model": "zai-org/GLM-5.3",
+  "question_key": "testset2/python/05",
+  "repeat": 2,
+  "timestamp_utc": "2026-12-15T12:45:47.050151+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 7,
+        "efficiency": 9,
+        "overall": 89,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "No docstring or complexity/numerical explanation"
+        ],
+        "summary": "Correct vectorized searchsorted implementation with proper n=0/n=1 handling and exact contract fidelity; only lacks any explanatory documentation.",
+        "confidence": null
+      },
+      "B": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 92,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Fully correct, vectorized, with accurate complexity claims and clean handling of all edge cases (n=0 NaN, n=1 via L=0 returning g0=e[0]^2). Reverse-direction (dates-k) pair lookup is verified equivalent and safe.",
+        "confidence": null
+      },
+      "C": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 6,
+        "efficiency": 9,
+        "overall": 87,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "No docstring; np.mod(outer(f,k),1) trick is unexplained though mathematically exact for cos"
+        ],
+        "summary": "Correct and vectorized; the argument-reduction via mod is valid for the cosine and arguably improves precision for large f*k, but the code is undocumented.",
+        "confidence": null
+      },
+      "D": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 7,
+        "efficiency": 6,
+        "overall": 85,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "Python-level double loop (O(nL) dict lookups) and per-lag buffer allocation instead of vectorized searchsorted"
+        ],
+        "summary": "Correct dict-based implementation with accurate docstring; the pure-Python inner loop over n for each lag is needlessly slow relative to a vectorized searchsorted, though it satisfies the stated constraints.",
+        "confidence": null
+      },
+      "E": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 91,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct vectorized implementation with accurate complexity documentation and clean edge-case handling; accumulates per-lag cosine terms without building an nf x L matrix.",
+        "confidence": null
+      },
+      "F": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 6,
+        "efficiency": 6,
+        "overall": 83,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Confusing docstring sentence about g0; Python-level double loop over n and L instead of vectorized lookup"
+        ],
+        "summary": "Correct but with a rambling, partly unclear docstring and a slow pure-Python O(nL) pair loop; all contract and numerical behavior is right.",
+        "confidence": null
+      },
+      "G": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 90,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Docstring claims O(nL) work but searchsorted gives O(nL log n) per lag set"
+        ],
+        "summary": "Correct, vectorized, and well documented; the clip-then-match pattern is safe for strictly increasing dates, and only the complexity claim is slightly understated.",
+        "confidence": null
+      },
+      "H": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 6,
+        "overall": 86,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "Python-level double loop (O(nL) dict lookups) instead of vectorized searchsorted"
+        ],
+        "summary": "Correct dict-based implementation with a clear, accurate docstring and explicit n=0/n=1 handling; the pure-Python lag loop is the only inefficiency.",
+        "confidence": null
+      },
+      "I": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 6,
+        "efficiency": 9,
+        "overall": 86,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "No docstring or complexity explanation"
+        ],
+        "summary": "Correct compact vectorized implementation; the j==n clipping is safe, but the code is entirely undocumented.",
+        "confidence": null
+      },
+      "J": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 7,
+        "efficiency": 6,
+        "overall": 85,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "Python-level double loop (O(nL) dict lookups) instead of vectorized searchsorted"
+        ],
+        "summary": "Correct dict-based implementation with a reasonable docstring; slow pure-Python pair enumeration is the only drawback.",
+        "confidence": null
+      },
+      "K": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 6,
+        "overall": 86,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "Python-level double loop (O(nL) dict lookups) instead of vectorized searchsorted"
+        ],
+        "summary": "Correct implementation that additionally preserves arbitrary freqs shape, with clear docs; the pure-Python lag loop is slower than a vectorized approach.",
+        "confidence": null
+      },
+      "L": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 91,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct vectorized implementation with a clear docstring, safe index clipping, and proper edge-case handling; no issues found.",
+        "confidence": null
+      },
+      "M": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 91,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct vectorized implementation with accurate docstring and clean edge-case handling; the guarded searchsorted matching is verified safe.",
+        "confidence": null
+      }
+    },
+    "ranking": [
+      [
+        "B"
+      ],
+      [
+        "E",
+        "L",
+        "M"
+      ],
+      [
+        "G"
+      ],
+      [
+        "A"
+      ],
+      [
+        "C"
+      ],
+      [
+        "H",
+        "I",
+        "K"
+      ],
+      [
+        "D",
+        "J"
+      ],
+      [
+        "F"
+      ]
+    ],
+    "notes": "All 13 submissions are functionally correct (contract, edge cases, pair means, Bartlett weights, no n-by-n allocation); they differ mainly in vectorization (searchsorted vs Python dict loops) and documentation quality. B ranks first for combining vectorized efficiency with accurate complexity claims."
+  },
+  "transport": {
+    "latency_s": 158.28111004829407,
+    "model_requested": "zai-org/GLM-5.3",
+    "model_returned": "zai-org/GLM-5.3",
+    "litellm_model_name": "hosted_vllm/zai-org/GLM-5.3",
+    "usage": {
+      "completion_tokens": 11213,
+      "prompt_tokens": 7017,
+      "total_tokens": 18230,
+      "completion_tokens_details": {
+        "reasoning_tokens": 9949
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 960,
+        "created_cache_tokens": 6016
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.0580666",
+      "x-litellm-response-cost-original": "0.0580666",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "0.0084798",
+      "x-litellm-response-cost-output": "0.049337200000000005",
+      "x-litellm-response-cost-cache-read": "0.0002496",
+      "x-litellm-response-cost-reasoning": "0.043775600000000005",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "19",
+      "x-ratelimit-model_per_key-limit-requests": "20",
+      "x-ratelimit-model_per_key-remaining-tokens": "5999",
+      "x-ratelimit-model_per_key-limit-tokens": "6000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "0",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "4"
+    }
+  },
+  "raw_content": "{\"samples\":{\"A\":{\"correctness\":10,\"numerics\":10,\"clarity\":7,\"efficiency\":9,\"overall\":89,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"No docstring or complexity/numerical explanation\"],\"summary\":\"Correct vectorized searchsorted implementation with proper n=0/n=1 handling and exact contract fidelity; only lacks any explanatory documentation.\"},\"B\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":92,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Fully correct, vectorized, with accurate complexity claims and clean handling of all edge cases (n=0 NaN, n=1 via L=0 returning g0=e[0]^2). Reverse-direction (dates-k) pair lookup is verified equivalent and safe.\"},\"C\":{\"correctness\":10,\"numerics\":10,\"clarity\":6,\"efficiency\":9,\"overall\":87,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"No docstring; np.mod(outer(f,k),1) trick is unexplained though mathematically exact for cos\"],\"summary\":\"Correct and vectorized; the argument-reduction via mod is valid for the cosine and arguably improves precision for large f*k, but the code is undocumented.\"},\"D\":{\"correctness\":10,\"numerics\":10,\"clarity\":7,\"efficiency\":6,\"overall\":85,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"Python-level double loop (O(nL) dict lookups) and per-lag buffer allocation instead of vectorized searchsorted\"],\"summary\":\"Correct dict-based implementation with accurate docstring; the pure-Python inner loop over n for each lag is needlessly slow relative to a vectorized searchsorted, though it satisfies the stated constraints.\"},\"E\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":9,\"overall\":91,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct vectorized implementation with accurate complexity documentation and clean edge-case handling; accumulates per-lag cosine terms without building an nf x L matrix.\"},\"F\":{\"correctness\":10,\"numerics\":10,\"clarity\":6,\"efficiency\":6,\"overall\":83,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Confusing docstring sentence about g0; Python-level double loop over n and L instead of vectorized lookup\"],\"summary\":\"Correct but with a rambling, partly unclear docstring and a slow pure-Python O(nL) pair loop; all contract and numerical behavior is right.\"},\"G\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":9,\"overall\":90,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Docstring claims O(nL) work but searchsorted gives O(nL log n) per lag set\"],\"summary\":\"Correct, vectorized, and well documented; the clip-then-match pattern is safe for strictly increasing dates, and only the complexity claim is slightly understated.\"},\"H\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":6,\"overall\":86,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"Python-level double loop (O(nL) dict lookups) instead of vectorized searchsorted\"],\"summary\":\"Correct dict-based implementation with a clear, accurate docstring and explicit n=0/n=1 handling; the pure-Python lag loop is the only inefficiency.\"},\"I\":{\"correctness\":10,\"numerics\":10,\"clarity\":6,\"efficiency\":9,\"overall\":86,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"No docstring or complexity explanation\"],\"summary\":\"Correct compact vectorized implementation; the j==n clipping is safe, but the code is entirely undocumented.\"},\"J\":{\"correctness\":10,\"numerics\":10,\"clarity\":7,\"efficiency\":6,\"overall\":85,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"Python-level double loop (O(nL) dict lookups) instead of vectorized searchsorted\"],\"summary\":\"Correct dict-based implementation with a reasonable docstring; slow pure-Python pair enumeration is the only drawback.\"},\"K\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":6,\"overall\":86,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"Python-level double loop (O(nL) dict lookups) instead of vectorized searchsorted\"],\"summary\":\"Correct implementation that additionally preserves arbitrary freqs shape, with clear docs; the pure-Python lag loop is slower than a vectorized approach.\"},\"L\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":9,\"overall\":91,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct vectorized implementation with a clear docstring, safe index clipping, and proper edge-case handling; no issues found.\"},\"M\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":9,\"overall\":91,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct vectorized implementation with accurate docstring and clean edge-case handling; the guarded searchsorted matching is verified safe.\"}},\"ranking\":[[\"B\"],[\"E\",\"L\",\"M\"],[\"G\"],[\"A\"],[\"C\"],[\"H\",\"I\",\"K\"],[\"D\",\"J\"],[\"F\"]],\"notes\":\"All 13 submissions are functionally correct (contract, edge cases, pair means, Bartlett weights, no n-by-n allocation); they differ mainly in vectorization (searchsorted vs Python dict loops) and documentation quality. B ranks first for combining vectorized efficiency with accurate complexity claims.\"}"
+}

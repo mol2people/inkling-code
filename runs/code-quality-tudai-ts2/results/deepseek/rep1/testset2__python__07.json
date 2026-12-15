@@ -1,0 +1,258 @@
+{
+  "judge": "deepseek",
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+  "question_key": "testset2/python/07",
+  "repeat": 1,
+  "timestamp_utc": "2026-12-15T12:32:04.358781+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 93,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct vectorized O(n log n) implementation with exact integer counts and proper greedy selection.",
+        "confidence": 0.98
+      },
+      "B": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "C": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 90,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct vectorized implementation using a 2D searchsorted table; no docstring but clear.",
+        "confidence": 0.96
+      },
+      "D": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 8,
+        "efficiency": 7,
+        "overall": 85,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Complexity claim of O(1) extra space ignores possible copy from np.asarray for list inputs.",
+          "No explicit int64 cast; extreme int32 day values could be less robust."
+        ],
+        "summary": "Correct loop implementation; minor space-complexity wording and dtype-cast issues.",
+        "confidence": 0.94
+      },
+      "E": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 8,
+        "efficiency": 7,
+        "overall": 86,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "No explicit int64 cast; potential overflow for extreme int32 day values."
+        ],
+        "summary": "Correct loop implementation; lacks explicit int64 cast and docstring.",
+        "confidence": 0.94
+      },
+      "F": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 7,
+        "overall": 87,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Unnecessary copy when input is already int64 due to astype."
+        ],
+        "summary": "Correct loop implementation; minor unnecessary copy for int64 inputs.",
+        "confidence": 0.95
+      },
+      "G": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 7,
+        "overall": 85,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Docstring says one binary search per block check, but each block uses two.",
+          "O(1) extra-space claim ignores possible copy from np.asarray.",
+          "Checks validity before spacing, doing extra work for skipped candidates."
+        ],
+        "summary": "Correct loop implementation; minor documentation and efficiency warts.",
+        "confidence": 0.94
+      },
+      "H": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 92,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Docstring describes the greedy scan as O(1), though it performs binary searches per accepted start."
+        ],
+        "summary": "Correct vectorized implementation; minor complexity wording inaccuracy.",
+        "confidence": 0.97
+      },
+      "I": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 7,
+        "overall": 88,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct straightforward loop with exact integer counts and clear docstring.",
+        "confidence": 0.97
+      },
+      "J": {
+        "correctness": 9,
+        "numerics": 7,
+        "clarity": 8,
+        "efficiency": 7,
+        "overall": 82,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Converts integer days to float64 before rounding, losing exactness for integers above 2^53."
+        ],
+        "summary": "Correct for ordinary day ranges but unnecessarily uses float64, risking precision loss for large integer days.",
+        "confidence": 0.93
+      },
+      "K": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 90,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Does not cast input to int64, so integer overflow is possible for extreme int32 day values."
+        ],
+        "summary": "Correct vectorized implementation with O(n) working memory; lacks explicit int64 cast.",
+        "confidence": 0.95
+      },
+      "L": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 7,
+        "overall": 88,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct straightforward loop with exact integer counts and clear docstring.",
+        "confidence": 0.97
+      },
+      "M": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 90,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct vectorized implementation using a 2D searchsorted table; no docstring but clear.",
+        "confidence": 0.96
+      }
+    },
+    "ranking": [
+      [
+        "A"
+      ],
+      [
+        "H"
+      ],
+      [
+        "C",
+        "K",
+        "M"
+      ],
+      [
+        "I",
+        "L"
+      ],
+      [
+        "F"
+      ],
+      [
+        "E"
+      ],
+      [
+        "D",
+        "G"
+      ],
+      [
+        "J"
+      ],
+      [
+        "B"
+      ]
+    ],
+    "notes": "All submitted implementations are algorithmically correct for ordinary integer day ranges; differences are mainly vectorization, dtype robustness, and minor documentation/complexity wording. J unnecessarily converts integer days through float64."
+  },
+  "transport": {
+    "latency_s": 126.59369397163391,
+    "model_requested": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "model_returned": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "litellm_model_name": "hosted_vllm/deepseek-ai/DeepSeek-V4.1-Flash",
+    "usage": {
+      "completion_tokens": 19288,
+      "prompt_tokens": 4661,
+      "total_tokens": 23949,
+      "completion_tokens_details": {
+        "reasoning_tokens": 17694
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 704,
+        "created_cache_tokens": 3904
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.012168462",
+      "x-litellm-response-cost-original": "0.012168462",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "0.00059355",
+      "x-litellm-response-cost-output": "0.0115728",
+      "x-litellm-response-cost-cache-read": "2.112e-06",
+      "x-litellm-response-cost-reasoning": "0.0106164",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "58",
+      "x-ratelimit-model_per_key-limit-requests": "60",
+      "x-ratelimit-model_per_key-remaining-tokens": "19998",
+      "x-ratelimit-model_per_key-limit-tokens": "20000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "3",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "6"
+    }
+  },
+  "raw_content": "{\n  \"samples\": {\n    \"A\": {\n      \"correctness\": 10,\n      \"numerics\": 10,\n      \"clarity\": 9,\n      \"efficiency\": 9,\n      \"overall\": 93,\n      \"defect_level\": \"none\",\n      \"major_defects\": [],\n      \"minor_defects\": [],\n      \"summary\": \"Correct vectorized O(n log n) implementation with exact integer counts and proper greedy selection.\",\n      \"confidence\": 0.98\n    },\n    \"B\": {\n      \"correctness\": 0,\n      \"numerics\": 0,\n      \"clarity\": 0,\n      \"efficiency\": 0,\n      \"overall\": 0,\n      \"defect_level\": \"critical\",\n      \"major_defects\": [\"No code submitted\"],\n      \"minor_defects\": [],\n      \"summary\": \"No submission.\",\n      \"confidence\": 1.0\n    },\n    \"C\": {\n      \"correctness\": 10,\n      \"numerics\": 10,\n      \"clarity\": 8,\n      \"efficiency\": 9,\n      \"overall\": 90,\n      \"defect_level\": \"none\",\n      \"major_defects\": [],\n      \"minor_defects\": [],\n      \"summary\": \"Correct vectorized implementation using a 2D searchsorted table; no docstring but clear.\",\n      \"confidence\": 0.96\n    },\n    \"D\": {\n      \"correctness\": 10,\n      \"numerics\": 9,\n      \"clarity\": 8,\n      \"efficiency\": 7,\n      \"overall\": 85,\n      \"defect_level\": \"minor\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"Complexity claim of O(1) extra space ignores possible copy from np.asarray for list inputs.\",\n        \"No explicit int64 cast; extreme int32 day values could be less robust.\"\n      ],\n      \"summary\": \"Correct loop implementation; minor space-complexity wording and dtype-cast issues.\",\n      \"confidence\": 0.94\n    },\n    \"E\": {\n      \"correctness\": 10,\n      \"numerics\": 9,\n      \"clarity\": 8,\n      \"efficiency\": 7,\n      \"overall\": 86,\n      \"defect_level\": \"minor\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"No explicit int64 cast; potential overflow for extreme int32 day values.\"\n      ],\n      \"summary\": \"Correct loop implementation; lacks explicit int64 cast and docstring.\",\n      \"confidence\": 0.94\n    },\n    \"F\": {\n      \"correctness\": 10,\n      \"numerics\": 10,\n      \"clarity\": 9,\n      \"efficiency\": 7,\n      \"overall\": 87,\n      \"defect_level\": \"minor\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"Unnecessary copy when input is already int64 due to astype.\"\n      ],\n      \"summary\": \"Correct loop implementation; minor unnecessary copy for int64 inputs.\",\n      \"confidence\": 0.95\n    },\n    \"G\": {\n      \"correctness\": 10,\n      \"numerics\": 10,\n      \"clarity\": 8,\n      \"efficiency\": 7,\n      \"overall\": 85,\n      \"defect_level\": \"minor\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"Docstring says one binary search per block check, but each block uses two.\",\n        \"O(1) extra-space claim ignores possible copy from np.asarray.\",\n        \"Checks validity before spacing, doing extra work for skipped candidates.\"\n      ],\n      \"summary\": \"Correct loop implementation; minor documentation and efficiency warts.\",\n      \"confidence\": 0.94\n    },\n    \"H\": {\n      \"correctness\": 10,\n      \"numerics\": 10,\n      \"clarity\": 9,\n      \"efficiency\": 9,\n      \"overall\": 92,\n      \"defect_level\": \"minor\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"Docstring describes the greedy scan as O(1), though it performs binary searches per accepted start.\"\n      ],\n      \"summary\": \"Correct vectorized implementation; minor complexity wording inaccuracy.\",\n      \"confidence\": 0.97\n    },\n    \"I\": {\n      \"correctness\": 10,\n      \"numerics\": 10,\n      \"clarity\": 9,\n      \"efficiency\": 7,\n      \"overall\": 88,\n      \"defect_level\": \"none\",\n      \"major_defects\": [],\n      \"minor_defects\": [],\n      \"summary\": \"Correct straightforward loop with exact integer counts and clear docstring.\",\n      \"confidence\": 0.97\n    },\n    \"J\": {\n      \"correctness\": 9,\n      \"numerics\": 7,\n      \"clarity\": 8,\n      \"efficiency\": 7,\n      \"overall\": 82,\n      \"defect_level\": \"minor\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"Converts integer days to float64 before rounding, losing exactness for integers above 2^53.\"\n      ],\n      \"summary\": \"Correct for ordinary day ranges but unnecessarily uses float64, risking precision loss for large integer days.\",\n      \"confidence\": 0.93\n    },\n    \"K\": {\n      \"correctness\": 10,\n      \"numerics\": 9,\n      \"clarity\": 8,\n      \"efficiency\": 9,\n      \"overall\": 90,\n      \"defect_level\": \"minor\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"Does not cast input to int64, so integer overflow is possible for extreme int32 day values.\"\n      ],\n      \"summary\": \"Correct vectorized implementation with O(n) working memory; lacks explicit int64 cast.\",\n      \"confidence\": 0.95\n    },\n    \"L\": {\n      \"correctness\": 10,\n      \"numerics\": 10,\n      \"clarity\": 9,\n      \"efficiency\": 7,\n      \"overall\": 88,\n      \"defect_level\": \"none\",\n      \"major_defects\": [],\n      \"minor_defects\": [],\n      \"summary\": \"Correct straightforward loop with exact integer counts and clear docstring.\",\n      \"confidence\": 0.97\n    },\n    \"M\": {\n      \"correctness\": 10,\n      \"numerics\": 10,\n      \"clarity\": 8,\n      \"efficiency\": 9,\n      \"overall\": 90,\n      \"defect_level\": \"none\",\n      \"major_defects\": [],\n      \"minor_defects\": [],\n      \"summary\": \"Correct vectorized implementation using a 2D searchsorted table; no docstring but clear.\",\n      \"confidence\": 0.96\n    }\n  },\n  \"ranking\": [\n    [\"A\"],\n    [\"H\"],\n    [\"C\", \"K\", \"M\"],\n    [\"I\", \"L\"],\n    [\"F\"],\n    [\"E\"],\n    [\"D\", \"G\"],\n    [\"J\"],\n    [\"B\"]\n  ],\n  \"notes\": \"All submitted implementations are algorithmically correct for ordinary integer day ranges; differences are mainly vectorization, dtype robustness, and minor documentation/complexity wording. J unnecessarily converts integer days through float64.\"\n}"
+}

@@ -1,0 +1,257 @@
+{
+  "judge": "deepseek",
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+  "question_key": "testset2/python/10",
+  "repeat": 3,
+  "timestamp_utc": "2026-12-15T13:13:18.146942+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 8,
+        "overall": 92,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Straightforward correct implementation; preserves inputs and handles wrapping and arbitrary starts via modulo.",
+        "confidence": 0.98
+      },
+      "B": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 8,
+        "overall": 90,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct with early truncation and validation; NaN padding is unreachable under the stated guarantee.",
+        "confidence": 0.97
+      },
+      "C": {
+        "correctness": 4,
+        "numerics": 7,
+        "clarity": 8,
+        "efficiency": 8,
+        "overall": 55,
+        "defect_level": "major",
+        "major_defects": [
+          "For block > span, iterates block offsets modulo span and duplicates observations instead of selecting each observation once.",
+          "Assumes np.unique(..., return_inverse=True) returns a 2-D inverse; on NumPy <2.0 it is flattened and inv[r,k] fails."
+        ],
+        "minor_defects": [
+          "Docstring claims support for block > span despite the duplication bug."
+        ],
+        "summary": "Efficient and correct for block <= span on NumPy 2.x, but fails for block > span and is version-dependent in inverse shape.",
+        "confidence": 0.9
+      },
+      "D": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "E": {
+        "correctness": 9,
+        "numerics": 8,
+        "clarity": 8,
+        "efficiency": 8,
+        "overall": 88,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Converts integer dates and starts to float, risking precision loss for very large integer values."
+        ],
+        "summary": "Correct algorithm with modulo handling, but uses floating-point arithmetic for integer calendar positions.",
+        "confidence": 0.9
+      },
+      "F": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 10,
+        "overall": 94,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct and highly efficient vectorized implementation using counts and circular index arithmetic; handles gappy dates and block >= span.",
+        "confidence": 0.95
+      },
+      "G": {
+        "correctness": 5,
+        "numerics": 9,
+        "clarity": 8,
+        "efficiency": 8,
+        "overall": 70,
+        "defect_level": "major",
+        "major_defects": [
+          "Circular ordering starts at searchsorted(pos, st) without reducing st modulo span, so starts outside [0, span) (other than multiples of span) produce wrong order."
+        ],
+        "minor_defects": [
+          "np.concatenate(parts) can fail if n == 0 and a row has no starts."
+        ],
+        "summary": "Correct for starts in [0, span) and handles wrapping, but fails for arbitrary integer starts outside that range.",
+        "confidence": 0.9
+      },
+      "H": {
+        "correctness": 2,
+        "numerics": 5,
+        "clarity": 5,
+        "efficiency": 5,
+        "overall": 35,
+        "defect_level": "major",
+        "major_defects": [
+          "Sets output length n = s * block instead of len(e), returning the wrong shape and truncation for most valid inputs.",
+          "Pads with zeros when concatenated row is shorter than s*block, masking the wrong length."
+        ],
+        "minor_defects": [],
+        "summary": "Segment selection is mostly right, but the output length is fundamentally wrong.",
+        "confidence": 0.98
+      },
+      "I": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "J": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 94,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct and efficient slice-based implementation; handles wrapping, gappy dates, and block >= span.",
+        "confidence": 0.97
+      },
+      "K": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 8,
+        "overall": 90,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct straightforward implementation with modulo handling and exact float64 copies.",
+        "confidence": 0.96
+      },
+      "L": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "M": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 8,
+        "overall": 90,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct implementation with validation and stable ordering; preserves inputs.",
+        "confidence": 0.96
+      }
+    },
+    "ranking": [
+      [
+        "F",
+        "J"
+      ],
+      [
+        "A"
+      ],
+      [
+        "B",
+        "K",
+        "M"
+      ],
+      [
+        "E"
+      ],
+      [
+        "G"
+      ],
+      [
+        "C"
+      ],
+      [
+        "H"
+      ],
+      [
+        "D",
+        "I",
+        "L"
+      ]
+    ],
+    "notes": "F and J are the strongest; C and G have edge-case correctness bugs; H has the wrong output length."
+  },
+  "transport": {
+    "latency_s": 94.78074908256531,
+    "model_requested": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "model_returned": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "litellm_model_name": "hosted_vllm/deepseek-ai/DeepSeek-V4.1-Flash",
+    "usage": {
+      "completion_tokens": 18960,
+      "prompt_tokens": 4764,
+      "total_tokens": 23724,
+      "completion_tokens_details": {
+        "reasoning_tokens": 17780
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 960,
+        "created_cache_tokens": 3776
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.011949479999999998",
+      "x-litellm-response-cost-original": "0.011949479999999998",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "0.0005706",
+      "x-litellm-response-cost-output": "0.011375999999999999",
+      "x-litellm-response-cost-cache-read": "2.88e-06",
+      "x-litellm-response-cost-reasoning": "0.010667999999999999",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "59",
+      "x-ratelimit-model_per_key-limit-requests": "60",
+      "x-ratelimit-model_per_key-remaining-tokens": "19999",
+      "x-ratelimit-model_per_key-limit-tokens": "20000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "3",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "6"
+    }
+  },
+  "raw_content": "{\"samples\":{\"A\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":8,\"overall\":92,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Straightforward correct implementation; preserves inputs and handles wrapping and arbitrary starts via modulo.\",\"confidence\":0.98},\"B\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":8,\"overall\":90,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct with early truncation and validation; NaN padding is unreachable under the stated guarantee.\",\"confidence\":0.97},\"C\":{\"correctness\":4,\"numerics\":7,\"clarity\":8,\"efficiency\":8,\"overall\":55,\"defect_level\":\"major\",\"major_defects\":[\"For block > span, iterates block offsets modulo span and duplicates observations instead of selecting each observation once.\",\"Assumes np.unique(..., return_inverse=True) returns a 2-D inverse; on NumPy <2.0 it is flattened and inv[r,k] fails.\"],\"minor_defects\":[\"Docstring claims support for block > span despite the duplication bug.\"],\"summary\":\"Efficient and correct for block <= span on NumPy 2.x, but fails for block > span and is version-dependent in inverse shape.\",\"confidence\":0.9},\"D\":{\"correctness\":0,\"numerics\":0,\"clarity\":0,\"efficiency\":0,\"overall\":0,\"defect_level\":\"critical\",\"major_defects\":[\"No code submitted\"],\"minor_defects\":[],\"summary\":\"No submission.\",\"confidence\":1.0},\"E\":{\"correctness\":9,\"numerics\":8,\"clarity\":8,\"efficiency\":8,\"overall\":88,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Converts integer dates and starts to float, risking precision loss for very large integer values.\"],\"summary\":\"Correct algorithm with modulo handling, but uses floating-point arithmetic for integer calendar positions.\",\"confidence\":0.9},\"F\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":10,\"overall\":94,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct and highly efficient vectorized implementation using counts and circular index arithmetic; handles gappy dates and block >= span.\",\"confidence\":0.95},\"G\":{\"correctness\":5,\"numerics\":9,\"clarity\":8,\"efficiency\":8,\"overall\":70,\"defect_level\":\"major\",\"major_defects\":[\"Circular ordering starts at searchsorted(pos, st) without reducing st modulo span, so starts outside [0, span) (other than multiples of span) produce wrong order.\"],\"minor_defects\":[\"np.concatenate(parts) can fail if n == 0 and a row has no starts.\"],\"summary\":\"Correct for starts in [0, span) and handles wrapping, but fails for arbitrary integer starts outside that range.\",\"confidence\":0.9},\"H\":{\"correctness\":2,\"numerics\":5,\"clarity\":5,\"efficiency\":5,\"overall\":35,\"defect_level\":\"major\",\"major_defects\":[\"Sets output length n = s * block instead of len(e), returning the wrong shape and truncation for most valid inputs.\",\"Pads with zeros when concatenated row is shorter than s*block, masking the wrong length.\"],\"minor_defects\":[],\"summary\":\"Segment selection is mostly right, but the output length is fundamentally wrong.\",\"confidence\":0.98},\"I\":{\"correctness\":0,\"numerics\":0,\"clarity\":0,\"efficiency\":0,\"overall\":0,\"defect_level\":\"critical\",\"major_defects\":[\"No code submitted\"],\"minor_defects\":[],\"summary\":\"No submission.\",\"confidence\":1.0},\"J\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":10,\"overall\":94,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct and efficient slice-based implementation; handles wrapping, gappy dates, and block >= span.\",\"confidence\":0.97},\"K\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":8,\"overall\":90,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct straightforward implementation with modulo handling and exact float64 copies.\",\"confidence\":0.96},\"L\":{\"correctness\":0,\"numerics\":0,\"clarity\":0,\"efficiency\":0,\"overall\":0,\"defect_level\":\"critical\",\"major_defects\":[\"No code submitted\"],\"minor_defects\":[],\"summary\":\"No submission.\",\"confidence\":1.0},\"M\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":8,\"overall\":90,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct implementation with validation and stable ordering; preserves inputs.\",\"confidence\":0.96}},\"ranking\":[[\"F\",\"J\"],[\"A\"],[\"B\",\"K\",\"M\"],[\"E\"],[\"G\"],[\"C\"],[\"H\"],[\"D\",\"I\",\"L\"]],\"notes\":\"F and J are the strongest; C and G have edge-case correctness bugs; H has the wrong output length.\"}"
+}

@@ -1,0 +1,259 @@
+{
+  "judge": "glm",
+  "model": "zai-org/GLM-5.3",
+  "question_key": "testset2/python/14",
+  "repeat": 2,
+  "timestamp_utc": "2026-12-15T12:54:50.177918+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 95,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct, stable peak-centered closed-form parabola fit with proper degenerate/non-finite guards, min/max interval check valid for both monotone directions, and explicit inf for a zero vertex frequency per the reciprocal contract. Inputs preserved; O(n) time.",
+        "confidence": 0.95
+      },
+      "B": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "C": {
+        "correctness": 9,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 85,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Returns periods[i] when the vertex frequency is exactly 0 instead of the specified reciprocal (inf)"
+        ],
+        "summary": "Correct slope-form parabola refinement with direction-agnostic interval bounds and good finite/degenerate guards. One spec deviation: a zero vertex frequency returns periods[i] rather than 1/0 = inf.",
+        "confidence": 0.9
+      },
+      "D": {
+        "correctness": 6,
+        "numerics": 7,
+        "clarity": 8,
+        "efficiency": 8,
+        "overall": 58,
+        "defect_level": "major",
+        "major_defects": [
+          "Interval check 'vertex < x0 or vertex > x2' assumes increasing freqs; for decreasing freqs any in-range vertex (e.g. the middle frequency) is rejected, so refinement is skipped on all valid decreasing grids"
+        ],
+        "minor_defects": [
+          "O(n) extra memory via full boolean mask for argmax location"
+        ],
+        "summary": "Algebraically correct for increasing frequency grids but the vertex-inclusion test is wrong for monotone decreasing freqs, a case the spec explicitly allows, so it returns periods[i] instead of the refined period there. Otherwise sound finite/degenerate guards.",
+        "confidence": 0.9
+      },
+      "E": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 10,
+        "overall": 92,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct peak-centered slope/curvature form with symmetric interval bounds (min/max of the outer frequencies), valid for both monotone directions, and proper degenerate and sign guards. Concise and O(n).",
+        "confidence": 0.93
+      },
+      "F": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "G": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "H": {
+        "correctness": 10,
+        "numerics": 8,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 87,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "Generic 3x3 Vandermonde solve is less numerically elegant/conditioned than a closed form for large frequency magnitudes"
+        ],
+        "summary": "Correct implementation via np.linalg.solve on the 3-point Vandermonde system with proper singular-matrix fallback, sign check, and direction-agnostic interval bounds. Numerically acceptable but less stable/clean than a closed form.",
+        "confidence": 0.9
+      },
+      "I": {
+        "correctness": 10,
+        "numerics": 8,
+        "clarity": 7,
+        "efficiency": 10,
+        "overall": 86,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "Lagrange-form coefficients involve divisions by products of node differences, slightly less stable than centered forms; dense formulas hurt readability"
+        ],
+        "summary": "Correct Lagrange-interpolation parabola with proper sign, finiteness, and min/max interval checks valid for both monotone directions. Numerically fine for typical grids but more cancellation-prone and less readable than centered forms.",
+        "confidence": 0.9
+      },
+      "J": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "K": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 10,
+        "overall": 92,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct peak-centered closed-form fit (verified via Cramer's rule) with degenerate-determinant behavior, finite/sign guards, and interval bounds from the outer frequencies, valid for both monotone directions. Stable and O(n).",
+        "confidence": 0.93
+      },
+      "L": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 91,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct slope-form parabola with degenerate-node fallback, finite/sign/vertex checks, and min/max interval bounds over all three frequencies. Clean, documented, and direction-agnostic.",
+        "confidence": 0.93
+      },
+      "M": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 8,
+        "efficiency": 10,
+        "overall": 90,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "No explicit isfinite check on the vertex before the interval comparison (NaN would slip through), though unreachable for realistic finite inputs"
+        ],
+        "summary": "Correct slope-form refinement with direction-aware interval bounds, sign/finiteness guards on the leading coefficient, and non-mutating ravel handling. A missing explicit vertex-finiteness check is only reachable via extreme overflow.",
+        "confidence": 0.9
+      }
+    },
+    "ranking": [
+      [
+        "A"
+      ],
+      [
+        "E",
+        "K"
+      ],
+      [
+        "L"
+      ],
+      [
+        "M"
+      ],
+      [
+        "H"
+      ],
+      [
+        "I"
+      ],
+      [
+        "C"
+      ],
+      [
+        "D"
+      ],
+      [
+        "B",
+        "F",
+        "G",
+        "J"
+      ]
+    ],
+    "notes": "All closed-form submissions (A, C, E, K, L, M) are algebraically verified correct; D is the only substantive failure (decreasing-frequency interval check). C alone deviates on the zero-vertex reciprocal edge case; H and I trade some numerical elegance for correctness."
+  },
+  "transport": {
+    "latency_s": 147.9381697177887,
+    "model_requested": "zai-org/GLM-5.3",
+    "model_returned": "zai-org/GLM-5.3",
+    "litellm_model_name": "hosted_vllm/zai-org/GLM-5.3",
+    "usage": {
+      "completion_tokens": 8936,
+      "prompt_tokens": 4661,
+      "total_tokens": 13597,
+      "completion_tokens_details": {
+        "reasoning_tokens": 7581
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 960,
+        "created_cache_tokens": 3648
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.0447494",
+      "x-litellm-response-cost-original": "0.0447494",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "0.0051814",
+      "x-litellm-response-cost-output": "0.0393184",
+      "x-litellm-response-cost-cache-read": "0.0002496",
+      "x-litellm-response-cost-reasoning": "0.0333564",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "19",
+      "x-ratelimit-model_per_key-limit-requests": "20",
+      "x-ratelimit-model_per_key-remaining-tokens": "5999",
+      "x-ratelimit-model_per_key-limit-tokens": "6000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "1",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "4"
+    }
+  },
+  "raw_content": "{\"samples\":{\"A\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":10,\"overall\":95,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct, stable peak-centered closed-form parabola fit with proper degenerate/non-finite guards, min/max interval check valid for both monotone directions, and explicit inf for a zero vertex frequency per the reciprocal contract. Inputs preserved; O(n) time.\",\"confidence\":0.95},\"B\":{\"correctness\":0,\"numerics\":0,\"clarity\":0,\"efficiency\":0,\"overall\":0,\"defect_level\":\"critical\",\"major_defects\":[\"No code submitted\"],\"minor_defects\":[],\"summary\":\"No submission.\",\"confidence\":1.0},\"C\":{\"correctness\":9,\"numerics\":9,\"clarity\":9,\"efficiency\":10,\"overall\":85,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Returns periods[i] when the vertex frequency is exactly 0 instead of the specified reciprocal (inf)\"],\"summary\":\"Correct slope-form parabola refinement with direction-agnostic interval bounds and good finite/degenerate guards. One spec deviation: a zero vertex frequency returns periods[i] rather than 1/0 = inf.\",\"confidence\":0.9},\"D\":{\"correctness\":6,\"numerics\":7,\"clarity\":8,\"efficiency\":8,\"overall\":58,\"defect_level\":\"major\",\"major_defects\":[\"Interval check 'vertex < x0 or vertex > x2' assumes increasing freqs; for decreasing freqs any in-range vertex (e.g. the middle frequency) is rejected, so refinement is skipped on all valid decreasing grids\"],\"minor_defects\":[\"O(n) extra memory via full boolean mask for argmax location\"],\"summary\":\"Algebraically correct for increasing frequency grids but the vertex-inclusion test is wrong for monotone decreasing freqs, a case the spec explicitly allows, so it returns periods[i] instead of the refined period there. Otherwise sound finite/degenerate guards.\",\"confidence\":0.9},\"E\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":10,\"overall\":92,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct peak-centered slope/curvature form with symmetric interval bounds (min/max of the outer frequencies), valid for both monotone directions, and proper degenerate and sign guards. Concise and O(n).\",\"confidence\":0.93},\"F\":{\"correctness\":0,\"numerics\":0,\"clarity\":0,\"efficiency\":0,\"overall\":0,\"defect_level\":\"critical\",\"major_defects\":[\"No code submitted\"],\"minor_defects\":[],\"summary\":\"No submission.\",\"confidence\":1.0},\"G\":{\"correctness\":0,\"numerics\":0,\"clarity\":0,\"efficiency\":0,\"overall\":0,\"defect_level\":\"critical\",\"major_defects\":[\"No code submitted\"],\"minor_defects\":[],\"summary\":\"No submission.\",\"confidence\":1.0},\"H\":{\"correctness\":10,\"numerics\":8,\"clarity\":8,\"efficiency\":9,\"overall\":87,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"Generic 3x3 Vandermonde solve is less numerically elegant/conditioned than a closed form for large frequency magnitudes\"],\"summary\":\"Correct implementation via np.linalg.solve on the 3-point Vandermonde system with proper singular-matrix fallback, sign check, and direction-agnostic interval bounds. Numerically acceptable but less stable/clean than a closed form.\",\"confidence\":0.9},\"I\":{\"correctness\":10,\"numerics\":8,\"clarity\":7,\"efficiency\":10,\"overall\":86,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"Lagrange-form coefficients involve divisions by products of node differences, slightly less stable than centered forms; dense formulas hurt readability\"],\"summary\":\"Correct Lagrange-interpolation parabola with proper sign, finiteness, and min/max interval checks valid for both monotone directions. Numerically fine for typical grids but more cancellation-prone and less readable than centered forms.\",\"confidence\":0.9},\"J\":{\"correctness\":0,\"numerics\":0,\"clarity\":0,\"efficiency\":0,\"overall\":0,\"defect_level\":\"critical\",\"major_defects\":[\"No code submitted\"],\"minor_defects\":[],\"summary\":\"No submission.\",\"confidence\":1.0},\"K\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":10,\"overall\":92,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct peak-centered closed-form fit (verified via Cramer's rule) with degenerate-determinant behavior, finite/sign guards, and interval bounds from the outer frequencies, valid for both monotone directions. Stable and O(n).\",\"confidence\":0.93},\"L\":{\"correctness\":10,\"numerics\":9,\"clarity\":9,\"efficiency\":10,\"overall\":91,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct slope-form parabola with degenerate-node fallback, finite/sign/vertex checks, and min/max interval bounds over all three frequencies. Clean, documented, and direction-agnostic.\",\"confidence\":0.93},\"M\":{\"correctness\":10,\"numerics\":9,\"clarity\":8,\"efficiency\":10,\"overall\":90,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"No explicit isfinite check on the vertex before the interval comparison (NaN would slip through), though unreachable for realistic finite inputs\"],\"summary\":\"Correct slope-form refinement with direction-aware interval bounds, sign/finiteness guards on the leading coefficient, and non-mutating ravel handling. A missing explicit vertex-finiteness check is only reachable via extreme overflow.\",\"confidence\":0.9}},\"ranking\":[[\"A\"],[\"E\",\"K\"],[\"L\"],[\"M\"],[\"H\"],[\"I\"],[\"C\"],[\"D\"],[\"B\",\"F\",\"G\",\"J\"]],\"notes\":\"All closed-form submissions (A, C, E, K, L, M) are algebraically verified correct; D is the only substantive failure (decreasing-frequency interval check). C alone deviates on the zero-vertex reciprocal edge case; H and I trade some numerical elegance for correctness.\"}"
+}

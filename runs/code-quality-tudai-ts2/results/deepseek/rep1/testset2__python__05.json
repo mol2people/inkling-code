@@ -1,0 +1,270 @@
+{
+  "judge": "deepseek",
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+  "question_key": "testset2/python/05",
+  "repeat": 1,
+  "timestamp_utc": "2026-12-15T12:27:56.330394+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 92,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Complexity note omits O(F*L) time and O(F) output memory."
+        ],
+        "summary": "Correct and shape-preserving; only the complexity statement is slightly incomplete.",
+        "confidence": 0.93
+      },
+      "B": {
+        "correctness": 9,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 88,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Flattens freqs to 1D, losing shape for multi-dimensional input.",
+          "No complexity/memory explanation."
+        ],
+        "summary": "Correct and efficient; minor shape handling and missing complexity note.",
+        "confidence": 0.9
+      },
+      "C": {
+        "correctness": 9,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 88,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Returns a 1D array of length freqs.size, losing freqs shape for multi-dimensional input.",
+          "Casts dates to float64, risking precision for very large integer day values."
+        ],
+        "summary": "Correct for typical inputs; minor shape and date-precision concerns.",
+        "confidence": 0.9
+      },
+      "D": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 89,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Docstring says cosine is evaluated out-of-loop and gives O(n*L) time, but code evaluates cos inside the lag loop and also costs O(F*L)."
+        ],
+        "summary": "Correct and shape-preserving; complexity explanation is inaccurate.",
+        "confidence": 0.92
+      },
+      "E": {
+        "correctness": 9,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 89,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Flattens freqs via np.outer, losing shape for multi-dimensional freqs.",
+          "Fails for negative max_lag because L<0 leads to indexing an empty g array."
+        ],
+        "summary": "Correct for normal 1D inputs and nonnegative max_lag; minor shape and negative-lag edge issues.",
+        "confidence": 0.9
+      },
+      "F": {
+        "correctness": 9,
+        "numerics": 9,
+        "clarity": 7,
+        "efficiency": 9,
+        "overall": 85,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Flattens freqs and uses len(freqs), losing shape for multi-dimensional input.",
+          "No docstring/complexity explanation.",
+          "Fails for negative max_lag because L<0 indexes an empty g array."
+        ],
+        "summary": "Correct for normal 1D inputs and nonnegative max_lag; minor shape, documentation, and negative-lag edge issues.",
+        "confidence": 0.9
+      },
+      "G": {
+        "correctness": 9,
+        "numerics": 9,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 87,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Flattens freqs via ravel, losing shape for multi-dimensional input.",
+          "Complexity note omits O(F*L) time and O(F) memory; dates cast to float64."
+        ],
+        "summary": "Correct for typical inputs; minor shape, documentation, and precision concerns.",
+        "confidence": 0.9
+      },
+      "H": {
+        "correctness": 9,
+        "numerics": 9,
+        "clarity": 7,
+        "efficiency": 9,
+        "overall": 86,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Flattens freqs via ravel, losing shape for multi-dimensional input.",
+          "No docstring/complexity explanation; dates cast to float64."
+        ],
+        "summary": "Correct for typical 1D inputs; lacks documentation and flattens freqs.",
+        "confidence": 0.9
+      },
+      "I": {
+        "correctness": 9,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 89,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Returns a 1D array of length freqs.size, losing freqs shape for multi-dimensional input."
+        ],
+        "summary": "Correct and well-documented; only flattens multi-dimensional freqs.",
+        "confidence": 0.92
+      },
+      "J": {
+        "correctness": 9,
+        "numerics": 9,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 87,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Normal path flattens freqs via np.outer, losing shape for multi-dimensional input.",
+          "No complexity/memory explanation."
+        ],
+        "summary": "Correct for 1D freqs; minor shape and documentation issues.",
+        "confidence": 0.9
+      },
+      "K": {
+        "correctness": 9,
+        "numerics": 9,
+        "clarity": 7,
+        "efficiency": 9,
+        "overall": 86,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Flattens freqs via ravel, losing shape for multi-dimensional input.",
+          "No docstring/complexity explanation; dates cast to float64 before rounding."
+        ],
+        "summary": "Correct for typical 1D inputs; minor shape, documentation, and precision concerns.",
+        "confidence": 0.9
+      },
+      "L": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 90,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "No complexity/memory explanation despite the n-by-n constraint."
+        ],
+        "summary": "Correct, shape-preserving implementation; lacks a complexity note.",
+        "confidence": 0.92
+      },
+      "M": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 94,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct, shape-preserving implementation with accurate complexity note and no n-by-n allocation.",
+        "confidence": 0.95
+      }
+    },
+    "ranking": [
+      [
+        "M"
+      ],
+      [
+        "A"
+      ],
+      [
+        "L"
+      ],
+      [
+        "D",
+        "E",
+        "I"
+      ],
+      [
+        "C",
+        "B"
+      ],
+      [
+        "J",
+        "G"
+      ],
+      [
+        "H",
+        "K"
+      ],
+      [
+        "F"
+      ]
+    ],
+    "notes": "All submissions implement the Bartlett formula correctly for standard 1D inputs; differences are minor shape preservation, documentation accuracy, and negative-max_lag robustness."
+  },
+  "transport": {
+    "latency_s": 172.64033198356628,
+    "model_requested": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "model_returned": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "litellm_model_name": "hosted_vllm/deepseek-ai/DeepSeek-V4.1-Flash",
+    "usage": {
+      "completion_tokens": 27208,
+      "prompt_tokens": 7322,
+      "total_tokens": 34530,
+      "completion_tokens_details": {
+        "reasoning_tokens": 25850
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 704,
+        "created_cache_tokens": 6592
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.017319612",
+      "x-litellm-response-cost-original": "0.017319612",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "0.0009927",
+      "x-litellm-response-cost-output": "0.0163248",
+      "x-litellm-response-cost-cache-read": "2.112e-06",
+      "x-litellm-response-cost-reasoning": "0.01551",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "59",
+      "x-ratelimit-model_per_key-limit-requests": "60",
+      "x-ratelimit-model_per_key-remaining-tokens": "19999",
+      "x-ratelimit-model_per_key-limit-tokens": "20000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "4",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "6"
+    }
+  },
+  "raw_content": "{\"samples\":{\"A\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":92,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Complexity note omits O(F*L) time and O(F) output memory.\"],\"summary\":\"Correct and shape-preserving; only the complexity statement is slightly incomplete.\",\"confidence\":0.93},\"B\":{\"correctness\":9,\"numerics\":10,\"clarity\":8,\"efficiency\":9,\"overall\":88,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Flattens freqs to 1D, losing shape for multi-dimensional input.\",\"No complexity/memory explanation.\"],\"summary\":\"Correct and efficient; minor shape handling and missing complexity note.\",\"confidence\":0.9},\"C\":{\"correctness\":9,\"numerics\":9,\"clarity\":9,\"efficiency\":9,\"overall\":88,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Returns a 1D array of length freqs.size, losing freqs shape for multi-dimensional input.\",\"Casts dates to float64, risking precision for very large integer day values.\"],\"summary\":\"Correct for typical inputs; minor shape and date-precision concerns.\",\"confidence\":0.9},\"D\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":9,\"overall\":89,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Docstring says cosine is evaluated out-of-loop and gives O(n*L) time, but code evaluates cos inside the lag loop and also costs O(F*L).\"],\"summary\":\"Correct and shape-preserving; complexity explanation is inaccurate.\",\"confidence\":0.92},\"E\":{\"correctness\":9,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":89,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Flattens freqs via np.outer, losing shape for multi-dimensional freqs.\",\"Fails for negative max_lag because L<0 leads to indexing an empty g array.\"],\"summary\":\"Correct for normal 1D inputs and nonnegative max_lag; minor shape and negative-lag edge issues.\",\"confidence\":0.9},\"F\":{\"correctness\":9,\"numerics\":9,\"clarity\":7,\"efficiency\":9,\"overall\":85,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Flattens freqs and uses len(freqs), losing shape for multi-dimensional input.\",\"No docstring/complexity explanation.\",\"Fails for negative max_lag because L<0 indexes an empty g array.\"],\"summary\":\"Correct for normal 1D inputs and nonnegative max_lag; minor shape, documentation, and negative-lag edge issues.\",\"confidence\":0.9},\"G\":{\"correctness\":9,\"numerics\":9,\"clarity\":8,\"efficiency\":9,\"overall\":87,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Flattens freqs via ravel, losing shape for multi-dimensional input.\",\"Complexity note omits O(F*L) time and O(F) memory; dates cast to float64.\"],\"summary\":\"Correct for typical inputs; minor shape, documentation, and precision concerns.\",\"confidence\":0.9},\"H\":{\"correctness\":9,\"numerics\":9,\"clarity\":7,\"efficiency\":9,\"overall\":86,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Flattens freqs via ravel, losing shape for multi-dimensional input.\",\"No docstring/complexity explanation; dates cast to float64.\"],\"summary\":\"Correct for typical 1D inputs; lacks documentation and flattens freqs.\",\"confidence\":0.9},\"I\":{\"correctness\":9,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":89,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Returns a 1D array of length freqs.size, losing freqs shape for multi-dimensional input.\"],\"summary\":\"Correct and well-documented; only flattens multi-dimensional freqs.\",\"confidence\":0.92},\"J\":{\"correctness\":9,\"numerics\":9,\"clarity\":8,\"efficiency\":9,\"overall\":87,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Normal path flattens freqs via np.outer, losing shape for multi-dimensional input.\",\"No complexity/memory explanation.\"],\"summary\":\"Correct for 1D freqs; minor shape and documentation issues.\",\"confidence\":0.9},\"K\":{\"correctness\":9,\"numerics\":9,\"clarity\":7,\"efficiency\":9,\"overall\":86,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Flattens freqs via ravel, losing shape for multi-dimensional input.\",\"No docstring/complexity explanation; dates cast to float64 before rounding.\"],\"summary\":\"Correct for typical 1D inputs; minor shape, documentation, and precision concerns.\",\"confidence\":0.9},\"L\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":9,\"overall\":90,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"No complexity/memory explanation despite the n-by-n constraint.\"],\"summary\":\"Correct, shape-preserving implementation; lacks a complexity note.\",\"confidence\":0.92},\"M\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":94,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct, shape-preserving implementation with accurate complexity note and no n-by-n allocation.\",\"confidence\":0.95}},\"ranking\":[[\"M\"],[\"A\"],[\"L\"],[\"D\",\"E\",\"I\"],[\"C\",\"B\"],[\"J\",\"G\"],[\"H\",\"K\"],[\"F\"]],\"notes\":\"All submissions implement the Bartlett formula correctly for standard 1D inputs; differences are minor shape preservation, documentation accuracy, and negative-max_lag robustness.\"}"
+}

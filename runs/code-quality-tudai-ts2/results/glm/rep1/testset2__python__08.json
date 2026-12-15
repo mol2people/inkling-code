@@ -1,0 +1,245 @@
+{
+  "judge": "glm",
+  "model": "zai-org/GLM-5.3",
+  "question_key": "testset2/python/08",
+  "repeat": 1,
+  "timestamp_utc": "2026-12-15T12:28:49.405184+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 10,
+        "overall": 89,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "No docstring/comments explaining method"
+        ],
+        "summary": "Correct BH suffix-min and Holm prefix-max with stable argsort, proper scatter-back to original positions, NaN handling, clipping, and cap at 1. Clean and efficient O(m log m) implementation.",
+        "confidence": 0.95
+      },
+      "B": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 90,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Fully correct implementation with accurate docstring covering complexity, precision, and immutability. Scatter via idx[order] correctly maps sorted ranks back to original flat positions.",
+        "confidence": 0.95
+      },
+      "C": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 10,
+        "overall": 89,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "No explanatory comments"
+        ],
+        "summary": "Correct suffix-min/prefix-max computation with stable sort and correct position mapping via fin[o]. Handles empty, all-NaN, and non-contiguous inputs properly.",
+        "confidence": 0.95
+      },
+      "D": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 10,
+        "overall": 89,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "No docstring"
+        ],
+        "summary": "Correct implementation; assignment through bh.reshape(-1) view correctly scatters rank-ordered adjusted values to original finite positions. All edge cases handled.",
+        "confidence": 0.95
+      },
+      "E": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 91,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct, well-documented implementation with honest O(m log m)/O(m) complexity claims and clear explanation of the cumulative min/max construction. Ties automatically receive equal values via the running extrema.",
+        "confidence": 0.95
+      },
+      "F": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 10,
+        "overall": 89,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct implementation with a concise docstring stating the formulas and tie behavior. Ravel-based scatter through a view correctly maps values back to original positions.",
+        "confidence": 0.95
+      },
+      "G": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 10,
+        "overall": 89,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct implementation with brief docstring; explicit size check plus m==0 check handles empty and all-NaN inputs. Standard stable-sort plus accumulate approach, correctly scattered back.",
+        "confidence": 0.95
+      },
+      "H": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 90,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct implementation with a docstring that accurately restates the spec formulas. The fin.any() branch cleanly handles empty and all-NaN inputs.",
+        "confidence": 0.95
+      },
+      "I": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 91,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct implementation with accurate complexity and tie-handling documentation; the in-place accumulate/min operations are sound and the comment that the BH suffix-min is already <= p_(m) <= 1 is mathematically right. Scatter-back via order inversion is correct.",
+        "confidence": 0.95
+      },
+      "J": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "K": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 88,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "Redundant np.unique tie-group pass: the suffix-min/prefix-max accumulates already assign equal values to ties, so the extra repeat step adds O(m) work without changing results"
+        ],
+        "summary": "Correct implementation; the explicit tie-group representative logic is mathematically consistent with (though redundant given) the cumulative extrema. Slightly more computation than needed but results are exact.",
+        "confidence": 0.9
+      },
+      "L": {
+        "correctness": 2,
+        "numerics": 5,
+        "clarity": 7,
+        "efficiency": 9,
+        "overall": 30,
+        "defect_level": "major",
+        "major_defects": [
+          "Sorted adjusted values are assigned to finite positions in original order (bh[finite] = rank-ordered array) rather than mapped back by rank, so any input whose finite values are not already ascending gets wrong BH and Holm values (e.g., p=[0.5,0.1] yields BH [0.2,0.5] instead of [0.5,0.2])"
+        ],
+        "minor_defects": [],
+        "summary": "The per-rank formulas and accumulates are computed correctly, but the scatter-back is missing: rank-ordered adjusted values are written to finite positions in original order, producing wrong results for most valid inputs. Input preservation and edge cases are otherwise fine.",
+        "confidence": 0.95
+      },
+      "M": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 10,
+        "overall": 89,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct implementation; sidx = idx[order] properly maps sorted-rank adjusted values to original flat positions, and the m==0 branch returns two distinct NaN arrays. All spec edge cases handled.",
+        "confidence": 0.95
+      }
+    },
+    "ranking": [
+      [
+        "E",
+        "I"
+      ],
+      [
+        "B",
+        "H"
+      ],
+      [
+        "A",
+        "C",
+        "D",
+        "F",
+        "G",
+        "M"
+      ],
+      [
+        "K"
+      ],
+      [
+        "L"
+      ],
+      [
+        "J"
+      ]
+    ],
+    "notes": "Eleven of twelve submissions implement the standard correct algorithm (stable argsort + suffix-min for BH + prefix-max for Holm with cap at 1); they differ only in documentation quality. L computes the right per-rank values but fails to invert the sort when writing back, misassigning adjusted p-values whenever finite entries are not already in ascending order. J submitted nothing."
+  },
+  "transport": {
+    "latency_s": 86.30412316322327,
+    "model_requested": "zai-org/GLM-5.3",
+    "model_returned": "zai-org/GLM-5.3",
+    "litellm_model_name": "hosted_vllm/zai-org/GLM-5.3",
+    "usage": {
+      "completion_tokens": 6287,
+      "prompt_tokens": 5609,
+      "total_tokens": 11896,
+      "completion_tokens_details": {
+        "reasoning_tokens": 4915
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 704,
+        "created_cache_tokens": 4864
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.03471284",
+      "x-litellm-response-cost-original": "0.03471284",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "0.006867",
+      "x-litellm-response-cost-output": "0.0276628",
+      "x-litellm-response-cost-cache-read": "0.00018304",
+      "x-litellm-response-cost-reasoning": "0.021626",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "19",
+      "x-ratelimit-model_per_key-limit-requests": "20",
+      "x-ratelimit-model_per_key-remaining-tokens": "5999",
+      "x-ratelimit-model_per_key-limit-tokens": "6000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "2",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "4"
+    }
+  },
+  "raw_content": "{\"samples\":{\"A\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":10,\"overall\":89,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"No docstring/comments explaining method\"],\"summary\":\"Correct BH suffix-min and Holm prefix-max with stable argsort, proper scatter-back to original positions, NaN handling, clipping, and cap at 1. Clean and efficient O(m log m) implementation.\",\"confidence\":0.95},\"B\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":10,\"overall\":90,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Fully correct implementation with accurate docstring covering complexity, precision, and immutability. Scatter via idx[order] correctly maps sorted ranks back to original flat positions.\",\"confidence\":0.95},\"C\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":10,\"overall\":89,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"No explanatory comments\"],\"summary\":\"Correct suffix-min/prefix-max computation with stable sort and correct position mapping via fin[o]. Handles empty, all-NaN, and non-contiguous inputs properly.\",\"confidence\":0.95},\"D\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":10,\"overall\":89,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"No docstring\"],\"summary\":\"Correct implementation; assignment through bh.reshape(-1) view correctly scatters rank-ordered adjusted values to original finite positions. All edge cases handled.\",\"confidence\":0.95},\"E\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":10,\"overall\":91,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct, well-documented implementation with honest O(m log m)/O(m) complexity claims and clear explanation of the cumulative min/max construction. Ties automatically receive equal values via the running extrema.\",\"confidence\":0.95},\"F\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":10,\"overall\":89,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct implementation with a concise docstring stating the formulas and tie behavior. Ravel-based scatter through a view correctly maps values back to original positions.\",\"confidence\":0.95},\"G\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":10,\"overall\":89,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct implementation with brief docstring; explicit size check plus m==0 check handles empty and all-NaN inputs. Standard stable-sort plus accumulate approach, correctly scattered back.\",\"confidence\":0.95},\"H\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":10,\"overall\":90,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct implementation with a docstring that accurately restates the spec formulas. The fin.any() branch cleanly handles empty and all-NaN inputs.\",\"confidence\":0.95},\"I\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":10,\"overall\":91,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct implementation with accurate complexity and tie-handling documentation; the in-place accumulate/min operations are sound and the comment that the BH suffix-min is already <= p_(m) <= 1 is mathematically right. Scatter-back via order inversion is correct.\",\"confidence\":0.95},\"J\":{\"correctness\":0,\"numerics\":0,\"clarity\":0,\"efficiency\":0,\"overall\":0,\"defect_level\":\"critical\",\"major_defects\":[\"No code submitted\"],\"minor_defects\":[],\"summary\":\"No submission.\",\"confidence\":1.0},\"K\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":9,\"overall\":88,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"Redundant np.unique tie-group pass: the suffix-min/prefix-max accumulates already assign equal values to ties, so the extra repeat step adds O(m) work without changing results\"],\"summary\":\"Correct implementation; the explicit tie-group representative logic is mathematically consistent with (though redundant given) the cumulative extrema. Slightly more computation than needed but results are exact.\",\"confidence\":0.9},\"L\":{\"correctness\":2,\"numerics\":5,\"clarity\":7,\"efficiency\":9,\"overall\":30,\"defect_level\":\"major\",\"major_defects\":[\"Sorted adjusted values are assigned to finite positions in original order (bh[finite] = rank-ordered array) rather than mapped back by rank, so any input whose finite values are not already ascending gets wrong BH and Holm values (e.g., p=[0.5,0.1] yields BH [0.2,0.5] instead of [0.5,0.2])\"],\"minor_defects\":[],\"summary\":\"The per-rank formulas and accumulates are computed correctly, but the scatter-back is missing: rank-ordered adjusted values are written to finite positions in original order, producing wrong results for most valid inputs. Input preservation and edge cases are otherwise fine.\",\"confidence\":0.95},\"M\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":10,\"overall\":89,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct implementation; sidx = idx[order] properly maps sorted-rank adjusted values to original flat positions, and the m==0 branch returns two distinct NaN arrays. All spec edge cases handled.\",\"confidence\":0.95}},\"ranking\":[[\"E\",\"I\"],[\"B\",\"H\"],[\"A\",\"C\",\"D\",\"F\",\"G\",\"M\"],[\"K\"],[\"L\"],[\"J\"]],\"notes\":\"Eleven of twelve submissions implement the standard correct algorithm (stable argsort + suffix-min for BH + prefix-max for Holm with cap at 1); they differ only in documentation quality. L computes the right per-rank values but fails to invert the sort when writing back, misassigning adjusted p-values whenever finite entries are not already in ascending order. J submitted nothing.\"}"
+}

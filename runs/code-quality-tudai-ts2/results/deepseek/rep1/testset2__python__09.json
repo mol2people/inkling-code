@@ -1,0 +1,266 @@
+{
+  "judge": "deepseek",
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+  "question_key": "testset2/python/09",
+  "repeat": 1,
+  "timestamp_utc": "2026-12-15T12:35:07.817458+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "B": {
+        "correctness": 2,
+        "numerics": 2,
+        "clarity": 5,
+        "efficiency": 7,
+        "overall": 32,
+        "defect_level": "major",
+        "major_defects": [
+          "Backward pass is not a valid RTS smoother: it uses innovation covariance S and raw observation residual instead of predicted covariance and smoothed next state.",
+          "Variance update adds a positive term instead of subtracting, so posterior variances are wrong."
+        ],
+        "minor_defects": [],
+        "summary": "Correct Kalman filter but the backward pass is not a valid RTS smoother, so posterior means for n>2 and variances are wrong.",
+        "confidence": 0.95
+      },
+      "C": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "D": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 94,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Clean O(n) Kalman/RTS implementation with Joseph updates and stable log1p/expm1 process-noise computation; handles n=1 and preserves inputs.",
+        "confidence": 0.95
+      },
+      "E": {
+        "correctness": 5,
+        "numerics": 4,
+        "clarity": 6,
+        "efficiency": 2,
+        "overall": 42,
+        "defect_level": "major",
+        "major_defects": [
+          "Does not use the RTS smoother for the returned mean/variance: it overwrites the RTS mean with full Gaussian conditioning and computes variance from a dense covariance.",
+          "O(n^3) covariance construction and O(n^2) memory violate the intended O(n) RTS approach.",
+          "Dense solve and covariance subtraction are ill-conditioned for small noise and can lose relative accuracy."
+        ],
+        "minor_defects": [],
+        "summary": "Mathematically exact Gaussian conditioning in exact arithmetic, but it discards the RTS result, uses an O(n^3) dense method, and is numerically fragile for small noise.",
+        "confidence": 0.9
+      },
+      "F": {
+        "correctness": 8,
+        "numerics": 6,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 74,
+        "defect_level": "major",
+        "major_defects": [
+          "Process noise var*(1-q)*(1+q) with q=phi**dt loses relative accuracy in 1-q^2 when phi is within ~1e-13 of 1 and the time gap exceeds 1, potentially exceeding the 1e-6 relative-error tolerance for small noise."
+        ],
+        "minor_defects": [
+          "Docstring overclaims stability near phi=1."
+        ],
+        "summary": "Correct RTS structure and Joseph updates, but the process-noise formula can lose too much relative accuracy near phi=1 for gaps greater than one.",
+        "confidence": 0.85
+      },
+      "G": {
+        "correctness": 9,
+        "numerics": 8,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 87,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Uses log1p(phi-1) unconditionally; for extremely small phi with fractional gaps, log(phi) loses accuracy or becomes -inf."
+        ],
+        "summary": "Correct O(n) RTS with Joseph updates and stable expm1 process noise near phi=1; only a minor small-phi/fractional-gap edge case.",
+        "confidence": 0.85
+      },
+      "H": {
+        "correctness": 9,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 89,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Uses log1p(phi-1) unconditionally; for extremely small phi with fractional gaps, log(phi) loses accuracy or becomes -inf."
+        ],
+        "summary": "Correct O(n) RTS with Joseph updates using R/S for 1-K and stable expm1 near phi=1; only a minor small-phi/fractional-gap edge case.",
+        "confidence": 0.85
+      },
+      "I": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "J": {
+        "correctness": 8,
+        "numerics": 5,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 68,
+        "defect_level": "major",
+        "major_defects": [
+          "Computes process noise as var*(1-q^2) with q=exp(dt*log(phi)); severe cancellation near phi=1 can make Q and posterior variances miss the 1e-6 relative tolerance."
+        ],
+        "minor_defects": [],
+        "summary": "Correct RTS structure, but the process-noise computation suffers cancellation near phi=1 and can violate the required relative accuracy.",
+        "confidence": 0.85
+      },
+      "K": {
+        "correctness": 8,
+        "numerics": 5,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 68,
+        "defect_level": "major",
+        "major_defects": [
+          "Computes process noise as var*(1-q*q) with q=phi**dt; cancellation near phi=1 can make Q and posterior variances miss the 1e-6 relative tolerance."
+        ],
+        "minor_defects": [],
+        "summary": "Correct RTS structure, but the process-noise computation suffers cancellation near phi=1 and can violate the required relative accuracy.",
+        "confidence": 0.85
+      },
+      "L": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 92,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Clean O(n) Kalman/RTS implementation with Joseph updates and expm1 process noise; handles n=1 and preserves inputs.",
+        "confidence": 0.9
+      },
+      "M": {
+        "correctness": 9,
+        "numerics": 8,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 87,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Uses log1p(phi-1) unconditionally; for extremely small phi with fractional gaps, log(phi) loses accuracy or becomes -inf."
+        ],
+        "summary": "Correct O(n) RTS with Joseph updates and stable expm1 process noise near phi=1; only a minor small-phi/fractional-gap edge case.",
+        "confidence": 0.85
+      }
+    },
+    "ranking": [
+      [
+        "D"
+      ],
+      [
+        "L"
+      ],
+      [
+        "H"
+      ],
+      [
+        "G",
+        "M"
+      ],
+      [
+        "F"
+      ],
+      [
+        "J",
+        "K"
+      ],
+      [
+        "E"
+      ],
+      [
+        "B"
+      ],
+      [
+        "A",
+        "C",
+        "I"
+      ]
+    ],
+    "notes": "D and L are the most robust O(n) RTS implementations. G/H/M are correct near phi=1 but use unconditional log1p(phi-1). F/J/K lose accuracy in process noise near phi=1. E violates the RTS/O(n) requirement, and B has a broken smoother."
+  },
+  "transport": {
+    "latency_s": 202.7078447341919,
+    "model_requested": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "model_returned": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "litellm_model_name": "hosted_vllm/deepseek-ai/DeepSeek-V4.1-Flash",
+    "usage": {
+      "completion_tokens": 27984,
+      "prompt_tokens": 7874,
+      "total_tokens": 35858,
+      "completion_tokens_details": {
+        "reasoning_tokens": 26451
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 704,
+        "created_cache_tokens": 7168
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.017868011999999996",
+      "x-litellm-response-cost-original": "0.017868011999999996",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "0.0010754999999999999",
+      "x-litellm-response-cost-output": "0.016790399999999997",
+      "x-litellm-response-cost-cache-read": "2.112e-06",
+      "x-litellm-response-cost-reasoning": "0.0158706",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "59",
+      "x-ratelimit-model_per_key-limit-requests": "60",
+      "x-ratelimit-model_per_key-remaining-tokens": "19999",
+      "x-ratelimit-model_per_key-limit-tokens": "20000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "2",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "6"
+    }
+  },
+  "raw_content": "{\"samples\":{\"A\":{\"correctness\":0,\"numerics\":0,\"clarity\":0,\"efficiency\":0,\"overall\":0,\"defect_level\":\"critical\",\"major_defects\":[\"No code submitted\"],\"minor_defects\":[],\"summary\":\"No submission.\",\"confidence\":1.0},\"B\":{\"correctness\":2,\"numerics\":2,\"clarity\":5,\"efficiency\":7,\"overall\":32,\"defect_level\":\"major\",\"major_defects\":[\"Backward pass is not a valid RTS smoother: it uses innovation covariance S and raw observation residual instead of predicted covariance and smoothed next state.\",\"Variance update adds a positive term instead of subtracting, so posterior variances are wrong.\"],\"minor_defects\":[],\"summary\":\"Correct Kalman filter but the backward pass is not a valid RTS smoother, so posterior means for n>2 and variances are wrong.\",\"confidence\":0.95},\"C\":{\"correctness\":0,\"numerics\":0,\"clarity\":0,\"efficiency\":0,\"overall\":0,\"defect_level\":\"critical\",\"major_defects\":[\"No code submitted\"],\"minor_defects\":[],\"summary\":\"No submission.\",\"confidence\":1.0},\"D\":{\"correctness\":10,\"numerics\":9,\"clarity\":9,\"efficiency\":10,\"overall\":94,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Clean O(n) Kalman/RTS implementation with Joseph updates and stable log1p/expm1 process-noise computation; handles n=1 and preserves inputs.\",\"confidence\":0.95},\"E\":{\"correctness\":5,\"numerics\":4,\"clarity\":6,\"efficiency\":2,\"overall\":42,\"defect_level\":\"major\",\"major_defects\":[\"Does not use the RTS smoother for the returned mean/variance: it overwrites the RTS mean with full Gaussian conditioning and computes variance from a dense covariance.\",\"O(n^3) covariance construction and O(n^2) memory violate the intended O(n) RTS approach.\",\"Dense solve and covariance subtraction are ill-conditioned for small noise and can lose relative accuracy.\"],\"minor_defects\":[],\"summary\":\"Mathematically exact Gaussian conditioning in exact arithmetic, but it discards the RTS result, uses an O(n^3) dense method, and is numerically fragile for small noise.\",\"confidence\":0.9},\"F\":{\"correctness\":8,\"numerics\":6,\"clarity\":8,\"efficiency\":9,\"overall\":74,\"defect_level\":\"major\",\"major_defects\":[\"Process noise var*(1-q)*(1+q) with q=phi**dt loses relative accuracy in 1-q^2 when phi is within ~1e-13 of 1 and the time gap exceeds 1, potentially exceeding the 1e-6 relative-error tolerance for small noise.\"],\"minor_defects\":[\"Docstring overclaims stability near phi=1.\"],\"summary\":\"Correct RTS structure and Joseph updates, but the process-noise formula can lose too much relative accuracy near phi=1 for gaps greater than one.\",\"confidence\":0.85},\"G\":{\"correctness\":9,\"numerics\":8,\"clarity\":9,\"efficiency\":10,\"overall\":87,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Uses log1p(phi-1) unconditionally; for extremely small phi with fractional gaps, log(phi) loses accuracy or becomes -inf.\"],\"summary\":\"Correct O(n) RTS with Joseph updates and stable expm1 process noise near phi=1; only a minor small-phi/fractional-gap edge case.\",\"confidence\":0.85},\"H\":{\"correctness\":9,\"numerics\":9,\"clarity\":9,\"efficiency\":10,\"overall\":89,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Uses log1p(phi-1) unconditionally; for extremely small phi with fractional gaps, log(phi) loses accuracy or becomes -inf.\"],\"summary\":\"Correct O(n) RTS with Joseph updates using R/S for 1-K and stable expm1 near phi=1; only a minor small-phi/fractional-gap edge case.\",\"confidence\":0.85},\"I\":{\"correctness\":0,\"numerics\":0,\"clarity\":0,\"efficiency\":0,\"overall\":0,\"defect_level\":\"critical\",\"major_defects\":[\"No code submitted\"],\"minor_defects\":[],\"summary\":\"No submission.\",\"confidence\":1.0},\"J\":{\"correctness\":8,\"numerics\":5,\"clarity\":8,\"efficiency\":9,\"overall\":68,\"defect_level\":\"major\",\"major_defects\":[\"Computes process noise as var*(1-q^2) with q=exp(dt*log(phi)); severe cancellation near phi=1 can make Q and posterior variances miss the 1e-6 relative tolerance.\"],\"minor_defects\":[],\"summary\":\"Correct RTS structure, but the process-noise computation suffers cancellation near phi=1 and can violate the required relative accuracy.\",\"confidence\":0.85},\"K\":{\"correctness\":8,\"numerics\":5,\"clarity\":8,\"efficiency\":9,\"overall\":68,\"defect_level\":\"major\",\"major_defects\":[\"Computes process noise as var*(1-q*q) with q=phi**dt; cancellation near phi=1 can make Q and posterior variances miss the 1e-6 relative tolerance.\"],\"minor_defects\":[],\"summary\":\"Correct RTS structure, but the process-noise computation suffers cancellation near phi=1 and can violate the required relative accuracy.\",\"confidence\":0.85},\"L\":{\"correctness\":10,\"numerics\":9,\"clarity\":9,\"efficiency\":10,\"overall\":92,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Clean O(n) Kalman/RTS implementation with Joseph updates and expm1 process noise; handles n=1 and preserves inputs.\",\"confidence\":0.9},\"M\":{\"correctness\":9,\"numerics\":8,\"clarity\":9,\"efficiency\":10,\"overall\":87,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Uses log1p(phi-1) unconditionally; for extremely small phi with fractional gaps, log(phi) loses accuracy or becomes -inf.\"],\"summary\":\"Correct O(n) RTS with Joseph updates and stable expm1 process noise near phi=1; only a minor small-phi/fractional-gap edge case.\",\"confidence\":0.85}},\"ranking\":[[\"D\"],[\"L\"],[\"H\"],[\"G\",\"M\"],[\"F\"],[\"J\",\"K\"],[\"E\"],[\"B\"],[\"A\",\"C\",\"I\"]],\"notes\":\"D and L are the most robust O(n) RTS implementations. G/H/M are correct near phi=1 but use unconditional log1p(phi-1). F/J/K lose accuracy in process noise near phi=1. E violates the RTS/O(n) requirement, and B has a broken smoother.\"}"
+}

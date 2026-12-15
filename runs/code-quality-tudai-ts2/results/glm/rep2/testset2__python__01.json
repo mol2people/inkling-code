@@ -1,0 +1,261 @@
+{
+  "judge": "glm",
+  "model": "zai-org/GLM-5.3",
+  "question_key": "testset2/python/01",
+  "repeat": 2,
+  "timestamp_utc": "2026-12-15T12:43:08.765864+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 92,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "No docstring explaining method/complexity"
+        ],
+        "summary": "Correct vectorized lexsort-based grouping with stable within-cell index order, one choice call per cell in the mandated order, and proper scattering to each cell's own columns. Reproducibility contract and empty-input case are satisfied.",
+        "confidence": 0.95
+      },
+      "B": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 91,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "Defensive ndim/length checks beyond the stated valid-input contract"
+        ],
+        "summary": "Correct dict-based grouping by exact (label, stratum) tuple with sorted cell visitation, ascending positions, one choice call per cell, and correct scatter. Clear docstring with honest complexity note.",
+        "confidence": 0.95
+      },
+      "C": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 7,
+        "efficiency": 9,
+        "overall": 88,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "Does not coerce B with int(B); no explanatory comments"
+        ],
+        "summary": "Correct and reproducible implementation matching the generator protocol and scatter semantics. Minimal but accurate; lacks any method/complexity explanation.",
+        "confidence": 0.93
+      },
+      "D": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 8,
+        "overall": 87,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "Python-level run-detection loop is slower than vectorized alternatives; B not coerced via int(B)"
+        ],
+        "summary": "Correct lexsort grouping with explicit per-cell position sort and one choice call per cell in the right order. Slightly less efficient cell-boundary detection but numerically and contractually sound.",
+        "confidence": 0.93
+      },
+      "E": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 90,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct dict grouping via native Python values with sorted cell order, one choice per cell, and correct column scatter. Honest O(n log n)/O(B n) complexity statement.",
+        "confidence": 0.95
+      },
+      "F": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 89,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "Indexes raw inputs without asarray (works for lists/arrays but is less uniform); B not coerced"
+        ],
+        "summary": "Correct implementation with exact-pair tuple keys, sorted cell visitation, and the mandated single choice call per cell. Docstring accurately describes the reproducibility protocol.",
+        "confidence": 0.93
+      },
+      "G": {
+        "correctness": 1,
+        "numerics": 1,
+        "clarity": 2,
+        "efficiency": 1,
+        "overall": 10,
+        "defect_level": "critical",
+        "major_defects": [
+          "Raises RuntimeError('unreachable') on every nonempty input; loop body is a placeholder that breaks after the first cell"
+        ],
+        "minor_defects": [],
+        "summary": "Incomplete stub that crashes on all valid nonempty inputs; no draws are ever made or returned. Only the empty-input path functions.",
+        "confidence": 1.0
+      },
+      "H": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 8,
+        "overall": 87,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "np.zeros performs unnecessary initialization since every column is overwritten; B not coerced via int(B)"
+        ],
+        "summary": "Correct grouping, ordering, single choice call per cell, and scatter to the cell's own columns. Behavior matches the reproducibility contract exactly.",
+        "confidence": 0.93
+      },
+      "I": {
+        "correctness": 4,
+        "numerics": 6,
+        "clarity": 6,
+        "efficiency": 7,
+        "overall": 45,
+        "defect_level": "major",
+        "major_defects": [
+          "Writes each cell's block into consecutive output columns in cell-visit order instead of scattering into the cell's own position columns, so column j does not hold a draw from position j's cell"
+        ],
+        "minor_defects": [
+          "Docstring misleadingly claims ascending-position column filling"
+        ],
+        "summary": "Per-cell draws and generator protocol are correct, but the scatter step is fundamentally wrong: blocks are laid out contiguously rather than mapped to the cell's original positions. Output is incorrect for any input where cells are not contiguous in sorted-cell order.",
+        "confidence": 0.95
+      },
+      "J": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 89,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct dict grouping via tolist with sorted tuple keys, one choice call per cell, and proper scatter. Docstring gives accurate shape/dtype and complexity notes.",
+        "confidence": 0.94
+      },
+      "K": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 88,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "hasattr-based .item() conversion is a slightly awkward way to normalize scalar keys; B not coerced"
+        ],
+        "summary": "Correct implementation with exact-pair keys, ascending cell order, single choice call per cell, and correct scatter. Clear docstring matching the spec.",
+        "confidence": 0.93
+      },
+      "L": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 10,
+        "overall": 90,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "np.unique-based coding is slightly less transparent than direct tuple grouping"
+        ],
+        "summary": "Correct fully vectorized approach: unique codes for label/strata, lexsort with index tiebreaker for ascending within-cell positions, np.split cell boundaries, one choice per cell. Matches the reproducibility protocol exactly.",
+        "confidence": 0.93
+      },
+      "M": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 88,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "ravel() is a no-op given valid 1-D inputs; B not coerced via int(B)"
+        ],
+        "summary": "Correct .item()-normalized tuple grouping with sorted cell order, one choice call per cell, and correct scatter into the cell's own columns. Concise and contract-faithful.",
+        "confidence": 0.93
+      }
+    },
+    "ranking": [
+      [
+        "A"
+      ],
+      [
+        "B"
+      ],
+      [
+        "E",
+        "L"
+      ],
+      [
+        "J",
+        "F"
+      ],
+      [
+        "K",
+        "M",
+        "C"
+      ],
+      [
+        "H",
+        "D"
+      ],
+      [
+        "I"
+      ],
+      [
+        "G"
+      ]
+    ],
+    "notes": "Eleven submissions (A,B,C,D,E,F,H,J,K,L,M) are contract-correct and produce identical reproducible streams; differences are only clarity/efficiency warts. I violates the scatter requirement by filling contiguous columns; G is a crashing stub."
+  },
+  "transport": {
+    "latency_s": 95.43845200538635,
+    "model_requested": "zai-org/GLM-5.3",
+    "model_returned": "zai-org/GLM-5.3",
+    "litellm_model_name": "hosted_vllm/zai-org/GLM-5.3",
+    "usage": {
+      "completion_tokens": 6744,
+      "prompt_tokens": 4755,
+      "total_tokens": 11499,
+      "completion_tokens_details": {
+        "reasoning_tokens": 5295
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 960,
+        "created_cache_tokens": 3776
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.0352362",
+      "x-litellm-response-cost-original": "0.0352362",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "0.005313",
+      "x-litellm-response-cost-output": "0.0296736",
+      "x-litellm-response-cost-cache-read": "0.0002496",
+      "x-litellm-response-cost-reasoning": "0.023298000000000003",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "19",
+      "x-ratelimit-model_per_key-limit-requests": "20",
+      "x-ratelimit-model_per_key-remaining-tokens": "5999",
+      "x-ratelimit-model_per_key-limit-tokens": "6000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "3",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "4"
+    }
+  },
+  "raw_content": "{\"samples\":{\"A\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":10,\"overall\":92,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"No docstring explaining method/complexity\"],\"summary\":\"Correct vectorized lexsort-based grouping with stable within-cell index order, one choice call per cell in the mandated order, and proper scattering to each cell's own columns. Reproducibility contract and empty-input case are satisfied.\",\"confidence\":0.95},\"B\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":91,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"Defensive ndim/length checks beyond the stated valid-input contract\"],\"summary\":\"Correct dict-based grouping by exact (label, stratum) tuple with sorted cell visitation, ascending positions, one choice call per cell, and correct scatter. Clear docstring with honest complexity note.\",\"confidence\":0.95},\"C\":{\"correctness\":10,\"numerics\":10,\"clarity\":7,\"efficiency\":9,\"overall\":88,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"Does not coerce B with int(B); no explanatory comments\"],\"summary\":\"Correct and reproducible implementation matching the generator protocol and scatter semantics. Minimal but accurate; lacks any method/complexity explanation.\",\"confidence\":0.93},\"D\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":8,\"overall\":87,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"Python-level run-detection loop is slower than vectorized alternatives; B not coerced via int(B)\"],\"summary\":\"Correct lexsort grouping with explicit per-cell position sort and one choice call per cell in the right order. Slightly less efficient cell-boundary detection but numerically and contractually sound.\",\"confidence\":0.93},\"E\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":90,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct dict grouping via native Python values with sorted cell order, one choice per cell, and correct column scatter. Honest O(n log n)/O(B n) complexity statement.\",\"confidence\":0.95},\"F\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":9,\"overall\":89,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"Indexes raw inputs without asarray (works for lists/arrays but is less uniform); B not coerced\"],\"summary\":\"Correct implementation with exact-pair tuple keys, sorted cell visitation, and the mandated single choice call per cell. Docstring accurately describes the reproducibility protocol.\",\"confidence\":0.93},\"G\":{\"correctness\":1,\"numerics\":1,\"clarity\":2,\"efficiency\":1,\"overall\":10,\"defect_level\":\"critical\",\"major_defects\":[\"Raises RuntimeError('unreachable') on every nonempty input; loop body is a placeholder that breaks after the first cell\"],\"minor_defects\":[],\"summary\":\"Incomplete stub that crashes on all valid nonempty inputs; no draws are ever made or returned. Only the empty-input path functions.\",\"confidence\":1.0},\"H\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":8,\"overall\":87,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"np.zeros performs unnecessary initialization since every column is overwritten; B not coerced via int(B)\"],\"summary\":\"Correct grouping, ordering, single choice call per cell, and scatter to the cell's own columns. Behavior matches the reproducibility contract exactly.\",\"confidence\":0.93},\"I\":{\"correctness\":4,\"numerics\":6,\"clarity\":6,\"efficiency\":7,\"overall\":45,\"defect_level\":\"major\",\"major_defects\":[\"Writes each cell's block into consecutive output columns in cell-visit order instead of scattering into the cell's own position columns, so column j does not hold a draw from position j's cell\"],\"minor_defects\":[\"Docstring misleadingly claims ascending-position column filling\"],\"summary\":\"Per-cell draws and generator protocol are correct, but the scatter step is fundamentally wrong: blocks are laid out contiguously rather than mapped to the cell's original positions. Output is incorrect for any input where cells are not contiguous in sorted-cell order.\",\"confidence\":0.95},\"J\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":9,\"overall\":89,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct dict grouping via tolist with sorted tuple keys, one choice call per cell, and proper scatter. Docstring gives accurate shape/dtype and complexity notes.\",\"confidence\":0.94},\"K\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":9,\"overall\":88,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"hasattr-based .item() conversion is a slightly awkward way to normalize scalar keys; B not coerced\"],\"summary\":\"Correct implementation with exact-pair keys, ascending cell order, single choice call per cell, and correct scatter. Clear docstring matching the spec.\",\"confidence\":0.93},\"L\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":10,\"overall\":90,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"np.unique-based coding is slightly less transparent than direct tuple grouping\"],\"summary\":\"Correct fully vectorized approach: unique codes for label/strata, lexsort with index tiebreaker for ascending within-cell positions, np.split cell boundaries, one choice per cell. Matches the reproducibility protocol exactly.\",\"confidence\":0.93},\"M\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":9,\"overall\":88,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"ravel() is a no-op given valid 1-D inputs; B not coerced via int(B)\"],\"summary\":\"Correct .item()-normalized tuple grouping with sorted cell order, one choice call per cell, and correct scatter into the cell's own columns. Concise and contract-faithful.\",\"confidence\":0.93}},\"ranking\":[[\"A\"],[\"B\"],[\"E\",\"L\"],[\"J\",\"F\"],[\"K\",\"M\",\"C\"],[\"H\",\"D\"],[\"I\"],[\"G\"]],\"notes\":\"Eleven submissions (A,B,C,D,E,F,H,J,K,L,M) are contract-correct and produce identical reproducible streams; differences are only clarity/efficiency warts. I violates the scatter requirement by filling contiguous columns; G is a crashing stub.\"}"
+}

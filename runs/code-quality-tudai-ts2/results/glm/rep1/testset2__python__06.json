@@ -1,0 +1,251 @@
+{
+  "judge": "glm",
+  "model": "zai-org/GLM-5.3",
+  "question_key": "testset2/python/06",
+  "repeat": 1,
+  "timestamp_utc": "2026-12-15T12:25:55.337974+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 93,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Clean, correct solution: filters non-finite/out-of-range/non-{0,1} entries, uses searchsorted(side='right')-1 with bincount, female in column 0, and handles p==0 and empty inputs. Exact integer counting with accurate complexity documentation.",
+        "confidence": 0.95
+      },
+      "B": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 93,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct filter/searchsorted/bincount pipeline with proper half-open band semantics, female in column 0, int64 counts, and accurate complexity claims. The trailing [:p] slices on bincount are harmless but redundant.",
+        "confidence": 0.95
+      },
+      "C": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 7,
+        "efficiency": 10,
+        "overall": 89,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct implementation with explicit p==0 handling and a redundant but safe idx range re-check. No docstring or method explanation.",
+        "confidence": 0.93
+      },
+      "D": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 93,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct, well-documented solution using the standard filter/searchsorted/bincount approach with correct column ordering and half-open semantics. The fem.any()/mal.any() guards are unnecessary but harmless.",
+        "confidence": 0.95
+      },
+      "E": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 7,
+        "efficiency": 10,
+        "overall": 88,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct, including a dtype-aware sex validity check and safe idx bounds filtering after searchsorted. Slightly convoluted branching and no docstring reduce clarity.",
+        "confidence": 0.92
+      },
+      "F": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 92,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct and concise with a clear docstring; range filtering before searchsorted guarantees in-range band indices, and ~female is safe because validity restricts sex to {0,1}. Redundant [:p] slices are harmless.",
+        "confidence": 0.94
+      },
+      "G": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 91,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Docstring claims O(p) extra memory, but the band array and boolean masks are O(k) in the number of valid observations"
+        ],
+        "summary": "Correct: non-{0,1} sexes are implicitly dropped since neither s==0 nor s==1 masks match, and range filtering keeps band indices valid. One inaccurate memory-complexity claim in the docstring.",
+        "confidence": 0.93
+      },
+      "H": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 7,
+        "efficiency": 10,
+        "overall": 88,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct compact single-bincount formulation (band*2+col flattened index) with right column ordering and correct empty-input behavior. Lacks a docstring and is dense enough to require careful reading.",
+        "confidence": 0.92
+      },
+      "I": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 6,
+        "efficiency": 7,
+        "overall": 84,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "np.add.at is much slower than bincount for large inputs",
+          "No docstring"
+        ],
+        "summary": "Correct results via np.add.at scatter accumulation, but this is significantly slower than bincount-based counting and the code is undocumented.",
+        "confidence": 0.92
+      },
+      "J": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 90,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "searchsorted runs on all ages including invalid ones (NaN/inf), wasting some work; age_arr is computed but unused"
+        ],
+        "summary": "Correct with explicit band bounds re-checking that safely handles NaN searchsorted results; slightly wasteful by binning before validity filtering and has a dead variable.",
+        "confidence": 0.92
+      },
+      "L": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 10,
+        "overall": 90,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "counts is reassigned to the raw bincount output (dtype np.intp rather than explicitly int64; identical on 64-bit platforms)"
+        ],
+        "summary": "Correct flattened bincount formulation (idx*2 + (1-s)) with female at column 0 and clear docstring. A tiny dtype-pedantry issue on the reassigned counts array.",
+        "confidence": 0.92
+      },
+      "M": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 6,
+        "efficiency": 7,
+        "overall": 84,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "np.add.at scatter accumulation is much slower than bincount",
+          "No docstring"
+        ],
+        "summary": "Correct results with proper filtering and column ordering, but uses slow np.add.at with per-column weighted adds and lacks any documentation.",
+        "confidence": 0.92
+      },
+      "K": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      }
+    },
+    "ranking": [
+      [
+        "A",
+        "B",
+        "D"
+      ],
+      [
+        "F"
+      ],
+      [
+        "G"
+      ],
+      [
+        "J",
+        "L"
+      ],
+      [
+        "C"
+      ],
+      [
+        "E",
+        "H"
+      ],
+      [
+        "I",
+        "M"
+      ],
+      [
+        "K"
+      ]
+    ],
+    "notes": "All twelve submitted solutions are functionally correct (filtering, half-open band indexing via searchsorted(side='right')-1, female column 0, int64 counts, both-positive mask); they differ mainly in documentation quality and whether counting uses fast bincount versus slow np.add.at."
+  },
+  "transport": {
+    "latency_s": 89.83150506019592,
+    "model_requested": "zai-org/GLM-5.3",
+    "model_returned": "zai-org/GLM-5.3",
+    "litellm_model_name": "hosted_vllm/zai-org/GLM-5.3",
+    "usage": {
+      "completion_tokens": 7580,
+      "prompt_tokens": 5048,
+      "total_tokens": 12628,
+      "completion_tokens_details": {
+        "reasoning_tokens": 6251
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 704,
+        "created_cache_tokens": 4288
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.03961664",
+      "x-litellm-response-cost-original": "0.03961664",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "0.0060815999999999995",
+      "x-litellm-response-cost-output": "0.033352",
+      "x-litellm-response-cost-cache-read": "0.00018304",
+      "x-litellm-response-cost-reasoning": "0.027504400000000002",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "19",
+      "x-ratelimit-model_per_key-limit-requests": "20",
+      "x-ratelimit-model_per_key-remaining-tokens": "5999",
+      "x-ratelimit-model_per_key-limit-tokens": "6000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "2",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "4"
+    }
+  },
+  "raw_content": "{\"samples\":{\"A\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":10,\"overall\":93,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Clean, correct solution: filters non-finite/out-of-range/non-{0,1} entries, uses searchsorted(side='right')-1 with bincount, female in column 0, and handles p==0 and empty inputs. Exact integer counting with accurate complexity documentation.\",\"confidence\":0.95},\"B\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":10,\"overall\":93,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct filter/searchsorted/bincount pipeline with proper half-open band semantics, female in column 0, int64 counts, and accurate complexity claims. The trailing [:p] slices on bincount are harmless but redundant.\",\"confidence\":0.95},\"C\":{\"correctness\":10,\"numerics\":10,\"clarity\":7,\"efficiency\":10,\"overall\":89,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct implementation with explicit p==0 handling and a redundant but safe idx range re-check. No docstring or method explanation.\",\"confidence\":0.93},\"D\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":10,\"overall\":93,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct, well-documented solution using the standard filter/searchsorted/bincount approach with correct column ordering and half-open semantics. The fem.any()/mal.any() guards are unnecessary but harmless.\",\"confidence\":0.95},\"E\":{\"correctness\":10,\"numerics\":10,\"clarity\":7,\"efficiency\":10,\"overall\":88,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct, including a dtype-aware sex validity check and safe idx bounds filtering after searchsorted. Slightly convoluted branching and no docstring reduce clarity.\",\"confidence\":0.92},\"F\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":10,\"overall\":92,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct and concise with a clear docstring; range filtering before searchsorted guarantees in-range band indices, and ~female is safe because validity restricts sex to {0,1}. Redundant [:p] slices are harmless.\",\"confidence\":0.94},\"G\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":10,\"overall\":91,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Docstring claims O(p) extra memory, but the band array and boolean masks are O(k) in the number of valid observations\"],\"summary\":\"Correct: non-{0,1} sexes are implicitly dropped since neither s==0 nor s==1 masks match, and range filtering keeps band indices valid. One inaccurate memory-complexity claim in the docstring.\",\"confidence\":0.93},\"H\":{\"correctness\":10,\"numerics\":10,\"clarity\":7,\"efficiency\":10,\"overall\":88,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct compact single-bincount formulation (band*2+col flattened index) with right column ordering and correct empty-input behavior. Lacks a docstring and is dense enough to require careful reading.\",\"confidence\":0.92},\"I\":{\"correctness\":10,\"numerics\":10,\"clarity\":6,\"efficiency\":7,\"overall\":84,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"np.add.at is much slower than bincount for large inputs\",\"No docstring\"],\"summary\":\"Correct results via np.add.at scatter accumulation, but this is significantly slower than bincount-based counting and the code is undocumented.\",\"confidence\":0.92},\"J\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":9,\"overall\":90,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"searchsorted runs on all ages including invalid ones (NaN/inf), wasting some work; age_arr is computed but unused\"],\"summary\":\"Correct with explicit band bounds re-checking that safely handles NaN searchsorted results; slightly wasteful by binning before validity filtering and has a dead variable.\",\"confidence\":0.92},\"L\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":10,\"overall\":90,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"counts is reassigned to the raw bincount output (dtype np.intp rather than explicitly int64; identical on 64-bit platforms)\"],\"summary\":\"Correct flattened bincount formulation (idx*2 + (1-s)) with female at column 0 and clear docstring. A tiny dtype-pedantry issue on the reassigned counts array.\",\"confidence\":0.92},\"M\":{\"correctness\":10,\"numerics\":10,\"clarity\":6,\"efficiency\":7,\"overall\":84,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"np.add.at scatter accumulation is much slower than bincount\",\"No docstring\"],\"summary\":\"Correct results with proper filtering and column ordering, but uses slow np.add.at with per-column weighted adds and lacks any documentation.\",\"confidence\":0.92},\"K\":{\"correctness\":0,\"numerics\":0,\"clarity\":0,\"efficiency\":0,\"overall\":0,\"defect_level\":\"critical\",\"major_defects\":[\"No code submitted\"],\"minor_defects\":[],\"summary\":\"No submission.\",\"confidence\":1.0}},\"ranking\":[[\"A\",\"B\",\"D\"],[\"F\"],[\"G\"],[\"J\",\"L\"],[\"C\"],[\"E\",\"H\"],[\"I\",\"M\"],[\"K\"]],\"notes\":\"All twelve submitted solutions are functionally correct (filtering, half-open band indexing via searchsorted(side='right')-1, female column 0, int64 counts, both-positive mask); they differ mainly in documentation quality and whether counting uses fast bincount versus slow np.add.at.\"}"
+}

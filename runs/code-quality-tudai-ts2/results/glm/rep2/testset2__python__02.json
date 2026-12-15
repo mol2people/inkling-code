@@ -1,0 +1,267 @@
+{
+  "judge": "glm",
+  "model": "zai-org/GLM-5.3",
+  "question_key": "testset2/python/02",
+  "repeat": 2,
+  "timestamp_utc": "2026-12-15T12:54:02.813408+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 10,
+        "numerics": 6,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 68,
+        "defect_level": "major",
+        "major_defects": [
+          "Residual computed naively as ys[i] - q*ys[i-1] with q = exp(gap*log1p(phi-1)); fl(q) carries ~1e-16 absolute error when q~1, so for phi within 1e-13 of 1 the residual can have ~1e-3 relative error on smooth/constant series, risking violation of the explicit 1e-12 requirement"
+        ],
+        "minor_defects": [],
+        "summary": "Formula, scaling by max|y|, expm1-based 1-q^2, and edge cases (n=1, phi=0, all-zero) are all correct and cleanly vectorized. The one gap is the cancellation-unsafe residual, which is exactly the hazard the phi-near-1 accuracy clause targets.",
+        "confidence": 0.75
+      },
+      "B": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 90,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "No docstring; comments are terse"
+        ],
+        "summary": "Exact power-of-two scaling, cancellation-safe residual (y_i-y_{i-1})+(1-q)y_{i-1} with 1-q from expm1, and log(1-q^2)=log(1-q)+log1p(q) make it robust across both stressed regimes; all edge cases and the return formula are correct. Only presentation is sparse.",
+        "confidence": 0.85
+      },
+      "C": {
+        "correctness": 10,
+        "numerics": 6,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 66,
+        "defect_level": "major",
+        "major_defects": [
+          "Naive residual z[i] - q*z[i-1] with q = exp(gap*log(phi)); fl(q)'s ~1e-16 absolute error near phi=1 gives up to ~1e-3 relative residual error on smooth series, jeopardizing the required 1e-12 accuracy for phi within 1e-13 of 1"
+        ],
+        "minor_defects": [],
+        "summary": "Correct formula, max|y| scaling, fsum accumulation, and accurate 1-q^2 via -expm1(2*gap*log phi), with all edge cases handled. It shares the unsafe residual cancellation that the phi-near-1 accuracy clause is designed to catch.",
+        "confidence": 0.75
+      },
+      "D": {
+        "correctness": 10,
+        "numerics": 6,
+        "clarity": 8,
+        "efficiency": 6,
+        "overall": 63,
+        "defect_level": "major",
+        "major_defects": [
+          "Naive residual y[i] - q*y[i-1] with q = exp(gap*log(phi)); fl(q)'s absolute rounding error (~1e-16) yields ~1e-3 relative residual error for phi within 1e-13 of 1 on smooth series, risking the 1e-12 requirement"
+        ],
+        "minor_defects": [
+          "Pure-Python loop over observations is much slower than vectorized peers for a criterion typically evaluated on a phi grid"
+        ],
+        "summary": "Log-sum-exp formulation correctly handles the 1e-200..1e200 range and the denominator uses expm1, with correct edge handling. The residual cancellation near phi=1 is unaddressed and the implementation is loop-based.",
+        "confidence": 0.75
+      },
+      "E": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 90,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Fully log-domain evaluation with the cancellation-safe residual (y_i-y_{i-1})+(1-q)y_{i-1}, accurate 1-q^2 as log(1-q)+log(2-(1-q)), and correct handling of n=1, phi=0, and all-zero inputs. Vectorized and matches the spec exactly.",
+        "confidence": 0.85
+      },
+      "F": {
+        "correctness": 10,
+        "numerics": 6,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 66,
+        "defect_level": "major",
+        "major_defects": [
+          "Naive residual ys[i] - q*ys[i-1] with q = exp(gap*log1p(phi-1)); fl(q)'s ~1e-16 absolute error near phi=1 causes up to ~1e-3 relative residual error on smooth series, risking the stated 1e-12 bound"
+        ],
+        "minor_defects": [],
+        "summary": "Correct formula, max|y| rescaling with the exact 2n*log(amax) shift, fsum, and expm1-based 1-q^2; edge cases all correct. Like A/C/J/M it misses the residual-cancellation trick that the phi-near-1 requirement implies.",
+        "confidence": 0.75
+      },
+      "G": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 92,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "Uses the naive residual y_i - q*y_{i-1} in the q<=0.5 branch (benign there, since 1-q^2>=0.75 and outside the stressed phi-near-1 regime)"
+        ],
+        "summary": "Exemplary treatment of both stressed regimes: exact power-of-two scaling, log1p/Sterbenz-accurate log(phi), expm1-based 1-q and 1-q^2, and the cancellation-safe residual (y_i-y_{i-1})+(1-q)y_{i-1} when q>0.5, with a clear, honest docstring. All edge cases and the return formula are correct.",
+        "confidence": 0.85
+      },
+      "H": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 7,
+        "efficiency": 9,
+        "overall": 88,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "No docstring; minimal comments"
+        ],
+        "summary": "Cancellation-safe residual, expm1-based 1-q and 1-q^2, and a residual-magnitude scaling with log-space assembly of log S that cleanly spans 1e-200..1e200; all branches (n=1, phi=0, all-zero) are correct. Only documentation is thin.",
+        "confidence": 0.8
+      },
+      "I": {
+        "correctness": 10,
+        "numerics": 5,
+        "clarity": 6,
+        "efficiency": 4,
+        "overall": 55,
+        "defect_level": "major",
+        "major_defects": [
+          "Residual uses fl(q) inside the compensated FMA (q*prev - y_i); the Dekker compensation fixes the product rounding but not q's own ~1e-16 absolute representation error, so the phi-near-1 cancellation hazard (~1e-3 relative residual error) remains unaddressed"
+        ],
+        "minor_defects": [
+          "Three pure-Python loops (terms, logsumexp, fma) make it far slower than vectorized peers despite O(n) complexity",
+          "No docstring explaining the method or its guarantees"
+        ],
+        "summary": "Formula and log-space structure are correct and edge cases are handled, but the elaborate compensated arithmetic targets the wrong rounding error for the specified phi-near-1 regime, and the implementation is slow unvectorized Python.",
+        "confidence": 0.75
+      },
+      "J": {
+        "correctness": 10,
+        "numerics": 6,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 66,
+        "defect_level": "major",
+        "major_defects": [
+          "Naive residual y[1:] - q*y[:-1] with q = exp(gap*log1p(phi-1)); fl(q)'s ~1e-16 absolute error near phi=1 gives up to ~1e-3 relative residual error on smooth series, risking the 1e-12 requirement"
+        ],
+        "minor_defects": [],
+        "summary": "Correct log-sum-exp formulation, accurate 1-q^2 via expm1, and correct implicit all-zero/-inf handling including the guarded m=-inf branch. It shares the unsafe residual that the phi-near-1 accuracy clause targets.",
+        "confidence": 0.75
+      },
+      "K": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "L": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 7,
+        "efficiency": 9,
+        "overall": 88,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "Minimal comments and no docstring",
+          "Naive residual in the q<=0.5 branch (benign there, outside the stressed regime)"
+        ],
+        "summary": "Exact power-of-two scaling, expm1-based 1-q with 1-q^2=(1-q)(1+q), cancellation-safe residual for q>0.5, and correct log-determinant and edge handling (n=1, phi=0, all-zero). Presentation is terse but the numerics are sound.",
+        "confidence": 0.8
+      },
+      "M": {
+        "correctness": 10,
+        "numerics": 6,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 66,
+        "defect_level": "major",
+        "major_defects": [
+          "Naive residual y[1:] - q*y[:-1] with q = exp(gap*log(phi)); fl(q)'s ~1e-16 absolute error near phi=1 yields up to ~1e-3 relative residual error on smooth series, risking the stated 1e-12 bound"
+        ],
+        "minor_defects": [],
+        "summary": "Correct log-domain formula, expm1-based 1-q^2, and clean handling of phi=0, n=1, and all-zero inputs, with a good docstring. The residual is computed in the cancellation-prone direct form, leaving the phi-near-1 accuracy requirement at risk.",
+        "confidence": 0.75
+      }
+    },
+    "ranking": [
+      [
+        "G"
+      ],
+      [
+        "B",
+        "E"
+      ],
+      [
+        "H",
+        "L"
+      ],
+      [
+        "A"
+      ],
+      [
+        "C",
+        "F",
+        "J",
+        "M"
+      ],
+      [
+        "D"
+      ],
+      [
+        "I"
+      ],
+      [
+        "K"
+      ]
+    ],
+    "notes": "All submissions implement the correct formula, scaling strategy, and edge cases. The key differentiator is the residual y_i - q*y_{i-1}: when phi is within 1e-13 of 1, fl(q)=exp(gap*log phi) inevitably carries ~1e-16 absolute error, so the direct form can lose ~1e-3 relative accuracy on smooth series; B, E, G, H, L use the cancellation-safe rearrangement (y_i-y_{i-1})+(1-q)y_{i-1} with 1-q from expm1, while A, C, D, F, I, J, M do not (I's compensated FMA compensates the product rounding, not q's own error)."
+  },
+  "transport": {
+    "latency_s": 749.4846041202545,
+    "model_requested": "zai-org/GLM-5.3",
+    "model_returned": "zai-org/GLM-5.3",
+    "litellm_model_name": "hosted_vllm/zai-org/GLM-5.3",
+    "usage": {
+      "completion_tokens": 48804,
+      "prompt_tokens": 7356,
+      "total_tokens": 56160,
+      "completion_tokens_details": {
+        "reasoning_tokens": 46004
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 1344,
+        "created_cache_tokens": 5952
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.22350384",
+      "x-litellm-response-cost-original": "0.22350384",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "0.0084168",
+      "x-litellm-response-cost-output": "0.2147376",
+      "x-litellm-response-cost-cache-read": "0.00034944",
+      "x-litellm-response-cost-reasoning": "0.2024176",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "16",
+      "x-ratelimit-model_per_key-limit-requests": "20",
+      "x-ratelimit-model_per_key-remaining-tokens": "5996",
+      "x-ratelimit-model_per_key-limit-tokens": "6000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "1",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "4"
+    }
+  },
+  "raw_content": "{\n  \"samples\": {\n    \"A\": {\n      \"correctness\": 10,\n      \"numerics\": 6,\n      \"clarity\": 9,\n      \"efficiency\": 9,\n      \"overall\": 68,\n      \"defect_level\": \"major\",\n      \"major_defects\": [\n        \"Residual computed naively as ys[i] - q*ys[i-1] with q = exp(gap*log1p(phi-1)); fl(q) carries ~1e-16 absolute error when q~1, so for phi within 1e-13 of 1 the residual can have ~1e-3 relative error on smooth/constant series, risking violation of the explicit 1e-12 requirement\"\n      ],\n      \"minor_defects\": [],\n      \"summary\": \"Formula, scaling by max|y|, expm1-based 1-q^2, and edge cases (n=1, phi=0, all-zero) are all correct and cleanly vectorized. The one gap is the cancellation-unsafe residual, which is exactly the hazard the phi-near-1 accuracy clause targets.\",\n      \"confidence\": 0.75\n    },\n    \"B\": {\n      \"correctness\": 10,\n      \"numerics\": 10,\n      \"clarity\": 8,\n      \"efficiency\": 9,\n      \"overall\": 90,\n      \"defect_level\": \"none\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"No docstring; comments are terse\"\n      ],\n      \"summary\": \"Exact power-of-two scaling, cancellation-safe residual (y_i-y_{i-1})+(1-q)y_{i-1} with 1-q from expm1, and log(1-q^2)=log(1-q)+log1p(q) make it robust across both stressed regimes; all edge cases and the return formula are correct. Only presentation is sparse.\",\n      \"confidence\": 0.85\n    },\n    \"C\": {\n      \"correctness\": 10,\n      \"numerics\": 6,\n      \"clarity\": 8,\n      \"efficiency\": 9,\n      \"overall\": 66,\n      \"defect_level\": \"major\",\n      \"major_defects\": [\n        \"Naive residual z[i] - q*z[i-1] with q = exp(gap*log(phi)); fl(q)'s ~1e-16 absolute error near phi=1 gives up to ~1e-3 relative residual error on smooth series, jeopardizing the required 1e-12 accuracy for phi within 1e-13 of 1\"\n      ],\n      \"minor_defects\": [],\n      \"summary\": \"Correct formula, max|y| scaling, fsum accumulation, and accurate 1-q^2 via -expm1(2*gap*log phi), with all edge cases handled. It shares the unsafe residual cancellation that the phi-near-1 accuracy clause is designed to catch.\",\n      \"confidence\": 0.75\n    },\n    \"D\": {\n      \"correctness\": 10,\n      \"numerics\": 6,\n      \"clarity\": 8,\n      \"efficiency\": 6,\n      \"overall\": 63,\n      \"defect_level\": \"major\",\n      \"major_defects\": [\n        \"Naive residual y[i] - q*y[i-1] with q = exp(gap*log(phi)); fl(q)'s absolute rounding error (~1e-16) yields ~1e-3 relative residual error for phi within 1e-13 of 1 on smooth series, risking the 1e-12 requirement\"\n      ],\n      \"minor_defects\": [\n        \"Pure-Python loop over observations is much slower than vectorized peers for a criterion typically evaluated on a phi grid\"\n      ],\n      \"summary\": \"Log-sum-exp formulation correctly handles the 1e-200..1e200 range and the denominator uses expm1, with correct edge handling. The residual cancellation near phi=1 is unaddressed and the implementation is loop-based.\",\n      \"confidence\": 0.75\n    },\n    \"E\": {\n      \"correctness\": 10,\n      \"numerics\": 10,\n      \"clarity\": 8,\n      \"efficiency\": 9,\n      \"overall\": 90,\n      \"defect_level\": \"none\",\n      \"major_defects\": [],\n      \"minor_defects\": [],\n      \"summary\": \"Fully log-domain evaluation with the cancellation-safe residual (y_i-y_{i-1})+(1-q)y_{i-1}, accurate 1-q^2 as log(1-q)+log(2-(1-q)), and correct handling of n=1, phi=0, and all-zero inputs. Vectorized and matches the spec exactly.\",\n      \"confidence\": 0.85\n    },\n    \"F\": {\n      \"correctness\": 10,\n      \"numerics\": 6,\n      \"clarity\": 8,\n      \"efficiency\": 9,\n      \"overall\": 66,\n      \"defect_level\": \"major\",\n      \"major_defects\": [\n        \"Naive residual ys[i] - q*ys[i-1] with q = exp(gap*log1p(phi-1)); fl(q)'s ~1e-16 absolute error near phi=1 causes up to ~1e-3 relative residual error on smooth series, risking the stated 1e-12 bound\"\n      ],\n      \"minor_defects\": [],\n      \"summary\": \"Correct formula, max|y| rescaling with the exact 2n*log(amax) shift, fsum, and expm1-based 1-q^2; edge cases all correct. Like A/C/J/M it misses the residual-cancellation trick that the phi-near-1 requirement implies.\",\n      \"confidence\": 0.75\n    },\n    \"G\": {\n      \"correctness\": 10,\n      \"numerics\": 10,\n      \"clarity\": 9,\n      \"efficiency\": 9,\n      \"overall\": 92,\n      \"defect_level\": \"none\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"Uses the naive residual y_i - q*y_{i-1} in the q<=0.5 branch (benign there, since 1-q^2>=0.75 and outside the stressed phi-near-1 regime)\"\n      ],\n      \"summary\": \"Exemplary treatment of both stressed regimes: exact power-of-two scaling, log1p/Sterbenz-accurate log(phi), expm1-based 1-q and 1-q^2, and the cancellation-safe residual (y_i-y_{i-1})+(1-q)y_{i-1} when q>0.5, with a clear, honest docstring. All edge cases and the return formula are correct.\",\n      \"confidence\": 0.85\n    },\n    \"H\": {\n      \"correctness\": 10,\n      \"numerics\": 10,\n      \"clarity\": 7,\n      \"efficiency\": 9,\n      \"overall\": 88,\n      \"defect_level\": \"none\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"No docstring; minimal comments\"\n      ],\n      \"summary\": \"Cancellation-safe residual, expm1-based 1-q and 1-q^2, and a residual-magnitude scaling with log-space assembly of log S that cleanly spans 1e-200..1e200; all branches (n=1, phi=0, all-zero) are correct. Only documentation is thin.\",\n      \"confidence\": 0.8\n    },\n    \"I\": {\n      \"correctness\": 10,\n      \"numerics\": 5,\n      \"clarity\": 6,\n      \"efficiency\": 4,\n      \"overall\": 55,\n      \"defect_level\": \"major\",\n      \"major_defects\": [\n        \"Residual uses fl(q) inside the compensated FMA (q*prev - y_i); the Dekker compensation fixes the product rounding but not q's own ~1e-16 absolute representation error, so the phi-near-1 cancellation hazard (~1e-3 relative residual error) remains unaddressed\"\n      ],\n      \"minor_defects\": [\n        \"Three pure-Python loops (terms, logsumexp, fma) make it far slower than vectorized peers despite O(n) complexity\",\n        \"No docstring explaining the method or its guarantees\"\n      ],\n      \"summary\": \"Formula and log-space structure are correct and edge cases are handled, but the elaborate compensated arithmetic targets the wrong rounding error for the specified phi-near-1 regime, and the implementation is slow unvectorized Python.\",\n      \"confidence\": 0.75\n    },\n    \"J\": {\n      \"correctness\": 10,\n      \"numerics\": 6,\n      \"clarity\": 8,\n      \"efficiency\": 9,\n      \"overall\": 66,\n      \"defect_level\": \"major\",\n      \"major_defects\": [\n        \"Naive residual y[1:] - q*y[:-1] with q = exp(gap*log1p(phi-1)); fl(q)'s ~1e-16 absolute error near phi=1 gives up to ~1e-3 relative residual error on smooth series, risking the 1e-12 requirement\"\n      ],\n      \"minor_defects\": [],\n      \"summary\": \"Correct log-sum-exp formulation, accurate 1-q^2 via expm1, and correct implicit all-zero/-inf handling including the guarded m=-inf branch. It shares the unsafe residual that the phi-near-1 accuracy clause targets.\",\n      \"confidence\": 0.75\n    },\n    \"K\": {\n      \"correctness\": 0,\n      \"numerics\": 0,\n      \"clarity\": 0,\n      \"efficiency\": 0,\n      \"overall\": 0,\n      \"defect_level\": \"critical\",\n      \"major_defects\": [\n        \"No code submitted\"\n      ],\n      \"minor_defects\": [],\n      \"summary\": \"No submission.\",\n      \"confidence\": 1.0\n    },\n    \"L\": {\n      \"correctness\": 10,\n      \"numerics\": 10,\n      \"clarity\": 7,\n      \"efficiency\": 9,\n      \"overall\": 88,\n      \"defect_level\": \"none\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"Minimal comments and no docstring\",\n        \"Naive residual in the q<=0.5 branch (benign there, outside the stressed regime)\"\n      ],\n      \"summary\": \"Exact power-of-two scaling, expm1-based 1-q with 1-q^2=(1-q)(1+q), cancellation-safe residual for q>0.5, and correct log-determinant and edge handling (n=1, phi=0, all-zero). Presentation is terse but the numerics are sound.\",\n      \"confidence\": 0.8\n    },\n    \"M\": {\n      \"correctness\": 10,\n      \"numerics\": 6,\n      \"clarity\": 8,\n      \"efficiency\": 9,\n      \"overall\": 66,\n      \"defect_level\": \"major\",\n      \"major_defects\": [\n        \"Naive residual y[1:] - q*y[:-1] with q = exp(gap*log(phi)); fl(q)'s ~1e-16 absolute error near phi=1 yields up to ~1e-3 relative residual error on smooth series, risking the stated 1e-12 bound\"\n      ],\n      \"minor_defects\": [],\n      \"summary\": \"Correct log-domain formula, expm1-based 1-q^2, and clean handling of phi=0, n=1, and all-zero inputs, with a good docstring. The residual is computed in the cancellation-prone direct form, leaving the phi-near-1 accuracy requirement at risk.\",\n      \"confidence\": 0.75\n    }\n  },\n  \"ranking\": [\n    [\"G\"],\n    [\"B\", \"E\"],\n    [\"H\", \"L\"],\n    [\"A\"],\n    [\"C\", \"F\", \"J\", \"M\"],\n    [\"D\"],\n    [\"I\"],\n    [\"K\"]\n  ],\n  \"notes\": \"All submissions implement the correct formula, scaling strategy, and edge cases. The key differentiator is the residual y_i - q*y_{i-1}: when phi is within 1e-13 of 1, fl(q)=exp(gap*log phi) inevitably carries ~1e-16 absolute error, so the direct form can lose ~1e-3 relative accuracy on smooth series; B, E, G, H, L use the cancellation-safe rearrangement (y_i-y_{i-1})+(1-q)y_{i-1} with 1-q from expm1, while A, C, D, F, I, J, M do not (I's compensated FMA compensates the product rounding, not q's own error).\"\n}"
+}

@@ -1,0 +1,267 @@
+{
+  "judge": "glm",
+  "model": "zai-org/GLM-5.3",
+  "question_key": "testset2/python/15",
+  "repeat": 2,
+  "timestamp_utc": "2026-12-15T12:55:20.771041+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 8,
+        "overall": 87,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Docstring claims the inverse is 'never formed' while _chol_inverse explicitly assembles the inverse matrix (via triangular solves, so spec-compliant, but wording misrepresents)",
+          "Inverse built column-by-column with 2p separate solve calls instead of one batched solve"
+        ],
+        "summary": "Correct HC3 implementation with proper clipping, symmetrization, and Cholesky-derived inverse. Slightly less efficient inverse construction and a misleading docstring claim.",
+        "confidence": 0.9
+      },
+      "B": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 90,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Clean, fully correct HC3 implementation: Cholesky-based inverse and theta, correct leverage via the symmetrized inverse, symmetrized cov, int df. Forms the inverse matrix via batched triangular solves, which satisfies the Cholesky requirement.",
+        "confidence": 0.92
+      },
+      "C": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 7,
+        "efficiency": 9,
+        "overall": 85,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Docstring invents a bogus expansion 'Hawkins-Cunefin 3' for HC3 (actually heteroskedasticity-consistent type 3, MacKinnon-White)"
+        ],
+        "summary": "Mathematically correct: leverage via ||x_i^T L^{-T}||^2 equals x_i^T (X^T X)^{-1} x_i, and the sandwich is right. Only blemish is the fabricated name in the docstring.",
+        "confidence": 0.9
+      },
+      "D": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 92,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct HC3 with the best spec fidelity: (X^T X)^{-1} is only ever applied through Cholesky triangular solves (never assembled), leverage and sandwich verified index-by-index, cov symmetrized, int df. Clean and vectorized.",
+        "confidence": 0.93
+      },
+      "E": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 8,
+        "efficiency": 8,
+        "overall": 85,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Unrequested diagonal-jitter fallback silently perturbs X^T X if Cholesky fails, deviating from the specified algorithm in near-singular cases",
+          "Unneeded p==0 special case (spec guarantees n>p, full rank)"
+        ],
+        "summary": "Correct on all valid inputs with solves-only application of the inverse. The jitter fallback and empty-design branch are harmless but unsolicited deviations from the stated contract.",
+        "confidence": 0.88
+      },
+      "F": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 7,
+        "efficiency": 6,
+        "overall": 82,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Hand-rolled row-by-row triangular solves add Python-loop overhead (O(p) interpreter iterations per solve) versus np.linalg.solve",
+          "Unneeded ValueError check on y length despite spec guaranteeing valid inputs"
+        ],
+        "summary": "Correct HC3 with sound leverage (||L^{-1}x_i||^2) and sandwich algebra, but hand-written substitution loops make it noticeably slower than library triangular solves.",
+        "confidence": 0.88
+      },
+      "G": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 7,
+        "efficiency": 6,
+        "overall": 83,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "L^{-1} built with a p^2-iteration pure-Python double loop, slow for large p",
+          "Forms the explicit inverse matrix XtXinv (via the Cholesky factor, so acceptable) with terse documentation"
+        ],
+        "summary": "Algebraically correct (Linv.T @ Linv = (X^T X)^{-1}, proper leverage and sandwich), but the nested Python loop for the factor inverse is inefficient and documentation is sparse.",
+        "confidence": 0.88
+      },
+      "H": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "I": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 89,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct HC3 with Cholesky-derived inverse, correct leverage (einsum with symmetric Ainv), proper sandwich, symmetrization, and int df. Straightforward and efficient; forms the inverse matrix via solves.",
+        "confidence": 0.9
+      },
+      "J": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 89,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "theta from lstsq (SVD) rather than the Cholesky normal-equation path \u2014 permitted since only the inverse must come from Cholesky, and it is at least as stable",
+          "Very terse docstring"
+        ],
+        "summary": "Correct and efficient: leverage as ||L^{-1}x_i||^2, sandwich as B diag(w) B^T with B = (X^T X)^{-1}X^T from triangular solves, symmetrized cov, int df.",
+        "confidence": 0.9
+      },
+      "K": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 7,
+        "overall": 86,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Hand-rolled forward/back substitution loops (O(p) Python iterations each) instead of np.linalg.solve",
+          "Forms explicit Ainv = L^{-T}L^{-1} (via the factor, so acceptable)"
+        ],
+        "summary": "Correct HC3 with accurate docstring and sound leverage/sandwich algebra; the custom substitution loops and explicit inverse assembly cost some efficiency.",
+        "confidence": 0.88
+      },
+      "L": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "M": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 91,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "theta from lstsq (SVD) rather than the Cholesky path \u2014 permitted by the spec and numerically safe"
+        ],
+        "summary": "Clean, fully correct HC3: leverage ||L^{-1}x_i||^2, sandwich B diag(w) B^T with B from two triangular solves (inverse never assembled), symmetrized cov, int df, honest complexity note.",
+        "confidence": 0.92
+      }
+    },
+    "ranking": [
+      [
+        "D"
+      ],
+      [
+        "M"
+      ],
+      [
+        "B"
+      ],
+      [
+        "I",
+        "J"
+      ],
+      [
+        "A"
+      ],
+      [
+        "K"
+      ],
+      [
+        "C",
+        "E"
+      ],
+      [
+        "G"
+      ],
+      [
+        "F"
+      ],
+      [
+        "H",
+        "L"
+      ]
+    ],
+    "notes": "All eleven submitted implementations are mathematically correct for the HC3 contract (verified leverage identities and sandwich algebra); differentiation is on spec fidelity (D, M, J, F, E never assemble the inverse), efficiency (hand-rolled substitution loops in F, G, K), and documentation accuracy (C's fabricated HC3 expansion, A's inverse claim). H and L submitted nothing."
+  },
+  "transport": {
+    "latency_s": 78.41271018981934,
+    "model_requested": "zai-org/GLM-5.3",
+    "model_returned": "zai-org/GLM-5.3",
+    "litellm_model_name": "hosted_vllm/zai-org/GLM-5.3",
+    "usage": {
+      "completion_tokens": 6684,
+      "prompt_tokens": 5830,
+      "total_tokens": 12514,
+      "completion_tokens_details": {
+        "reasoning_tokens": 5062
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 960,
+        "created_cache_tokens": 4864
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.0364772",
+      "x-litellm-response-cost-original": "0.0364772",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "0.006817999999999999",
+      "x-litellm-response-cost-output": "0.0294096",
+      "x-litellm-response-cost-cache-read": "0.0002496",
+      "x-litellm-response-cost-reasoning": "0.022272800000000002",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "19",
+      "x-ratelimit-model_per_key-limit-requests": "20",
+      "x-ratelimit-model_per_key-remaining-tokens": "5999",
+      "x-ratelimit-model_per_key-limit-tokens": "6000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "1",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "4"
+    }
+  },
+  "raw_content": "{\"samples\":{\"A\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":8,\"overall\":87,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Docstring claims the inverse is 'never formed' while _chol_inverse explicitly assembles the inverse matrix (via triangular solves, so spec-compliant, but wording misrepresents)\",\"Inverse built column-by-column with 2p separate solve calls instead of one batched solve\"],\"summary\":\"Correct HC3 implementation with proper clipping, symmetrization, and Cholesky-derived inverse. Slightly less efficient inverse construction and a misleading docstring claim.\",\"confidence\":0.9},\"B\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":90,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Clean, fully correct HC3 implementation: Cholesky-based inverse and theta, correct leverage via the symmetrized inverse, symmetrized cov, int df. Forms the inverse matrix via batched triangular solves, which satisfies the Cholesky requirement.\",\"confidence\":0.92},\"C\":{\"correctness\":10,\"numerics\":10,\"clarity\":7,\"efficiency\":9,\"overall\":85,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Docstring invents a bogus expansion 'Hawkins-Cunefin 3' for HC3 (actually heteroskedasticity-consistent type 3, MacKinnon-White)\"],\"summary\":\"Mathematically correct: leverage via ||x_i^T L^{-T}||^2 equals x_i^T (X^T X)^{-1} x_i, and the sandwich is right. Only blemish is the fabricated name in the docstring.\",\"confidence\":0.9},\"D\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":92,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct HC3 with the best spec fidelity: (X^T X)^{-1} is only ever applied through Cholesky triangular solves (never assembled), leverage and sandwich verified index-by-index, cov symmetrized, int df. Clean and vectorized.\",\"confidence\":0.93},\"E\":{\"correctness\":10,\"numerics\":9,\"clarity\":8,\"efficiency\":8,\"overall\":85,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Unrequested diagonal-jitter fallback silently perturbs X^T X if Cholesky fails, deviating from the specified algorithm in near-singular cases\",\"Unneeded p==0 special case (spec guarantees n>p, full rank)\"],\"summary\":\"Correct on all valid inputs with solves-only application of the inverse. The jitter fallback and empty-design branch are harmless but unsolicited deviations from the stated contract.\",\"confidence\":0.88},\"F\":{\"correctness\":10,\"numerics\":10,\"clarity\":7,\"efficiency\":6,\"overall\":82,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Hand-rolled row-by-row triangular solves add Python-loop overhead (O(p) interpreter iterations per solve) versus np.linalg.solve\",\"Unneeded ValueError check on y length despite spec guaranteeing valid inputs\"],\"summary\":\"Correct HC3 with sound leverage (||L^{-1}x_i||^2) and sandwich algebra, but hand-written substitution loops make it noticeably slower than library triangular solves.\",\"confidence\":0.88},\"G\":{\"correctness\":10,\"numerics\":10,\"clarity\":7,\"efficiency\":6,\"overall\":83,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"L^{-1} built with a p^2-iteration pure-Python double loop, slow for large p\",\"Forms the explicit inverse matrix XtXinv (via the Cholesky factor, so acceptable) with terse documentation\"],\"summary\":\"Algebraically correct (Linv.T @ Linv = (X^T X)^{-1}, proper leverage and sandwich), but the nested Python loop for the factor inverse is inefficient and documentation is sparse.\",\"confidence\":0.88},\"H\":{\"correctness\":0,\"numerics\":0,\"clarity\":0,\"efficiency\":0,\"overall\":0,\"defect_level\":\"critical\",\"major_defects\":[\"No code submitted\"],\"minor_defects\":[],\"summary\":\"No submission.\",\"confidence\":1.0},\"I\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":9,\"overall\":89,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct HC3 with Cholesky-derived inverse, correct leverage (einsum with symmetric Ainv), proper sandwich, symmetrization, and int df. Straightforward and efficient; forms the inverse matrix via solves.\",\"confidence\":0.9},\"J\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":9,\"overall\":89,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"theta from lstsq (SVD) rather than the Cholesky normal-equation path \u2014 permitted since only the inverse must come from Cholesky, and it is at least as stable\",\"Very terse docstring\"],\"summary\":\"Correct and efficient: leverage as ||L^{-1}x_i||^2, sandwich as B diag(w) B^T with B = (X^T X)^{-1}X^T from triangular solves, symmetrized cov, int df.\",\"confidence\":0.9},\"K\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":7,\"overall\":86,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Hand-rolled forward/back substitution loops (O(p) Python iterations each) instead of np.linalg.solve\",\"Forms explicit Ainv = L^{-T}L^{-1} (via the factor, so acceptable)\"],\"summary\":\"Correct HC3 with accurate docstring and sound leverage/sandwich algebra; the custom substitution loops and explicit inverse assembly cost some efficiency.\",\"confidence\":0.88},\"L\":{\"correctness\":0,\"numerics\":0,\"clarity\":0,\"efficiency\":0,\"overall\":0,\"defect_level\":\"critical\",\"major_defects\":[\"No code submitted\"],\"minor_defects\":[],\"summary\":\"No submission.\",\"confidence\":1.0},\"M\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":91,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"theta from lstsq (SVD) rather than the Cholesky path \u2014 permitted by the spec and numerically safe\"],\"summary\":\"Clean, fully correct HC3: leverage ||L^{-1}x_i||^2, sandwich B diag(w) B^T with B from two triangular solves (inverse never assembled), symmetrized cov, int df, honest complexity note.\",\"confidence\":0.92}},\"ranking\":[[\"D\"],[\"M\"],[\"B\"],[\"I\",\"J\"],[\"A\"],[\"K\"],[\"C\",\"E\"],[\"G\"],[\"F\"],[\"H\",\"L\"]],\"notes\":\"All eleven submitted implementations are mathematically correct for the HC3 contract (verified leverage identities and sandwich algebra); differentiation is on spec fidelity (D, M, J, F, E never assemble the inverse), efficiency (hand-rolled substitution loops in F, G, K), and documentation accuracy (C's fabricated HC3 expansion, A's inverse claim). H and L submitted nothing.\"}"
+}

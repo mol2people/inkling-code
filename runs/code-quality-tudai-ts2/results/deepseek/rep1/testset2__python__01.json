@@ -1,0 +1,247 @@
+{
+  "judge": "deepseek",
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+  "question_key": "testset2/python/01",
+  "repeat": 1,
+  "timestamp_utc": "2026-12-15T12:20:27.498065+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 94,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correctly groups by exact (label, stratum), orders cells and positions as specified, and makes one choice call per cell with proper scattering.",
+        "confidence": 1.0
+      },
+      "B": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 93,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct dictionary-based grouping and RNG protocol with ascending cell and position order.",
+        "confidence": 1.0
+      },
+      "C": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 93,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correctly groups cells, visits them in sorted order, and scatters each draw block to the cell's positions.",
+        "confidence": 1.0
+      },
+      "D": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 93,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Uses stable lexsort to order cells and positions, then performs one choice call per cell with correct scattering.",
+        "confidence": 1.0
+      },
+      "E": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 92,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correctly sorts by label then stratum, explicitly sorts each cell's positions, and scatters draws properly.",
+        "confidence": 1.0
+      },
+      "F": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 90,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Docstring says draw cost is 'in double precision' although the draws are int64 indices."
+        ],
+        "summary": "Correct implementation with proper grouping, ordering, RNG calls, and scattering; only a minor docstring wording issue.",
+        "confidence": 1.0
+      },
+      "G": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 1,
+        "efficiency": 0,
+        "overall": 5,
+        "defect_level": "critical",
+        "major_defects": [
+          "Always raises RuntimeError for nonempty input; no draws are produced."
+        ],
+        "minor_defects": [
+          "Contains placeholder code and unused variables."
+        ],
+        "summary": "Incomplete implementation that crashes on any nonempty input.",
+        "confidence": 1.0
+      },
+      "H": {
+        "correctness": 2,
+        "numerics": 2,
+        "clarity": 5,
+        "efficiency": 7,
+        "overall": 40,
+        "defect_level": "major",
+        "major_defects": [
+          "Scatters each cell's draw block into sequential columns instead of the cell's original positions, so column j does not correspond to the cell containing position j."
+        ],
+        "minor_defects": [
+          "Docstring typo 'printed columns'."
+        ],
+        "summary": "Grouping and RNG protocol are mostly right, but the scatter step is wrong and produces misaligned columns.",
+        "confidence": 1.0
+      },
+      "I": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 93,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correctly groups exact pairs, sorts cells and positions, and scatters one choice block per cell.",
+        "confidence": 1.0
+      },
+      "J": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 10,
+        "efficiency": 9,
+        "overall": 94,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct implementation with accurate complexity description and proper RNG/scattering behavior.",
+        "confidence": 1.0
+      },
+      "K": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 90,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Complexity claim O(n + Bn) omits the O(n log n) cell-key sort."
+        ],
+        "summary": "Correct implementation; only the stated time complexity is slightly inaccurate.",
+        "confidence": 1.0
+      },
+      "L": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 90,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Space claim O(n) omits the O(Bn) output array."
+        ],
+        "summary": "Correct implementation; only the stated space complexity is slightly incomplete.",
+        "confidence": 1.0
+      },
+      "M": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 93,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correctly groups exact pairs, orders cells and positions, and scatters draws to the proper columns.",
+        "confidence": 1.0
+      }
+    },
+    "ranking": [
+      [
+        "A",
+        "J"
+      ],
+      [
+        "B",
+        "C",
+        "D",
+        "I",
+        "M"
+      ],
+      [
+        "E"
+      ],
+      [
+        "F",
+        "K",
+        "L"
+      ],
+      [
+        "H"
+      ],
+      [
+        "G"
+      ]
+    ],
+    "notes": "Most submissions implement the specified RNG protocol correctly; H has a major scatter bug and G is incomplete and crashes on nonempty input."
+  },
+  "transport": {
+    "latency_s": 97.84842896461487,
+    "model_requested": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "model_returned": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "litellm_model_name": "hosted_vllm/deepseek-ai/DeepSeek-V4.1-Flash",
+    "usage": {
+      "completion_tokens": 11610,
+      "prompt_tokens": 4973,
+      "total_tokens": 16583,
+      "completion_tokens_details": {
+        "reasoning_tokens": 10464
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 4928,
+        "created_cache_tokens": 0
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.006987534",
+      "x-litellm-response-cost-original": "0.006987534",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "6.7500000000000014e-06",
+      "x-litellm-response-cost-output": "0.006966",
+      "x-litellm-response-cost-cache-read": "1.4784e-05",
+      "x-litellm-response-cost-reasoning": "0.0062784",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "59",
+      "x-ratelimit-model_per_key-limit-requests": "60",
+      "x-ratelimit-model_per_key-remaining-tokens": "19999",
+      "x-ratelimit-model_per_key-limit-tokens": "20000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "4",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "6"
+    }
+  },
+  "raw_content": "{\"samples\":{\"A\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":94,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correctly groups by exact (label, stratum), orders cells and positions as specified, and makes one choice call per cell with proper scattering.\",\"confidence\":1.0},\"B\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":93,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct dictionary-based grouping and RNG protocol with ascending cell and position order.\",\"confidence\":1.0},\"C\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":93,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correctly groups cells, visits them in sorted order, and scatters each draw block to the cell's positions.\",\"confidence\":1.0},\"D\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":93,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Uses stable lexsort to order cells and positions, then performs one choice call per cell with correct scattering.\",\"confidence\":1.0},\"E\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":92,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correctly sorts by label then stratum, explicitly sorts each cell's positions, and scatters draws properly.\",\"confidence\":1.0},\"F\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":9,\"overall\":90,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Docstring says draw cost is 'in double precision' although the draws are int64 indices.\"],\"summary\":\"Correct implementation with proper grouping, ordering, RNG calls, and scattering; only a minor docstring wording issue.\",\"confidence\":1.0},\"G\":{\"correctness\":0,\"numerics\":0,\"clarity\":1,\"efficiency\":0,\"overall\":5,\"defect_level\":\"critical\",\"major_defects\":[\"Always raises RuntimeError for nonempty input; no draws are produced.\"],\"minor_defects\":[\"Contains placeholder code and unused variables.\"],\"summary\":\"Incomplete implementation that crashes on any nonempty input.\",\"confidence\":1.0},\"H\":{\"correctness\":2,\"numerics\":2,\"clarity\":5,\"efficiency\":7,\"overall\":40,\"defect_level\":\"major\",\"major_defects\":[\"Scatters each cell's draw block into sequential columns instead of the cell's original positions, so column j does not correspond to the cell containing position j.\"],\"minor_defects\":[\"Docstring typo 'printed columns'.\"],\"summary\":\"Grouping and RNG protocol are mostly right, but the scatter step is wrong and produces misaligned columns.\",\"confidence\":1.0},\"I\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":93,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correctly groups exact pairs, sorts cells and positions, and scatters one choice block per cell.\",\"confidence\":1.0},\"J\":{\"correctness\":10,\"numerics\":10,\"clarity\":10,\"efficiency\":9,\"overall\":94,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct implementation with accurate complexity description and proper RNG/scattering behavior.\",\"confidence\":1.0},\"K\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":9,\"overall\":90,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Complexity claim O(n + Bn) omits the O(n log n) cell-key sort.\"],\"summary\":\"Correct implementation; only the stated time complexity is slightly inaccurate.\",\"confidence\":1.0},\"L\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":9,\"overall\":90,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Space claim O(n) omits the O(Bn) output array.\"],\"summary\":\"Correct implementation; only the stated space complexity is slightly incomplete.\",\"confidence\":1.0},\"M\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":93,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correctly groups exact pairs, orders cells and positions, and scatters draws to the proper columns.\",\"confidence\":1.0}},\"ranking\":[[\"A\",\"J\"],[\"B\",\"C\",\"D\",\"I\",\"M\"],[\"E\"],[\"F\",\"K\",\"L\"],[\"H\"],[\"G\"]],\"notes\":\"Most submissions implement the specified RNG protocol correctly; H has a major scatter bug and G is incomplete and crashes on nonempty input.\"}"
+}

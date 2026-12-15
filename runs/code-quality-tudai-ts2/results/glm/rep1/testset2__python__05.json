@@ -1,0 +1,259 @@
+{
+  "judge": "glm",
+  "model": "zai-org/GLM-5.3",
+  "question_key": "testset2/python/05",
+  "repeat": 1,
+  "timestamp_utc": "2026-12-15T12:24:25.503332+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 7,
+        "overall": 88,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "Pure-Python dict loop for lag pairs (O(nL) but unvectorized)"
+        ],
+        "summary": "Correct implementation with proper n=0/n=1 handling, exact pair means via a day-to-index dict, and shape-preserving output. Clear docstring; only weakness is the scalar inner loop.",
+        "confidence": 0.9
+      },
+      "B": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 8,
+        "efficiency": 7,
+        "overall": 87,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "Ravels freqs (shape not preserved for non-1D input); dict loop unvectorized"
+        ],
+        "summary": "Correct dict-based lag lookup with a vectorized final cosine sum; n=1 falls out naturally via L=0. Slightly less tidy than the best entries.",
+        "confidence": 0.9
+      },
+      "C": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 8,
+        "efficiency": 8,
+        "overall": 89,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "Returns flat array of size freqs.size rather than preserving freqs shape"
+        ],
+        "summary": "Correct vectorized searchsorted pair matching per lag and a clean matrix final evaluation. Only nit is the flattened output shape assumption.",
+        "confidence": 0.9
+      },
+      "D": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 7,
+        "efficiency": 7,
+        "overall": 85,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Garbled docstring sentence about g0; unvectorized dict loop"
+        ],
+        "summary": "Correct results with sound lag-pair computation and shape-preserving output. Docstring contains a confusing/near-nonsense sentence, and the inner loop is scalar.",
+        "confidence": 0.85
+      },
+      "E": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 8,
+        "efficiency": 8,
+        "overall": 89,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "Complexity claim omits the log n factor of searchsorted"
+        ],
+        "summary": "Correct, compact, fully vectorized per-lag searchsorted solution with proper edge handling. Complexity note is very slightly imprecise but honest about memory.",
+        "confidence": 0.9
+      },
+      "F": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 6,
+        "efficiency": 8,
+        "overall": 85,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "No docstring; convoluted double-masking index logic; uses len(freqs)"
+        ],
+        "summary": "Correct vectorized implementation, but the index bookkeeping (where(valid)[0][match] etc.) is hard to follow and there is no explanation of the method.",
+        "confidence": 0.85
+      },
+      "G": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 7,
+        "efficiency": 8,
+        "overall": 87,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "Ravels inputs/output; per-lag frequency update loop"
+        ],
+        "summary": "Correct vectorized searchsorted approach with an accurate complexity claim. Raveling freqs and the L-step output update are small style/robustness warts.",
+        "confidence": 0.9
+      },
+      "H": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 6,
+        "efficiency": 8,
+        "overall": 85,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "No docstring; ravels freqs; terse variable names"
+        ],
+        "summary": "Correct and efficient, but completely undocumented with terse naming, making the method hard to verify for a reader.",
+        "confidence": 0.85
+      },
+      "I": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 8,
+        "efficiency": 8,
+        "overall": 89,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "Returns flat array sized by freqs.size"
+        ],
+        "summary": "Correct vectorized solution using backward lag search (dates-k), an equivalent pair set, with a clear docstring and accurate complexity statement. Output shape is flattened.",
+        "confidence": 0.9
+      },
+      "J": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 8,
+        "overall": 90,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "int() truncation in span assumes integer-valued dates (per spec, safe)"
+        ],
+        "summary": "Clean, correct, vectorized implementation with a clear docstring, correct edge cases, shape-preserving output, and an explicit no-n\u00d7n note. Best overall balance of the field.",
+        "confidence": 0.9
+      },
+      "K": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 6,
+        "efficiency": 8,
+        "overall": 86,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "No docstring; ravels freqs; mod(angle,1) trick unexplained"
+        ],
+        "summary": "Correct vectorized solution; the np.mod reduction of the cosine argument is numerically sound (cos periodicity) and even helps precision for large f*k, but it is undocumented and the code lacks any explanation.",
+        "confidence": 0.85
+      },
+      "L": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 7,
+        "efficiency": 7,
+        "overall": 86,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "Unvectorized dict loop; minimal docstring"
+        ],
+        "summary": "Correct with explicit n=0/n=1 branches and shape-preserving output via ravel/reshape. The scalar lag loop and thin documentation keep it below the vectorized entries.",
+        "confidence": 0.9
+      },
+      "M": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 8,
+        "efficiency": 7,
+        "overall": 87,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "Scalar dict loop with per-lag buffer allocation; gk==0 skip is an unnecessary micro-optimization"
+        ],
+        "summary": "Correct dict-based implementation with a good docstring and shape-preserving in-place output updates. Inner Python loop and per-lag allocation are mild inefficiencies.",
+        "confidence": 0.9
+      }
+    },
+    "ranking": [
+      [
+        "J"
+      ],
+      [
+        "C",
+        "E",
+        "I"
+      ],
+      [
+        "A"
+      ],
+      [
+        "B",
+        "G",
+        "M"
+      ],
+      [
+        "K",
+        "L"
+      ],
+      [
+        "D",
+        "F",
+        "H"
+      ]
+    ],
+    "notes": "All thirteen submissions are functionally correct: they compute g0 and exact lag-k pair means, apply the Bartlett weight 1-k/(L+1) with L=min(max_lag,span), handle n=0 (NaN) and n=1 (e[0]^2), and avoid n-by-n allocation. Differences are mainly clarity (docstrings, index-bookkeeping readability), vectorization of the lag search, and whether the freqs shape is preserved versus flattened."
+  },
+  "transport": {
+    "latency_s": 132.66305994987488,
+    "model_requested": "zai-org/GLM-5.3",
+    "model_returned": "zai-org/GLM-5.3",
+    "litellm_model_name": "hosted_vllm/zai-org/GLM-5.3",
+    "usage": {
+      "completion_tokens": 10836,
+      "prompt_tokens": 7017,
+      "total_tokens": 17853,
+      "completion_tokens_details": {
+        "reasoning_tokens": 9403
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 704,
+        "created_cache_tokens": 6272
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.056699639999999996",
+      "x-litellm-response-cost-original": "0.056699639999999996",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "0.0088382",
+      "x-litellm-response-cost-output": "0.047678399999999996",
+      "x-litellm-response-cost-cache-read": "0.00018304",
+      "x-litellm-response-cost-reasoning": "0.0413732",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "19",
+      "x-ratelimit-model_per_key-limit-requests": "20",
+      "x-ratelimit-model_per_key-remaining-tokens": "5999",
+      "x-ratelimit-model_per_key-limit-tokens": "6000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "2",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "4"
+    }
+  },
+  "raw_content": "{\"samples\":{\"A\":{\"correctness\":10,\"numerics\":9,\"clarity\":9,\"efficiency\":7,\"overall\":88,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"Pure-Python dict loop for lag pairs (O(nL) but unvectorized)\"],\"summary\":\"Correct implementation with proper n=0/n=1 handling, exact pair means via a day-to-index dict, and shape-preserving output. Clear docstring; only weakness is the scalar inner loop.\",\"confidence\":0.9},\"B\":{\"correctness\":10,\"numerics\":9,\"clarity\":8,\"efficiency\":7,\"overall\":87,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"Ravels freqs (shape not preserved for non-1D input); dict loop unvectorized\"],\"summary\":\"Correct dict-based lag lookup with a vectorized final cosine sum; n=1 falls out naturally via L=0. Slightly less tidy than the best entries.\",\"confidence\":0.9},\"C\":{\"correctness\":10,\"numerics\":9,\"clarity\":8,\"efficiency\":8,\"overall\":89,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"Returns flat array of size freqs.size rather than preserving freqs shape\"],\"summary\":\"Correct vectorized searchsorted pair matching per lag and a clean matrix final evaluation. Only nit is the flattened output shape assumption.\",\"confidence\":0.9},\"D\":{\"correctness\":10,\"numerics\":9,\"clarity\":7,\"efficiency\":7,\"overall\":85,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Garbled docstring sentence about g0; unvectorized dict loop\"],\"summary\":\"Correct results with sound lag-pair computation and shape-preserving output. Docstring contains a confusing/near-nonsense sentence, and the inner loop is scalar.\",\"confidence\":0.85},\"E\":{\"correctness\":10,\"numerics\":9,\"clarity\":8,\"efficiency\":8,\"overall\":89,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"Complexity claim omits the log n factor of searchsorted\"],\"summary\":\"Correct, compact, fully vectorized per-lag searchsorted solution with proper edge handling. Complexity note is very slightly imprecise but honest about memory.\",\"confidence\":0.9},\"F\":{\"correctness\":10,\"numerics\":9,\"clarity\":6,\"efficiency\":8,\"overall\":85,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"No docstring; convoluted double-masking index logic; uses len(freqs)\"],\"summary\":\"Correct vectorized implementation, but the index bookkeeping (where(valid)[0][match] etc.) is hard to follow and there is no explanation of the method.\",\"confidence\":0.85},\"G\":{\"correctness\":10,\"numerics\":9,\"clarity\":7,\"efficiency\":8,\"overall\":87,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"Ravels inputs/output; per-lag frequency update loop\"],\"summary\":\"Correct vectorized searchsorted approach with an accurate complexity claim. Raveling freqs and the L-step output update are small style/robustness warts.\",\"confidence\":0.9},\"H\":{\"correctness\":10,\"numerics\":9,\"clarity\":6,\"efficiency\":8,\"overall\":85,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"No docstring; ravels freqs; terse variable names\"],\"summary\":\"Correct and efficient, but completely undocumented with terse naming, making the method hard to verify for a reader.\",\"confidence\":0.85},\"I\":{\"correctness\":10,\"numerics\":9,\"clarity\":8,\"efficiency\":8,\"overall\":89,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"Returns flat array sized by freqs.size\"],\"summary\":\"Correct vectorized solution using backward lag search (dates-k), an equivalent pair set, with a clear docstring and accurate complexity statement. Output shape is flattened.\",\"confidence\":0.9},\"J\":{\"correctness\":10,\"numerics\":9,\"clarity\":9,\"efficiency\":8,\"overall\":90,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"int() truncation in span assumes integer-valued dates (per spec, safe)\"],\"summary\":\"Clean, correct, vectorized implementation with a clear docstring, correct edge cases, shape-preserving output, and an explicit no-n\u00d7n note. Best overall balance of the field.\",\"confidence\":0.9},\"K\":{\"correctness\":10,\"numerics\":9,\"clarity\":6,\"efficiency\":8,\"overall\":86,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"No docstring; ravels freqs; mod(angle,1) trick unexplained\"],\"summary\":\"Correct vectorized solution; the np.mod reduction of the cosine argument is numerically sound (cos periodicity) and even helps precision for large f*k, but it is undocumented and the code lacks any explanation.\",\"confidence\":0.85},\"L\":{\"correctness\":10,\"numerics\":9,\"clarity\":7,\"efficiency\":7,\"overall\":86,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"Unvectorized dict loop; minimal docstring\"],\"summary\":\"Correct with explicit n=0/n=1 branches and shape-preserving output via ravel/reshape. The scalar lag loop and thin documentation keep it below the vectorized entries.\",\"confidence\":0.9},\"M\":{\"correctness\":10,\"numerics\":9,\"clarity\":8,\"efficiency\":7,\"overall\":87,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"Scalar dict loop with per-lag buffer allocation; gk==0 skip is an unnecessary micro-optimization\"],\"summary\":\"Correct dict-based implementation with a good docstring and shape-preserving in-place output updates. Inner Python loop and per-lag allocation are mild inefficiencies.\",\"confidence\":0.9}},\"ranking\":[[\"J\"],[\"C\",\"E\",\"I\"],[\"A\"],[\"B\",\"G\",\"M\"],[\"K\",\"L\"],[\"D\",\"F\",\"H\"]],\"notes\":\"All thirteen submissions are functionally correct: they compute g0 and exact lag-k pair means, apply the Bartlett weight 1-k/(L+1) with L=min(max_lag,span), handle n=0 (NaN) and n=1 (e[0]^2), and avoid n-by-n allocation. Differences are mainly clarity (docstrings, index-bookkeeping readability), vectorization of the lag search, and whether the freqs shape is preserved versus flattened.\"}"
+}

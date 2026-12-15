@@ -1,0 +1,260 @@
+{
+  "judge": "glm",
+  "model": "zai-org/GLM-5.3",
+  "question_key": "testset2/python/14",
+  "repeat": 3,
+  "timestamp_utc": "2026-12-15T13:13:03.902748+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 9,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 85,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Returns periods[i] instead of the reciprocal (inf) when the vertex frequency is exactly 0, deviating from the literal spec"
+        ],
+        "summary": "Correct slope-form parabola fit with proper degenerate-freq guards, closed-interval vertex check valid for both monotone directions, and clean O(n)/O(1) implementation. Only deviation is the extra vertex==0 guard that suppresses the spec-mandated reciprocal.",
+        "confidence": null
+      },
+      "B": {
+        "correctness": 10,
+        "numerics": 8,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 85,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Uses a general 3x3 dense solve on the Vandermonde-style matrix, which is less numerically targeted than closed-form fits and can lose precision for large frequency scales"
+        ],
+        "summary": "Correct result including endpoint, sign, finiteness, and closed-interval vertex checks, with singular matrices (duplicate freqs) caught via LinAlgError. Numerically adequate but the generic solve is a conditioning wart.",
+        "confidence": null
+      },
+      "C": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "D": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 8,
+        "efficiency": 10,
+        "overall": 89,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "The rewritten vertex formula (xv = x1 - b/(2a) with b = s_left + a*h1) is algebraically correct but uncommented, hurting readability"
+        ],
+        "summary": "Correct closed-form fit verified for both increasing and decreasing freqs, with degenerate-spacing guards and proper closed-interval vertex check. Clean O(n)/O(1) double-precision implementation.",
+        "confidence": null
+      },
+      "E": {
+        "correctness": 6,
+        "numerics": 7,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 55,
+        "defect_level": "major",
+        "major_defects": [
+          "Vertex interval check uses vertex < x0 or vertex > x2, assuming increasing freqs; for decreasing freqs (explicitly allowed by spec) valid refinements are wrongly discarded and periods[i] returned"
+        ],
+        "minor_defects": [
+          "No explicit guard for duplicate frequencies (handled only implicitly via non-finite a, with division warnings)"
+        ],
+        "summary": "The parabola algebra and first-maximum selection are correct, but the interval test breaks for monotonically decreasing frequency grids, returning periods[i] instead of 1/vertex in nearly all such cases.",
+        "confidence": null
+      },
+      "F": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 92,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct peak-centered Lagrange fit (numerically the most stable form here), explicit degenerate-determinant guard, direction-agnostic closed interval via min/max of offsets, and literal-spec inf for a zero vertex frequency. Excellent match to the contract.",
+        "confidence": null
+      },
+      "G": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 90,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct slope-form fit with duplicate-frequency guard, finite/negative leading-coefficient check, and min/max interval valid for both monotone directions; returns inf for a zero vertex per the literal reciprocal spec. Clean and well documented.",
+        "confidence": null
+      },
+      "H": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 7,
+        "efficiency": 10,
+        "overall": 85,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Final 1.0/vtx lies outside the errstate block, so a zero vertex emits a divide-by-zero RuntimeWarning (still returns inf per spec)",
+          "Unnecessary .ravel() calls given the 1-D contract"
+        ],
+        "summary": "Correct for both monotone directions with proper coefficient and closed-interval checks; duplicate freqs are handled implicitly through the non-finite-a guard. Small hygiene issues only.",
+        "confidence": null
+      },
+      "I": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 10,
+        "overall": 90,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct peak-centered closed-form fit (stable formulation), direction-agnostic interval from min/max of the outer freqs, all arithmetic wrapped in errstate so a zero vertex cleanly yields inf. Concise and contract-faithful.",
+        "confidence": null
+      },
+      "J": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "K": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "L": {
+        "correctness": 8,
+        "numerics": 8,
+        "clarity": 8,
+        "efficiency": 10,
+        "overall": 72,
+        "defect_level": "major",
+        "major_defects": [
+          "Pure-Python float division 1.0/xv raises ZeroDivisionError when the vertex frequency is exactly 0 (reachable with valid strictly monotone freqs spanning 0), where the spec's reciprocal should yield inf"
+        ],
+        "minor_defects": [
+          "Raw Lagrange form is slightly less numerically stable than a peak-centered formulation"
+        ],
+        "summary": "Lagrange coefficients verified correct and the interval/sign/finiteness logic is right for both monotone directions, but the unguarded final division can crash on the valid vertex-at-zero edge case.",
+        "confidence": null
+      },
+      "M": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      }
+    },
+    "ranking": [
+      [
+        "F"
+      ],
+      [
+        "I",
+        "G"
+      ],
+      [
+        "D"
+      ],
+      [
+        "A",
+        "B",
+        "H"
+      ],
+      [
+        "L"
+      ],
+      [
+        "E"
+      ],
+      [
+        "C",
+        "J",
+        "K",
+        "M"
+      ]
+    ],
+    "notes": "All submitted solutions were traced on a concrete decreasing-freqs example; E fails there (interval check assumes increasing freqs). L is algebraically correct but can raise ZeroDivisionError for a vertex frequency of exactly 0; A silently substitutes periods[i] in that same edge case instead of the spec's reciprocal."
+  },
+  "transport": {
+    "latency_s": 135.75240969657898,
+    "model_requested": "zai-org/GLM-5.3",
+    "model_returned": "zai-org/GLM-5.3",
+    "litellm_model_name": "hosted_vllm/zai-org/GLM-5.3",
+    "usage": {
+      "completion_tokens": 10614,
+      "prompt_tokens": 4661,
+      "total_tokens": 15275,
+      "completion_tokens_details": {
+        "reasoning_tokens": 9199
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 960,
+        "created_cache_tokens": 3648
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.0521326",
+      "x-litellm-response-cost-original": "0.0521326",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "0.0051814",
+      "x-litellm-response-cost-output": "0.0467016",
+      "x-litellm-response-cost-cache-read": "0.0002496",
+      "x-litellm-response-cost-reasoning": "0.0404756",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "19",
+      "x-ratelimit-model_per_key-limit-requests": "20",
+      "x-ratelimit-model_per_key-remaining-tokens": "5999",
+      "x-ratelimit-model_per_key-limit-tokens": "6000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "3",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "4"
+    }
+  },
+  "raw_content": "{\"samples\":{\"A\":{\"correctness\":9,\"numerics\":9,\"clarity\":9,\"efficiency\":10,\"overall\":85,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Returns periods[i] instead of the reciprocal (inf) when the vertex frequency is exactly 0, deviating from the literal spec\"],\"summary\":\"Correct slope-form parabola fit with proper degenerate-freq guards, closed-interval vertex check valid for both monotone directions, and clean O(n)/O(1) implementation. Only deviation is the extra vertex==0 guard that suppresses the spec-mandated reciprocal.\"},\"B\":{\"correctness\":10,\"numerics\":8,\"clarity\":8,\"efficiency\":9,\"overall\":85,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Uses a general 3x3 dense solve on the Vandermonde-style matrix, which is less numerically targeted than closed-form fits and can lose precision for large frequency scales\"],\"summary\":\"Correct result including endpoint, sign, finiteness, and closed-interval vertex checks, with singular matrices (duplicate freqs) caught via LinAlgError. Numerically adequate but the generic solve is a conditioning wart.\"},\"C\":{\"correctness\":0,\"numerics\":0,\"clarity\":0,\"efficiency\":0,\"overall\":0,\"defect_level\":\"critical\",\"major_defects\":[\"No code submitted\"],\"minor_defects\":[],\"summary\":\"No submission.\",\"confidence\":1.0},\"D\":{\"correctness\":10,\"numerics\":9,\"clarity\":8,\"efficiency\":10,\"overall\":89,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"The rewritten vertex formula (xv = x1 - b/(2a) with b = s_left + a*h1) is algebraically correct but uncommented, hurting readability\"],\"summary\":\"Correct closed-form fit verified for both increasing and decreasing freqs, with degenerate-spacing guards and proper closed-interval vertex check. Clean O(n)/O(1) double-precision implementation.\"},\"E\":{\"correctness\":6,\"numerics\":7,\"clarity\":8,\"efficiency\":9,\"overall\":55,\"defect_level\":\"major\",\"major_defects\":[\"Vertex interval check uses vertex < x0 or vertex > x2, assuming increasing freqs; for decreasing freqs (explicitly allowed by spec) valid refinements are wrongly discarded and periods[i] returned\"],\"minor_defects\":[\"No explicit guard for duplicate frequencies (handled only implicitly via non-finite a, with division warnings)\"],\"summary\":\"The parabola algebra and first-maximum selection are correct, but the interval test breaks for monotonically decreasing frequency grids, returning periods[i] instead of 1/vertex in nearly all such cases.\"},\"F\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":10,\"overall\":92,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct peak-centered Lagrange fit (numerically the most stable form here), explicit degenerate-determinant guard, direction-agnostic closed interval via min/max of offsets, and literal-spec inf for a zero vertex frequency. Excellent match to the contract.\"},\"G\":{\"correctness\":10,\"numerics\":9,\"clarity\":9,\"efficiency\":10,\"overall\":90,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct slope-form fit with duplicate-frequency guard, finite/negative leading-coefficient check, and min/max interval valid for both monotone directions; returns inf for a zero vertex per the literal reciprocal spec. Clean and well documented.\"},\"H\":{\"correctness\":10,\"numerics\":9,\"clarity\":7,\"efficiency\":10,\"overall\":85,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Final 1.0/vtx lies outside the errstate block, so a zero vertex emits a divide-by-zero RuntimeWarning (still returns inf per spec)\",\"Unnecessary .ravel() calls given the 1-D contract\"],\"summary\":\"Correct for both monotone directions with proper coefficient and closed-interval checks; duplicate freqs are handled implicitly through the non-finite-a guard. Small hygiene issues only.\"},\"I\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":10,\"overall\":90,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct peak-centered closed-form fit (stable formulation), direction-agnostic interval from min/max of the outer freqs, all arithmetic wrapped in errstate so a zero vertex cleanly yields inf. Concise and contract-faithful.\"},\"J\":{\"correctness\":0,\"numerics\":0,\"clarity\":0,\"efficiency\":0,\"overall\":0,\"defect_level\":\"critical\",\"major_defects\":[\"No code submitted\"],\"minor_defects\":[],\"summary\":\"No submission.\",\"confidence\":1.0},\"K\":{\"correctness\":0,\"numerics\":0,\"clarity\":0,\"efficiency\":0,\"overall\":0,\"defect_level\":\"critical\",\"major_defects\":[\"No code submitted\"],\"minor_defects\":[],\"summary\":\"No submission.\",\"confidence\":1.0},\"L\":{\"correctness\":8,\"numerics\":8,\"clarity\":8,\"efficiency\":10,\"overall\":72,\"defect_level\":\"major\",\"major_defects\":[\"Pure-Python float division 1.0/xv raises ZeroDivisionError when the vertex frequency is exactly 0 (reachable with valid strictly monotone freqs spanning 0), where the spec's reciprocal should yield inf\"],\"minor_defects\":[\"Raw Lagrange form is slightly less numerically stable than a peak-centered formulation\"],\"summary\":\"Lagrange coefficients verified correct and the interval/sign/finiteness logic is right for both monotone directions, but the unguarded final division can crash on the valid vertex-at-zero edge case.\"},\"M\":{\"correctness\":0,\"numerics\":0,\"clarity\":0,\"efficiency\":0,\"overall\":0,\"defect_level\":\"critical\",\"major_defects\":[\"No code submitted\"],\"minor_defects\":[],\"summary\":\"No submission.\",\"confidence\":1.0}},\"ranking\":[[\"F\"],[\"I\",\"G\"],[\"D\"],[\"A\",\"B\",\"H\"],[\"L\"],[\"E\"],[\"C\",\"J\",\"K\",\"M\"]],\"notes\":\"All submitted solutions were traced on a concrete decreasing-freqs example; E fails there (interval check assumes increasing freqs). L is algebraically correct but can raise ZeroDivisionError for a vertex frequency of exactly 0; A silently substitutes periods[i] in that same edge case instead of the spec's reciprocal.\"}"
+}

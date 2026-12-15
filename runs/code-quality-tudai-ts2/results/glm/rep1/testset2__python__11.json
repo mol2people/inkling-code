@@ -1,0 +1,268 @@
+{
+  "judge": "glm",
+  "model": "zai-org/GLM-5.3",
+  "question_key": "testset2/python/11",
+  "repeat": 1,
+  "timestamp_utc": "2026-12-15T12:38:50.745476+00:00",
+  "parse_try": 2,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 7,
+        "efficiency": 9,
+        "overall": 89,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "Returns +inf for n==0 or non-finite inputs (defensive, outside stated valid inputs)",
+          "phi==0 tie-grouping branch is clever but uncommented, hurting readability"
+        ],
+        "summary": "Correct O(n r) forward/backward exponential recursion in log space, with exact handling of phi==0 (including tied dates) and a careful manual Cholesky with +inf on failure. Fully satisfies the linear-memory constraint and the accuracy target.",
+        "confidence": 0.9
+      },
+      "B": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 8,
+        "efficiency": 6,
+        "overall": 83,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "O(n^2 r) time from blockwise dense kernel rows, though memory stays O(n) via 128-row blocks"
+        ],
+        "summary": "Correct blocked computation of Q^T K Q with linear memory and a sound manual Cholesky returning +inf on failure. Slower than the recurrence approaches but meets the stated memory constraint.",
+        "confidence": 0.85
+      },
+      "C": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 6,
+        "overall": 84,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "O(n^2 r) time from 512-row kernel blocks (memory still linear in n)"
+        ],
+        "summary": "Correct and numerically faithful (computes phi^|Delta| entrywise exactly as dense reference would) with proper +inf handling. Only drawback is quadratic time versus the available O(n r) recurrence.",
+        "confidence": 0.9
+      },
+      "D": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 8,
+        "efficiency": 7,
+        "overall": 87,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "Per-column Python loops give r times more interpreter overhead than needed"
+        ],
+        "summary": "Correct O(n r) two-pass recurrence per column with clear derivation comments, proper symmetrization, and +inf on failure. Slightly slower constant factor due to looping over columns individually.",
+        "confidence": 0.9
+      },
+      "E": {
+        "correctness": 9,
+        "numerics": 7,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 78,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Tied dates give gap 0, so a=1, v=0 and the precision build produces NaN/inf, returning +inf instead of the correct value",
+          "Routing through the OU precision matrix loses accuracy when phi is extremely close to 1 (conditioning ~1/(1-phi^2)), risking the 1e-10 guarantee where direct recurrences stay stable",
+          "n==0 returns +inf"
+        ],
+        "summary": "Algebraically exact and well-documented O(n r) solution via the tridiagonal OU precision and Thomas solver, with exact phi==1 and phi==0 special cases. Numerically riskier than direct recurrences near phi~1 and breaks on tied dates.",
+        "confidence": 0.75
+      },
+      "F": {
+        "correctness": 4,
+        "numerics": 5,
+        "clarity": 7,
+        "efficiency": 6,
+        "overall": 40,
+        "defect_level": "major",
+        "major_defects": [
+          "Casts dates to int64, silently truncating fractional/float dates and producing wrong kernel values for any non-integer dates"
+        ],
+        "minor_defects": [
+          "Row-by-row O(n^2 r) kernel application"
+        ],
+        "summary": "The int64 conversion of dates corrupts the kernel whenever dates are not integers, a direct violation of the spec for real-valued dates. Only correct in the special case of integral dates.",
+        "confidence": 0.85
+      },
+      "G": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 91,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Clean, correct O(n r) forward/backward recurrence with symmetrization, numpy's Cholesky, and +inf on failure; handles phi==0 and tied dates via numpy's 0**0==1 convention. Best overall balance of correctness, clarity, and efficiency.",
+        "confidence": 0.9
+      },
+      "H": {
+        "correctness": 9,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 86,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Treats phi<=0 as the identity kernel (q=0), which is wrong for phi==0 with tied dates and for negative phi"
+        ],
+        "summary": "Correct O(n r) recurrence with an accurate log1p-based gap factor and proper +inf handling. Only blemish is the phi<=0 shortcut that mis-handles degenerate kernels.",
+        "confidence": 0.85
+      },
+      "I": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 89,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "Computes kernels even when the paired variance is zero, so a NaN phi with v==0 would yield NaN (only matters for invalid inputs)"
+        ],
+        "summary": "Correct and compact O(n r) forward/backward recurrence forming fwd + Q + bwd = K Q, with symmetrization and +inf on failure. Meets memory and accuracy requirements.",
+        "confidence": 0.85
+      },
+      "J": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "K": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "L": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 6,
+        "overall": 84,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "O(n^2 r) time from 512-row kernel blocks (memory remains linear in n)"
+        ],
+        "summary": "Correct blockwise accumulation of Q^T K Q with entrywise phi^|Delta| matching dense arithmetic, plus proper Cholesky and +inf handling. Quadratic time is the only weakness.",
+        "confidence": 0.9
+      },
+      "M": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 90,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct O(n r) lower/upper triangle recurrences with a well-explained derivation, date shifting that improves difference accuracy for large timestamps, symmetrization, and +inf on failure. Excellent scientific clarity.",
+        "confidence": 0.9
+      }
+    },
+    "ranking": [
+      [
+        "G"
+      ],
+      [
+        "M"
+      ],
+      [
+        "A",
+        "I"
+      ],
+      [
+        "D"
+      ],
+      [
+        "H"
+      ],
+      [
+        "C",
+        "L"
+      ],
+      [
+        "B"
+      ],
+      [
+        "E"
+      ],
+      [
+        "F"
+      ],
+      [
+        "J",
+        "K"
+      ]
+    ],
+    "notes": "Six submissions (A, D, G, H, I, M) use the stable O(n r) exponential recurrence and are essentially equivalent in correctness; G and M are the cleanest. B, C, L are correct but quadratic in time via blocked dense rows (still linear memory). E is exact algebra via the OU precision but carries conditioning risk near phi~1 and fails on tied dates. F's int64 date cast is the only major correctness bug among submissions."
+  },
+  "transport": {
+    "latency_s": 291.339586019516,
+    "model_requested": "zai-org/GLM-5.3",
+    "model_returned": "zai-org/GLM-5.3",
+    "litellm_model_name": "hosted_vllm/zai-org/GLM-5.3",
+    "usage": {
+      "completion_tokens": 16550,
+      "prompt_tokens": 8126,
+      "total_tokens": 24676,
+      "completion_tokens_details": {
+        "reasoning_tokens": 14956
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 8064,
+        "created_cache_tokens": 0
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.07500343999999999",
+      "x-litellm-response-cost-original": "0.07500343999999999",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "8.680000000000016e-05",
+      "x-litellm-response-cost-output": "0.07282",
+      "x-litellm-response-cost-cache-read": "0.00209664",
+      "x-litellm-response-cost-reasoning": "0.0658064",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "18",
+      "x-ratelimit-model_per_key-limit-requests": "20",
+      "x-ratelimit-model_per_key-remaining-tokens": "5998",
+      "x-ratelimit-model_per_key-limit-tokens": "6000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "0",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "4"
+    }
+  },
+  "raw_content": "{\"samples\":{\"A\":{\"correctness\":10,\"numerics\":9,\"clarity\":7,\"efficiency\":9,\"overall\":89,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"Returns +inf for n==0 or non-finite inputs (defensive, outside stated valid inputs)\",\"phi==0 tie-grouping branch is clever but uncommented, hurting readability\"],\"summary\":\"Correct O(n r) forward/backward exponential recursion in log space, with exact handling of phi==0 (including tied dates) and a careful manual Cholesky with +inf on failure. Fully satisfies the linear-memory constraint and the accuracy target.\",\"confidence\":0.9},\"B\":{\"correctness\":10,\"numerics\":9,\"clarity\":8,\"efficiency\":6,\"overall\":83,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"O(n^2 r) time from blockwise dense kernel rows, though memory stays O(n) via 128-row blocks\"],\"summary\":\"Correct blocked computation of Q^T K Q with linear memory and a sound manual Cholesky returning +inf on failure. Slower than the recurrence approaches but meets the stated memory constraint.\",\"confidence\":0.85},\"C\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":6,\"overall\":84,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"O(n^2 r) time from 512-row kernel blocks (memory still linear in n)\"],\"summary\":\"Correct and numerically faithful (computes phi^|Delta| entrywise exactly as dense reference would) with proper +inf handling. Only drawback is quadratic time versus the available O(n r) recurrence.\",\"confidence\":0.9},\"D\":{\"correctness\":10,\"numerics\":9,\"clarity\":8,\"efficiency\":7,\"overall\":87,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"Per-column Python loops give r times more interpreter overhead than needed\"],\"summary\":\"Correct O(n r) two-pass recurrence per column with clear derivation comments, proper symmetrization, and +inf on failure. Slightly slower constant factor due to looping over columns individually.\",\"confidence\":0.9},\"E\":{\"correctness\":9,\"numerics\":7,\"clarity\":8,\"efficiency\":9,\"overall\":78,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Tied dates give gap 0, so a=1, v=0 and the precision build produces NaN/inf, returning +inf instead of the correct value\",\"Routing through the OU precision matrix loses accuracy when phi is extremely close to 1 (conditioning ~1/(1-phi^2)), risking the 1e-10 guarantee where direct recurrences stay stable\",\"n==0 returns +inf\"],\"summary\":\"Algebraically exact and well-documented O(n r) solution via the tridiagonal OU precision and Thomas solver, with exact phi==1 and phi==0 special cases. Numerically riskier than direct recurrences near phi~1 and breaks on tied dates.\",\"confidence\":0.75},\"F\":{\"correctness\":4,\"numerics\":5,\"clarity\":7,\"efficiency\":6,\"overall\":40,\"defect_level\":\"major\",\"major_defects\":[\"Casts dates to int64, silently truncating fractional/float dates and producing wrong kernel values for any non-integer dates\"],\"minor_defects\":[\"Row-by-row O(n^2 r) kernel application\"],\"summary\":\"The int64 conversion of dates corrupts the kernel whenever dates are not integers, a direct violation of the spec for real-valued dates. Only correct in the special case of integral dates.\",\"confidence\":0.85},\"G\":{\"correctness\":10,\"numerics\":9,\"clarity\":9,\"efficiency\":9,\"overall\":91,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Clean, correct O(n r) forward/backward recurrence with symmetrization, numpy's Cholesky, and +inf on failure; handles phi==0 and tied dates via numpy's 0**0==1 convention. Best overall balance of correctness, clarity, and efficiency.\",\"confidence\":0.9},\"H\":{\"correctness\":9,\"numerics\":9,\"clarity\":9,\"efficiency\":9,\"overall\":86,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Treats phi<=0 as the identity kernel (q=0), which is wrong for phi==0 with tied dates and for negative phi\"],\"summary\":\"Correct O(n r) recurrence with an accurate log1p-based gap factor and proper +inf handling. Only blemish is the phi<=0 shortcut that mis-handles degenerate kernels.\",\"confidence\":0.85},\"I\":{\"correctness\":10,\"numerics\":9,\"clarity\":8,\"efficiency\":9,\"overall\":89,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"Computes kernels even when the paired variance is zero, so a NaN phi with v==0 would yield NaN (only matters for invalid inputs)\"],\"summary\":\"Correct and compact O(n r) forward/backward recurrence forming fwd + Q + bwd = K Q, with symmetrization and +inf on failure. Meets memory and accuracy requirements.\",\"confidence\":0.85},\"J\":{\"correctness\":0,\"numerics\":0,\"clarity\":0,\"efficiency\":0,\"overall\":0,\"defect_level\":\"critical\",\"major_defects\":[\"No code submitted\"],\"minor_defects\":[],\"summary\":\"No submission.\",\"confidence\":1.0},\"K\":{\"correctness\":0,\"numerics\":0,\"clarity\":0,\"efficiency\":0,\"overall\":0,\"defect_level\":\"critical\",\"major_defects\":[\"No code submitted\"],\"minor_defects\":[],\"summary\":\"No submission.\",\"confidence\":1.0},\"L\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":6,\"overall\":84,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"O(n^2 r) time from 512-row kernel blocks (memory remains linear in n)\"],\"summary\":\"Correct blockwise accumulation of Q^T K Q with entrywise phi^|Delta| matching dense arithmetic, plus proper Cholesky and +inf handling. Quadratic time is the only weakness.\",\"confidence\":0.9},\"M\":{\"correctness\":10,\"numerics\":9,\"clarity\":9,\"efficiency\":9,\"overall\":90,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct O(n r) lower/upper triangle recurrences with a well-explained derivation, date shifting that improves difference accuracy for large timestamps, symmetrization, and +inf on failure. Excellent scientific clarity.\",\"confidence\":0.9}},\"ranking\":[[\"G\"],[\"M\"],[\"A\",\"I\"],[\"D\"],[\"H\"],[\"C\",\"L\"],[\"B\"],[\"E\"],[\"F\"],[\"J\",\"K\"]],\"notes\":\"Six submissions (A, D, G, H, I, M) use the stable O(n r) exponential recurrence and are essentially equivalent in correctness; G and M are the cleanest. B, C, L are correct but quadratic in time via blocked dense rows (still linear memory). E is exact algebra via the OU precision but carries conditioning risk near phi~1 and fails on tied dates. F's int64 date cast is the only major correctness bug among submissions.\"}"
+}

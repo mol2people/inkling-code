@@ -1,0 +1,253 @@
+{
+  "judge": "deepseek",
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+  "question_key": "testset2/python/12",
+  "repeat": 1,
+  "timestamp_utc": "2026-12-15T12:38:22.885031+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 93,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correctly truncates to common length, filters finite s/e, applies the gap and ddof=1 formulas, and returns the clipped ratio or NaN as specified.",
+        "confidence": null
+      },
+      "B": {
+        "correctness": 7,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 78,
+        "defect_level": "major",
+        "major_defects": [
+          "Does not align/truncate the three vectors to a common length; assumes equal lengths, so differing lengths raise errors or misalign."
+        ],
+        "minor_defects": [],
+        "summary": "The numerical computation is correct for equal-length inputs, but the required vector alignment is missing.",
+        "confidence": null
+      },
+      "C": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 94,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correctly truncates to common length, filters finite s/e, applies the gap and ddof=1 formulas, and returns the clipped ratio or NaN as specified.",
+        "confidence": null
+      },
+      "D": {
+        "correctness": 7,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 77,
+        "defect_level": "major",
+        "major_defects": [
+          "Does not align/truncate the three vectors to a common length; assumes equal lengths, so differing lengths raise errors or misalign."
+        ],
+        "minor_defects": [],
+        "summary": "The numerical computation is correct for equal-length inputs, but the required vector alignment is missing.",
+        "confidence": null
+      },
+      "E": {
+        "correctness": 7,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 75,
+        "defect_level": "major",
+        "major_defects": [
+          "Does not align/truncate the three vectors to a common length; assumes equal lengths, so differing lengths raise errors or misalign."
+        ],
+        "minor_defects": [
+          "Docstring claims O(g) memory, but the implementation allocates O(n) arrays before filtering."
+        ],
+        "summary": "The numerical computation is correct for equal-length inputs, but alignment is missing and the stated memory complexity is inaccurate.",
+        "confidence": null
+      },
+      "F": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 93,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correctly truncates to common length, filters finite s/e, applies the gap and ddof=1 formulas, and returns the clipped ratio or NaN as specified.",
+        "confidence": null
+      },
+      "G": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "H": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 94,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correctly truncates to common length, filters finite s/e, applies the gap and ddof=1 formulas, and returns the clipped ratio or NaN as specified.",
+        "confidence": null
+      },
+      "I": {
+        "correctness": 7,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 74,
+        "defect_level": "major",
+        "major_defects": [
+          "Uses np.broadcast_arrays instead of truncating to a common length; differing lengths can raise or silently broadcast, violating the alignment requirement."
+        ],
+        "minor_defects": [],
+        "summary": "Equal-length inputs are handled correctly, but alignment is implemented as broadcasting rather than truncation.",
+        "confidence": null
+      },
+      "J": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "K": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 94,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correctly truncates to common length, filters finite s/e, applies the gap and ddof=1 formulas, and returns the clipped ratio or NaN as specified.",
+        "confidence": null
+      },
+      "L": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 93,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correctly truncates to common length, filters finite s/e, applies the gap and ddof=1 formulas, and returns the clipped ratio or NaN as specified.",
+        "confidence": null
+      },
+      "M": {
+        "correctness": 7,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 76,
+        "defect_level": "major",
+        "major_defects": [
+          "Does not align/truncate the three vectors to a common length; assumes equal lengths, so differing lengths raise errors or misalign."
+        ],
+        "minor_defects": [],
+        "summary": "The numerical computation is correct for equal-length inputs, but the required vector alignment is missing.",
+        "confidence": null
+      }
+    },
+    "ranking": [
+      [
+        "C",
+        "H",
+        "K"
+      ],
+      [
+        "A",
+        "F",
+        "L"
+      ],
+      [
+        "B"
+      ],
+      [
+        "D"
+      ],
+      [
+        "M"
+      ],
+      [
+        "E"
+      ],
+      [
+        "I"
+      ],
+      [
+        "G",
+        "J"
+      ]
+    ],
+    "notes": "Top candidates correctly truncate to the shortest vector before finite filtering; B/D/E/M omit alignment and I uses broadcasting instead of truncation."
+  },
+  "transport": {
+    "latency_s": 131.34001684188843,
+    "model_requested": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "model_returned": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "litellm_model_name": "hosted_vllm/deepseek-ai/DeepSeek-V4.1-Flash",
+    "usage": {
+      "completion_tokens": 17968,
+      "prompt_tokens": 5982,
+      "total_tokens": 23950,
+      "completion_tokens_details": {
+        "reasoning_tokens": 16777
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 704,
+        "created_cache_tokens": 5248
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.011574611999999998",
+      "x-litellm-response-cost-original": "0.011574611999999998",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "0.0007917",
+      "x-litellm-response-cost-output": "0.010780799999999998",
+      "x-litellm-response-cost-cache-read": "2.112e-06",
+      "x-litellm-response-cost-reasoning": "0.010066199999999999",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "57",
+      "x-ratelimit-model_per_key-limit-requests": "60",
+      "x-ratelimit-model_per_key-remaining-tokens": "19997",
+      "x-ratelimit-model_per_key-limit-tokens": "20000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "2",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "6"
+    }
+  },
+  "raw_content": "{\"samples\":{\"A\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":9,\"overall\":93,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correctly truncates to common length, filters finite s/e, applies the gap and ddof=1 formulas, and returns the clipped ratio or NaN as specified.\"},\"B\":{\"correctness\":7,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":78,\"defect_level\":\"major\",\"major_defects\":[\"Does not align/truncate the three vectors to a common length; assumes equal lengths, so differing lengths raise errors or misalign.\"],\"minor_defects\":[],\"summary\":\"The numerical computation is correct for equal-length inputs, but the required vector alignment is missing.\"},\"C\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":94,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correctly truncates to common length, filters finite s/e, applies the gap and ddof=1 formulas, and returns the clipped ratio or NaN as specified.\"},\"D\":{\"correctness\":7,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":77,\"defect_level\":\"major\",\"major_defects\":[\"Does not align/truncate the three vectors to a common length; assumes equal lengths, so differing lengths raise errors or misalign.\"],\"minor_defects\":[],\"summary\":\"The numerical computation is correct for equal-length inputs, but the required vector alignment is missing.\"},\"E\":{\"correctness\":7,\"numerics\":10,\"clarity\":8,\"efficiency\":9,\"overall\":75,\"defect_level\":\"major\",\"major_defects\":[\"Does not align/truncate the three vectors to a common length; assumes equal lengths, so differing lengths raise errors or misalign.\"],\"minor_defects\":[\"Docstring claims O(g) memory, but the implementation allocates O(n) arrays before filtering.\"],\"summary\":\"The numerical computation is correct for equal-length inputs, but alignment is missing and the stated memory complexity is inaccurate.\"},\"F\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":93,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correctly truncates to common length, filters finite s/e, applies the gap and ddof=1 formulas, and returns the clipped ratio or NaN as specified.\"},\"G\":{\"correctness\":0,\"numerics\":0,\"clarity\":0,\"efficiency\":0,\"overall\":0,\"defect_level\":\"critical\",\"major_defects\":[\"No code submitted\"],\"minor_defects\":[],\"summary\":\"No submission.\",\"confidence\":1.0},\"H\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":94,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correctly truncates to common length, filters finite s/e, applies the gap and ddof=1 formulas, and returns the clipped ratio or NaN as specified.\"},\"I\":{\"correctness\":7,\"numerics\":10,\"clarity\":8,\"efficiency\":9,\"overall\":74,\"defect_level\":\"major\",\"major_defects\":[\"Uses np.broadcast_arrays instead of truncating to a common length; differing lengths can raise or silently broadcast, violating the alignment requirement.\"],\"minor_defects\":[],\"summary\":\"Equal-length inputs are handled correctly, but alignment is implemented as broadcasting rather than truncation.\"},\"J\":{\"correctness\":0,\"numerics\":0,\"clarity\":0,\"efficiency\":0,\"overall\":0,\"defect_level\":\"critical\",\"major_defects\":[\"No code submitted\"],\"minor_defects\":[],\"summary\":\"No submission.\",\"confidence\":1.0},\"K\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":94,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correctly truncates to common length, filters finite s/e, applies the gap and ddof=1 formulas, and returns the clipped ratio or NaN as specified.\"},\"L\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":9,\"overall\":93,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correctly truncates to common length, filters finite s/e, applies the gap and ddof=1 formulas, and returns the clipped ratio or NaN as specified.\"},\"M\":{\"correctness\":7,\"numerics\":10,\"clarity\":8,\"efficiency\":9,\"overall\":76,\"defect_level\":\"major\",\"major_defects\":[\"Does not align/truncate the three vectors to a common length; assumes equal lengths, so differing lengths raise errors or misalign.\"],\"minor_defects\":[],\"summary\":\"The numerical computation is correct for equal-length inputs, but the required vector alignment is missing.\"}},\"ranking\":[[\"C\",\"H\",\"K\"],[\"A\",\"F\",\"L\"],[\"B\"],[\"D\"],[\"M\"],[\"E\"],[\"I\"],[\"G\",\"J\"]],\"notes\":\"Top candidates correctly truncate to the shortest vector before finite filtering; B/D/E/M omit alignment and I uses broadcasting instead of truncation.\"}"
+}

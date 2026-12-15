@@ -1,0 +1,273 @@
+{
+  "judge": "deepseek",
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+  "question_key": "testset2/python/15",
+  "repeat": 3,
+  "timestamp_utc": "2026-12-15T13:17:41.508188+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 10,
+        "efficiency": 10,
+        "overall": 95,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Clean, correct HC3 implementation using Cholesky triangular solves without forming the inverse; handles y ravel and symmetrizes cov.",
+        "confidence": 0.98
+      },
+      "B": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 92,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Does not ravel y, so a column-vector y would broadcast incorrectly; valid 1-D y is fine."
+        ],
+        "summary": "Correct and efficient HC3 implementation using lstsq for theta and Cholesky solves for the sandwich; only a minor y-shape robustness issue.",
+        "confidence": 0.97
+      },
+      "C": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 86,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Materializes (X^T X)^-1 from Cholesky rather than only applying triangular solves.",
+          "Docstring claims no explicit inverse and misnames HC3 as 'Hawkins-Cunefin'."
+        ],
+        "summary": "Mathematically correct HC3 implementation, but it forms the Gram inverse explicitly from Cholesky and has minor documentation inaccuracies.",
+        "confidence": 0.95
+      },
+      "D": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "E": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 8,
+        "efficiency": 8,
+        "overall": 82,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Materializes (X^T X)^-1 despite docstring saying it avoids an explicit inverse.",
+          "Custom Python triangular-solve loops are less efficient than LAPACK solves.",
+          "Does not ravel y."
+        ],
+        "summary": "Correct HC3 implementation with custom triangular solves, but it forms the inverse explicitly and has minor efficiency/documentation issues.",
+        "confidence": 0.94
+      },
+      "F": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "G": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 88,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Materializes (X^T X)^-1 from Cholesky rather than only applying triangular solves."
+        ],
+        "summary": "Correct and clear HC3 implementation; it forms the Gram inverse explicitly from Cholesky, which is a minor numerical/constraint deviation.",
+        "confidence": 0.96
+      },
+      "H": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 83,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Materializes (X^T X)^-1 despite docstring saying it is not an explicit inverse.",
+          "Does not ravel y."
+        ],
+        "summary": "Correct HC3 implementation, but it forms the Gram inverse explicitly and has minor documentation and y-shape issues.",
+        "confidence": 0.94
+      },
+      "I": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 91,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Custom Python triangular-solve loops are less efficient than LAPACK solves for large p."
+        ],
+        "summary": "Correct Cholesky-based HC3 implementation using custom triangular solves and no explicit inverse; only a minor efficiency wart.",
+        "confidence": 0.96
+      },
+      "J": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 85,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Materializes the inverse via _chol_inverse.",
+          "Docstring says L^T L instead of L L^T and claims it never forms an inverse directly."
+        ],
+        "summary": "Correct HC3 implementation, but it forms the inverse explicitly and has minor documentation errors.",
+        "confidence": 0.94
+      },
+      "K": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 91,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Does not ravel y, so a column-vector y would broadcast incorrectly; valid 1-D y is fine."
+        ],
+        "summary": "Correct and efficient HC3 implementation using lstsq for theta and Cholesky solves for the sandwich; only a minor y-shape robustness issue.",
+        "confidence": 0.96
+      },
+      "L": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 90,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Cholesky-failure jitter fallback changes the normal matrix and thus the fit in extreme ill-conditioning; not triggered for normal full-rank inputs."
+        ],
+        "summary": "Correct HC3 implementation using Cholesky solves without forming the inverse; the defensive jitter fallback is a minor numerical caveat.",
+        "confidence": 0.95
+      },
+      "M": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 84,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Materializes (X^T X)^-1 despite docstring saying it is not an explicit inverse.",
+          "Does not ravel y."
+        ],
+        "summary": "Correct HC3 implementation, but it forms the Gram inverse explicitly and has minor documentation and y-shape issues.",
+        "confidence": 0.94
+      }
+    },
+    "ranking": [
+      [
+        "A"
+      ],
+      [
+        "B"
+      ],
+      [
+        "I",
+        "K"
+      ],
+      [
+        "L"
+      ],
+      [
+        "G"
+      ],
+      [
+        "C"
+      ],
+      [
+        "J"
+      ],
+      [
+        "M"
+      ],
+      [
+        "H"
+      ],
+      [
+        "E"
+      ],
+      [
+        "D",
+        "F"
+      ]
+    ],
+    "notes": "All non-empty submissions are mathematically correct. Differences are minor: whether the Gram inverse is materialized from Cholesky, y raveling, custom triangular-solve efficiency, and documentation accuracy."
+  },
+  "transport": {
+    "latency_s": 138.26051092147827,
+    "model_requested": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "model_returned": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "litellm_model_name": "hosted_vllm/deepseek-ai/DeepSeek-V4.1-Flash",
+    "usage": {
+      "completion_tokens": 18463,
+      "prompt_tokens": 6081,
+      "total_tokens": 24544,
+      "completion_tokens_details": {
+        "reasoning_tokens": 16624
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 960,
+        "created_cache_tokens": 5120
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.01184883",
+      "x-litellm-response-cost-original": "0.01184883",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "0.00076815",
+      "x-litellm-response-cost-output": "0.011077799999999999",
+      "x-litellm-response-cost-cache-read": "2.88e-06",
+      "x-litellm-response-cost-reasoning": "0.0099744",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "59",
+      "x-ratelimit-model_per_key-limit-requests": "60",
+      "x-ratelimit-model_per_key-remaining-tokens": "19999",
+      "x-ratelimit-model_per_key-limit-tokens": "20000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "2",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "6"
+    }
+  },
+  "raw_content": "{\n  \"samples\": {\n    \"A\": {\n      \"correctness\": 10,\n      \"numerics\": 10,\n      \"clarity\": 10,\n      \"efficiency\": 10,\n      \"overall\": 95,\n      \"defect_level\": \"none\",\n      \"major_defects\": [],\n      \"minor_defects\": [],\n      \"summary\": \"Clean, correct HC3 implementation using Cholesky triangular solves without forming the inverse; handles y ravel and symmetrizes cov.\",\n      \"confidence\": 0.98\n    },\n    \"B\": {\n      \"correctness\": 10,\n      \"numerics\": 10,\n      \"clarity\": 9,\n      \"efficiency\": 10,\n      \"overall\": 92,\n      \"defect_level\": \"minor\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"Does not ravel y, so a column-vector y would broadcast incorrectly; valid 1-D y is fine.\"\n      ],\n      \"summary\": \"Correct and efficient HC3 implementation using lstsq for theta and Cholesky solves for the sandwich; only a minor y-shape robustness issue.\",\n      \"confidence\": 0.97\n    },\n    \"C\": {\n      \"correctness\": 10,\n      \"numerics\": 9,\n      \"clarity\": 8,\n      \"efficiency\": 9,\n      \"overall\": 86,\n      \"defect_level\": \"minor\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"Materializes (X^T X)^-1 from Cholesky rather than only applying triangular solves.\",\n        \"Docstring claims no explicit inverse and misnames HC3 as 'Hawkins-Cunefin'.\"\n      ],\n      \"summary\": \"Mathematically correct HC3 implementation, but it forms the Gram inverse explicitly from Cholesky and has minor documentation inaccuracies.\",\n      \"confidence\": 0.95\n    },\n    \"D\": {\n      \"correctness\": 0,\n      \"numerics\": 0,\n      \"clarity\": 0,\n      \"efficiency\": 0,\n      \"overall\": 0,\n      \"defect_level\": \"critical\",\n      \"major_defects\": [\n        \"No code submitted\"\n      ],\n      \"minor_defects\": [],\n      \"summary\": \"No submission.\",\n      \"confidence\": 1.0\n    },\n    \"E\": {\n      \"correctness\": 10,\n      \"numerics\": 9,\n      \"clarity\": 8,\n      \"efficiency\": 8,\n      \"overall\": 82,\n      \"defect_level\": \"minor\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"Materializes (X^T X)^-1 despite docstring saying it avoids an explicit inverse.\",\n        \"Custom Python triangular-solve loops are less efficient than LAPACK solves.\",\n        \"Does not ravel y.\"\n      ],\n      \"summary\": \"Correct HC3 implementation with custom triangular solves, but it forms the inverse explicitly and has minor efficiency/documentation issues.\",\n      \"confidence\": 0.94\n    },\n    \"F\": {\n      \"correctness\": 0,\n      \"numerics\": 0,\n      \"clarity\": 0,\n      \"efficiency\": 0,\n      \"overall\": 0,\n      \"defect_level\": \"critical\",\n      \"major_defects\": [\n        \"No code submitted\"\n      ],\n      \"minor_defects\": [],\n      \"summary\": \"No submission.\",\n      \"confidence\": 1.0\n    },\n    \"G\": {\n      \"correctness\": 10,\n      \"numerics\": 9,\n      \"clarity\": 9,\n      \"efficiency\": 9,\n      \"overall\": 88,\n      \"defect_level\": \"minor\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"Materializes (X^T X)^-1 from Cholesky rather than only applying triangular solves.\"\n      ],\n      \"summary\": \"Correct and clear HC3 implementation; it forms the Gram inverse explicitly from Cholesky, which is a minor numerical/constraint deviation.\",\n      \"confidence\": 0.96\n    },\n    \"H\": {\n      \"correctness\": 10,\n      \"numerics\": 9,\n      \"clarity\": 8,\n      \"efficiency\": 9,\n      \"overall\": 83,\n      \"defect_level\": \"minor\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"Materializes (X^T X)^-1 despite docstring saying it is not an explicit inverse.\",\n        \"Does not ravel y.\"\n      ],\n      \"summary\": \"Correct HC3 implementation, but it forms the Gram inverse explicitly and has minor documentation and y-shape issues.\",\n      \"confidence\": 0.94\n    },\n    \"I\": {\n      \"correctness\": 10,\n      \"numerics\": 10,\n      \"clarity\": 9,\n      \"efficiency\": 9,\n      \"overall\": 91,\n      \"defect_level\": \"minor\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"Custom Python triangular-solve loops are less efficient than LAPACK solves for large p.\"\n      ],\n      \"summary\": \"Correct Cholesky-based HC3 implementation using custom triangular solves and no explicit inverse; only a minor efficiency wart.\",\n      \"confidence\": 0.96\n    },\n    \"J\": {\n      \"correctness\": 10,\n      \"numerics\": 9,\n      \"clarity\": 8,\n      \"efficiency\": 9,\n      \"overall\": 85,\n      \"defect_level\": \"minor\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"Materializes the inverse via _chol_inverse.\",\n        \"Docstring says L^T L instead of L L^T and claims it never forms an inverse directly.\"\n      ],\n      \"summary\": \"Correct HC3 implementation, but it forms the inverse explicitly and has minor documentation errors.\",\n      \"confidence\": 0.94\n    },\n    \"K\": {\n      \"correctness\": 10,\n      \"numerics\": 10,\n      \"clarity\": 9,\n      \"efficiency\": 10,\n      \"overall\": 91,\n      \"defect_level\": \"minor\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"Does not ravel y, so a column-vector y would broadcast incorrectly; valid 1-D y is fine.\"\n      ],\n      \"summary\": \"Correct and efficient HC3 implementation using lstsq for theta and Cholesky solves for the sandwich; only a minor y-shape robustness issue.\",\n      \"confidence\": 0.96\n    },\n    \"L\": {\n      \"correctness\": 10,\n      \"numerics\": 9,\n      \"clarity\": 9,\n      \"efficiency\": 10,\n      \"overall\": 90,\n      \"defect_level\": \"minor\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"Cholesky-failure jitter fallback changes the normal matrix and thus the fit in extreme ill-conditioning; not triggered for normal full-rank inputs.\"\n      ],\n      \"summary\": \"Correct HC3 implementation using Cholesky solves without forming the inverse; the defensive jitter fallback is a minor numerical caveat.\",\n      \"confidence\": 0.95\n    },\n    \"M\": {\n      \"correctness\": 10,\n      \"numerics\": 9,\n      \"clarity\": 8,\n      \"efficiency\": 9,\n      \"overall\": 84,\n      \"defect_level\": \"minor\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"Materializes (X^T X)^-1 despite docstring saying it is not an explicit inverse.\",\n        \"Does not ravel y.\"\n      ],\n      \"summary\": \"Correct HC3 implementation, but it forms the Gram inverse explicitly and has minor documentation and y-shape issues.\",\n      \"confidence\": 0.94\n    }\n  },\n  \"ranking\": [\n    [\"A\"],\n    [\"B\"],\n    [\"I\", \"K\"],\n    [\"L\"],\n    [\"G\"],\n    [\"C\"],\n    [\"J\"],\n    [\"M\"],\n    [\"H\"],\n    [\"E\"],\n    [\"D\", \"F\"]\n  ],\n  \"notes\": \"All non-empty submissions are mathematically correct. Differences are minor: whether the Gram inverse is materialized from Cholesky, y raveling, custom triangular-solve efficiency, and documentation accuracy.\"\n}"
+}

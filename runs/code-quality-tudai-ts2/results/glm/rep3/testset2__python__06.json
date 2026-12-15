@@ -1,0 +1,253 @@
+{
+  "judge": "glm",
+  "model": "zai-org/GLM-5.3",
+  "question_key": "testset2/python/06",
+  "repeat": 3,
+  "timestamp_utc": "2026-12-15T12:59:59.710267+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 92,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Clean, correct implementation: explicit validity mask, searchsorted right minus one for half-open bands, two bincounts with minlength=p, female in column 0. Docstring states complexity honestly.",
+        "confidence": 0.95
+      },
+      "B": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "C": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 91,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "Redundant idx bounds re-check after the range mask (harmless defensiveness)"
+        ],
+        "summary": "Correct handling of all filters and edge cases including p=0 and empty valid set; bincount with minlength and int64 cast. Slightly redundant index filter but otherwise clean.",
+        "confidence": 0.93
+      },
+      "D": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 90,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "Comment 'female -> column 0, male -> column 1' placed next to the col computation is easy to misread"
+        ],
+        "summary": "Correct single-bincount formulation over 2p bins with right column mapping (male=1, female=0). Compact and efficient; the inline comment is slightly confusingly placed.",
+        "confidence": 0.92
+      },
+      "E": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 6,
+        "overall": 82,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "np.add.at is unbuffered and typically 10-100x slower than bincount for large n"
+        ],
+        "summary": "Correct counts and mask via searchsorted plus np.add.at scatter-add. Functionally right but the scatter-add is a gratuitous inefficiency for a counting task.",
+        "confidence": 0.9
+      },
+      "F": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 90,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "Unnecessary dtype branch for sex (np.isfinite works on integer arrays); range filtering done implicitly via idx bounds rather than an explicit mask"
+        ],
+        "summary": "Correct: range exclusion achieved through the searchsorted index bounds, proper column assignment, and empty-input safety. The sex-dtype branching adds needless complexity.",
+        "confidence": 0.9
+      },
+      "G": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 89,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "searchsorted runs on all ages (including invalid/NaN) before masking; non-finite sex handled only implicitly via ==0/==1 comparisons"
+        ],
+        "summary": "Correct results with good docstring and p<=0 guard. Computing band indices for all rows before applying the validity mask is slightly roundabout but harmless.",
+        "confidence": 0.9
+      },
+      "H": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 92,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct and clean: single validity mask, searchsorted right minus one, two bincounts with minlength=p, female column 0, accurate docstring. Handles empty inputs safely.",
+        "confidence": 0.95
+      },
+      "I": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 6,
+        "overall": 82,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Two np.add.at scatter-adds are much slower than bincount"
+        ],
+        "summary": "Correct counts via per-column np.add.at on views; results and edge cases are right. The scatter-add approach is a meaningful efficiency regression versus bincount.",
+        "confidence": 0.9
+      },
+      "J": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 92,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct, well-documented implementation with explicit keep mask, bincount with minlength, and honest complexity statement. Clean early returns for empty inputs.",
+        "confidence": 0.95
+      },
+      "K": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 91,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "fem.any()/mal.any() guards are unnecessary (bincount handles empty input)"
+        ],
+        "summary": "Correct counts and mask with a clear docstring; the .any() guards before bincount are redundant but harmless. Sound and readable.",
+        "confidence": 0.93
+      },
+      "L": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 89,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Sex not in {0,1} is dropped implicitly (never counted) rather than by an explicit filter, which obscures intent despite matching the spec"
+        ],
+        "summary": "Produces correct results because non-{0,1} sexes simply fall into neither bincount, and the docstring documents this. The implicit drop makes the validity logic less transparent than an explicit mask.",
+        "confidence": 0.88
+      },
+      "M": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 89,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "counts dtype comes from bincount (intp), which is int64 only on 64-bit platforms; clever flat indexing needs the comment to follow"
+        ],
+        "summary": "Correct single-bincount flat layout (female at 2b, male at 2b+1) with explicit in-range filtering. Relies on bincount's intp dtype matching int64, a minor portability nit.",
+        "confidence": 0.9
+      }
+    },
+    "ranking": [
+      [
+        "A",
+        "H",
+        "J"
+      ],
+      [
+        "C",
+        "K"
+      ],
+      [
+        "D",
+        "F"
+      ],
+      [
+        "G",
+        "L",
+        "M"
+      ],
+      [
+        "E",
+        "I"
+      ],
+      [
+        "B"
+      ]
+    ],
+    "notes": "All eleven submitted candidates are functionally correct (validity filters, half-open band indexing via searchsorted right, female column 0, int64 counts, both-positive mask); differences are clarity and the np.add.at inefficiency in E and I. B is a no-submission."
+  },
+  "transport": {
+    "latency_s": 135.9265263080597,
+    "model_requested": "zai-org/GLM-5.3",
+    "model_returned": "zai-org/GLM-5.3",
+    "litellm_model_name": "hosted_vllm/zai-org/GLM-5.3",
+    "usage": {
+      "completion_tokens": 8217,
+      "prompt_tokens": 5048,
+      "total_tokens": 13265,
+      "completion_tokens_details": {
+        "reasoning_tokens": 6823
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 896,
+        "created_cache_tokens": 4096
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.04220056",
+      "x-litellm-response-cost-original": "0.04220056",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "0.0058128",
+      "x-litellm-response-cost-output": "0.0361548",
+      "x-litellm-response-cost-cache-read": "0.00023296",
+      "x-litellm-response-cost-reasoning": "0.0300212",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "19",
+      "x-ratelimit-model_per_key-limit-requests": "20",
+      "x-ratelimit-model_per_key-remaining-tokens": "5999",
+      "x-ratelimit-model_per_key-limit-tokens": "6000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "0",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "4"
+    }
+  },
+  "raw_content": "{\"samples\":{\"A\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":92,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Clean, correct implementation: explicit validity mask, searchsorted right minus one for half-open bands, two bincounts with minlength=p, female in column 0. Docstring states complexity honestly.\",\"confidence\":0.95},\"B\":{\"correctness\":0,\"numerics\":0,\"clarity\":0,\"efficiency\":0,\"overall\":0,\"defect_level\":\"critical\",\"major_defects\":[\"No code submitted\"],\"minor_defects\":[],\"summary\":\"No submission.\",\"confidence\":1.0},\"C\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":91,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"Redundant idx bounds re-check after the range mask (harmless defensiveness)\"],\"summary\":\"Correct handling of all filters and edge cases including p=0 and empty valid set; bincount with minlength and int64 cast. Slightly redundant index filter but otherwise clean.\",\"confidence\":0.93},\"D\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":9,\"overall\":90,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"Comment 'female -> column 0, male -> column 1' placed next to the col computation is easy to misread\"],\"summary\":\"Correct single-bincount formulation over 2p bins with right column mapping (male=1, female=0). Compact and efficient; the inline comment is slightly confusingly placed.\",\"confidence\":0.92},\"E\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":6,\"overall\":82,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"np.add.at is unbuffered and typically 10-100x slower than bincount for large n\"],\"summary\":\"Correct counts and mask via searchsorted plus np.add.at scatter-add. Functionally right but the scatter-add is a gratuitous inefficiency for a counting task.\",\"confidence\":0.9},\"F\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":9,\"overall\":90,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"Unnecessary dtype branch for sex (np.isfinite works on integer arrays); range filtering done implicitly via idx bounds rather than an explicit mask\"],\"summary\":\"Correct: range exclusion achieved through the searchsorted index bounds, proper column assignment, and empty-input safety. The sex-dtype branching adds needless complexity.\",\"confidence\":0.9},\"G\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":9,\"overall\":89,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"searchsorted runs on all ages (including invalid/NaN) before masking; non-finite sex handled only implicitly via ==0/==1 comparisons\"],\"summary\":\"Correct results with good docstring and p<=0 guard. Computing band indices for all rows before applying the validity mask is slightly roundabout but harmless.\",\"confidence\":0.9},\"H\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":92,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct and clean: single validity mask, searchsorted right minus one, two bincounts with minlength=p, female column 0, accurate docstring. Handles empty inputs safely.\",\"confidence\":0.95},\"I\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":6,\"overall\":82,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Two np.add.at scatter-adds are much slower than bincount\"],\"summary\":\"Correct counts via per-column np.add.at on views; results and edge cases are right. The scatter-add approach is a meaningful efficiency regression versus bincount.\",\"confidence\":0.9},\"J\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":92,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct, well-documented implementation with explicit keep mask, bincount with minlength, and honest complexity statement. Clean early returns for empty inputs.\",\"confidence\":0.95},\"K\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":91,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"fem.any()/mal.any() guards are unnecessary (bincount handles empty input)\"],\"summary\":\"Correct counts and mask with a clear docstring; the .any() guards before bincount are redundant but harmless. Sound and readable.\",\"confidence\":0.93},\"L\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":9,\"overall\":89,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Sex not in {0,1} is dropped implicitly (never counted) rather than by an explicit filter, which obscures intent despite matching the spec\"],\"summary\":\"Produces correct results because non-{0,1} sexes simply fall into neither bincount, and the docstring documents this. The implicit drop makes the validity logic less transparent than an explicit mask.\",\"confidence\":0.88},\"M\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":9,\"overall\":89,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"counts dtype comes from bincount (intp), which is int64 only on 64-bit platforms; clever flat indexing needs the comment to follow\"],\"summary\":\"Correct single-bincount flat layout (female at 2b, male at 2b+1) with explicit in-range filtering. Relies on bincount's intp dtype matching int64, a minor portability nit.\",\"confidence\":0.9}},\"ranking\":[[\"A\",\"H\",\"J\"],[\"C\",\"K\"],[\"D\",\"F\"],[\"G\",\"L\",\"M\"],[\"E\",\"I\"],[\"B\"]],\"notes\":\"All eleven submitted candidates are functionally correct (validity filters, half-open band indexing via searchsorted right, female column 0, int64 counts, both-positive mask); differences are clarity and the np.add.at inefficiency in E and I. B is a no-submission.\"}"
+}

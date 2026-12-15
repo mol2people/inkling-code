@@ -1,0 +1,270 @@
+{
+  "judge": "deepseek",
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+  "question_key": "testset2/python/04",
+  "repeat": 2,
+  "timestamp_utc": "2026-12-15T12:48:46.974455+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 92,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Direct bracket evaluation can lose precision by cancellation for x just below d."
+        ],
+        "summary": "Correct and handles all specified edge cases; uses sequential division to avoid squared-denominator overflow, but direct bracket evaluation is less stable near d.",
+        "confidence": 0.95
+      },
+      "B": {
+        "correctness": 10,
+        "numerics": 8,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 90,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Direct bracket evaluation can lose precision by cancellation for x just below d.",
+          "Squared denominator (d-k0)**2 can overflow for extremely large finite knot spans."
+        ],
+        "summary": "Correct, clean implementation with good documentation and edge-case handling; minor numerical robustness issues from direct bracket evaluation and squared denominator.",
+        "confidence": 0.95
+      },
+      "C": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 8,
+        "efficiency": 10,
+        "overall": 91,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Direct bracket evaluation can lose precision by cancellation for x just below d.",
+          "Docstring wording is contradictory about non-finite x evaluating as zero versus NaN."
+        ],
+        "summary": "Correct and handles edge cases; sequential division avoids squared-denominator overflow, but direct bracket evaluation is less stable near d and docstring wording is slightly contradictory.",
+        "confidence": 0.95
+      },
+      "D": {
+        "correctness": 10,
+        "numerics": 8,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 90,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Direct bracket evaluation can lose precision by cancellation for x just below d.",
+          "Squared denominator (d-k0)**2 can overflow for extremely large finite knot spans."
+        ],
+        "summary": "Correct and well documented with proper edge-case handling; minor numerical robustness issues from direct bracket evaluation and squared denominator.",
+        "confidence": 0.95
+      },
+      "E": {
+        "correctness": 10,
+        "numerics": 8,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 90,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Direct bracket evaluation can lose precision by cancellation for x just below d.",
+          "Squared denominator (d-k0)**2 can overflow for extremely large finite knot spans."
+        ],
+        "summary": "Correct and handles all specified edge cases; minor numerical robustness issues from direct bracket evaluation and squared denominator.",
+        "confidence": 0.95
+      },
+      "F": {
+        "correctness": 10,
+        "numerics": 8,
+        "clarity": 8,
+        "efficiency": 10,
+        "overall": 88,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Direct bracket evaluation can lose precision by cancellation for x just below d.",
+          "Squared denominator (d-k0)**2 can overflow for extremely large finite knot spans.",
+          "No docstring or explanation of method/guarantees."
+        ],
+        "summary": "Correct and handles edge cases, but lacks documentation and shares the direct-evaluation and squared-denominator numerical limitations.",
+        "confidence": 0.95
+      },
+      "G": {
+        "correctness": 10,
+        "numerics": 8,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 90,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Direct bracket evaluation can lose precision by cancellation for x just below d.",
+          "Squared denominator (d-k0)**2 can overflow for extremely large finite knot spans."
+        ],
+        "summary": "Correct and well documented with proper edge-case handling; minor numerical robustness issues from direct bracket evaluation and squared denominator.",
+        "confidence": 0.95
+      },
+      "H": {
+        "correctness": 10,
+        "numerics": 8,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 90,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Direct bracket evaluation can lose precision by cancellation for x just below d.",
+          "Squared denominator (d-k0)**2 can overflow for extremely large finite knot spans."
+        ],
+        "summary": "Correct and well documented with proper edge-case handling; minor numerical robustness issues from direct bracket evaluation and squared denominator.",
+        "confidence": 0.95
+      },
+      "I": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 94,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Squared denominator (d-k0)**2 can overflow for extremely large finite knot spans."
+        ],
+        "summary": "Correct and numerically stable via the exact interval simplification; handles all specified edge cases, with only a minor squared-denominator overflow risk for extreme knot spans.",
+        "confidence": 0.96
+      },
+      "J": {
+        "correctness": 10,
+        "numerics": 8,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 90,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Direct bracket evaluation can lose precision by cancellation for x just below d.",
+          "Squared denominator (d-k0)**2 can overflow for extremely large finite knot spans."
+        ],
+        "summary": "Correct and well documented with proper edge-case handling; minor numerical robustness issues from direct bracket evaluation and squared denominator.",
+        "confidence": 0.95
+      },
+      "K": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "L": {
+        "correctness": 10,
+        "numerics": 8,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 88,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Direct bracket evaluation can lose precision by cancellation for x just below d.",
+          "Squared denominator (d-k0)**2 can overflow for extremely large finite knot spans.",
+          "Leaves +inf in intermediate arithmetic, which can emit an invalid-value warning before masking to NaN."
+        ],
+        "summary": "Correct and well documented, but direct evaluation and squared denominator have minor numerical limitations, and +inf can trigger an intermediate invalid-value warning.",
+        "confidence": 0.95
+      },
+      "M": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 94,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Squared denominator (d-k0)**2 can overflow for extremely large finite knot spans."
+        ],
+        "summary": "Correct and numerically stable via the exact interval simplification; handles all specified edge cases, with only a minor squared-denominator overflow risk for extreme knot spans.",
+        "confidence": 0.96
+      }
+    },
+    "ranking": [
+      [
+        "I",
+        "M"
+      ],
+      [
+        "A"
+      ],
+      [
+        "C"
+      ],
+      [
+        "B",
+        "D",
+        "E",
+        "G",
+        "H",
+        "J"
+      ],
+      [
+        "F",
+        "L"
+      ],
+      [
+        "K"
+      ]
+    ],
+    "notes": "All submitted implementations are functionally correct for the specified 1-D inputs; I and M are ranked highest for using the stable interval simplification, while A and C avoid squared-denominator overflow via sequential division."
+  },
+  "transport": {
+    "latency_s": 212.88958382606506,
+    "model_requested": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "model_returned": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "litellm_model_name": "hosted_vllm/deepseek-ai/DeepSeek-V4.1-Flash",
+    "usage": {
+      "completion_tokens": 29040,
+      "prompt_tokens": 6178,
+      "total_tokens": 35218,
+      "completion_tokens_details": {
+        "reasoning_tokens": 27548
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 1024,
+        "created_cache_tokens": 5120
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.018200171999999997",
+      "x-litellm-response-cost-original": "0.018200171999999997",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "0.0007731",
+      "x-litellm-response-cost-output": "0.017424",
+      "x-litellm-response-cost-cache-read": "3.072e-06",
+      "x-litellm-response-cost-reasoning": "0.0165288",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "57",
+      "x-ratelimit-model_per_key-limit-requests": "60",
+      "x-ratelimit-model_per_key-remaining-tokens": "19997",
+      "x-ratelimit-model_per_key-limit-tokens": "20000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "3",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "6"
+    }
+  },
+  "raw_content": "{\"samples\":{\"A\":{\"correctness\":10,\"numerics\":9,\"clarity\":9,\"efficiency\":10,\"overall\":92,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Direct bracket evaluation can lose precision by cancellation for x just below d.\"],\"summary\":\"Correct and handles all specified edge cases; uses sequential division to avoid squared-denominator overflow, but direct bracket evaluation is less stable near d.\",\"confidence\":0.95},\"B\":{\"correctness\":10,\"numerics\":8,\"clarity\":9,\"efficiency\":10,\"overall\":90,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Direct bracket evaluation can lose precision by cancellation for x just below d.\",\"Squared denominator (d-k0)**2 can overflow for extremely large finite knot spans.\"],\"summary\":\"Correct, clean implementation with good documentation and edge-case handling; minor numerical robustness issues from direct bracket evaluation and squared denominator.\",\"confidence\":0.95},\"C\":{\"correctness\":10,\"numerics\":9,\"clarity\":8,\"efficiency\":10,\"overall\":91,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Direct bracket evaluation can lose precision by cancellation for x just below d.\",\"Docstring wording is contradictory about non-finite x evaluating as zero versus NaN.\"],\"summary\":\"Correct and handles edge cases; sequential division avoids squared-denominator overflow, but direct bracket evaluation is less stable near d and docstring wording is slightly contradictory.\",\"confidence\":0.95},\"D\":{\"correctness\":10,\"numerics\":8,\"clarity\":9,\"efficiency\":10,\"overall\":90,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Direct bracket evaluation can lose precision by cancellation for x just below d.\",\"Squared denominator (d-k0)**2 can overflow for extremely large finite knot spans.\"],\"summary\":\"Correct and well documented with proper edge-case handling; minor numerical robustness issues from direct bracket evaluation and squared denominator.\",\"confidence\":0.95},\"E\":{\"correctness\":10,\"numerics\":8,\"clarity\":9,\"efficiency\":10,\"overall\":90,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Direct bracket evaluation can lose precision by cancellation for x just below d.\",\"Squared denominator (d-k0)**2 can overflow for extremely large finite knot spans.\"],\"summary\":\"Correct and handles all specified edge cases; minor numerical robustness issues from direct bracket evaluation and squared denominator.\",\"confidence\":0.95},\"F\":{\"correctness\":10,\"numerics\":8,\"clarity\":8,\"efficiency\":10,\"overall\":88,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Direct bracket evaluation can lose precision by cancellation for x just below d.\",\"Squared denominator (d-k0)**2 can overflow for extremely large finite knot spans.\",\"No docstring or explanation of method/guarantees.\"],\"summary\":\"Correct and handles edge cases, but lacks documentation and shares the direct-evaluation and squared-denominator numerical limitations.\",\"confidence\":0.95},\"G\":{\"correctness\":10,\"numerics\":8,\"clarity\":9,\"efficiency\":10,\"overall\":90,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Direct bracket evaluation can lose precision by cancellation for x just below d.\",\"Squared denominator (d-k0)**2 can overflow for extremely large finite knot spans.\"],\"summary\":\"Correct and well documented with proper edge-case handling; minor numerical robustness issues from direct bracket evaluation and squared denominator.\",\"confidence\":0.95},\"H\":{\"correctness\":10,\"numerics\":8,\"clarity\":9,\"efficiency\":10,\"overall\":90,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Direct bracket evaluation can lose precision by cancellation for x just below d.\",\"Squared denominator (d-k0)**2 can overflow for extremely large finite knot spans.\"],\"summary\":\"Correct and well documented with proper edge-case handling; minor numerical robustness issues from direct bracket evaluation and squared denominator.\",\"confidence\":0.95},\"I\":{\"correctness\":10,\"numerics\":9,\"clarity\":9,\"efficiency\":10,\"overall\":94,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Squared denominator (d-k0)**2 can overflow for extremely large finite knot spans.\"],\"summary\":\"Correct and numerically stable via the exact interval simplification; handles all specified edge cases, with only a minor squared-denominator overflow risk for extreme knot spans.\",\"confidence\":0.96},\"J\":{\"correctness\":10,\"numerics\":8,\"clarity\":9,\"efficiency\":10,\"overall\":90,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Direct bracket evaluation can lose precision by cancellation for x just below d.\",\"Squared denominator (d-k0)**2 can overflow for extremely large finite knot spans.\"],\"summary\":\"Correct and well documented with proper edge-case handling; minor numerical robustness issues from direct bracket evaluation and squared denominator.\",\"confidence\":0.95},\"K\":{\"correctness\":0,\"numerics\":0,\"clarity\":0,\"efficiency\":0,\"overall\":0,\"defect_level\":\"critical\",\"major_defects\":[\"No code submitted\"],\"minor_defects\":[],\"summary\":\"No submission.\",\"confidence\":1.0},\"L\":{\"correctness\":10,\"numerics\":8,\"clarity\":9,\"efficiency\":10,\"overall\":88,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Direct bracket evaluation can lose precision by cancellation for x just below d.\",\"Squared denominator (d-k0)**2 can overflow for extremely large finite knot spans.\",\"Leaves +inf in intermediate arithmetic, which can emit an invalid-value warning before masking to NaN.\"],\"summary\":\"Correct and well documented, but direct evaluation and squared denominator have minor numerical limitations, and +inf can trigger an intermediate invalid-value warning.\",\"confidence\":0.95},\"M\":{\"correctness\":10,\"numerics\":9,\"clarity\":9,\"efficiency\":10,\"overall\":94,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Squared denominator (d-k0)**2 can overflow for extremely large finite knot spans.\"],\"summary\":\"Correct and numerically stable via the exact interval simplification; handles all specified edge cases, with only a minor squared-denominator overflow risk for extreme knot spans.\",\"confidence\":0.96}},\"ranking\":[[\"I\",\"M\"],[\"A\"],[\"C\"],[\"B\",\"D\",\"E\",\"G\",\"H\",\"J\"],[\"F\",\"L\"],[\"K\"]],\"notes\":\"All submitted implementations are functionally correct for the specified 1-D inputs; I and M are ranked highest for using the stable interval simplification, while A and C avoid squared-denominator overflow via sequential division.\"}"
+}

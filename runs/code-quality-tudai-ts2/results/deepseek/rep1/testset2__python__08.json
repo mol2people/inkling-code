@@ -1,0 +1,233 @@
+{
+  "judge": "deepseek",
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+  "question_key": "testset2/python/08",
+  "repeat": 1,
+  "timestamp_utc": "2026-12-15T12:31:45.106432+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 94,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correctly computes BH and Holm adjusted p-values with proper masking, clipping, and inverse mapping; concise and efficient.",
+        "confidence": null
+      },
+      "B": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 10,
+        "efficiency": 10,
+        "overall": 94,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correctly implements the specified BH/Holm adjustments, preserves inputs, handles non-finite and non-contiguous inputs, and documents complexity accurately.",
+        "confidence": null
+      },
+      "C": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 94,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correctly computes both adjusted p-value arrays with proper finite masking, clipping, and mapping back to original positions.",
+        "confidence": null
+      },
+      "D": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 94,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correctly implements BH and Holm adjustments, including non-finite handling and inverse mapping; uses a safe copy of the input.",
+        "confidence": null
+      },
+      "E": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 10,
+        "efficiency": 10,
+        "overall": 94,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correctly computes BH and Holm adjusted p-values with accurate documentation, proper masking, clipping, and inverse mapping.",
+        "confidence": null
+      },
+      "F": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 10,
+        "efficiency": 10,
+        "overall": 94,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correctly implements the specified BH/Holm formulas and maps sorted results back to original finite positions.",
+        "confidence": null
+      },
+      "G": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 10,
+        "efficiency": 10,
+        "overall": 94,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correctly handles empty, non-finite, and non-contiguous inputs while computing BH and Holm adjusted p-values.",
+        "confidence": null
+      },
+      "H": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 10,
+        "efficiency": 10,
+        "overall": 94,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correctly computes both adjusted p-value arrays with proper finite masking, clipping, and inverse mapping.",
+        "confidence": null
+      },
+      "I": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 10,
+        "efficiency": 10,
+        "overall": 94,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correctly implements BH and Holm adjustments with accurate complexity and tie-behavior explanation.",
+        "confidence": null
+      },
+      "J": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "K": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 93,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correctly computes BH and Holm adjusted p-values, including explicit tie handling; the extra unique/repeat pass is slightly less efficient but still O(m log m).",
+        "confidence": null
+      },
+      "L": {
+        "correctness": 2,
+        "numerics": 5,
+        "clarity": 6,
+        "efficiency": 8,
+        "overall": 40,
+        "defect_level": "major",
+        "major_defects": [
+          "Adjusted values are assigned in sorted rank order directly to original finite positions without inverse permutation, so unsorted inputs get wrong results and ties may not receive equal values."
+        ],
+        "minor_defects": [],
+        "summary": "Implements the BH/Holm formulas but fails to map sorted adjusted values back to original positions, producing incorrect results for unsorted input.",
+        "confidence": null
+      },
+      "M": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 94,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correctly computes BH and Holm adjusted p-values with proper finite masking, clipping, and inverse mapping.",
+        "confidence": null
+      }
+    },
+    "ranking": [
+      [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H",
+        "I",
+        "M"
+      ],
+      [
+        "K"
+      ],
+      [
+        "L"
+      ],
+      [
+        "J"
+      ]
+    ],
+    "notes": "All submissions except L correctly implement the specified BH/Holm adjustments; L omits the inverse permutation from sorted ranks back to original positions."
+  },
+  "transport": {
+    "latency_s": 107.33954501152039,
+    "model_requested": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "model_returned": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "litellm_model_name": "hosted_vllm/deepseek-ai/DeepSeek-V4.1-Flash",
+    "usage": {
+      "completion_tokens": 15838,
+      "prompt_tokens": 5973,
+      "total_tokens": 21811,
+      "completion_tokens_details": {
+        "reasoning_tokens": 14810
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 704,
+        "created_cache_tokens": 5248
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.010295262000000001",
+      "x-litellm-response-cost-original": "0.010295262000000001",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "0.00079035",
+      "x-litellm-response-cost-output": "0.0095028",
+      "x-litellm-response-cost-cache-read": "2.112e-06",
+      "x-litellm-response-cost-reasoning": "0.008886",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "56",
+      "x-ratelimit-model_per_key-limit-requests": "60",
+      "x-ratelimit-model_per_key-remaining-tokens": "19996",
+      "x-ratelimit-model_per_key-limit-tokens": "20000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "1",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "6"
+    }
+  },
+  "raw_content": "{\"samples\":{\"A\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":10,\"overall\":94,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correctly computes BH and Holm adjusted p-values with proper masking, clipping, and inverse mapping; concise and efficient.\"},\"B\":{\"correctness\":10,\"numerics\":10,\"clarity\":10,\"efficiency\":10,\"overall\":94,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correctly implements the specified BH/Holm adjustments, preserves inputs, handles non-finite and non-contiguous inputs, and documents complexity accurately.\"},\"C\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":10,\"overall\":94,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correctly computes both adjusted p-value arrays with proper finite masking, clipping, and mapping back to original positions.\"},\"D\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":10,\"overall\":94,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correctly implements BH and Holm adjustments, including non-finite handling and inverse mapping; uses a safe copy of the input.\"},\"E\":{\"correctness\":10,\"numerics\":10,\"clarity\":10,\"efficiency\":10,\"overall\":94,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correctly computes BH and Holm adjusted p-values with accurate documentation, proper masking, clipping, and inverse mapping.\"},\"F\":{\"correctness\":10,\"numerics\":10,\"clarity\":10,\"efficiency\":10,\"overall\":94,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correctly implements the specified BH/Holm formulas and maps sorted results back to original finite positions.\"},\"G\":{\"correctness\":10,\"numerics\":10,\"clarity\":10,\"efficiency\":10,\"overall\":94,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correctly handles empty, non-finite, and non-contiguous inputs while computing BH and Holm adjusted p-values.\"},\"H\":{\"correctness\":10,\"numerics\":10,\"clarity\":10,\"efficiency\":10,\"overall\":94,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correctly computes both adjusted p-value arrays with proper finite masking, clipping, and inverse mapping.\"},\"I\":{\"correctness\":10,\"numerics\":10,\"clarity\":10,\"efficiency\":10,\"overall\":94,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correctly implements BH and Holm adjustments with accurate complexity and tie-behavior explanation.\"},\"J\":{\"correctness\":0,\"numerics\":0,\"clarity\":0,\"efficiency\":0,\"overall\":0,\"defect_level\":\"critical\",\"major_defects\":[\"No code submitted\"],\"minor_defects\":[],\"summary\":\"No submission.\",\"confidence\":1.0},\"K\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":93,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correctly computes BH and Holm adjusted p-values, including explicit tie handling; the extra unique/repeat pass is slightly less efficient but still O(m log m).\"},\"L\":{\"correctness\":2,\"numerics\":5,\"clarity\":6,\"efficiency\":8,\"overall\":40,\"defect_level\":\"major\",\"major_defects\":[\"Adjusted values are assigned in sorted rank order directly to original finite positions without inverse permutation, so unsorted inputs get wrong results and ties may not receive equal values.\"],\"minor_defects\":[],\"summary\":\"Implements the BH/Holm formulas but fails to map sorted adjusted values back to original positions, producing incorrect results for unsorted input.\"},\"M\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":10,\"overall\":94,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correctly computes BH and Holm adjusted p-values with proper finite masking, clipping, and inverse mapping.\"}},\"ranking\":[[\"A\",\"B\",\"C\",\"D\",\"E\",\"F\",\"G\",\"H\",\"I\",\"M\"],[\"K\"],[\"L\"],[\"J\"]],\"notes\":\"All submissions except L correctly implement the specified BH/Holm adjustments; L omits the inverse permutation from sorted ranks back to original positions.\"}"
+}

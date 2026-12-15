@@ -1,0 +1,243 @@
+{
+  "judge": "glm",
+  "model": "zai-org/GLM-5.3",
+  "question_key": "testset2/python/08",
+  "repeat": 3,
+  "timestamp_utc": "2026-12-15T13:02:07.894852+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 91,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Clean, correct implementation: suffix-min BH and prefix-max Holm with stable argsort, scatter-back via argsort order, NaN preservation, clipping, and cap at 1. Ties automatically receive equal values under the running min/max formulation.",
+        "confidence": 0.97
+      },
+      "B": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 89,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct BH/Holm adjustment with proper rank mapping, NaN handling, and clipping; documents O(m log m) complexity. Ravel-based flat views are safe since outputs are C-contiguous.",
+        "confidence": 0.96
+      },
+      "C": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 88,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct implementation with suffix-min/prefix-max formulas and proper scatter-back through pos[order]. Lacks a docstring but logic is clear and sound.",
+        "confidence": 0.96
+      },
+      "D": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 89,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct BH and Holm adjustments with stable sort, clipping, NaN preservation, and accurate docstring. Standard and efficient vectorized approach.",
+        "confidence": 0.96
+      },
+      "E": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 87,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct and concise; formulas, tie handling, NaN positions, and shape preservation all match the spec. No docstring or complexity note.",
+        "confidence": 0.96
+      },
+      "F": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "G": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 91,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct implementation with a clear docstring covering complexity, tie behavior, and numerical guarantees. All spec requirements (NaN, clipping, cap, shape, non-contiguous) are met.",
+        "confidence": 0.97
+      },
+      "H": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 91,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct BH/Holm with suffix-min and prefix-max, stable sort, proper scatter-back, and honest complexity/precision documentation. Meets all contract requirements.",
+        "confidence": 0.97
+      },
+      "I": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 7,
+        "efficiency": 8,
+        "overall": 86,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "Redundant tie-group machinery (extra np.unique sort and repeat) since the running min/max already yields equal values for ties, adding avoidable O(m log m) work"
+        ],
+        "summary": "Correct results, but the extra tie-group representative logic is unnecessary because suffix-min/prefix-max already assign identical adjusted values to ties, adding complexity and a second sort.",
+        "confidence": 0.93
+      },
+      "J": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 87,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct, compact implementation; formulas, mapping back via fin[o], NaN handling, and clipping all match the spec. Minimal documentation.",
+        "confidence": 0.96
+      },
+      "K": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 88,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct BH/Holm adjustment with proper position mapping and NaN preservation; np.array always copies the input, which is harmless. No docstring.",
+        "confidence": 0.96
+      },
+      "L": {
+        "correctness": 3,
+        "numerics": 5,
+        "clarity": 6,
+        "efficiency": 8,
+        "overall": 35,
+        "defect_level": "major",
+        "major_defects": [
+          "Sorts the finite values in place (pf.sort()) but assigns the sorted-order adjusted values to finite positions in original order, so results are mapped to the wrong positions whenever finite p-values are not already sorted"
+        ],
+        "minor_defects": [
+          "No docstring or complexity note"
+        ],
+        "summary": "The BH/Holm formulas are computed correctly but the adjusted values are scattered back without the inverse permutation, producing wrong outputs for any unsorted input. Input preservation and NaN handling are otherwise fine.",
+        "confidence": 0.95
+      },
+      "M": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 89,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct implementation with clear docstring; Holm multiplier (m - arange(0,m)) equals (m - r + 1) as required, and mapping back via idx[order] is right. Meets all contract points.",
+        "confidence": 0.96
+      }
+    },
+    "ranking": [
+      [
+        "A",
+        "G",
+        "H"
+      ],
+      [
+        "B",
+        "D",
+        "M"
+      ],
+      [
+        "C",
+        "K"
+      ],
+      [
+        "E",
+        "J"
+      ],
+      [
+        "I"
+      ],
+      [
+        "L"
+      ],
+      [
+        "F"
+      ]
+    ],
+    "notes": "Eleven submissions implement the standard suffix-min BH / prefix-max Holm pattern correctly (ties are automatically equal under this formulation). Sample L breaks the position mapping by sorting values without tracking the inverse permutation; Sample F is missing."
+  },
+  "transport": {
+    "latency_s": 62.15317225456238,
+    "model_requested": "zai-org/GLM-5.3",
+    "model_returned": "zai-org/GLM-5.3",
+    "litellm_model_name": "hosted_vllm/zai-org/GLM-5.3",
+    "usage": {
+      "completion_tokens": 3685,
+      "prompt_tokens": 5609,
+      "total_tokens": 9294,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2422
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 960,
+        "created_cache_tokens": 4608
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.022972199999999998",
+      "x-litellm-response-cost-original": "0.022972199999999998",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "0.0065086",
+      "x-litellm-response-cost-output": "0.016214",
+      "x-litellm-response-cost-cache-read": "0.0002496",
+      "x-litellm-response-cost-reasoning": "0.010656800000000001",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "19",
+      "x-ratelimit-model_per_key-limit-requests": "20",
+      "x-ratelimit-model_per_key-remaining-tokens": "5999",
+      "x-ratelimit-model_per_key-limit-tokens": "6000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "1",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "4"
+    }
+  },
+  "raw_content": "{\"samples\":{\"A\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":91,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Clean, correct implementation: suffix-min BH and prefix-max Holm with stable argsort, scatter-back via argsort order, NaN preservation, clipping, and cap at 1. Ties automatically receive equal values under the running min/max formulation.\",\"confidence\":0.97},\"B\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":89,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct BH/Holm adjustment with proper rank mapping, NaN handling, and clipping; documents O(m log m) complexity. Ravel-based flat views are safe since outputs are C-contiguous.\",\"confidence\":0.96},\"C\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":9,\"overall\":88,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct implementation with suffix-min/prefix-max formulas and proper scatter-back through pos[order]. Lacks a docstring but logic is clear and sound.\",\"confidence\":0.96},\"D\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":89,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct BH and Holm adjustments with stable sort, clipping, NaN preservation, and accurate docstring. Standard and efficient vectorized approach.\",\"confidence\":0.96},\"E\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":9,\"overall\":87,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct and concise; formulas, tie handling, NaN positions, and shape preservation all match the spec. No docstring or complexity note.\",\"confidence\":0.96},\"F\":{\"correctness\":0,\"numerics\":0,\"clarity\":0,\"efficiency\":0,\"overall\":0,\"defect_level\":\"critical\",\"major_defects\":[\"No code submitted\"],\"minor_defects\":[],\"summary\":\"No submission.\",\"confidence\":1.0},\"G\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":91,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct implementation with a clear docstring covering complexity, tie behavior, and numerical guarantees. All spec requirements (NaN, clipping, cap, shape, non-contiguous) are met.\",\"confidence\":0.97},\"H\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":91,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct BH/Holm with suffix-min and prefix-max, stable sort, proper scatter-back, and honest complexity/precision documentation. Meets all contract requirements.\",\"confidence\":0.97},\"I\":{\"correctness\":10,\"numerics\":10,\"clarity\":7,\"efficiency\":8,\"overall\":86,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"Redundant tie-group machinery (extra np.unique sort and repeat) since the running min/max already yields equal values for ties, adding avoidable O(m log m) work\"],\"summary\":\"Correct results, but the extra tie-group representative logic is unnecessary because suffix-min/prefix-max already assign identical adjusted values to ties, adding complexity and a second sort.\",\"confidence\":0.93},\"J\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":9,\"overall\":87,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct, compact implementation; formulas, mapping back via fin[o], NaN handling, and clipping all match the spec. Minimal documentation.\",\"confidence\":0.96},\"K\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":9,\"overall\":88,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct BH/Holm adjustment with proper position mapping and NaN preservation; np.array always copies the input, which is harmless. No docstring.\",\"confidence\":0.96},\"L\":{\"correctness\":3,\"numerics\":5,\"clarity\":6,\"efficiency\":8,\"overall\":35,\"defect_level\":\"major\",\"major_defects\":[\"Sorts the finite values in place (pf.sort()) but assigns the sorted-order adjusted values to finite positions in original order, so results are mapped to the wrong positions whenever finite p-values are not already sorted\"],\"minor_defects\":[\"No docstring or complexity note\"],\"summary\":\"The BH/Holm formulas are computed correctly but the adjusted values are scattered back without the inverse permutation, producing wrong outputs for any unsorted input. Input preservation and NaN handling are otherwise fine.\",\"confidence\":0.95},\"M\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":89,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct implementation with clear docstring; Holm multiplier (m - arange(0,m)) equals (m - r + 1) as required, and mapping back via idx[order] is right. Meets all contract points.\",\"confidence\":0.96}},\"ranking\":[[\"A\",\"G\",\"H\"],[\"B\",\"D\",\"M\"],[\"C\",\"K\"],[\"E\",\"J\"],[\"I\"],[\"L\"],[\"F\"]],\"notes\":\"Eleven submissions implement the standard suffix-min BH / prefix-max Holm pattern correctly (ties are automatically equal under this formulation). Sample L breaks the position mapping by sorting values without tracking the inverse permutation; Sample F is missing.\"}"
+}

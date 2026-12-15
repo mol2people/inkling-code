@@ -1,0 +1,266 @@
+{
+  "judge": "glm",
+  "model": "zai-org/GLM-5.3",
+  "question_key": "testset2/python/02",
+  "repeat": 1,
+  "timestamp_utc": "2026-12-15T12:41:33.322252+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 10,
+        "numerics": 6,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 78,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Residual formed directly as y_i - q*y_{i-1}; the rounding of q*y_{i-1} (~1e-16*|y|) can breach the required 1e-12 relative error when phi is within 1e-13 of 1 and the data lies near the AR trajectory (residual << |y|), e.g. error ~1e-10 relative for stationary AR data with phi = 1-1e-13"
+        ],
+        "summary": "Exact formula with max-magnitude scaling and expm1-based 1-q^2, but the direct residual computation can lose several digits relative to the 1e-12 tolerance when q is near 1 and residuals are small compared to |y|. Otherwise clean, vectorized, well-documented O(n).",
+        "confidence": 0.75
+      },
+      "B": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "C": {
+        "correctness": 10,
+        "numerics": 6,
+        "clarity": 8,
+        "efficiency": 8,
+        "overall": 78,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Direct residual y_i - q*y_{i-1} can breach the 1e-12 relative-error requirement for phi within 1e-13 of 1 when residuals are small relative to |y| (rounding of q*y_{i-1} is ~1e-16*|y|)",
+          "list/tolist conversions for fsum add avoidable overhead"
+        ],
+        "summary": "Correct formula with exact fsum summation, max-scaling, and accurate 1-q^2 via expm1, but the direct residual formation can lose digits relative to the stated tolerance near q=1. Clean and well documented.",
+        "confidence": 0.75
+      },
+      "D": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 92,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Exemplary: exact power-of-two scaling via frexp/ldexp, log1p/expm1 throughout, and a cancellation-safe residual split (y_i-y_{i-1})+(1-q)y_{i-1} applied precisely where q>0.5 makes direct subtraction dangerous, meeting the 1e-12 contract with large margin. Vectorized O(n) with an honest, informative docstring.",
+        "confidence": 0.85
+      },
+      "E": {
+        "correctness": 10,
+        "numerics": 6,
+        "clarity": 7,
+        "efficiency": 9,
+        "overall": 76,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Direct residual y[1:] - q*y[:-1] can breach the 1e-12 tolerance when phi is within 1e-13 of 1 and residuals are small relative to |y|",
+          "Dense double-masking of log terms slightly hurts readability"
+        ],
+        "summary": "Correct log-domain implementation with accurate 1-q^2 and logsumexp accumulation, but the residual is formed directly so the stated tolerance can be breached near q=1 with near-trajectory data. Vectorized and reasonably documented.",
+        "confidence": 0.75
+      },
+      "F": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 91,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "Returns a numpy scalar rather than a Python float (cosmetic)"
+        ],
+        "summary": "Log-domain evaluation with the stable residual decomposition (y_i-y_{i-1})+(1-q)y_{i-1} and expm1-based 1-q^2, meeting the 1e-12 tolerance with margin across 1e-200..1e200. Compact, vectorized, and well documented.",
+        "confidence": 0.85
+      },
+      "G": {
+        "correctness": 10,
+        "numerics": 6,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 78,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Direct residual ys[1:] - q*ys[:-1] can breach the 1e-12 relative-error requirement for phi within 1e-13 of 1 when residuals are small relative to |y|"
+        ],
+        "summary": "Correct formula with max-scaling, exact fsum summation, and accurate 1-q^2, but the direct residual computation risks the stated tolerance near q=1 with near-trajectory data. Clean, vectorized O(n) with good comments.",
+        "confidence": 0.75
+      },
+      "H": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 7,
+        "efficiency": 9,
+        "overall": 88,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "No docstring explaining the method or guarantees"
+        ],
+        "summary": "Correct and numerically robust: exact power-of-two scaling, expm1-based 1-q and 1-q^2, and the stable residual split applied for q>0.5. Vectorized O(n), but undocumented.",
+        "confidence": 0.85
+      },
+      "I": {
+        "correctness": 10,
+        "numerics": 6,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 78,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Direct residual y[1:] - q*y[:-1] can breach the 1e-12 tolerance when phi is within 1e-13 of 1 and residuals are small relative to |y|",
+          "Docstring overclaims ~1e-16 relative accuracy, which does not hold in that regime"
+        ],
+        "summary": "Correct log-domain version with accurate 1-q^2 and clean vectorized code, but direct residual formation can violate the stated tolerance near phi=1. Good docstring otherwise.",
+        "confidence": 0.75
+      },
+      "J": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 6,
+        "efficiency": 5,
+        "overall": 84,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Pure-Python loops with a ~25-flop compensated FMA per element are orders of magnitude slower than the vectorized equivalents for large n",
+          "No docstring on ar1_profile; the Dekker/Veltkamp helper is cryptic"
+        ],
+        "summary": "Numerically the most robust residual evaluation (compensated FMA gives a correctly-rounded q*y_{i-1} - y_i even under extreme cancellation) plus log-domain accumulation and expm1, fully meeting the tolerance. The cost is slow scalar loops and low readability.",
+        "confidence": 0.8
+      },
+      "K": {
+        "correctness": 10,
+        "numerics": 6,
+        "clarity": 7,
+        "efficiency": 6,
+        "overall": 73,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Direct residual y[i] - q*y[i-1] can breach the 1e-12 tolerance for phi within 1e-13 of 1 with near-trajectory data",
+          "Pure-Python loop with numpy scalar arithmetic is substantially slower than vectorized O(n)"
+        ],
+        "summary": "Correct log-domain formula with accurate 1-q^2 and adequate documentation, but direct residual formation risks the stated tolerance near phi=1 and the scalar loop is slow. Handles phi=0 and edge cases correctly.",
+        "confidence": 0.75
+      },
+      "L": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 7,
+        "efficiency": 9,
+        "overall": 88,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "No docstring explaining the method or guarantees"
+        ],
+        "summary": "Correct and robust: exact power-of-two scaling, expm1-based 1-q and 1-q^2, and the stable residual decomposition used throughout. Compact vectorized O(n), but undocumented.",
+        "confidence": 0.85
+      },
+      "M": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 7,
+        "efficiency": 9,
+        "overall": 88,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "No docstring; terse variable names (a, di, rr) reduce readability"
+        ],
+        "summary": "Correct and robust: scales by max(|y_0|, max residual) which guarantees the normalized sum is at least 1 (no underflow), uses expm1-based 1-q^2 and the stable residual decomposition. Vectorized O(n) but sparsely documented.",
+        "confidence": 0.85
+      }
+    },
+    "ranking": [
+      [
+        "D"
+      ],
+      [
+        "F"
+      ],
+      [
+        "H",
+        "L",
+        "M"
+      ],
+      [
+        "J"
+      ],
+      [
+        "A",
+        "C",
+        "G",
+        "I"
+      ],
+      [
+        "E"
+      ],
+      [
+        "K"
+      ],
+      [
+        "B"
+      ]
+    ],
+    "notes": "All submitted candidates implement the exact formula, handle phi=0, n=1, and the all-zero case, and use expm1 for 1-q^2 plus either linear scaling or log-domain sums for the 1e-200..1e200 range. The key differentiator is the residual y_i - q*y_{i-1}: when phi is within 1e-13 of 1 and the data is near the AR trajectory (residual << |y|), direct formation leaves ~1e-16*|y| absolute error, giving ~1e-8..1e-10 relative errors that can breach the mandated 1e-12 tolerance; D, F, H, L, M use the stable decomposition (y_i-y_{i-1})+(1-q)y_{i-1} and J uses a compensated FMA, all of which stay at ~1e-16 there."
+  },
+  "transport": {
+    "latency_s": 695.5565319061279,
+    "model_requested": "zai-org/GLM-5.3",
+    "model_returned": "zai-org/GLM-5.3",
+    "litellm_model_name": "hosted_vllm/zai-org/GLM-5.3",
+    "usage": {
+      "completion_tokens": 45983,
+      "prompt_tokens": 7356,
+      "total_tokens": 53339,
+      "completion_tokens_details": {
+        "reasoning_tokens": 43422
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 7296,
+        "created_cache_tokens": 0
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.20430616000000001",
+      "x-litellm-response-cost-original": "0.20430616000000001",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "8.399999999999987e-05",
+      "x-litellm-response-cost-output": "0.2023252",
+      "x-litellm-response-cost-cache-read": "0.00189696",
+      "x-litellm-response-cost-reasoning": "0.1910568",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "16",
+      "x-ratelimit-model_per_key-limit-requests": "20",
+      "x-ratelimit-model_per_key-remaining-tokens": "5996",
+      "x-ratelimit-model_per_key-limit-tokens": "6000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "0",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "4"
+    }
+  },
+  "raw_content": "{\n  \"samples\": {\n    \"A\": {\n      \"correctness\": 10,\n      \"numerics\": 6,\n      \"clarity\": 8,\n      \"efficiency\": 9,\n      \"overall\": 78,\n      \"defect_level\": \"minor\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"Residual formed directly as y_i - q*y_{i-1}; the rounding of q*y_{i-1} (~1e-16*|y|) can breach the required 1e-12 relative error when phi is within 1e-13 of 1 and the data lies near the AR trajectory (residual << |y|), e.g. error ~1e-10 relative for stationary AR data with phi = 1-1e-13\"\n      ],\n      \"summary\": \"Exact formula with max-magnitude scaling and expm1-based 1-q^2, but the direct residual computation can lose several digits relative to the 1e-12 tolerance when q is near 1 and residuals are small compared to |y|. Otherwise clean, vectorized, well-documented O(n).\",\n      \"confidence\": 0.75\n    },\n    \"B\": {\n      \"correctness\": 0,\n      \"numerics\": 0,\n      \"clarity\": 0,\n      \"efficiency\": 0,\n      \"overall\": 0,\n      \"defect_level\": \"critical\",\n      \"major_defects\": [\"No code submitted\"],\n      \"minor_defects\": [],\n      \"summary\": \"No submission.\",\n      \"confidence\": 1.0\n    },\n    \"C\": {\n      \"correctness\": 10,\n      \"numerics\": 6,\n      \"clarity\": 8,\n      \"efficiency\": 8,\n      \"overall\": 78,\n      \"defect_level\": \"minor\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"Direct residual y_i - q*y_{i-1} can breach the 1e-12 relative-error requirement for phi within 1e-13 of 1 when residuals are small relative to |y| (rounding of q*y_{i-1} is ~1e-16*|y|)\",\n        \"list/tolist conversions for fsum add avoidable overhead\"\n      ],\n      \"summary\": \"Correct formula with exact fsum summation, max-scaling, and accurate 1-q^2 via expm1, but the direct residual formation can lose digits relative to the stated tolerance near q=1. Clean and well documented.\",\n      \"confidence\": 0.75\n    },\n    \"D\": {\n      \"correctness\": 10,\n      \"numerics\": 10,\n      \"clarity\": 8,\n      \"efficiency\": 9,\n      \"overall\": 92,\n      \"defect_level\": \"none\",\n      \"major_defects\": [],\n      \"minor_defects\": [],\n      \"summary\": \"Exemplary: exact power-of-two scaling via frexp/ldexp, log1p/expm1 throughout, and a cancellation-safe residual split (y_i-y_{i-1})+(1-q)y_{i-1} applied precisely where q>0.5 makes direct subtraction dangerous, meeting the 1e-12 contract with large margin. Vectorized O(n) with an honest, informative docstring.\",\n      \"confidence\": 0.85\n    },\n    \"E\": {\n      \"correctness\": 10,\n      \"numerics\": 6,\n      \"clarity\": 7,\n      \"efficiency\": 9,\n      \"overall\": 76,\n      \"defect_level\": \"minor\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"Direct residual y[1:] - q*y[:-1] can breach the 1e-12 tolerance when phi is within 1e-13 of 1 and residuals are small relative to |y|\",\n        \"Dense double-masking of log terms slightly hurts readability\"\n      ],\n      \"summary\": \"Correct log-domain implementation with accurate 1-q^2 and logsumexp accumulation, but the residual is formed directly so the stated tolerance can be breached near q=1 with near-trajectory data. Vectorized and reasonably documented.\",\n      \"confidence\": 0.75\n    },\n    \"F\": {\n      \"correctness\": 10,\n      \"numerics\": 10,\n      \"clarity\": 8,\n      \"efficiency\": 9,\n      \"overall\": 91,\n      \"defect_level\": \"none\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"Returns a numpy scalar rather than a Python float (cosmetic)\"\n      ],\n      \"summary\": \"Log-domain evaluation with the stable residual decomposition (y_i-y_{i-1})+(1-q)y_{i-1} and expm1-based 1-q^2, meeting the 1e-12 tolerance with margin across 1e-200..1e200. Compact, vectorized, and well documented.\",\n      \"confidence\": 0.85\n    },\n    \"G\": {\n      \"correctness\": 10,\n      \"numerics\": 6,\n      \"clarity\": 8,\n      \"efficiency\": 9,\n      \"overall\": 78,\n      \"defect_level\": \"minor\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"Direct residual ys[1:] - q*ys[:-1] can breach the 1e-12 relative-error requirement for phi within 1e-13 of 1 when residuals are small relative to |y|\"\n      ],\n      \"summary\": \"Correct formula with max-scaling, exact fsum summation, and accurate 1-q^2, but the direct residual computation risks the stated tolerance near q=1 with near-trajectory data. Clean, vectorized O(n) with good comments.\",\n      \"confidence\": 0.75\n    },\n    \"H\": {\n      \"correctness\": 10,\n      \"numerics\": 10,\n      \"clarity\": 7,\n      \"efficiency\": 9,\n      \"overall\": 88,\n      \"defect_level\": \"minor\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"No docstring explaining the method or guarantees\"\n      ],\n      \"summary\": \"Correct and numerically robust: exact power-of-two scaling, expm1-based 1-q and 1-q^2, and the stable residual split applied for q>0.5. Vectorized O(n), but undocumented.\",\n      \"confidence\": 0.85\n    },\n    \"I\": {\n      \"correctness\": 10,\n      \"numerics\": 6,\n      \"clarity\": 8,\n      \"efficiency\": 9,\n      \"overall\": 78,\n      \"defect_level\": \"minor\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"Direct residual y[1:] - q*y[:-1] can breach the 1e-12 tolerance when phi is within 1e-13 of 1 and residuals are small relative to |y|\",\n        \"Docstring overclaims ~1e-16 relative accuracy, which does not hold in that regime\"\n      ],\n      \"summary\": \"Correct log-domain version with accurate 1-q^2 and clean vectorized code, but direct residual formation can violate the stated tolerance near phi=1. Good docstring otherwise.\",\n      \"confidence\": 0.75\n    },\n    \"J\": {\n      \"correctness\": 10,\n      \"numerics\": 10,\n      \"clarity\": 6,\n      \"efficiency\": 5,\n      \"overall\": 84,\n      \"defect_level\": \"minor\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"Pure-Python loops with a ~25-flop compensated FMA per element are orders of magnitude slower than the vectorized equivalents for large n\",\n        \"No docstring on ar1_profile; the Dekker/Veltkamp helper is cryptic\"\n      ],\n      \"summary\": \"Numerically the most robust residual evaluation (compensated FMA gives a correctly-rounded q*y_{i-1} - y_i even under extreme cancellation) plus log-domain accumulation and expm1, fully meeting the tolerance. The cost is slow scalar loops and low readability.\",\n      \"confidence\": 0.8\n    },\n    \"K\": {\n      \"correctness\": 10,\n      \"numerics\": 6,\n      \"clarity\": 7,\n      \"efficiency\": 6,\n      \"overall\": 73,\n      \"defect_level\": \"minor\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"Direct residual y[i] - q*y[i-1] can breach the 1e-12 tolerance for phi within 1e-13 of 1 with near-trajectory data\",\n        \"Pure-Python loop with numpy scalar arithmetic is substantially slower than vectorized O(n)\"\n      ],\n      \"summary\": \"Correct log-domain formula with accurate 1-q^2 and adequate documentation, but direct residual formation risks the stated tolerance near phi=1 and the scalar loop is slow. Handles phi=0 and edge cases correctly.\",\n      \"confidence\": 0.75\n    },\n    \"L\": {\n      \"correctness\": 10,\n      \"numerics\": 10,\n      \"clarity\": 7,\n      \"efficiency\": 9,\n      \"overall\": 88,\n      \"defect_level\": \"minor\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"No docstring explaining the method or guarantees\"\n      ],\n      \"summary\": \"Correct and robust: exact power-of-two scaling, expm1-based 1-q and 1-q^2, and the stable residual decomposition used throughout. Compact vectorized O(n), but undocumented.\",\n      \"confidence\": 0.85\n    },\n    \"M\": {\n      \"correctness\": 10,\n      \"numerics\": 10,\n      \"clarity\": 7,\n      \"efficiency\": 9,\n      \"overall\": 88,\n      \"defect_level\": \"minor\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"No docstring; terse variable names (a, di, rr) reduce readability\"\n      ],\n      \"summary\": \"Correct and robust: scales by max(|y_0|, max residual) which guarantees the normalized sum is at least 1 (no underflow), uses expm1-based 1-q^2 and the stable residual decomposition. Vectorized O(n) but sparsely documented.\",\n      \"confidence\": 0.85\n    }\n  },\n  \"ranking\": [\n    [\"D\"],\n    [\"F\"],\n    [\"H\", \"L\", \"M\"],\n    [\"J\"],\n    [\"A\", \"C\", \"G\", \"I\"],\n    [\"E\"],\n    [\"K\"],\n    [\"B\"]\n  ],\n  \"notes\": \"All submitted candidates implement the exact formula, handle phi=0, n=1, and the all-zero case, and use expm1 for 1-q^2 plus either linear scaling or log-domain sums for the 1e-200..1e200 range. The key differentiator is the residual y_i - q*y_{i-1}: when phi is within 1e-13 of 1 and the data is near the AR trajectory (residual << |y|), direct formation leaves ~1e-16*|y| absolute error, giving ~1e-8..1e-10 relative errors that can breach the mandated 1e-12 tolerance; D, F, H, L, M use the stable decomposition (y_i-y_{i-1})+(1-q)y_{i-1} and J uses a compensated FMA, all of which stay at ~1e-16 there.\"\n}"
+}

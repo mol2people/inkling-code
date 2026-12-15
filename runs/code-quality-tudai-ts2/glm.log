@@ -1,0 +1,17 @@
+glm rep1: 14 questions to run, parallel=2
+[2/15] glm r1 testset2/python/02: calling zai-org/GLM-5.3
+[3/15] glm r1 testset2/python/03: calling zai-org/GLM-5.3
+[3/15] glm r1 testset2/python/03: ok in 190.1s; ranking=[['A'], ['C'], ['F'], ['E'], ['H'], ['I'], ['L'], ['D', 'G', 'J'], ['M'], ['B', 'K']]; scores={'A': 93, 'B': 48, 'C': 92, 'D': 82, 'E': 89, 'F': 90, 'G': 82, 'H': 88, 'I': 86, 'J': 82, 'K': 48, 'L': 85, 'M': 80}
+[4/15] glm r1 testset2/python/04: calling zai-org/GLM-5.3
+[4/15] glm r1 testset2/python/04: ok in 233.0s; ranking=[['K'], ['A'], ['C', 'I'], ['E', 'L'], ['G', 'M'], ['B', 'H'], ['D'], ['F'], ['J']]; scores={'A': 93, 'B': 88, 'C': 92, 'D': 87, 'E': 91, 'F': 85, 'G': 90, 'H': 88, 'I': 92, 'J': 0, 'K': 94, 'L': 91, 'M': 90}
+[5/15] glm r1 testset2/python/05: calling zai-org/GLM-5.3
+[5/15] glm r1 testset2/python/05: ok in 132.7s; ranking=[['J'], ['C', 'E', 'I'], ['A'], ['B', 'G', 'M'], ['K', 'L'], ['D', 'F', 'H']]; scores={'A': 88, 'B': 87, 'C': 89, 'D': 85, 'E': 89, 'F': 85, 'G': 87, 'H': 85, 'I': 89, 'J': 90, 'K': 86, 'L': 86, 'M': 87}
+[6/15] glm r1 testset2/python/06: calling zai-org/GLM-5.3
+  [glm] attempt 1 empty content; retrying with max_tokens=120000
+  [glm] attempt 2 HTTP 429; waiting 61.0s
+[6/15] glm r1 testset2/python/06: ok in 89.8s; ranking=[['A', 'B', 'D'], ['F'], ['G'], ['J', 'L'], ['C'], ['E', 'H'], ['I', 'M'], ['K']]; scores={'A': 93, 'B': 93, 'C': 89, 'D': 93, 'E': 88, 'F': 92, 'G': 91, 'H': 88, 'I': 84, 'J': 90, 'K': 0, 'L': 90, 'M': 84}
+[7/15] glm r1 testset2/python/07: calling zai-org/GLM-5.3
+[7/15] glm r1 testset2/python/07: ok in 87.8s; ranking=[['A', 'H'], ['C', 'K', 'M'], ['D', 'G', 'L'], ['E', 'F', 'I'], ['J'], ['B']]; scores={'A': 92, 'B': 0, 'C': 90, 'D': 88, 'E': 87, 'F': 87, 'G': 88, 'H': 92, 'I': 87, 'J': 84, 'K': 90, 'L': 88, 'M': 90}
+[8/15] glm r1 testset2/python/08: calling zai-org/GLM-5.3
+[8/15] glm r1 testset2/python/08: ok in 86.3s; ranking=[['E', 'I'], ['B', 'H'], ['A', 'C', 'D', 'F', 'G', 'M'], ['K'], ['L'], ['J']]; scores={'A': 89, 'B': 90, 'C': 89, 'D': 89, 'E': 91, 'F': 89, 'G': 89, 'H': 90, 'I': 91, 'J': 0, 'K': 88, 'L': 30, 'M': 89}
+[9/15] glm r1 testset2/python/09: calling zai-org/GLM-5.3

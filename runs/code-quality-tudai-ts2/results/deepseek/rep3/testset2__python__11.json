@@ -1,0 +1,279 @@
+{
+  "judge": "deepseek",
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+  "question_key": "testset2/python/11",
+  "repeat": 3,
+  "timestamp_utc": "2026-12-15T13:17:19.868597+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 92,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Fails for n=0 because _qkq indexes C[0].",
+          "Float32 dates are differenced before conversion to float64."
+        ],
+        "summary": "Correct O(nr) recurrence implementation that avoids forming K and preserves integer date differences well. Only minor edge-case and dtype issues.",
+        "confidence": 0.92
+      },
+      "B": {
+        "correctness": 9,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 90,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Dates are cast to float64 before differencing, which can lose precision for large integer dates."
+        ],
+        "summary": "Correct O(nr) forward/backward recurrence implementation with linear memory and proper +inf handling. Minor date-precision caveat.",
+        "confidence": 0.9
+      },
+      "C": {
+        "correctness": 9,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 90,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Returns +inf for n=0 even when v0>0 would give a finite result.",
+          "Dates are cast to float64 before differencing, which can lose precision for large integer dates."
+        ],
+        "summary": "Correct O(nr) recurrence implementation with careful finite checks and manual Cholesky. Minor n=0 and date-precision issues.",
+        "confidence": 0.9
+      },
+      "D": {
+        "correctness": 7,
+        "numerics": 4,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 60,
+        "defect_level": "major",
+        "major_defects": [
+          "Thomas solve of the OU precision matrix suffers catastrophic cancellation when phi is close to 1, e.g. the final denominator computes 1/(1-a^2) - a^2/(1-a^2) as a difference of large numbers, violating the 1e-10 relative accuracy requirement."
+        ],
+        "minor_defects": [
+          "Returns +inf for n=0.",
+          "Dates are cast to float64 before differencing, which can lose precision for large integer dates.",
+          "Documentation overclaims ~1e-12 accuracy."
+        ],
+        "summary": "Algebraically clever O(nr) OU-precision approach, but numerically unstable for phi near 1 and therefore not reliable to the required tolerance.",
+        "confidence": 0.88
+      },
+      "E": {
+        "correctness": 9,
+        "numerics": 9,
+        "clarity": 8,
+        "efficiency": 5,
+        "overall": 84,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Uses O(n^2 r) time via blocked dense kernel rows rather than an O(nr) recurrence.",
+          "Dates are cast to float64 before differencing, which can lose precision for large integer dates."
+        ],
+        "summary": "Correct blocked implementation with linear memory and good numerical behavior, but unnecessarily quadratic in n.",
+        "confidence": 0.9
+      },
+      "F": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 92,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Dates are cast to float64 before differencing, which can lose precision for large integer dates."
+        ],
+        "summary": "Correct O(nr) recurrence implementation with linear memory, n=0 handling, and proper +inf behavior. Only a minor date-precision caveat.",
+        "confidence": 0.92
+      },
+      "G": {
+        "correctness": 9,
+        "numerics": 9,
+        "clarity": 8,
+        "efficiency": 5,
+        "overall": 83,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Uses O(n^2 r) time via blocked dense kernel rows rather than an O(nr) recurrence.",
+          "Dates are cast to float64 before differencing, which can lose precision for large integer dates."
+        ],
+        "summary": "Correct blocked implementation with manual Cholesky and linear memory, but quadratic time in n.",
+        "confidence": 0.9
+      },
+      "H": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "I": {
+        "correctness": 9,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 90,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "For phi=0 with equal dates, the recurrence treats equal-date entries as zero instead of one.",
+          "Negative or NaN phi is silently treated like phi=0.",
+          "Dates are cast to float64 before differencing, which can lose precision for large integer dates."
+        ],
+        "summary": "Correct O(nr) recurrence implementation with linear memory and good accuracy for strictly increasing dates and nonnegative phi. Minor edge-case handling issues.",
+        "confidence": 0.9
+      },
+      "J": {
+        "correctness": 9,
+        "numerics": 9,
+        "clarity": 8,
+        "efficiency": 5,
+        "overall": 84,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Uses O(n^2 r) time via blocked dense kernel rows rather than an O(nr) recurrence.",
+          "Dates are cast to float64 before differencing, which can lose precision for large integer dates."
+        ],
+        "summary": "Correct blocked implementation with linear memory and symmetrization, but quadratic time in n.",
+        "confidence": 0.9
+      },
+      "K": {
+        "correctness": 9,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 8,
+        "overall": 89,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Dates are cast to float64 before differencing, which can lose precision for large integer dates.",
+          "Uses O(nr^2) recurrence loops rather than O(nr), though r<=8 makes this modest."
+        ],
+        "summary": "Correct recurrence implementation with linear memory and good numerical behavior. Slightly less efficient than column-vectorized O(nr) variants.",
+        "confidence": 0.9
+      },
+      "L": {
+        "correctness": 4,
+        "numerics": 6,
+        "clarity": 7,
+        "efficiency": 4,
+        "overall": 48,
+        "defect_level": "major",
+        "major_defects": [
+          "Casts dates to int64, truncating real-valued dates and therefore computing wrong kernel exponents for valid non-integer dates."
+        ],
+        "minor_defects": [
+          "Fails for n=0 because d.max() is called on an empty array.",
+          "Uses O(n^2 r) time with a Python row loop.",
+          "Documentation overclaims ~1e-15 relative accuracy."
+        ],
+        "summary": "Correct only for integer-valued dates; truncating real dates is a major correctness bug. Also unnecessarily quadratic in time.",
+        "confidence": 0.9
+      },
+      "M": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      }
+    },
+    "ranking": [
+      [
+        "A",
+        "F"
+      ],
+      [
+        "B",
+        "C",
+        "I"
+      ],
+      [
+        "K"
+      ],
+      [
+        "E",
+        "J"
+      ],
+      [
+        "G"
+      ],
+      [
+        "D"
+      ],
+      [
+        "L"
+      ],
+      [
+        "H",
+        "M"
+      ]
+    ],
+    "notes": "A/F are the strongest O(nr) recurrence solutions; B/C/I/K are also correct with minor edge-case caveats. E/G/J are correct but O(n^2) in time. D has a serious numerical cancellation issue for phi near 1, and L incorrectly truncates real dates to integers."
+  },
+  "transport": {
+    "latency_s": 251.35227131843567,
+    "model_requested": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "model_returned": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "litellm_model_name": "hosted_vllm/deepseek-ai/DeepSeek-V4.1-Flash",
+    "usage": {
+      "completion_tokens": 34129,
+      "prompt_tokens": 8491,
+      "total_tokens": 42620,
+      "completion_tokens_details": {
+        "reasoning_tokens": 32043
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 1024,
+        "created_cache_tokens": 7424
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.021600521999999997",
+      "x-litellm-response-cost-original": "0.021600521999999997",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "0.00112005",
+      "x-litellm-response-cost-output": "0.020477399999999996",
+      "x-litellm-response-cost-cache-read": "3.072e-06",
+      "x-litellm-response-cost-reasoning": "0.019225799999999998",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "59",
+      "x-ratelimit-model_per_key-limit-requests": "60",
+      "x-ratelimit-model_per_key-remaining-tokens": "19999",
+      "x-ratelimit-model_per_key-limit-tokens": "20000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "4",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "6"
+    }
+  },
+  "raw_content": "{\n  \"samples\": {\n    \"A\": {\n      \"correctness\": 10,\n      \"numerics\": 9,\n      \"clarity\": 9,\n      \"efficiency\": 9,\n      \"overall\": 92,\n      \"defect_level\": \"minor\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"Fails for n=0 because _qkq indexes C[0].\",\n        \"Float32 dates are differenced before conversion to float64.\"\n      ],\n      \"summary\": \"Correct O(nr) recurrence implementation that avoids forming K and preserves integer date differences well. Only minor edge-case and dtype issues.\",\n      \"confidence\": 0.92\n    },\n    \"B\": {\n      \"correctness\": 9,\n      \"numerics\": 9,\n      \"clarity\": 9,\n      \"efficiency\": 9,\n      \"overall\": 90,\n      \"defect_level\": \"minor\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"Dates are cast to float64 before differencing, which can lose precision for large integer dates.\"\n      ],\n      \"summary\": \"Correct O(nr) forward/backward recurrence implementation with linear memory and proper +inf handling. Minor date-precision caveat.\",\n      \"confidence\": 0.9\n    },\n    \"C\": {\n      \"correctness\": 9,\n      \"numerics\": 9,\n      \"clarity\": 9,\n      \"efficiency\": 9,\n      \"overall\": 90,\n      \"defect_level\": \"minor\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"Returns +inf for n=0 even when v0>0 would give a finite result.\",\n        \"Dates are cast to float64 before differencing, which can lose precision for large integer dates.\"\n      ],\n      \"summary\": \"Correct O(nr) recurrence implementation with careful finite checks and manual Cholesky. Minor n=0 and date-precision issues.\",\n      \"confidence\": 0.9\n    },\n    \"D\": {\n      \"correctness\": 7,\n      \"numerics\": 4,\n      \"clarity\": 8,\n      \"efficiency\": 9,\n      \"overall\": 60,\n      \"defect_level\": \"major\",\n      \"major_defects\": [\n        \"Thomas solve of the OU precision matrix suffers catastrophic cancellation when phi is close to 1, e.g. the final denominator computes 1/(1-a^2) - a^2/(1-a^2) as a difference of large numbers, violating the 1e-10 relative accuracy requirement.\"\n      ],\n      \"minor_defects\": [\n        \"Returns +inf for n=0.\",\n        \"Dates are cast to float64 before differencing, which can lose precision for large integer dates.\",\n        \"Documentation overclaims ~1e-12 accuracy.\"\n      ],\n      \"summary\": \"Algebraically clever O(nr) OU-precision approach, but numerically unstable for phi near 1 and therefore not reliable to the required tolerance.\",\n      \"confidence\": 0.88\n    },\n    \"E\": {\n      \"correctness\": 9,\n      \"numerics\": 9,\n      \"clarity\": 8,\n      \"efficiency\": 5,\n      \"overall\": 84,\n      \"defect_level\": \"minor\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"Uses O(n^2 r) time via blocked dense kernel rows rather than an O(nr) recurrence.\",\n        \"Dates are cast to float64 before differencing, which can lose precision for large integer dates.\"\n      ],\n      \"summary\": \"Correct blocked implementation with linear memory and good numerical behavior, but unnecessarily quadratic in n.\",\n      \"confidence\": 0.9\n    },\n    \"F\": {\n      \"correctness\": 10,\n      \"numerics\": 9,\n      \"clarity\": 9,\n      \"efficiency\": 9,\n      \"overall\": 92,\n      \"defect_level\": \"minor\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"Dates are cast to float64 before differencing, which can lose precision for large integer dates.\"\n      ],\n      \"summary\": \"Correct O(nr) recurrence implementation with linear memory, n=0 handling, and proper +inf behavior. Only a minor date-precision caveat.\",\n      \"confidence\": 0.92\n    },\n    \"G\": {\n      \"correctness\": 9,\n      \"numerics\": 9,\n      \"clarity\": 8,\n      \"efficiency\": 5,\n      \"overall\": 83,\n      \"defect_level\": \"minor\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"Uses O(n^2 r) time via blocked dense kernel rows rather than an O(nr) recurrence.\",\n        \"Dates are cast to float64 before differencing, which can lose precision for large integer dates.\"\n      ],\n      \"summary\": \"Correct blocked implementation with manual Cholesky and linear memory, but quadratic time in n.\",\n      \"confidence\": 0.9\n    },\n    \"H\": {\n      \"correctness\": 0,\n      \"numerics\": 0,\n      \"clarity\": 0,\n      \"efficiency\": 0,\n      \"overall\": 0,\n      \"defect_level\": \"critical\",\n      \"major_defects\": [\n        \"No code submitted\"\n      ],\n      \"minor_defects\": [],\n      \"summary\": \"No submission.\",\n      \"confidence\": 1.0\n    },\n    \"I\": {\n      \"correctness\": 9,\n      \"numerics\": 9,\n      \"clarity\": 9,\n      \"efficiency\": 9,\n      \"overall\": 90,\n      \"defect_level\": \"minor\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"For phi=0 with equal dates, the recurrence treats equal-date entries as zero instead of one.\",\n        \"Negative or NaN phi is silently treated like phi=0.\",\n        \"Dates are cast to float64 before differencing, which can lose precision for large integer dates.\"\n      ],\n      \"summary\": \"Correct O(nr) recurrence implementation with linear memory and good accuracy for strictly increasing dates and nonnegative phi. Minor edge-case handling issues.\",\n      \"confidence\": 0.9\n    },\n    \"J\": {\n      \"correctness\": 9,\n      \"numerics\": 9,\n      \"clarity\": 8,\n      \"efficiency\": 5,\n      \"overall\": 84,\n      \"defect_level\": \"minor\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"Uses O(n^2 r) time via blocked dense kernel rows rather than an O(nr) recurrence.\",\n        \"Dates are cast to float64 before differencing, which can lose precision for large integer dates.\"\n      ],\n      \"summary\": \"Correct blocked implementation with linear memory and symmetrization, but quadratic time in n.\",\n      \"confidence\": 0.9\n    },\n    \"K\": {\n      \"correctness\": 9,\n      \"numerics\": 9,\n      \"clarity\": 9,\n      \"efficiency\": 8,\n      \"overall\": 89,\n      \"defect_level\": \"minor\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"Dates are cast to float64 before differencing, which can lose precision for large integer dates.\",\n        \"Uses O(nr^2) recurrence loops rather than O(nr), though r<=8 makes this modest.\"\n      ],\n      \"summary\": \"Correct recurrence implementation with linear memory and good numerical behavior. Slightly less efficient than column-vectorized O(nr) variants.\",\n      \"confidence\": 0.9\n    },\n    \"L\": {\n      \"correctness\": 4,\n      \"numerics\": 6,\n      \"clarity\": 7,\n      \"efficiency\": 4,\n      \"overall\": 48,\n      \"defect_level\": \"major\",\n      \"major_defects\": [\n        \"Casts dates to int64, truncating real-valued dates and therefore computing wrong kernel exponents for valid non-integer dates.\"\n      ],\n      \"minor_defects\": [\n        \"Fails for n=0 because d.max() is called on an empty array.\",\n        \"Uses O(n^2 r) time with a Python row loop.\",\n        \"Documentation overclaims ~1e-15 relative accuracy.\"\n      ],\n      \"summary\": \"Correct only for integer-valued dates; truncating real dates is a major correctness bug. Also unnecessarily quadratic in time.\",\n      \"confidence\": 0.9\n    },\n    \"M\": {\n      \"correctness\": 0,\n      \"numerics\": 0,\n      \"clarity\": 0,\n      \"efficiency\": 0,\n      \"overall\": 0,\n      \"defect_level\": \"critical\",\n      \"major_defects\": [\n        \"No code submitted\"\n      ],\n      \"minor_defects\": [],\n      \"summary\": \"No submission.\",\n      \"confidence\": 1.0\n    }\n  },\n  \"ranking\": [\n    [\"A\", \"F\"],\n    [\"B\", \"C\", \"I\"],\n    [\"K\"],\n    [\"E\", \"J\"],\n    [\"G\"],\n    [\"D\"],\n    [\"L\"],\n    [\"H\", \"M\"]\n  ],\n  \"notes\": \"A/F are the strongest O(nr) recurrence solutions; B/C/I/K are also correct with minor edge-case caveats. E/G/J are correct but O(n^2) in time. D has a serious numerical cancellation issue for phi near 1, and L incorrectly truncates real dates to integers.\"\n}"
+}

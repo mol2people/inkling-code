@@ -1,0 +1,291 @@
+{
+  "judge": "deepseek",
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+  "question_key": "testset2/python/02",
+  "repeat": 2,
+  "timestamp_utc": "2026-12-15T13:05:44.748438+00:00",
+  "parse_try": 2,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 7,
+        "numerics": 5,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 60,
+        "defect_level": "major",
+        "major_defects": [
+          "Direct residual y_i - q*y_{i-1} suffers cancellation near phi=1, violating the 1e-12 relative accuracy requirement when the amplified residual term dominates S"
+        ],
+        "minor_defects": [
+          "Casts t to float64, risking gap precision for very large integer t",
+          "Uses log1p(phi-1) for all phi, which is inaccurate for very small phi (effect negligible)"
+        ],
+        "summary": "Correct formula and scaling, but direct residual computation fails the near-phi=1 accuracy requirement and t is cast to float.",
+        "confidence": 0.9
+      },
+      "B": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 92,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "No docstring; comments only",
+          "Stable residual form for phi=0 can drop negligible tiny y_i when y_i << y_{i-1} (harmless for S)"
+        ],
+        "summary": "Correct vectorized solution with exact power-of-two scaling and stable residuals; minor clarity/documentation gaps.",
+        "confidence": 0.93
+      },
+      "C": {
+        "correctness": 8,
+        "numerics": 5,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 65,
+        "defect_level": "major",
+        "major_defects": [
+          "Direct residual y_i - q*y_{i-1} suffers cancellation near phi=1, violating the 1e-12 relative accuracy requirement when the amplified residual term dominates S"
+        ],
+        "minor_defects": [
+          "Uses math.log(phi) rather than log1p near phi=1"
+        ],
+        "summary": "Correct formula and edge cases with fsum, but direct residual computation fails the near-phi=1 accuracy requirement.",
+        "confidence": 0.9
+      },
+      "D": {
+        "correctness": 7,
+        "numerics": 5,
+        "clarity": 9,
+        "efficiency": 6,
+        "overall": 55,
+        "defect_level": "major",
+        "major_defects": [
+          "Direct residual y_i - q*y_{i-1} suffers cancellation near phi=1, violating the 1e-12 relative accuracy requirement when the amplified residual term dominates S"
+        ],
+        "minor_defects": [
+          "Python loop O(n) is slower than vectorized alternatives",
+          "Naive sum_log_den accumulation can lose accuracy for very large n",
+          "Uses np.log(phi) rather than log1p near phi=1"
+        ],
+        "summary": "Correct log-space formula and edge cases, but direct residual computation fails the near-phi=1 accuracy requirement and the Python loop is slower.",
+        "confidence": 0.9
+      },
+      "E": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 89,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Casts t to float64, risking gap precision for very large integer t",
+          "Uses np.log(phi) rather than log1p near phi=1"
+        ],
+        "summary": "Correct log-space vectorized solution with stable residuals; minor t-casting and log(phi) robustness issues.",
+        "confidence": 0.9
+      },
+      "F": {
+        "correctness": 8,
+        "numerics": 5,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 65,
+        "defect_level": "major",
+        "major_defects": [
+          "Direct residual y_i - q*y_{i-1} suffers cancellation near phi=1, violating the 1e-12 relative accuracy requirement when the amplified residual term dominates S"
+        ],
+        "minor_defects": [
+          "Uses log1p(phi-1) for all phi, which is inaccurate for very small phi (effect negligible)"
+        ],
+        "summary": "Correct formula and edge cases with fsum, but direct residual computation fails the near-phi=1 accuracy requirement.",
+        "confidence": 0.9
+      },
+      "G": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 95,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Robust vectorized implementation with exact power-of-two scaling, stable residuals, and accurate log1p/expm1 handling near phi=1.",
+        "confidence": 0.95
+      },
+      "H": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 90,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Uses log1p(phi-1) for all phi, which is inaccurate for very small phi (effect negligible)",
+          "No docstring"
+        ],
+        "summary": "Correct vectorized solution with stable residuals and clever residual-based scaling; minor small-phi log1p wart.",
+        "confidence": 0.9
+      },
+      "I": {
+        "correctness": 10,
+        "numerics": 8,
+        "clarity": 8,
+        "efficiency": 6,
+        "overall": 82,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Python loop O(n) is slower than vectorized alternatives",
+          "Naive summation in sum_log_d and _logsumexp can lose accuracy for very large n",
+          "Casts t to float64, risking gap precision for very large integer t",
+          "Uses math.log(phi) rather than log1p near phi=1"
+        ],
+        "summary": "Numerically careful FMA-based log-space solution, but slower and with naive summations and minor t/log(phi) robustness issues.",
+        "confidence": 0.88
+      },
+      "J": {
+        "correctness": 8,
+        "numerics": 5,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 64,
+        "defect_level": "major",
+        "major_defects": [
+          "Direct residual y_i - q*y_{i-1} suffers cancellation near phi=1, violating the 1e-12 relative accuracy requirement when the amplified residual term dominates S"
+        ],
+        "minor_defects": [
+          "Uses log1p(phi-1) for all phi, which is inaccurate for very small phi (effect negligible)"
+        ],
+        "summary": "Correct log-space formula and edge cases, but direct residual computation fails the near-phi=1 accuracy requirement.",
+        "confidence": 0.9
+      },
+      "K": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "L": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 91,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Uses np.log(phi) rather than log1p for phi near 1",
+          "No docstring"
+        ],
+        "summary": "Correct vectorized solution with exact scaling and stable near-1 residuals; relies on libm log accuracy near phi=1.",
+        "confidence": 0.9
+      },
+      "M": {
+        "correctness": 8,
+        "numerics": 5,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 63,
+        "defect_level": "major",
+        "major_defects": [
+          "Direct residual y_i - q*y_{i-1} suffers cancellation near phi=1, violating the 1e-12 relative accuracy requirement when the amplified residual term dominates S"
+        ],
+        "minor_defects": [
+          "Uses math.log(phi) rather than log1p near phi=1"
+        ],
+        "summary": "Correct log-space formula and edge cases, but direct residual computation fails the near-phi=1 accuracy requirement.",
+        "confidence": 0.9
+      }
+    },
+    "ranking": [
+      [
+        "G"
+      ],
+      [
+        "B"
+      ],
+      [
+        "L"
+      ],
+      [
+        "H"
+      ],
+      [
+        "E"
+      ],
+      [
+        "I"
+      ],
+      [
+        "C",
+        "F"
+      ],
+      [
+        "J"
+      ],
+      [
+        "M"
+      ],
+      [
+        "A"
+      ],
+      [
+        "D"
+      ],
+      [
+        "K"
+      ]
+    ],
+    "notes": "Candidates using direct y_i - q*y_{i-1} residuals fail the near-phi=1 accuracy requirement in cases where the amplified residual term dominates S; stable residual forms or FMA are required."
+  },
+  "transport": {
+    "latency_s": 366.04568433761597,
+    "model_requested": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "model_returned": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "litellm_model_name": "hosted_vllm/deepseek-ai/DeepSeek-V4.1-Flash",
+    "usage": {
+      "completion_tokens": 58112,
+      "prompt_tokens": 7613,
+      "total_tokens": 65725,
+      "completion_tokens_details": {
+        "reasoning_tokens": 55937
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 7552,
+        "created_cache_tokens": 0
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.034899006",
+      "x-litellm-response-cost-original": "0.034899006",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "9.149999999999999e-06",
+      "x-litellm-response-cost-output": "0.0348672",
+      "x-litellm-response-cost-cache-read": "2.2656e-05",
+      "x-litellm-response-cost-reasoning": "0.0335622",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "59",
+      "x-ratelimit-model_per_key-limit-requests": "60",
+      "x-ratelimit-model_per_key-remaining-tokens": "19999",
+      "x-ratelimit-model_per_key-limit-tokens": "20000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "4",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "6"
+    }
+  },
+  "raw_content": "{\n  \"samples\": {\n    \"A\": {\n      \"correctness\": 7,\n      \"numerics\": 5,\n      \"clarity\": 9,\n      \"efficiency\": 9,\n      \"overall\": 60,\n      \"defect_level\": \"major\",\n      \"major_defects\": [\n        \"Direct residual y_i - q*y_{i-1} suffers cancellation near phi=1, violating the 1e-12 relative accuracy requirement when the amplified residual term dominates S\"\n      ],\n      \"minor_defects\": [\n        \"Casts t to float64, risking gap precision for very large integer t\",\n        \"Uses log1p(phi-1) for all phi, which is inaccurate for very small phi (effect negligible)\"\n      ],\n      \"summary\": \"Correct formula and scaling, but direct residual computation fails the near-phi=1 accuracy requirement and t is cast to float.\",\n      \"confidence\": 0.9\n    },\n    \"B\": {\n      \"correctness\": 10,\n      \"numerics\": 9,\n      \"clarity\": 8,\n      \"efficiency\": 9,\n      \"overall\": 92,\n      \"defect_level\": \"none\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"No docstring; comments only\",\n        \"Stable residual form for phi=0 can drop negligible tiny y_i when y_i << y_{i-1} (harmless for S)\"\n      ],\n      \"summary\": \"Correct vectorized solution with exact power-of-two scaling and stable residuals; minor clarity/documentation gaps.\",\n      \"confidence\": 0.93\n    },\n    \"C\": {\n      \"correctness\": 8,\n      \"numerics\": 5,\n      \"clarity\": 9,\n      \"efficiency\": 9,\n      \"overall\": 65,\n      \"defect_level\": \"major\",\n      \"major_defects\": [\n        \"Direct residual y_i - q*y_{i-1} suffers cancellation near phi=1, violating the 1e-12 relative accuracy requirement when the amplified residual term dominates S\"\n      ],\n      \"minor_defects\": [\n        \"Uses math.log(phi) rather than log1p near phi=1\"\n      ],\n      \"summary\": \"Correct formula and edge cases with fsum, but direct residual computation fails the near-phi=1 accuracy requirement.\",\n      \"confidence\": 0.9\n    },\n    \"D\": {\n      \"correctness\": 7,\n      \"numerics\": 5,\n      \"clarity\": 9,\n      \"efficiency\": 6,\n      \"overall\": 55,\n      \"defect_level\": \"major\",\n      \"major_defects\": [\n        \"Direct residual y_i - q*y_{i-1} suffers cancellation near phi=1, violating the 1e-12 relative accuracy requirement when the amplified residual term dominates S\"\n      ],\n      \"minor_defects\": [\n        \"Python loop O(n) is slower than vectorized alternatives\",\n        \"Naive sum_log_den accumulation can lose accuracy for very large n\",\n        \"Uses np.log(phi) rather than log1p near phi=1\"\n      ],\n      \"summary\": \"Correct log-space formula and edge cases, but direct residual computation fails the near-phi=1 accuracy requirement and the Python loop is slower.\",\n      \"confidence\": 0.9\n    },\n    \"E\": {\n      \"correctness\": 10,\n      \"numerics\": 9,\n      \"clarity\": 9,\n      \"efficiency\": 9,\n      \"overall\": 89,\n      \"defect_level\": \"minor\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"Casts t to float64, risking gap precision for very large integer t\",\n        \"Uses np.log(phi) rather than log1p near phi=1\"\n      ],\n      \"summary\": \"Correct log-space vectorized solution with stable residuals; minor t-casting and log(phi) robustness issues.\",\n      \"confidence\": 0.9\n    },\n    \"F\": {\n      \"correctness\": 8,\n      \"numerics\": 5,\n      \"clarity\": 9,\n      \"efficiency\": 9,\n      \"overall\": 65,\n      \"defect_level\": \"major\",\n      \"major_defects\": [\n        \"Direct residual y_i - q*y_{i-1} suffers cancellation near phi=1, violating the 1e-12 relative accuracy requirement when the amplified residual term dominates S\"\n      ],\n      \"minor_defects\": [\n        \"Uses log1p(phi-1) for all phi, which is inaccurate for very small phi (effect negligible)\"\n      ],\n      \"summary\": \"Correct formula and edge cases with fsum, but direct residual computation fails the near-phi=1 accuracy requirement.\",\n      \"confidence\": 0.9\n    },\n    \"G\": {\n      \"correctness\": 10,\n      \"numerics\": 10,\n      \"clarity\": 9,\n      \"efficiency\": 9,\n      \"overall\": 95,\n      \"defect_level\": \"none\",\n      \"major_defects\": [],\n      \"minor_defects\": [],\n      \"summary\": \"Robust vectorized implementation with exact power-of-two scaling, stable residuals, and accurate log1p/expm1 handling near phi=1.\",\n      \"confidence\": 0.95\n    },\n    \"H\": {\n      \"correctness\": 10,\n      \"numerics\": 9,\n      \"clarity\": 8,\n      \"efficiency\": 9,\n      \"overall\": 90,\n      \"defect_level\": \"minor\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"Uses log1p(phi-1) for all phi, which is inaccurate for very small phi (effect negligible)\",\n        \"No docstring\"\n      ],\n      \"summary\": \"Correct vectorized solution with stable residuals and clever residual-based scaling; minor small-phi log1p wart.\",\n      \"confidence\": 0.9\n    },\n    \"I\": {\n      \"correctness\": 10,\n      \"numerics\": 8,\n      \"clarity\": 8,\n      \"efficiency\": 6,\n      \"overall\": 82,\n      \"defect_level\": \"minor\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"Python loop O(n) is slower than vectorized alternatives\",\n        \"Naive summation in sum_log_d and _logsumexp can lose accuracy for very large n\",\n        \"Casts t to float64, risking gap precision for very large integer t\",\n        \"Uses math.log(phi) rather than log1p near phi=1\"\n      ],\n      \"summary\": \"Numerically careful FMA-based log-space solution, but slower and with naive summations and minor t/log(phi) robustness issues.\",\n      \"confidence\": 0.88\n    },\n    \"J\": {\n      \"correctness\": 8,\n      \"numerics\": 5,\n      \"clarity\": 9,\n      \"efficiency\": 9,\n      \"overall\": 64,\n      \"defect_level\": \"major\",\n      \"major_defects\": [\n        \"Direct residual y_i - q*y_{i-1} suffers cancellation near phi=1, violating the 1e-12 relative accuracy requirement when the amplified residual term dominates S\"\n      ],\n      \"minor_defects\": [\n        \"Uses log1p(phi-1) for all phi, which is inaccurate for very small phi (effect negligible)\"\n      ],\n      \"summary\": \"Correct log-space formula and edge cases, but direct residual computation fails the near-phi=1 accuracy requirement.\",\n      \"confidence\": 0.9\n    },\n    \"K\": {\n      \"correctness\": 0,\n      \"numerics\": 0,\n      \"clarity\": 0,\n      \"efficiency\": 0,\n      \"overall\": 0,\n      \"defect_level\": \"critical\",\n      \"major_defects\": [\n        \"No code submitted\"\n      ],\n      \"minor_defects\": [],\n      \"summary\": \"No submission.\",\n      \"confidence\": 1.0\n    },\n    \"L\": {\n      \"correctness\": 10,\n      \"numerics\": 9,\n      \"clarity\": 8,\n      \"efficiency\": 9,\n      \"overall\": 91,\n      \"defect_level\": \"minor\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"Uses np.log(phi) rather than log1p for phi near 1\",\n        \"No docstring\"\n      ],\n      \"summary\": \"Correct vectorized solution with exact scaling and stable near-1 residuals; relies on libm log accuracy near phi=1.\",\n      \"confidence\": 0.9\n    },\n    \"M\": {\n      \"correctness\": 8,\n      \"numerics\": 5,\n      \"clarity\": 9,\n      \"efficiency\": 9,\n      \"overall\": 63,\n      \"defect_level\": \"major\",\n      \"major_defects\": [\n        \"Direct residual y_i - q*y_{i-1} suffers cancellation near phi=1, violating the 1e-12 relative accuracy requirement when the amplified residual term dominates S\"\n      ],\n      \"minor_defects\": [\n        \"Uses math.log(phi) rather than log1p near phi=1\"\n      ],\n      \"summary\": \"Correct log-space formula and edge cases, but direct residual computation fails the near-phi=1 accuracy requirement.\",\n      \"confidence\": 0.9\n    }\n  },\n  \"ranking\": [\n    [\"G\"],\n    [\"B\"],\n    [\"L\"],\n    [\"H\"],\n    [\"E\"],\n    [\"I\"],\n    [\"C\", \"F\"],\n    [\"J\"],\n    [\"M\"],\n    [\"A\"],\n    [\"D\"],\n    [\"K\"]\n  ],\n  \"notes\": \"Candidates using direct y_i - q*y_{i-1} residuals fail the near-phi=1 accuracy requirement in cases where the amplified residual term dominates S; stable residual forms or FMA are required.\"\n}"
+}

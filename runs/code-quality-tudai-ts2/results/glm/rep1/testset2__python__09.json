@@ -1,0 +1,270 @@
+{
+  "judge": "glm",
+  "model": "zai-org/GLM-5.3",
+  "question_key": "testset2/python/09",
+  "repeat": 1,
+  "timestamp_utc": "2026-12-15T12:34:02.485657+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "B": {
+        "correctness": 4,
+        "numerics": 7,
+        "clarity": 8,
+        "efficiency": 8,
+        "overall": 38,
+        "defect_level": "major",
+        "major_defects": [
+          "Backward pass is not RTS: gain uses S[k+1]=P_p+noise and the innovation y[k+1]-m_p[k+1], i.e. conditions only on the next observation, and variance update P_f + L^2*P_p has the wrong sign, so means and variances are wrong for n>=2."
+        ],
+        "minor_defects": [
+          "Filtered/RTS arrays m_p/P_p stored but the smoother never uses smoothed quantities"
+        ],
+        "summary": "Forward Kalman filter with Joseph form and stable expm1 noise is correct, but the smoother is a one-step fixed-lag update rather than Rauch-Tung-Striebel, producing incorrect results for any n>=2. Numerics of the forward pass are sound.",
+        "confidence": 0.95
+      },
+      "C": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "D": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 92,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct scalar Kalman filter with Joseph-form updates and a proper RTS backward pass; q and var*(1-q^2) are computed via log1p/expm1 so the phi-within-1e-13-of-1 regime stays cancellation-free. O(n) time/memory, variances clipped at zero, inputs preserved.",
+        "confidence": 0.95
+      },
+      "E": {
+        "correctness": 6,
+        "numerics": 5,
+        "clarity": 6,
+        "efficiency": 3,
+        "overall": 42,
+        "defect_level": "major",
+        "major_defects": [
+          "Mandated Kalman/RTS results are computed then discarded; outputs come from full O(n^2)-memory Gaussian conditioning whose solve is ill-conditioned when noise<<var or phi~1, likely breaching the 1e-6 relative tolerance.",
+          "Covariance built with an O(n^3) triple loop."
+        ],
+        "minor_defects": [
+          "Dead filter/smoother code wastes work",
+          "No complexity statement"
+        ],
+        "summary": "Mathematically exact joint-Gaussian conditioning gives right answers in exact arithmetic, but it violates the required KF/RTS method, is O(n^2)-O(n^3), and loses precision through ill-conditioned solves and cancellation on the covariance diagonal in the stressed small-noise/near-phi-1 regimes. The Kalman/RTS code present is never used for the returned values.",
+        "confidence": 0.8
+      },
+      "F": {
+        "correctness": 8,
+        "numerics": 6,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 66,
+        "defect_level": "major",
+        "major_defects": [
+          "1-q^2 formed as var*(1-q)*(1+q) with q=phi**gap: q's own rounding (~1e-16 absolute near 1) gives ~5e-4 relative error in the process noise when phi is within 1e-13 of 1, which can propagate to posterior variances well above the 1e-6 relative tolerance (e.g. var=O(1), noise=1e-12)."
+        ],
+        "minor_defects": [
+          "Docstring claims stability 'far below 1e-6' in exactly the regime where cancellation occurs"
+        ],
+        "summary": "Algorithm, API, Joseph form, and RTS pass are all correct and efficient, but the process noise is computed from q itself rather than expm1(2*log q), losing about three digits of relative accuracy in the explicitly required phi-near-1 regime. Correct for typical inputs but can breach the stated tolerance.",
+        "confidence": 0.75
+      },
+      "G": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 93,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Clean, fully correct Kalman filter with Joseph-form updates and RTS smoother; log1p/expm1 give q and var*(1-q^2) full relative accuracy even with phi within 1e-13 of 1. O(n) time and memory, variances clipped at zero, edge case n=1 handled.",
+        "confidence": 0.95
+      },
+      "H": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 92,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "Backward pass recomputes q per step instead of storing it (trivial redundancy)"
+        ],
+        "summary": "Correct filter and RTS smoother with stable log1p/expm1 construction of q and 1-q^2, Joseph-form updates, and zero clipping. O(n) throughout; handles n=1 and the phi-near-1 regime accurately.",
+        "confidence": 0.95
+      },
+      "I": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "J": {
+        "correctness": 8,
+        "numerics": 6,
+        "clarity": 8,
+        "efficiency": 8,
+        "overall": 64,
+        "defect_level": "major",
+        "major_defects": [
+          "Process noise var*(1-q*q) computed by direct subtraction from q=exp(gap*log phi): q's rounding near 1 gives ~5e-4 relative error in 1-q^2 when phi is within 1e-13 of 1, potentially breaching the 1e-6 tolerance in small-noise regimes."
+        ],
+        "minor_defects": [],
+        "summary": "Correct Kalman filter (Joseph form) and RTS smoother with the right API and O(n) cost, but the cancellation-prone 1-q^2 computation forfeits accuracy exactly in the stressed phi-near-1 case the spec calls out. Should use expm1(2*gap*log phi).",
+        "confidence": 0.75
+      },
+      "K": {
+        "correctness": 8,
+        "numerics": 6,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 65,
+        "defect_level": "major",
+        "major_defects": [
+          "1-q*q computed directly from q=phi**gap loses ~3-4 relative digits when phi is within 1e-13 of 1, so posterior variances can exceed the required 1e-6 relative error for small noise."
+        ],
+        "minor_defects": [],
+        "summary": "Algorithmically correct filter/smoother with Joseph form and proper RTS pass, but the direct 1-q^2 subtraction is numerically inadequate for the specified phi-near-1 regime. An expm1-based noise computation is needed for the tolerance guarantee.",
+        "confidence": 0.75
+      },
+      "L": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 8,
+        "overall": 90,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "Redundant per-step max(...,0) clamps on intermediate covariances",
+          "Scalar loops for q/q2 could be vectorized (immaterial at O(n))"
+        ],
+        "summary": "Correct Kalman filter with Joseph-form updates and RTS smoother; q^2 and var*(1-q^2) are both obtained via exp/expm1 of 2*gap*log(phi), giving full relative accuracy in the phi-near-1 regime. O(n) time/memory with zero-clipped output variances.",
+        "confidence": 0.95
+      },
+      "M": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 91,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "Odd unnecessary conversion of integer t to int64 before differencing (harmless for day-scale times, but could overflow for extreme integer inputs)"
+        ],
+        "summary": "Correct and numerically robust filter/RTS implementation using log1p and expm1 for q and 1-q^2, Joseph-form updates, and zero clipping, in O(n). Only blemish is a pointless integer-dtype detour for t.",
+        "confidence": 0.9
+      }
+    },
+    "ranking": [
+      [
+        "G"
+      ],
+      [
+        "D",
+        "H"
+      ],
+      [
+        "M"
+      ],
+      [
+        "L"
+      ],
+      [
+        "F"
+      ],
+      [
+        "K",
+        "J"
+      ],
+      [
+        "E"
+      ],
+      [
+        "B"
+      ],
+      [
+        "A",
+        "C",
+        "I"
+      ]
+    ],
+    "notes": "D, G, H, L, M are all correct and use expm1(2*gap*log phi) for the process noise, which is essential for the phi-within-1e-13-of-1 tolerance; F, J, K compute 1-q^2 from q directly and lose ~3-4 relative digits there. B's smoother is not RTS (uses only the next observation and adds variance); E discards its Kalman/RTS results in favor of ill-conditioned full-matrix conditioning, violating the mandated method."
+  },
+  "transport": {
+    "latency_s": 244.71854090690613,
+    "model_requested": "zai-org/GLM-5.3",
+    "model_returned": "zai-org/GLM-5.3",
+    "litellm_model_name": "hosted_vllm/zai-org/GLM-5.3",
+    "usage": {
+      "completion_tokens": 14356,
+      "prompt_tokens": 7648,
+      "total_tokens": 22004,
+      "completion_tokens_details": {
+        "reasoning_tokens": 12406
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 7616,
+        "created_cache_tokens": 0
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.06519136",
+      "x-litellm-response-cost-original": "0.06519136",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "4.479999999999979e-05",
+      "x-litellm-response-cost-output": "0.0631664",
+      "x-litellm-response-cost-cache-read": "0.00198016",
+      "x-litellm-response-cost-reasoning": "0.0545864",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "17",
+      "x-ratelimit-model_per_key-limit-requests": "20",
+      "x-ratelimit-model_per_key-remaining-tokens": "5997",
+      "x-ratelimit-model_per_key-limit-tokens": "6000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "1",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "4"
+    }
+  },
+  "raw_content": "{\"samples\":{\"A\":{\"correctness\":0,\"numerics\":0,\"clarity\":0,\"efficiency\":0,\"overall\":0,\"defect_level\":\"critical\",\"major_defects\":[\"No code submitted\"],\"minor_defects\":[],\"summary\":\"No submission.\",\"confidence\":1.0},\"B\":{\"correctness\":4,\"numerics\":7,\"clarity\":8,\"efficiency\":8,\"overall\":38,\"defect_level\":\"major\",\"major_defects\":[\"Backward pass is not RTS: gain uses S[k+1]=P_p+noise and the innovation y[k+1]-m_p[k+1], i.e. conditions only on the next observation, and variance update P_f + L^2*P_p has the wrong sign, so means and variances are wrong for n>=2.\"],\"minor_defects\":[\"Filtered/RTS arrays m_p/P_p stored but the smoother never uses smoothed quantities\"],\"summary\":\"Forward Kalman filter with Joseph form and stable expm1 noise is correct, but the smoother is a one-step fixed-lag update rather than Rauch-Tung-Striebel, producing incorrect results for any n>=2. Numerics of the forward pass are sound.\",\"confidence\":0.95},\"C\":{\"correctness\":0,\"numerics\":0,\"clarity\":0,\"efficiency\":0,\"overall\":0,\"defect_level\":\"critical\",\"major_defects\":[\"No code submitted\"],\"minor_defects\":[],\"summary\":\"No submission.\",\"confidence\":1.0},\"D\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":92,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct scalar Kalman filter with Joseph-form updates and a proper RTS backward pass; q and var*(1-q^2) are computed via log1p/expm1 so the phi-within-1e-13-of-1 regime stays cancellation-free. O(n) time/memory, variances clipped at zero, inputs preserved.\",\"confidence\":0.95},\"E\":{\"correctness\":6,\"numerics\":5,\"clarity\":6,\"efficiency\":3,\"overall\":42,\"defect_level\":\"major\",\"major_defects\":[\"Mandated Kalman/RTS results are computed then discarded; outputs come from full O(n^2)-memory Gaussian conditioning whose solve is ill-conditioned when noise<<var or phi~1, likely breaching the 1e-6 relative tolerance.\",\"Covariance built with an O(n^3) triple loop.\"],\"minor_defects\":[\"Dead filter/smoother code wastes work\",\"No complexity statement\"],\"summary\":\"Mathematically exact joint-Gaussian conditioning gives right answers in exact arithmetic, but it violates the required KF/RTS method, is O(n^2)-O(n^3), and loses precision through ill-conditioned solves and cancellation on the covariance diagonal in the stressed small-noise/near-phi-1 regimes. The Kalman/RTS code present is never used for the returned values.\",\"confidence\":0.8},\"F\":{\"correctness\":8,\"numerics\":6,\"clarity\":9,\"efficiency\":9,\"overall\":66,\"defect_level\":\"major\",\"major_defects\":[\"1-q^2 formed as var*(1-q)*(1+q) with q=phi**gap: q's own rounding (~1e-16 absolute near 1) gives ~5e-4 relative error in the process noise when phi is within 1e-13 of 1, which can propagate to posterior variances well above the 1e-6 relative tolerance (e.g. var=O(1), noise=1e-12).\"],\"minor_defects\":[\"Docstring claims stability 'far below 1e-6' in exactly the regime where cancellation occurs\"],\"summary\":\"Algorithm, API, Joseph form, and RTS pass are all correct and efficient, but the process noise is computed from q itself rather than expm1(2*log q), losing about three digits of relative accuracy in the explicitly required phi-near-1 regime. Correct for typical inputs but can breach the stated tolerance.\",\"confidence\":0.75},\"G\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":93,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Clean, fully correct Kalman filter with Joseph-form updates and RTS smoother; log1p/expm1 give q and var*(1-q^2) full relative accuracy even with phi within 1e-13 of 1. O(n) time and memory, variances clipped at zero, edge case n=1 handled.\",\"confidence\":0.95},\"H\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":92,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"Backward pass recomputes q per step instead of storing it (trivial redundancy)\"],\"summary\":\"Correct filter and RTS smoother with stable log1p/expm1 construction of q and 1-q^2, Joseph-form updates, and zero clipping. O(n) throughout; handles n=1 and the phi-near-1 regime accurately.\",\"confidence\":0.95},\"I\":{\"correctness\":0,\"numerics\":0,\"clarity\":0,\"efficiency\":0,\"overall\":0,\"defect_level\":\"critical\",\"major_defects\":[\"No code submitted\"],\"minor_defects\":[],\"summary\":\"No submission.\",\"confidence\":1.0},\"J\":{\"correctness\":8,\"numerics\":6,\"clarity\":8,\"efficiency\":8,\"overall\":64,\"defect_level\":\"major\",\"major_defects\":[\"Process noise var*(1-q*q) computed by direct subtraction from q=exp(gap*log phi): q's rounding near 1 gives ~5e-4 relative error in 1-q^2 when phi is within 1e-13 of 1, potentially breaching the 1e-6 tolerance in small-noise regimes.\"],\"minor_defects\":[],\"summary\":\"Correct Kalman filter (Joseph form) and RTS smoother with the right API and O(n) cost, but the cancellation-prone 1-q^2 computation forfeits accuracy exactly in the stressed phi-near-1 case the spec calls out. Should use expm1(2*gap*log phi).\",\"confidence\":0.75},\"K\":{\"correctness\":8,\"numerics\":6,\"clarity\":8,\"efficiency\":9,\"overall\":65,\"defect_level\":\"major\",\"major_defects\":[\"1-q*q computed directly from q=phi**gap loses ~3-4 relative digits when phi is within 1e-13 of 1, so posterior variances can exceed the required 1e-6 relative error for small noise.\"],\"minor_defects\":[],\"summary\":\"Algorithmically correct filter/smoother with Joseph form and proper RTS pass, but the direct 1-q^2 subtraction is numerically inadequate for the specified phi-near-1 regime. An expm1-based noise computation is needed for the tolerance guarantee.\",\"confidence\":0.75},\"L\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":8,\"overall\":90,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"Redundant per-step max(...,0) clamps on intermediate covariances\",\"Scalar loops for q/q2 could be vectorized (immaterial at O(n))\"],\"summary\":\"Correct Kalman filter with Joseph-form updates and RTS smoother; q^2 and var*(1-q^2) are both obtained via exp/expm1 of 2*gap*log(phi), giving full relative accuracy in the phi-near-1 regime. O(n) time/memory with zero-clipped output variances.\",\"confidence\":0.95},\"M\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":9,\"overall\":91,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"Odd unnecessary conversion of integer t to int64 before differencing (harmless for day-scale times, but could overflow for extreme integer inputs)\"],\"summary\":\"Correct and numerically robust filter/RTS implementation using log1p and expm1 for q and 1-q^2, Joseph-form updates, and zero clipping, in O(n). Only blemish is a pointless integer-dtype detour for t.\",\"confidence\":0.9}},\"ranking\":[[\"G\"],[\"D\",\"H\"],[\"M\"],[\"L\"],[\"F\"],[\"K\",\"J\"],[\"E\"],[\"B\"],[\"A\",\"C\",\"I\"]],\"notes\":\"D, G, H, L, M are all correct and use expm1(2*gap*log phi) for the process noise, which is essential for the phi-within-1e-13-of-1 tolerance; F, J, K compute 1-q^2 from q directly and lose ~3-4 relative digits there. B's smoother is not RTS (uses only the next observation and adds variance); E discards its Kalman/RTS results in favor of ill-conditioned full-matrix conditioning, violating the mandated method.\"}"
+}

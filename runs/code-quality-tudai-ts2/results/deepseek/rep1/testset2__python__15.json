@@ -1,0 +1,261 @@
+{
+  "judge": "deepseek",
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+  "question_key": "testset2/python/15",
+  "repeat": 1,
+  "timestamp_utc": "2026-12-15T12:38:48.652501+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 92,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Cholesky-failure fallback perturbs X^T X by adding eps*scale, slightly changing the normal equations in ill-conditioned cases."
+        ],
+        "summary": "Correct Cholesky-based HC3 implementation avoiding explicit inverse; only a defensive fallback slightly perturbs the Gram matrix on factorization failure.",
+        "confidence": 0.95
+      },
+      "B": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 8,
+        "overall": 91,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Manual Python triangular solves are slower than LAPACK solves for large p."
+        ],
+        "summary": "Correct and numerically sound Cholesky implementation without explicit inverse; manual triangular loops are the only efficiency wart.",
+        "confidence": 0.95
+      },
+      "C": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 90,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Forms the explicit (X^T X)^-1 matrix via Cholesky solves; docstring misnames HC3."
+        ],
+        "summary": "Correct HC3 sandwich using Cholesky-derived inverse; minor documentation and explicit-inverse-matrix style issues.",
+        "confidence": 0.93
+      },
+      "D": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 8,
+        "overall": 89,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Forms explicit inverse via Cholesky; manual triangular loops; y is not raveled."
+        ],
+        "summary": "Correct Cholesky-based HC3 implementation, but forms the inverse matrix and uses slower manual triangular loops.",
+        "confidence": 0.93
+      },
+      "E": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 89,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Forms explicit inverse via Cholesky; y is not raveled."
+        ],
+        "summary": "Correct HC3 implementation with Cholesky-derived inverse; minor explicit-inverse and input-shape robustness issues.",
+        "confidence": 0.93
+      },
+      "F": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 8,
+        "efficiency": 7,
+        "overall": 87,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Forms explicit inverse via Cholesky; O(p^3) Python double loop for Linv is slower than LAPACK; y is not raveled."
+        ],
+        "summary": "Correct HC3 implementation, but the explicit inverse and Python double loop make it less efficient and less clean.",
+        "confidence": 0.92
+      },
+      "G": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 91,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Uses lstsq for theta while covariance uses normal-equation Cholesky; y is not raveled."
+        ],
+        "summary": "Correct and stable HC3 implementation avoiding explicit inverse; theta via lstsq is valid but slightly inconsistent with the Cholesky covariance path.",
+        "confidence": 0.94
+      },
+      "H": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "I": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 89,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Forms explicit inverse via Cholesky."
+        ],
+        "summary": "Correct HC3 implementation using Cholesky-derived inverse; only the explicit inverse matrix is a minor style issue.",
+        "confidence": 0.93
+      },
+      "J": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 8,
+        "efficiency": 8,
+        "overall": 88,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Docstring incorrectly describes the inverse as of L^T L and says it never forms an inverse; forms explicit inverse via Cholesky; _chol_inverse loops p times."
+        ],
+        "summary": "Correct HC3 computation, but documentation is inaccurate and the inverse is formed explicitly with repeated solves.",
+        "confidence": 0.92
+      },
+      "K": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "L": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 10,
+        "efficiency": 9,
+        "overall": 93,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Clean, correct Cholesky-based HC3 implementation that avoids forming the explicit inverse and returns all required outputs.",
+        "confidence": 0.96
+      },
+      "M": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 91,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Uses lstsq for theta while covariance uses normal-equation Cholesky; y is not raveled."
+        ],
+        "summary": "Correct and efficient HC3 implementation avoiding explicit inverse; theta via lstsq is valid but slightly inconsistent with the Cholesky covariance path.",
+        "confidence": 0.94
+      }
+    },
+    "ranking": [
+      [
+        "L"
+      ],
+      [
+        "A"
+      ],
+      [
+        "B",
+        "G",
+        "M"
+      ],
+      [
+        "C"
+      ],
+      [
+        "D",
+        "E",
+        "I"
+      ],
+      [
+        "J"
+      ],
+      [
+        "F"
+      ],
+      [
+        "H",
+        "K"
+      ]
+    ],
+    "notes": "All non-empty submissions are mathematically correct; differences are minor style/efficiency issues and whether the Cholesky-derived inverse is formed explicitly."
+  },
+  "transport": {
+    "latency_s": 99.6611557006836,
+    "model_requested": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "model_returned": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "litellm_model_name": "hosted_vllm/deepseek-ai/DeepSeek-V4.1-Flash",
+    "usage": {
+      "completion_tokens": 16589,
+      "prompt_tokens": 6081,
+      "total_tokens": 22670,
+      "completion_tokens_details": {
+        "reasoning_tokens": 15309
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 704,
+        "created_cache_tokens": 5376
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.010762062",
+      "x-litellm-response-cost-original": "0.010762062",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "0.00080655",
+      "x-litellm-response-cost-output": "0.0099534",
+      "x-litellm-response-cost-cache-read": "2.112e-06",
+      "x-litellm-response-cost-reasoning": "0.0091854",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "59",
+      "x-ratelimit-model_per_key-limit-requests": "60",
+      "x-ratelimit-model_per_key-remaining-tokens": "19999",
+      "x-ratelimit-model_per_key-limit-tokens": "20000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "2",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "6"
+    }
+  },
+  "raw_content": "{\"samples\":{\"A\":{\"correctness\":10,\"numerics\":9,\"clarity\":9,\"efficiency\":9,\"overall\":92,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Cholesky-failure fallback perturbs X^T X by adding eps*scale, slightly changing the normal equations in ill-conditioned cases.\"],\"summary\":\"Correct Cholesky-based HC3 implementation avoiding explicit inverse; only a defensive fallback slightly perturbs the Gram matrix on factorization failure.\",\"confidence\":0.95},\"B\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":8,\"overall\":91,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Manual Python triangular solves are slower than LAPACK solves for large p.\"],\"summary\":\"Correct and numerically sound Cholesky implementation without explicit inverse; manual triangular loops are the only efficiency wart.\",\"confidence\":0.95},\"C\":{\"correctness\":10,\"numerics\":9,\"clarity\":9,\"efficiency\":9,\"overall\":90,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Forms the explicit (X^T X)^-1 matrix via Cholesky solves; docstring misnames HC3.\"],\"summary\":\"Correct HC3 sandwich using Cholesky-derived inverse; minor documentation and explicit-inverse-matrix style issues.\",\"confidence\":0.93},\"D\":{\"correctness\":10,\"numerics\":9,\"clarity\":9,\"efficiency\":8,\"overall\":89,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Forms explicit inverse via Cholesky; manual triangular loops; y is not raveled.\"],\"summary\":\"Correct Cholesky-based HC3 implementation, but forms the inverse matrix and uses slower manual triangular loops.\",\"confidence\":0.93},\"E\":{\"correctness\":10,\"numerics\":9,\"clarity\":9,\"efficiency\":9,\"overall\":89,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Forms explicit inverse via Cholesky; y is not raveled.\"],\"summary\":\"Correct HC3 implementation with Cholesky-derived inverse; minor explicit-inverse and input-shape robustness issues.\",\"confidence\":0.93},\"F\":{\"correctness\":10,\"numerics\":9,\"clarity\":8,\"efficiency\":7,\"overall\":87,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Forms explicit inverse via Cholesky; O(p^3) Python double loop for Linv is slower than LAPACK; y is not raveled.\"],\"summary\":\"Correct HC3 implementation, but the explicit inverse and Python double loop make it less efficient and less clean.\",\"confidence\":0.92},\"G\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":91,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Uses lstsq for theta while covariance uses normal-equation Cholesky; y is not raveled.\"],\"summary\":\"Correct and stable HC3 implementation avoiding explicit inverse; theta via lstsq is valid but slightly inconsistent with the Cholesky covariance path.\",\"confidence\":0.94},\"H\":{\"correctness\":0,\"numerics\":0,\"clarity\":0,\"efficiency\":0,\"overall\":0,\"defect_level\":\"critical\",\"major_defects\":[\"No code submitted\"],\"minor_defects\":[],\"summary\":\"No submission.\",\"confidence\":1.0},\"I\":{\"correctness\":10,\"numerics\":9,\"clarity\":9,\"efficiency\":9,\"overall\":89,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Forms explicit inverse via Cholesky.\"],\"summary\":\"Correct HC3 implementation using Cholesky-derived inverse; only the explicit inverse matrix is a minor style issue.\",\"confidence\":0.93},\"J\":{\"correctness\":10,\"numerics\":9,\"clarity\":8,\"efficiency\":8,\"overall\":88,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Docstring incorrectly describes the inverse as of L^T L and says it never forms an inverse; forms explicit inverse via Cholesky; _chol_inverse loops p times.\"],\"summary\":\"Correct HC3 computation, but documentation is inaccurate and the inverse is formed explicitly with repeated solves.\",\"confidence\":0.92},\"K\":{\"correctness\":0,\"numerics\":0,\"clarity\":0,\"efficiency\":0,\"overall\":0,\"defect_level\":\"critical\",\"major_defects\":[\"No code submitted\"],\"minor_defects\":[],\"summary\":\"No submission.\",\"confidence\":1.0},\"L\":{\"correctness\":10,\"numerics\":10,\"clarity\":10,\"efficiency\":9,\"overall\":93,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Clean, correct Cholesky-based HC3 implementation that avoids forming the explicit inverse and returns all required outputs.\",\"confidence\":0.96},\"M\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":91,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Uses lstsq for theta while covariance uses normal-equation Cholesky; y is not raveled.\"],\"summary\":\"Correct and efficient HC3 implementation avoiding explicit inverse; theta via lstsq is valid but slightly inconsistent with the Cholesky covariance path.\",\"confidence\":0.94}},\"ranking\":[[\"L\"],[\"A\"],[\"B\",\"G\",\"M\"],[\"C\"],[\"D\",\"E\",\"I\"],[\"J\"],[\"F\"],[\"H\",\"K\"]],\"notes\":\"All non-empty submissions are mathematically correct; differences are minor style/efficiency issues and whether the Cholesky-derived inverse is formed explicitly.\"}"
+}

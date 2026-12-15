@@ -1,0 +1,254 @@
+{
+  "judge": "glm",
+  "model": "zai-org/GLM-5.3",
+  "question_key": "testset2/python/15",
+  "repeat": 1,
+  "timestamp_utc": "2026-12-15T12:39:31.860048+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 90,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Jitter fallback perturbs X^T X on Cholesky failure, a path not sanctioned by the spec (though unreachable for valid full-rank inputs)"
+        ],
+        "summary": "Correct HC3 implementation using only Cholesky triangular solves, proper leverage clipping, and symmetrized cov; the eps-jitter fallback is a small unsanctioned deviation. Shapes, dtypes, and df all match the contract.",
+        "confidence": 0.9
+      },
+      "B": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 8,
+        "efficiency": 7,
+        "overall": 85,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Hand-rolled Python-loop triangular solves are correct but slower and less readable than vectorized np.linalg.solve/triangular solvers"
+        ],
+        "summary": "Fully correct HC3 with leverage via ||L^-1 x_i||^2 and cov formed as (G^-1 X^T) diag(w) (G^-1 X^T)^T without an explicit inverse. Custom substitution loops cost efficiency but not correctness.",
+        "confidence": 0.9
+      },
+      "C": {
+        "correctness": 9,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 8,
+        "overall": 82,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Materializes the explicit inverse G = S S^T despite the spec asking for it 'rather than an explicit inverse' (though it is derived from the Cholesky factor)"
+        ],
+        "summary": "Mathematically correct HC3 with all shapes and clipping right, but it forms the full (X^T X)^-1 matrix explicitly rather than applying Cholesky solves. Docstring's 'Hawkins-Cunefin 3' expansion of HC3 is a harmless naming slip.",
+        "confidence": 0.85
+      },
+      "D": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 8,
+        "efficiency": 7,
+        "overall": 84,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Python-loop forward/back substitution and explicit Ainv = T^T T formation are slower/less idiomatic than vectorized solves"
+        ],
+        "summary": "Correct HC3 sandwich, leverage, clipping, and symmetrization; theta and solves all go through the Cholesky factor. Loop-based substitution and explicit inverse-of-Gram formation are efficiency/clarity warts.",
+        "confidence": 0.9
+      },
+      "E": {
+        "correctness": 9,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 83,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Forms the explicit inverse A = solve(L.T, solve(L, I)) and uses it directly, contrary to the 'no explicit inverse' instruction"
+        ],
+        "summary": "Correct results with clean vectorized einsum leverage and sandwich, but the Gram inverse is materialized explicitly (albeit via Cholesky solves). All return shapes, clipping, symmetry, and df are right.",
+        "confidence": 0.85
+      },
+      "F": {
+        "correctness": 9,
+        "numerics": 9,
+        "clarity": 8,
+        "efficiency": 7,
+        "overall": 78,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Explicitly forms XtXinv = Linv^T Linv against the 'no explicit inverse' instruction",
+          "Double Python loop for the Cholesky-factor inverse is slow"
+        ],
+        "summary": "Correct HC3 math with proper clipping and symmetrization, but it builds the explicit inverse of both L and X^T X via nested Python loops. Numerically fine, just inefficient and mildly off-spec.",
+        "confidence": 0.85
+      },
+      "G": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 90,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Concise, fully correct HC3: lstsq for theta, Cholesky solves for leverage and the sandwich, no explicit inverse, correct clipping, symmetry, and df. Terse but accurate.",
+        "confidence": 0.9
+      },
+      "H": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "I": {
+        "correctness": 9,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 83,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Forms the explicit inverse Ainv = solve(L.T, solve(L, I)) and multiplies it into cov, contrary to the no-explicit-inverse instruction"
+        ],
+        "summary": "Correct HC3 values, leverage, clipping, and symmetrization with clear docstring; the only issue is materializing (X^T X)^-1 explicitly instead of applying triangular solves.",
+        "confidence": 0.85
+      },
+      "J": {
+        "correctness": 9,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 8,
+        "overall": 82,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Builds the explicit inverse K column-by-column (2p separate solves) and multiplies K S K, against the no-explicit-inverse instruction"
+        ],
+        "summary": "Correct HC3 with accurate complexity claims and clean structure, but the Gram inverse is formed explicitly via per-column Cholesky solves. All shapes, clipping, symmetry, and df are correct.",
+        "confidence": 0.85
+      },
+      "K": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "L": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 91,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Clean, fully correct HC3 that applies (X^T X)^-1 exclusively through Cholesky triangular solves (no explicit inverse), with correct leverage, clipping, symmetrization, shapes, and df. Best combination of spec fidelity and clarity.",
+        "confidence": 0.95
+      },
+      "M": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 90,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct HC3 using lstsq for theta and Cholesky solves for leverage and the sandwich, with honest complexity claims and no explicit inverse. All contract details (shapes, clipping, symmetry, int df) are satisfied.",
+        "confidence": 0.9
+      }
+    },
+    "ranking": [
+      [
+        "L",
+        "G",
+        "M",
+        "A"
+      ],
+      [
+        "B",
+        "D"
+      ],
+      [
+        "E",
+        "I"
+      ],
+      [
+        "C",
+        "J"
+      ],
+      [
+        "F"
+      ],
+      [
+        "H",
+        "K"
+      ]
+    ],
+    "notes": "All ten submissions that provided code are mathematically correct HC3 implementations; the main differentiator is whether (X^T X)^-1 is applied via Cholesky solves (A, B, D, G, L, M) or materialized explicitly (C, E, F, I, J), which I treated as a minor spec deviation since the inverse is still Cholesky-derived. H and K submitted nothing."
+  },
+  "transport": {
+    "latency_s": 114.21400594711304,
+    "model_requested": "zai-org/GLM-5.3",
+    "model_returned": "zai-org/GLM-5.3",
+    "litellm_model_name": "hosted_vllm/zai-org/GLM-5.3",
+    "usage": {
+      "completion_tokens": 6464,
+      "prompt_tokens": 5830,
+      "total_tokens": 12294,
+      "completion_tokens_details": {
+        "reasoning_tokens": 4900
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 704,
+        "created_cache_tokens": 5120
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.035801040000000006",
+      "x-litellm-response-cost-original": "0.035801040000000006",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "0.0071763999999999994",
+      "x-litellm-response-cost-output": "0.028441600000000004",
+      "x-litellm-response-cost-cache-read": "0.00018304",
+      "x-litellm-response-cost-reasoning": "0.021560000000000003",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "19",
+      "x-ratelimit-model_per_key-limit-requests": "20",
+      "x-ratelimit-model_per_key-remaining-tokens": "5999",
+      "x-ratelimit-model_per_key-limit-tokens": "6000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "0",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "4"
+    }
+  },
+  "raw_content": "{\"samples\":{\"A\":{\"correctness\":10,\"numerics\":9,\"clarity\":9,\"efficiency\":9,\"overall\":90,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Jitter fallback perturbs X^T X on Cholesky failure, a path not sanctioned by the spec (though unreachable for valid full-rank inputs)\"],\"summary\":\"Correct HC3 implementation using only Cholesky triangular solves, proper leverage clipping, and symmetrized cov; the eps-jitter fallback is a small unsanctioned deviation. Shapes, dtypes, and df all match the contract.\",\"confidence\":0.9},\"B\":{\"correctness\":10,\"numerics\":9,\"clarity\":8,\"efficiency\":7,\"overall\":85,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Hand-rolled Python-loop triangular solves are correct but slower and less readable than vectorized np.linalg.solve/triangular solvers\"],\"summary\":\"Fully correct HC3 with leverage via ||L^-1 x_i||^2 and cov formed as (G^-1 X^T) diag(w) (G^-1 X^T)^T without an explicit inverse. Custom substitution loops cost efficiency but not correctness.\",\"confidence\":0.9},\"C\":{\"correctness\":9,\"numerics\":9,\"clarity\":9,\"efficiency\":8,\"overall\":82,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Materializes the explicit inverse G = S S^T despite the spec asking for it 'rather than an explicit inverse' (though it is derived from the Cholesky factor)\"],\"summary\":\"Mathematically correct HC3 with all shapes and clipping right, but it forms the full (X^T X)^-1 matrix explicitly rather than applying Cholesky solves. Docstring's 'Hawkins-Cunefin 3' expansion of HC3 is a harmless naming slip.\",\"confidence\":0.85},\"D\":{\"correctness\":10,\"numerics\":9,\"clarity\":8,\"efficiency\":7,\"overall\":84,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Python-loop forward/back substitution and explicit Ainv = T^T T formation are slower/less idiomatic than vectorized solves\"],\"summary\":\"Correct HC3 sandwich, leverage, clipping, and symmetrization; theta and solves all go through the Cholesky factor. Loop-based substitution and explicit inverse-of-Gram formation are efficiency/clarity warts.\",\"confidence\":0.9},\"E\":{\"correctness\":9,\"numerics\":9,\"clarity\":9,\"efficiency\":9,\"overall\":83,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Forms the explicit inverse A = solve(L.T, solve(L, I)) and uses it directly, contrary to the 'no explicit inverse' instruction\"],\"summary\":\"Correct results with clean vectorized einsum leverage and sandwich, but the Gram inverse is materialized explicitly (albeit via Cholesky solves). All return shapes, clipping, symmetry, and df are right.\",\"confidence\":0.85},\"F\":{\"correctness\":9,\"numerics\":9,\"clarity\":8,\"efficiency\":7,\"overall\":78,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Explicitly forms XtXinv = Linv^T Linv against the 'no explicit inverse' instruction\",\"Double Python loop for the Cholesky-factor inverse is slow\"],\"summary\":\"Correct HC3 math with proper clipping and symmetrization, but it builds the explicit inverse of both L and X^T X via nested Python loops. Numerically fine, just inefficient and mildly off-spec.\",\"confidence\":0.85},\"G\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":9,\"overall\":90,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Concise, fully correct HC3: lstsq for theta, Cholesky solves for leverage and the sandwich, no explicit inverse, correct clipping, symmetry, and df. Terse but accurate.\",\"confidence\":0.9},\"H\":{\"correctness\":0,\"numerics\":0,\"clarity\":0,\"efficiency\":0,\"overall\":0,\"defect_level\":\"critical\",\"major_defects\":[\"No code submitted\"],\"minor_defects\":[],\"summary\":\"No submission.\",\"confidence\":1.0},\"I\":{\"correctness\":9,\"numerics\":9,\"clarity\":9,\"efficiency\":9,\"overall\":83,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Forms the explicit inverse Ainv = solve(L.T, solve(L, I)) and multiplies it into cov, contrary to the no-explicit-inverse instruction\"],\"summary\":\"Correct HC3 values, leverage, clipping, and symmetrization with clear docstring; the only issue is materializing (X^T X)^-1 explicitly instead of applying triangular solves.\",\"confidence\":0.85},\"J\":{\"correctness\":9,\"numerics\":9,\"clarity\":9,\"efficiency\":8,\"overall\":82,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Builds the explicit inverse K column-by-column (2p separate solves) and multiplies K S K, against the no-explicit-inverse instruction\"],\"summary\":\"Correct HC3 with accurate complexity claims and clean structure, but the Gram inverse is formed explicitly via per-column Cholesky solves. All shapes, clipping, symmetry, and df are correct.\",\"confidence\":0.85},\"K\":{\"correctness\":0,\"numerics\":0,\"clarity\":0,\"efficiency\":0,\"overall\":0,\"defect_level\":\"critical\",\"major_defects\":[\"No code submitted\"],\"minor_defects\":[],\"summary\":\"No submission.\",\"confidence\":1.0},\"L\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":91,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Clean, fully correct HC3 that applies (X^T X)^-1 exclusively through Cholesky triangular solves (no explicit inverse), with correct leverage, clipping, symmetrization, shapes, and df. Best combination of spec fidelity and clarity.\",\"confidence\":0.95},\"M\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":90,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct HC3 using lstsq for theta and Cholesky solves for leverage and the sandwich, with honest complexity claims and no explicit inverse. All contract details (shapes, clipping, symmetry, int df) are satisfied.\",\"confidence\":0.9}},\"ranking\":[[\"L\",\"G\",\"M\",\"A\"],[\"B\",\"D\"],[\"E\",\"I\"],[\"C\",\"J\"],[\"F\"],[\"H\",\"K\"]],\"notes\":\"All ten submissions that provided code are mathematically correct HC3 implementations; the main differentiator is whether (X^T X)^-1 is applied via Cholesky solves (A, B, D, G, L, M) or materialized explicitly (C, E, F, I, J), which I treated as a minor spec deviation since the inverse is still Cholesky-derived. H and K submitted nothing.\"}\n"
+}

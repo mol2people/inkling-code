@@ -1,0 +1,253 @@
+{
+  "judge": "deepseek",
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+  "question_key": "testset2/python/15",
+  "repeat": 2,
+  "timestamp_utc": "2026-12-15T12:59:20.900405+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 92,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct Cholesky-based HC3 implementation; forms the Gram inverse via triangular solves and returns all required shapes.",
+        "confidence": 0.95
+      },
+      "B": {
+        "correctness": 9,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 90,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "y is not raveled; a column-vector y would broadcast incorrectly, though 1-D y works."
+        ],
+        "summary": "Correct for 1-D y; computes HC3 via Cholesky and symmetrizes cov, but does not ravel y.",
+        "confidence": 0.93
+      },
+      "C": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 90,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Docstring misattributes HC3 as 'Hawkins-Cunefin 3'."
+        ],
+        "summary": "Correct Cholesky-based HC3 implementation; minor docstring misattribution and no explicit complexity note.",
+        "confidence": 0.93
+      },
+      "D": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 92,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct and efficient; applies (X^T X)^-1 through Cholesky solves without forming the full inverse.",
+        "confidence": 0.95
+      },
+      "E": {
+        "correctness": 10,
+        "numerics": 8,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 90,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Cholesky-failure fallback adds jitter to X^T X, so in that exceptional path theta/cov are for a perturbed normal matrix."
+        ],
+        "summary": "Correct Cholesky-based HC3 implementation with p=0 handling; fallback jitter is only an exceptional-path perturbation.",
+        "confidence": 0.92
+      },
+      "F": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 8,
+        "overall": 91,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct Cholesky implementation with custom triangular solves; handles y length and returns required outputs.",
+        "confidence": 0.94
+      },
+      "G": {
+        "correctness": 9,
+        "numerics": 9,
+        "clarity": 8,
+        "efficiency": 8,
+        "overall": 88,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "y is not raveled; a column-vector y would broadcast incorrectly.",
+          "Cholesky-factor inverse is built with a Python double loop, less efficient than triangular solves."
+        ],
+        "summary": "Correct Cholesky-based HC3 implementation; Python double loop for the Cholesky inverse and no y ravel are minor efficiency/robustness issues.",
+        "confidence": 0.9
+      },
+      "H": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "I": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 91,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct Cholesky-based HC3 implementation; forms the Gram inverse via triangular solves and symmetrizes cov.",
+        "confidence": 0.94
+      },
+      "J": {
+        "correctness": 9,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 90,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "y is not raveled; a column-vector y would broadcast incorrectly."
+        ],
+        "summary": "Correct HC3 implementation using lstsq for theta and Cholesky for covariance; does not ravel y.",
+        "confidence": 0.93
+      },
+      "K": {
+        "correctness": 9,
+        "numerics": 9,
+        "clarity": 8,
+        "efficiency": 8,
+        "overall": 89,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "y is not raveled; a column-vector y would broadcast incorrectly.",
+          "Docstring says 'avoiding an explicit matrix inverse' though Ainv is formed from the Cholesky factor."
+        ],
+        "summary": "Correct Cholesky implementation with custom triangular solves; minor y-shape robustness and docstring wording issues.",
+        "confidence": 0.91
+      },
+      "L": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "M": {
+        "correctness": 9,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 90,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "y is not raveled; a column-vector y would broadcast incorrectly."
+        ],
+        "summary": "Correct HC3 implementation using lstsq for theta and Cholesky for covariance; states complexity; does not ravel y.",
+        "confidence": 0.93
+      }
+    },
+    "ranking": [
+      [
+        "A",
+        "D"
+      ],
+      [
+        "F",
+        "I"
+      ],
+      [
+        "B",
+        "C",
+        "E",
+        "J",
+        "M"
+      ],
+      [
+        "K"
+      ],
+      [
+        "G"
+      ],
+      [
+        "H",
+        "L"
+      ]
+    ],
+    "notes": "All non-empty submissions are mathematically correct for the specified 1-D y case; differences are minor robustness, documentation, and efficiency details."
+  },
+  "transport": {
+    "latency_s": 112.6320219039917,
+    "model_requested": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "model_returned": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "litellm_model_name": "hosted_vllm/deepseek-ai/DeepSeek-V4.1-Flash",
+    "usage": {
+      "completion_tokens": 17216,
+      "prompt_tokens": 6081,
+      "total_tokens": 23297,
+      "completion_tokens_details": {
+        "reasoning_tokens": 15976
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 960,
+        "created_cache_tokens": 5120
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.01110063",
+      "x-litellm-response-cost-original": "0.01110063",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "0.00076815",
+      "x-litellm-response-cost-output": "0.0103296",
+      "x-litellm-response-cost-cache-read": "2.88e-06",
+      "x-litellm-response-cost-reasoning": "0.0095856",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "59",
+      "x-ratelimit-model_per_key-limit-requests": "60",
+      "x-ratelimit-model_per_key-remaining-tokens": "19999",
+      "x-ratelimit-model_per_key-limit-tokens": "20000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "3",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "6"
+    }
+  },
+  "raw_content": "{\"samples\":{\"A\":{\"correctness\":10,\"numerics\":9,\"clarity\":9,\"efficiency\":9,\"overall\":92,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct Cholesky-based HC3 implementation; forms the Gram inverse via triangular solves and returns all required shapes.\",\"confidence\":0.95},\"B\":{\"correctness\":9,\"numerics\":9,\"clarity\":9,\"efficiency\":9,\"overall\":90,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"y is not raveled; a column-vector y would broadcast incorrectly, though 1-D y works.\"],\"summary\":\"Correct for 1-D y; computes HC3 via Cholesky and symmetrizes cov, but does not ravel y.\",\"confidence\":0.93},\"C\":{\"correctness\":10,\"numerics\":9,\"clarity\":8,\"efficiency\":9,\"overall\":90,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Docstring misattributes HC3 as 'Hawkins-Cunefin 3'.\"],\"summary\":\"Correct Cholesky-based HC3 implementation; minor docstring misattribution and no explicit complexity note.\",\"confidence\":0.93},\"D\":{\"correctness\":10,\"numerics\":9,\"clarity\":9,\"efficiency\":9,\"overall\":92,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct and efficient; applies (X^T X)^-1 through Cholesky solves without forming the full inverse.\",\"confidence\":0.95},\"E\":{\"correctness\":10,\"numerics\":8,\"clarity\":9,\"efficiency\":9,\"overall\":90,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Cholesky-failure fallback adds jitter to X^T X, so in that exceptional path theta/cov are for a perturbed normal matrix.\"],\"summary\":\"Correct Cholesky-based HC3 implementation with p=0 handling; fallback jitter is only an exceptional-path perturbation.\",\"confidence\":0.92},\"F\":{\"correctness\":10,\"numerics\":9,\"clarity\":9,\"efficiency\":8,\"overall\":91,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct Cholesky implementation with custom triangular solves; handles y length and returns required outputs.\",\"confidence\":0.94},\"G\":{\"correctness\":9,\"numerics\":9,\"clarity\":8,\"efficiency\":8,\"overall\":88,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"y is not raveled; a column-vector y would broadcast incorrectly.\",\"Cholesky-factor inverse is built with a Python double loop, less efficient than triangular solves.\"],\"summary\":\"Correct Cholesky-based HC3 implementation; Python double loop for the Cholesky inverse and no y ravel are minor efficiency/robustness issues.\",\"confidence\":0.9},\"H\":{\"correctness\":0,\"numerics\":0,\"clarity\":0,\"efficiency\":0,\"overall\":0,\"defect_level\":\"critical\",\"major_defects\":[\"No code submitted\"],\"minor_defects\":[],\"summary\":\"No submission.\",\"confidence\":1.0},\"I\":{\"correctness\":10,\"numerics\":9,\"clarity\":9,\"efficiency\":9,\"overall\":91,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct Cholesky-based HC3 implementation; forms the Gram inverse via triangular solves and symmetrizes cov.\",\"confidence\":0.94},\"J\":{\"correctness\":9,\"numerics\":9,\"clarity\":9,\"efficiency\":9,\"overall\":90,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"y is not raveled; a column-vector y would broadcast incorrectly.\"],\"summary\":\"Correct HC3 implementation using lstsq for theta and Cholesky for covariance; does not ravel y.\",\"confidence\":0.93},\"K\":{\"correctness\":9,\"numerics\":9,\"clarity\":8,\"efficiency\":8,\"overall\":89,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"y is not raveled; a column-vector y would broadcast incorrectly.\",\"Docstring says 'avoiding an explicit matrix inverse' though Ainv is formed from the Cholesky factor.\"],\"summary\":\"Correct Cholesky implementation with custom triangular solves; minor y-shape robustness and docstring wording issues.\",\"confidence\":0.91},\"L\":{\"correctness\":0,\"numerics\":0,\"clarity\":0,\"efficiency\":0,\"overall\":0,\"defect_level\":\"critical\",\"major_defects\":[\"No code submitted\"],\"minor_defects\":[],\"summary\":\"No submission.\",\"confidence\":1.0},\"M\":{\"correctness\":9,\"numerics\":9,\"clarity\":9,\"efficiency\":9,\"overall\":90,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"y is not raveled; a column-vector y would broadcast incorrectly.\"],\"summary\":\"Correct HC3 implementation using lstsq for theta and Cholesky for covariance; states complexity; does not ravel y.\",\"confidence\":0.93}},\"ranking\":[[\"A\",\"D\"],[\"F\",\"I\"],[\"B\",\"C\",\"E\",\"J\",\"M\"],[\"K\"],[\"G\"],[\"H\",\"L\"]],\"notes\":\"All non-empty submissions are mathematically correct for the specified 1-D y case; differences are minor robustness, documentation, and efficiency details.\"}"
+}

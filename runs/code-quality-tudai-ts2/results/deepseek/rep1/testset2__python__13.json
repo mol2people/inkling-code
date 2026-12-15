@@ -1,0 +1,253 @@
+{
+  "judge": "deepseek",
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+  "question_key": "testset2/python/13",
+  "repeat": 1,
+  "timestamp_utc": "2026-12-15T12:36:19.259056+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 10,
+        "efficiency": 10,
+        "overall": 95,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct vectorized implementation with accurate trapezoid integration, filtering, SE, and p-value; inputs are preserved and edge cases handled.",
+        "confidence": 0.95
+      },
+      "B": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 10,
+        "efficiency": 10,
+        "overall": 95,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct vectorized implementation with NumPy trapezoid compatibility fallback and exact contract behavior.",
+        "confidence": 0.95
+      },
+      "C": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 93,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct for the specified 1-D P_obs and 2-D P_null inputs, with compatibility fallback and proper filtering and statistics.",
+        "confidence": 0.9
+      },
+      "D": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 7,
+        "efficiency": 7,
+        "overall": 86,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Complexity claim is inaccurate: it scans all null rows and uses O(b + n_band) extra memory, not O(b).",
+          "Per-row Python loop is less efficient than vectorized integration."
+        ],
+        "summary": "Numerically correct and robust, but the stated complexity is inaccurate and the row loop is inefficient.",
+        "confidence": 0.9
+      },
+      "E": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "F": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 94,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct vectorized manual trapezoid implementation with proper band selection, finite-row filtering, and statistics.",
+        "confidence": 0.95
+      },
+      "G": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "H": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 10,
+        "overall": 92,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct vectorized manual trapezoid implementation; documentation is minimal but behavior matches the specification.",
+        "confidence": 0.9
+      },
+      "I": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 10,
+        "overall": 92,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct vectorized manual trapezoid implementation with proper filtering and return values.",
+        "confidence": 0.9
+      },
+      "J": {
+        "correctness": 9,
+        "numerics": 10,
+        "clarity": 7,
+        "efficiency": 8,
+        "overall": 82,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Requires NumPy >=2.0 via np.trapezoid without fallback.",
+          "Docstring mislabels the standard error as a bootstrap SE and understates memory by materializing all band rows."
+        ],
+        "summary": "Correct in NumPy 2.x and vectorized, but lacks trapezoid compatibility fallback and has inaccurate documentation.",
+        "confidence": 0.85
+      },
+      "K": {
+        "correctness": 9,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 8,
+        "overall": 85,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Requires NumPy >=2.0 via np.trapezoid without fallback."
+        ],
+        "summary": "Correct vectorized implementation in NumPy 2.x, but lacks a compatibility fallback for older NumPy versions.",
+        "confidence": 0.85
+      },
+      "L": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 10,
+        "overall": 92,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct vectorized manual trapezoid implementation with proper finite-row filtering and statistics.",
+        "confidence": 0.9
+      },
+      "M": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 7,
+        "overall": 88,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Per-row Python loop and repeated np.diff(f) computation make it less efficient than vectorized alternatives."
+        ],
+        "summary": "Numerically correct and well-behaved, but the per-row loop and repeated frequency differencing are inefficient.",
+        "confidence": 0.9
+      }
+    },
+    "ranking": [
+      [
+        "A",
+        "B"
+      ],
+      [
+        "F"
+      ],
+      [
+        "C"
+      ],
+      [
+        "H",
+        "I",
+        "L"
+      ],
+      [
+        "M"
+      ],
+      [
+        "D"
+      ],
+      [
+        "K"
+      ],
+      [
+        "J"
+      ],
+      [
+        "E",
+        "G"
+      ]
+    ],
+    "notes": "All submitted implementations are numerically correct for the specified inputs; differences are mainly NumPy-version compatibility, documentation accuracy, and vectorization efficiency."
+  },
+  "transport": {
+    "latency_s": 56.57499408721924,
+    "model_requested": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "model_returned": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "litellm_model_name": "hosted_vllm/deepseek-ai/DeepSeek-V4.1-Flash",
+    "usage": {
+      "completion_tokens": 12364,
+      "prompt_tokens": 5816,
+      "total_tokens": 18180,
+      "completion_tokens_details": {
+        "reasoning_tokens": 11217
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 704,
+        "created_cache_tokens": 5056
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.008187311999999999",
+      "x-litellm-response-cost-original": "0.008187311999999999",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "0.0007668",
+      "x-litellm-response-cost-output": "0.0074183999999999995",
+      "x-litellm-response-cost-cache-read": "2.112e-06",
+      "x-litellm-response-cost-reasoning": "0.0067301999999999996",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "59",
+      "x-ratelimit-model_per_key-limit-requests": "60",
+      "x-ratelimit-model_per_key-remaining-tokens": "19999",
+      "x-ratelimit-model_per_key-limit-tokens": "20000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "4",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "6"
+    }
+  },
+  "raw_content": "{\"samples\":{\"A\":{\"correctness\":10,\"numerics\":10,\"clarity\":10,\"efficiency\":10,\"overall\":95,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct vectorized implementation with accurate trapezoid integration, filtering, SE, and p-value; inputs are preserved and edge cases handled.\",\"confidence\":0.95},\"B\":{\"correctness\":10,\"numerics\":10,\"clarity\":10,\"efficiency\":10,\"overall\":95,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct vectorized implementation with NumPy trapezoid compatibility fallback and exact contract behavior.\",\"confidence\":0.95},\"C\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":10,\"overall\":93,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct for the specified 1-D P_obs and 2-D P_null inputs, with compatibility fallback and proper filtering and statistics.\",\"confidence\":0.9},\"D\":{\"correctness\":10,\"numerics\":10,\"clarity\":7,\"efficiency\":7,\"overall\":86,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Complexity claim is inaccurate: it scans all null rows and uses O(b + n_band) extra memory, not O(b).\",\"Per-row Python loop is less efficient than vectorized integration.\"],\"summary\":\"Numerically correct and robust, but the stated complexity is inaccurate and the row loop is inefficient.\",\"confidence\":0.9},\"E\":{\"correctness\":0,\"numerics\":0,\"clarity\":0,\"efficiency\":0,\"overall\":0,\"defect_level\":\"critical\",\"major_defects\":[\"No code submitted\"],\"minor_defects\":[],\"summary\":\"No submission.\",\"confidence\":1.0},\"F\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":10,\"overall\":94,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct vectorized manual trapezoid implementation with proper band selection, finite-row filtering, and statistics.\",\"confidence\":0.95},\"G\":{\"correctness\":0,\"numerics\":0,\"clarity\":0,\"efficiency\":0,\"overall\":0,\"defect_level\":\"critical\",\"major_defects\":[\"No code submitted\"],\"minor_defects\":[],\"summary\":\"No submission.\",\"confidence\":1.0},\"H\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":10,\"overall\":92,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct vectorized manual trapezoid implementation; documentation is minimal but behavior matches the specification.\",\"confidence\":0.9},\"I\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":10,\"overall\":92,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct vectorized manual trapezoid implementation with proper filtering and return values.\",\"confidence\":0.9},\"J\":{\"correctness\":9,\"numerics\":10,\"clarity\":7,\"efficiency\":8,\"overall\":82,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Requires NumPy >=2.0 via np.trapezoid without fallback.\",\"Docstring mislabels the standard error as a bootstrap SE and understates memory by materializing all band rows.\"],\"summary\":\"Correct in NumPy 2.x and vectorized, but lacks trapezoid compatibility fallback and has inaccurate documentation.\",\"confidence\":0.85},\"K\":{\"correctness\":9,\"numerics\":10,\"clarity\":8,\"efficiency\":8,\"overall\":85,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Requires NumPy >=2.0 via np.trapezoid without fallback.\"],\"summary\":\"Correct vectorized implementation in NumPy 2.x, but lacks a compatibility fallback for older NumPy versions.\",\"confidence\":0.85},\"L\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":10,\"overall\":92,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct vectorized manual trapezoid implementation with proper finite-row filtering and statistics.\",\"confidence\":0.9},\"M\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":7,\"overall\":88,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Per-row Python loop and repeated np.diff(f) computation make it less efficient than vectorized alternatives.\"],\"summary\":\"Numerically correct and well-behaved, but the per-row loop and repeated frequency differencing are inefficient.\",\"confidence\":0.9}},\"ranking\":[[\"A\",\"B\"],[\"F\"],[\"C\"],[\"H\",\"I\",\"L\"],[\"M\"],[\"D\"],[\"K\"],[\"J\"],[\"E\",\"G\"]],\"notes\":\"All submitted implementations are numerically correct for the specified inputs; differences are mainly NumPy-version compatibility, documentation accuracy, and vectorization efficiency.\"}"
+}

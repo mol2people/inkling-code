@@ -1,0 +1,251 @@
+{
+  "judge": "deepseek",
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+  "question_key": "testset2/python/08",
+  "repeat": 2,
+  "timestamp_utc": "2026-12-15T12:52:27.542379+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 10,
+        "efficiency": 10,
+        "overall": 95,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct, clean implementation with stable sort, proper mapping, clipping, NaN handling, and complexity explanation.",
+        "confidence": 0.99
+      },
+      "B": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 94,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct implementation; handles non-contiguous input and preserves input, with clear complexity note.",
+        "confidence": 0.99
+      },
+      "C": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 10,
+        "overall": 91,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "No docstring/complexity explanation."
+        ],
+        "summary": "Correct implementation with proper mapping and NaN handling; lacks explanatory docstring.",
+        "confidence": 0.99
+      },
+      "D": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 10,
+        "overall": 90,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "No docstring/complexity explanation."
+        ],
+        "summary": "Correct concise implementation; no explanatory docstring.",
+        "confidence": 0.99
+      },
+      "E": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 10,
+        "efficiency": 10,
+        "overall": 95,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct, well-documented implementation with proper tie handling and non-contiguous support.",
+        "confidence": 0.99
+      },
+      "F": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 92,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Unnecessary tie-grouping via np.unique adds an extra sort; ties already receive equal values from the cumulative min/max."
+        ],
+        "summary": "Correct implementation; extra tie-grouping is redundant but harmless.",
+        "confidence": 0.99
+      },
+      "G": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 10,
+        "overall": 90,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "No docstring/complexity explanation."
+        ],
+        "summary": "Correct implementation with proper mapping; lacks explanatory docstring.",
+        "confidence": 0.99
+      },
+      "H": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "I": {
+        "correctness": 3,
+        "numerics": 7,
+        "clarity": 6,
+        "efficiency": 9,
+        "overall": 45,
+        "defect_level": "major",
+        "major_defects": [
+          "Does not map sorted adjusted values back to original positions; assigns sorted results directly to finite positions in input order, producing wrong outputs for unsorted inputs."
+        ],
+        "minor_defects": [
+          "No docstring/complexity explanation."
+        ],
+        "summary": "Computes sorted BH/Holm values correctly but fails to scatter them back to original positions, so results are wrong unless finite inputs are already sorted.",
+        "confidence": 0.99
+      },
+      "J": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 90,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "No docstring/complexity explanation; uses np.array copy rather than asarray."
+        ],
+        "summary": "Correct implementation with proper mapping; minor extra copy and no explanatory docstring.",
+        "confidence": 0.99
+      },
+      "K": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 94,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct implementation with clear docstring and proper mapping.",
+        "confidence": 0.99
+      },
+      "L": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 10,
+        "efficiency": 10,
+        "overall": 95,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct, well-documented implementation with proper mapping and edge-case handling.",
+        "confidence": 0.99
+      },
+      "M": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 10,
+        "efficiency": 10,
+        "overall": 95,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct, well-documented implementation with proper mapping and non-contiguous support.",
+        "confidence": 0.99
+      }
+    },
+    "ranking": [
+      [
+        "A",
+        "E",
+        "L",
+        "M"
+      ],
+      [
+        "B",
+        "K"
+      ],
+      [
+        "F"
+      ],
+      [
+        "C"
+      ],
+      [
+        "D",
+        "G",
+        "J"
+      ],
+      [
+        "I"
+      ],
+      [
+        "H"
+      ]
+    ],
+    "notes": "All correct candidates implement the same O(m log m) stable-sort algorithm; I fails to scatter sorted results back to original positions; H has no submission."
+  },
+  "transport": {
+    "latency_s": 107.19429397583008,
+    "model_requested": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "model_returned": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "litellm_model_name": "hosted_vllm/deepseek-ai/DeepSeek-V4.1-Flash",
+    "usage": {
+      "completion_tokens": 13055,
+      "prompt_tokens": 5973,
+      "total_tokens": 19028,
+      "completion_tokens_details": {
+        "reasoning_tokens": 11969
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 960,
+        "created_cache_tokens": 4992
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.00858783",
+      "x-litellm-response-cost-original": "0.00858783",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "0.0007519499999999999",
+      "x-litellm-response-cost-output": "0.007833",
+      "x-litellm-response-cost-cache-read": "2.88e-06",
+      "x-litellm-response-cost-reasoning": "0.007181399999999999",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "58",
+      "x-ratelimit-model_per_key-limit-requests": "60",
+      "x-ratelimit-model_per_key-remaining-tokens": "19998",
+      "x-ratelimit-model_per_key-limit-tokens": "20000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "2",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "6"
+    }
+  },
+  "raw_content": "{\"samples\":{\"A\":{\"correctness\":10,\"numerics\":10,\"clarity\":10,\"efficiency\":10,\"overall\":95,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct, clean implementation with stable sort, proper mapping, clipping, NaN handling, and complexity explanation.\",\"confidence\":0.99},\"B\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":10,\"overall\":94,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct implementation; handles non-contiguous input and preserves input, with clear complexity note.\",\"confidence\":0.99},\"C\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":10,\"overall\":91,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"No docstring/complexity explanation.\"],\"summary\":\"Correct implementation with proper mapping and NaN handling; lacks explanatory docstring.\",\"confidence\":0.99},\"D\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":10,\"overall\":90,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"No docstring/complexity explanation.\"],\"summary\":\"Correct concise implementation; no explanatory docstring.\",\"confidence\":0.99},\"E\":{\"correctness\":10,\"numerics\":10,\"clarity\":10,\"efficiency\":10,\"overall\":95,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct, well-documented implementation with proper tie handling and non-contiguous support.\",\"confidence\":0.99},\"F\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":92,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Unnecessary tie-grouping via np.unique adds an extra sort; ties already receive equal values from the cumulative min/max.\"],\"summary\":\"Correct implementation; extra tie-grouping is redundant but harmless.\",\"confidence\":0.99},\"G\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":10,\"overall\":90,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"No docstring/complexity explanation.\"],\"summary\":\"Correct implementation with proper mapping; lacks explanatory docstring.\",\"confidence\":0.99},\"H\":{\"correctness\":0,\"numerics\":0,\"clarity\":0,\"efficiency\":0,\"overall\":0,\"defect_level\":\"critical\",\"major_defects\":[\"No code submitted\"],\"minor_defects\":[],\"summary\":\"No submission.\",\"confidence\":1.0},\"I\":{\"correctness\":3,\"numerics\":7,\"clarity\":6,\"efficiency\":9,\"overall\":45,\"defect_level\":\"major\",\"major_defects\":[\"Does not map sorted adjusted values back to original positions; assigns sorted results directly to finite positions in input order, producing wrong outputs for unsorted inputs.\"],\"minor_defects\":[\"No docstring/complexity explanation.\"],\"summary\":\"Computes sorted BH/Holm values correctly but fails to scatter them back to original positions, so results are wrong unless finite inputs are already sorted.\",\"confidence\":0.99},\"J\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":9,\"overall\":90,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"No docstring/complexity explanation; uses np.array copy rather than asarray.\"],\"summary\":\"Correct implementation with proper mapping; minor extra copy and no explanatory docstring.\",\"confidence\":0.99},\"K\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":10,\"overall\":94,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct implementation with clear docstring and proper mapping.\",\"confidence\":0.99},\"L\":{\"correctness\":10,\"numerics\":10,\"clarity\":10,\"efficiency\":10,\"overall\":95,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct, well-documented implementation with proper mapping and edge-case handling.\",\"confidence\":0.99},\"M\":{\"correctness\":10,\"numerics\":10,\"clarity\":10,\"efficiency\":10,\"overall\":95,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct, well-documented implementation with proper mapping and non-contiguous support.\",\"confidence\":0.99}},\"ranking\":[[\"A\",\"E\",\"L\",\"M\"],[\"B\",\"K\"],[\"F\"],[\"C\"],[\"D\",\"G\",\"J\"],[\"I\"],[\"H\"]],\"notes\":\"All correct candidates implement the same O(m log m) stable-sort algorithm; I fails to scatter sorted results back to original positions; H has no submission.\"}"
+}

@@ -1,0 +1,255 @@
+{
+  "judge": "glm",
+  "model": "zai-org/GLM-5.3",
+  "question_key": "testset2/python/13",
+  "repeat": 2,
+  "timestamp_utc": "2026-12-15T12:54:02.355225+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 89,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Uses np.trapezoid with no fallback, so it fails on NumPy < 2.0"
+        ],
+        "summary": "Correct, vectorized implementation matching the spec exactly (tolerance window, row dropping, ddof=1 SE, rank p-value). Only wart is dependence on NumPy >= 2.0 for np.trapezoid.",
+        "confidence": null
+      },
+      "B": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "C": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 89,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "np.trapezoid without fallback for older NumPy; returns NumPy scalar rather than Python float for q"
+        ],
+        "summary": "Correct and fully vectorized; all contract details (tolerance, finite-row filter, ddof=1, p-value formula) are right. Minor portability/typing warts only.",
+        "confidence": null
+      },
+      "D": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 90,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "Per-row Python loop for replicate integrals is slightly less efficient than a vectorized trapezoid"
+        ],
+        "summary": "Correct implementation with an explicit, numerically sound trapezoid rule and all edge cases handled per spec. Slight inefficiency from looping over kept rows.",
+        "confidence": null
+      },
+      "E": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 10,
+        "overall": 89,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "Sparse documentation; no explanation of method"
+        ],
+        "summary": "Correct, vectorized, version-independent trapezoid implementation meeting every contract requirement. Clarity is the only weak point.",
+        "confidence": null
+      },
+      "F": {
+        "correctness": 9,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 10,
+        "overall": 87,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "2-D P_obs branch can return an array q instead of a scalar, deviating from the scalar return contract if such input ever occurs"
+        ],
+        "summary": "Correct for the specified 1-D P_obs case with a sensible trapezoid fallback for old NumPy. The speculative multi-row 2-D handling could return a non-scalar q.",
+        "confidence": null
+      },
+      "G": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 10,
+        "efficiency": 10,
+        "overall": 92,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Clean, fully vectorized, version-independent implementation with an accurate docstring; every spec detail (tolerance, NaN row dropping, ddof=1, p-value) is correct.",
+        "confidence": null
+      },
+      "H": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 91,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "Very terse inline comments/documentation"
+        ],
+        "summary": "Correct and vectorized with a tidy generic trapezoid helper; all edge cases and formulas match the spec. Documentation is minimal but adequate.",
+        "confidence": null
+      },
+      "I": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 90,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "No docstring explaining the method"
+        ],
+        "summary": "Correct, vectorized, version-independent solution honoring all contract details. Only lacks explanatory documentation.",
+        "confidence": null
+      },
+      "J": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "K": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 8,
+        "overall": 87,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Python loop over null rows is needlessly slow versus vectorized selection; speculative reshaping of 1-row 2-D P_obs"
+        ],
+        "summary": "Correct results with good portability (trapezoid/trapz fallback) and honest complexity claims, but the row-by-row loop is gratuitously inefficient for large replicate counts.",
+        "confidence": null
+      },
+      "L": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 92,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct, vectorized implementation with a trapezoid fallback for older NumPy and a clear, accurate docstring. Handles 1-D P_null gracefully via atleast_2d.",
+        "confidence": null
+      },
+      "M": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 10,
+        "efficiency": 10,
+        "overall": 93,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Exemplary solution: correct in every contract detail, version-independent vectorized trapezoid, inputs preserved, and a precise docstring. No defects found.",
+        "confidence": null
+      }
+    },
+    "ranking": [
+      [
+        "M"
+      ],
+      [
+        "G",
+        "L"
+      ],
+      [
+        "H"
+      ],
+      [
+        "D",
+        "I"
+      ],
+      [
+        "A",
+        "C",
+        "E"
+      ],
+      [
+        "F",
+        "K"
+      ],
+      [
+        "B",
+        "J"
+      ]
+    ],
+    "notes": "All nine substantive submissions are functionally correct for the specified inputs; differences are portability (np.trapezoid vs fallback/manual), minor return-type warts (F, C), and loop-based inefficiency (K, D). B and J submitted nothing."
+  },
+  "transport": {
+    "latency_s": 44.986329078674316,
+    "model_requested": "zai-org/GLM-5.3",
+    "model_returned": "zai-org/GLM-5.3",
+    "litellm_model_name": "hosted_vllm/zai-org/GLM-5.3",
+    "usage": {
+      "completion_tokens": 2763,
+      "prompt_tokens": 5490,
+      "total_tokens": 8253,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1531
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 960,
+        "created_cache_tokens": 4480
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.0187488",
+      "x-litellm-response-cost-original": "0.0187488",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "0.0063419999999999995",
+      "x-litellm-response-cost-output": "0.0121572",
+      "x-litellm-response-cost-cache-read": "0.0002496",
+      "x-litellm-response-cost-reasoning": "0.0067364",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "17",
+      "x-ratelimit-model_per_key-limit-requests": "20",
+      "x-ratelimit-model_per_key-remaining-tokens": "5997",
+      "x-ratelimit-model_per_key-limit-tokens": "6000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "0",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "4"
+    }
+  },
+  "raw_content": "{\"samples\":{\"A\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":10,\"overall\":89,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Uses np.trapezoid with no fallback, so it fails on NumPy < 2.0\"],\"summary\":\"Correct, vectorized implementation matching the spec exactly (tolerance window, row dropping, ddof=1 SE, rank p-value). Only wart is dependence on NumPy >= 2.0 for np.trapezoid.\"},\"B\":{\"correctness\":0,\"numerics\":0,\"clarity\":0,\"efficiency\":0,\"overall\":0,\"defect_level\":\"critical\",\"major_defects\":[\"No code submitted\"],\"minor_defects\":[],\"summary\":\"No submission.\",\"confidence\":1.0},\"C\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":10,\"overall\":89,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"np.trapezoid without fallback for older NumPy; returns NumPy scalar rather than Python float for q\"],\"summary\":\"Correct and fully vectorized; all contract details (tolerance, finite-row filter, ddof=1, p-value formula) are right. Minor portability/typing warts only.\"},\"D\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":90,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"Per-row Python loop for replicate integrals is slightly less efficient than a vectorized trapezoid\"],\"summary\":\"Correct implementation with an explicit, numerically sound trapezoid rule and all edge cases handled per spec. Slight inefficiency from looping over kept rows.\"},\"E\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":10,\"overall\":89,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"Sparse documentation; no explanation of method\"],\"summary\":\"Correct, vectorized, version-independent trapezoid implementation meeting every contract requirement. Clarity is the only weak point.\"},\"F\":{\"correctness\":9,\"numerics\":10,\"clarity\":8,\"efficiency\":10,\"overall\":87,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"2-D P_obs branch can return an array q instead of a scalar, deviating from the scalar return contract if such input ever occurs\"],\"summary\":\"Correct for the specified 1-D P_obs case with a sensible trapezoid fallback for old NumPy. The speculative multi-row 2-D handling could return a non-scalar q.\"},\"G\":{\"correctness\":10,\"numerics\":10,\"clarity\":10,\"efficiency\":10,\"overall\":92,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Clean, fully vectorized, version-independent implementation with an accurate docstring; every spec detail (tolerance, NaN row dropping, ddof=1, p-value) is correct.\"},\"H\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":10,\"overall\":91,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"Very terse inline comments/documentation\"],\"summary\":\"Correct and vectorized with a tidy generic trapezoid helper; all edge cases and formulas match the spec. Documentation is minimal but adequate.\"},\"I\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":10,\"overall\":90,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"No docstring explaining the method\"],\"summary\":\"Correct, vectorized, version-independent solution honoring all contract details. Only lacks explanatory documentation.\"},\"J\":{\"correctness\":0,\"numerics\":0,\"clarity\":0,\"efficiency\":0,\"overall\":0,\"defect_level\":\"critical\",\"major_defects\":[\"No code submitted\"],\"minor_defects\":[],\"summary\":\"No submission.\",\"confidence\":1.0},\"K\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":8,\"overall\":87,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Python loop over null rows is needlessly slow versus vectorized selection; speculative reshaping of 1-row 2-D P_obs\"],\"summary\":\"Correct results with good portability (trapezoid/trapz fallback) and honest complexity claims, but the row-by-row loop is gratuitously inefficient for large replicate counts.\"},\"L\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":10,\"overall\":92,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct, vectorized implementation with a trapezoid fallback for older NumPy and a clear, accurate docstring. Handles 1-D P_null gracefully via atleast_2d.\"},\"M\":{\"correctness\":10,\"numerics\":10,\"clarity\":10,\"efficiency\":10,\"overall\":93,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Exemplary solution: correct in every contract detail, version-independent vectorized trapezoid, inputs preserved, and a precise docstring. No defects found.\"}},\"ranking\":[[\"M\"],[\"G\",\"L\"],[\"H\"],[\"D\",\"I\"],[\"A\",\"C\",\"E\"],[\"F\",\"K\"],[\"B\",\"J\"]],\"notes\":\"All nine substantive submissions are functionally correct for the specified inputs; differences are portability (np.trapezoid vs fallback/manual), minor return-type warts (F, C), and loop-based inefficiency (K, D). B and J submitted nothing.\"}"
+}

@@ -1,0 +1,277 @@
+{
+  "judge": "deepseek",
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+  "question_key": "testset2/python/12",
+  "repeat": 3,
+  "timestamp_utc": "2026-12-15T13:15:23.244500+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "B": {
+        "correctness": 9,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 90,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Extra finite check on num/denom returns NaN on overflow instead of clipping to 1 as specified.",
+          "Integer date differences can overflow for extreme integer dtypes/ranges."
+        ],
+        "summary": "Correctly aligns to the common length, preserves integer date differences, and computes the required ddof=1 variance/covariance ratio. Only minor edge-case deviations remain.",
+        "confidence": 0.9
+      },
+      "C": {
+        "correctness": 9,
+        "numerics": 8,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 88,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Converts integer dates to float, risking precision loss for very large integer dates."
+        ],
+        "summary": "Correctly truncates to common length and implements the required formulas and guards. The only notable issue is float conversion of integer dates.",
+        "confidence": 0.88
+      },
+      "D": {
+        "correctness": 9,
+        "numerics": 8,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 88,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Converts integer dates to float, risking precision loss for very large integer dates."
+        ],
+        "summary": "Correctly aligns and computes the required clipped covariance/variance ratio with proper guards. Float conversion of dates is a minor numerical concern.",
+        "confidence": 0.88
+      },
+      "E": {
+        "correctness": 5,
+        "numerics": 8,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 56,
+        "defect_level": "major",
+        "major_defects": [
+          "Does not align/truncate the three vectors to a common length; boolean indexing raises when lengths differ."
+        ],
+        "minor_defects": [
+          "Converts integer dates to float, risking precision loss for very large integer dates."
+        ],
+        "summary": "Correct for equal-length inputs but violates the explicit alignment requirement and fails on differing vector lengths.",
+        "confidence": 0.85
+      },
+      "F": {
+        "correctness": 4,
+        "numerics": 8,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 52,
+        "defect_level": "major",
+        "major_defects": [
+          "Uses NumPy broadcasting instead of truncating to common length; can raise or silently produce wrong results for differing lengths."
+        ],
+        "minor_defects": [
+          "Converts integer dates to float, risking precision loss for very large integer dates."
+        ],
+        "summary": "Implements the core ratio correctly for equal-length inputs, but its broadcast-based alignment is not the specified common-length alignment and can silently miscompute.",
+        "confidence": 0.85
+      },
+      "G": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 92,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correctly truncates to common length, preserves integer date differences, and computes the required ddof=1 covariance/variance ratio with all specified guards.",
+        "confidence": 0.9
+      },
+      "H": {
+        "correctness": 9,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 91,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Extra finite check on num/denom returns NaN on overflow instead of clipping to 1 as specified."
+        ],
+        "summary": "Correctly aligns to common length and implements the required formulas and guards. Only a minor overflow-edge deviation remains.",
+        "confidence": 0.9
+      },
+      "I": {
+        "correctness": 6,
+        "numerics": 9,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 62,
+        "defect_level": "major",
+        "major_defects": [
+          "Does not fully align/truncate all three vectors; indexing dates with the s/e mask can raise or misalign when lengths differ."
+        ],
+        "minor_defects": [],
+        "summary": "Core computation is correct and preserves integer dates, but the missing common-length alignment violates the contract for differing vector lengths.",
+        "confidence": 0.85
+      },
+      "J": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "K": {
+        "correctness": 9,
+        "numerics": 8,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 87,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Converts integer dates to float, risking precision loss for very large integer dates."
+        ],
+        "summary": "Correctly aligns to common length and computes the required ratio with appropriate guards. Float conversion of dates is a minor numerical concern.",
+        "confidence": 0.88
+      },
+      "L": {
+        "correctness": 5,
+        "numerics": 8,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 58,
+        "defect_level": "major",
+        "major_defects": [
+          "Does not align/truncate the three vectors; boolean indexing requires equal lengths and raises on valid differing lengths."
+        ],
+        "minor_defects": [
+          "Converts integer dates to float, risking precision loss for very large integer dates."
+        ],
+        "summary": "Correct for equal-length inputs but violates the explicit alignment requirement and fails on differing vector lengths.",
+        "confidence": 0.85
+      },
+      "M": {
+        "correctness": 5,
+        "numerics": 8,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 57,
+        "defect_level": "major",
+        "major_defects": [
+          "Does not align/truncate the three vectors; boolean indexing requires equal lengths and raises on valid differing lengths."
+        ],
+        "minor_defects": [
+          "Converts integer dates to float, risking precision loss for very large integer dates.",
+          "Docstring claims O(g) memory although kept-point arrays are O(n)."
+        ],
+        "summary": "Correct for equal-length inputs but violates the explicit alignment requirement and fails on differing vector lengths.",
+        "confidence": 0.85
+      }
+    },
+    "ranking": [
+      [
+        "G"
+      ],
+      [
+        "H"
+      ],
+      [
+        "B"
+      ],
+      [
+        "C",
+        "D"
+      ],
+      [
+        "K"
+      ],
+      [
+        "I"
+      ],
+      [
+        "L"
+      ],
+      [
+        "M"
+      ],
+      [
+        "E"
+      ],
+      [
+        "F"
+      ],
+      [
+        "A",
+        "J"
+      ]
+    ],
+    "notes": "Top candidates correctly truncate to common length and preserve integer date differences; lower candidates violate the explicit alignment requirement, with F additionally risking silent misalignment via broadcasting."
+  },
+  "transport": {
+    "latency_s": 111.10805177688599,
+    "model_requested": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "model_returned": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "litellm_model_name": "hosted_vllm/deepseek-ai/DeepSeek-V4.1-Flash",
+    "usage": {
+      "completion_tokens": 16687,
+      "prompt_tokens": 5982,
+      "total_tokens": 22669,
+      "completion_tokens_details": {
+        "reasoning_tokens": 15303
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 960,
+        "created_cache_tokens": 4992
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.010768380000000001",
+      "x-litellm-response-cost-original": "0.010768380000000001",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "0.0007532999999999999",
+      "x-litellm-response-cost-output": "0.0100122",
+      "x-litellm-response-cost-cache-read": "2.88e-06",
+      "x-litellm-response-cost-reasoning": "0.0091818",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "56",
+      "x-ratelimit-model_per_key-limit-requests": "60",
+      "x-ratelimit-model_per_key-remaining-tokens": "1036",
+      "x-ratelimit-model_per_key-limit-tokens": "20000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "2",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "6"
+    }
+  },
+  "raw_content": "{\"samples\":{\"A\":{\"correctness\":0,\"numerics\":0,\"clarity\":0,\"efficiency\":0,\"overall\":0,\"defect_level\":\"critical\",\"major_defects\":[\"No code submitted\"],\"minor_defects\":[],\"summary\":\"No submission.\",\"confidence\":1.0},\"B\":{\"correctness\":9,\"numerics\":9,\"clarity\":9,\"efficiency\":9,\"overall\":90,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Extra finite check on num/denom returns NaN on overflow instead of clipping to 1 as specified.\",\"Integer date differences can overflow for extreme integer dtypes/ranges.\"],\"summary\":\"Correctly aligns to the common length, preserves integer date differences, and computes the required ddof=1 variance/covariance ratio. Only minor edge-case deviations remain.\",\"confidence\":0.9},\"C\":{\"correctness\":9,\"numerics\":8,\"clarity\":9,\"efficiency\":9,\"overall\":88,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Converts integer dates to float, risking precision loss for very large integer dates.\"],\"summary\":\"Correctly truncates to common length and implements the required formulas and guards. The only notable issue is float conversion of integer dates.\",\"confidence\":0.88},\"D\":{\"correctness\":9,\"numerics\":8,\"clarity\":9,\"efficiency\":9,\"overall\":88,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Converts integer dates to float, risking precision loss for very large integer dates.\"],\"summary\":\"Correctly aligns and computes the required clipped covariance/variance ratio with proper guards. Float conversion of dates is a minor numerical concern.\",\"confidence\":0.88},\"E\":{\"correctness\":5,\"numerics\":8,\"clarity\":8,\"efficiency\":9,\"overall\":56,\"defect_level\":\"major\",\"major_defects\":[\"Does not align/truncate the three vectors to a common length; boolean indexing raises when lengths differ.\"],\"minor_defects\":[\"Converts integer dates to float, risking precision loss for very large integer dates.\"],\"summary\":\"Correct for equal-length inputs but violates the explicit alignment requirement and fails on differing vector lengths.\",\"confidence\":0.85},\"F\":{\"correctness\":4,\"numerics\":8,\"clarity\":8,\"efficiency\":9,\"overall\":52,\"defect_level\":\"major\",\"major_defects\":[\"Uses NumPy broadcasting instead of truncating to common length; can raise or silently produce wrong results for differing lengths.\"],\"minor_defects\":[\"Converts integer dates to float, risking precision loss for very large integer dates.\"],\"summary\":\"Implements the core ratio correctly for equal-length inputs, but its broadcast-based alignment is not the specified common-length alignment and can silently miscompute.\",\"confidence\":0.85},\"G\":{\"correctness\":10,\"numerics\":9,\"clarity\":9,\"efficiency\":9,\"overall\":92,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correctly truncates to common length, preserves integer date differences, and computes the required ddof=1 covariance/variance ratio with all specified guards.\",\"confidence\":0.9},\"H\":{\"correctness\":9,\"numerics\":9,\"clarity\":9,\"efficiency\":9,\"overall\":91,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Extra finite check on num/denom returns NaN on overflow instead of clipping to 1 as specified.\"],\"summary\":\"Correctly aligns to common length and implements the required formulas and guards. Only a minor overflow-edge deviation remains.\",\"confidence\":0.9},\"I\":{\"correctness\":6,\"numerics\":9,\"clarity\":8,\"efficiency\":9,\"overall\":62,\"defect_level\":\"major\",\"major_defects\":[\"Does not fully align/truncate all three vectors; indexing dates with the s/e mask can raise or misalign when lengths differ.\"],\"minor_defects\":[],\"summary\":\"Core computation is correct and preserves integer dates, but the missing common-length alignment violates the contract for differing vector lengths.\",\"confidence\":0.85},\"J\":{\"correctness\":0,\"numerics\":0,\"clarity\":0,\"efficiency\":0,\"overall\":0,\"defect_level\":\"critical\",\"major_defects\":[\"No code submitted\"],\"minor_defects\":[],\"summary\":\"No submission.\",\"confidence\":1.0},\"K\":{\"correctness\":9,\"numerics\":8,\"clarity\":8,\"efficiency\":9,\"overall\":87,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Converts integer dates to float, risking precision loss for very large integer dates.\"],\"summary\":\"Correctly aligns to common length and computes the required ratio with appropriate guards. Float conversion of dates is a minor numerical concern.\",\"confidence\":0.88},\"L\":{\"correctness\":5,\"numerics\":8,\"clarity\":9,\"efficiency\":9,\"overall\":58,\"defect_level\":\"major\",\"major_defects\":[\"Does not align/truncate the three vectors; boolean indexing requires equal lengths and raises on valid differing lengths.\"],\"minor_defects\":[\"Converts integer dates to float, risking precision loss for very large integer dates.\"],\"summary\":\"Correct for equal-length inputs but violates the explicit alignment requirement and fails on differing vector lengths.\",\"confidence\":0.85},\"M\":{\"correctness\":5,\"numerics\":8,\"clarity\":8,\"efficiency\":9,\"overall\":57,\"defect_level\":\"major\",\"major_defects\":[\"Does not align/truncate the three vectors; boolean indexing requires equal lengths and raises on valid differing lengths.\"],\"minor_defects\":[\"Converts integer dates to float, risking precision loss for very large integer dates.\",\"Docstring claims O(g) memory although kept-point arrays are O(n).\"],\"summary\":\"Correct for equal-length inputs but violates the explicit alignment requirement and fails on differing vector lengths.\",\"confidence\":0.85}},\"ranking\":[[\"G\"],[\"H\"],[\"B\"],[\"C\",\"D\"],[\"K\"],[\"I\"],[\"L\"],[\"M\"],[\"E\"],[\"F\"],[\"A\",\"J\"]],\"notes\":\"Top candidates correctly truncate to common length and preserve integer date differences; lower candidates violate the explicit alignment requirement, with F additionally risking silent misalignment via broadcasting.\"}"
+}

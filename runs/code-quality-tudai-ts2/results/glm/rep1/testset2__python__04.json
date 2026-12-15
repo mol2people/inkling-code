@@ -1,0 +1,251 @@
+{
+  "judge": "glm",
+  "model": "zai-org/GLM-5.3",
+  "question_key": "testset2/python/04",
+  "repeat": 1,
+  "timestamp_utc": "2026-12-15T12:22:12.834237+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 93,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct direct implementation of the specified bracket with explicit exact-zero masking for x<=k0 or x>=d, clamping at d, and NaN/inf propagated as NaN. Clean docstring stating the formula; hinges shared across the two columns. All edge cases (empty, scalar, 1e300, non-finite) handled.",
+        "confidence": 0.92
+      },
+      "B": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 7,
+        "efficiency": 9,
+        "overall": 88,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "No docstring; slightly awkward intermediate structure"
+        ],
+        "summary": "Correct: finite x clamped at d, exact zeros enforced outside (k0,d), non-finite rows left as NaN. Readable but undocumented and a bit convoluted with the intermediate cols array.",
+        "confidence": 0.9
+      },
+      "C": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 92,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct direct-form implementation with exact-zero mask on the finite subset and NaN for non-finite entries. Accurate docstring; empty and scalar inputs supported.",
+        "confidence": 0.92
+      },
+      "D": {
+        "correctness": 9,
+        "numerics": 10,
+        "clarity": 7,
+        "efficiency": 9,
+        "overall": 87,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Uses an algebraically rearranged piecewise bracket instead of the specified direct form (equivalent in exact arithmetic, but ~1-ulp differences at x=c and in [c,d))",
+          "No docstring"
+        ],
+        "summary": "Mathematically correct via the piecewise simplification (x-u on [u,c), (c-u)(d-x)/(d-c) on [c,d)), which actually avoids cancellation near d. Deviates from the mandated literal bracket form and is undocumented.",
+        "confidence": 0.85
+      },
+      "E": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 91,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct direct implementation; non-finite x mapped to NaN before clamping so NaN survives np.minimum, and xd>=d forced to exact zero. Accurate docstring, all edge cases handled.",
+        "confidence": 0.92
+      },
+      "F": {
+        "correctness": 9,
+        "numerics": 10,
+        "clarity": 6,
+        "efficiency": 9,
+        "overall": 85,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Uses rearranged piecewise form rather than the specified bracket (~1-ulp differences at x=c)",
+          "No docstring, minimal comments"
+        ],
+        "summary": "Mathematically correct piecewise simplification with exact zeros at/beyond d and NaN for non-finite inputs. Deviates from the mandated direct formula and is the least documented of the correct submissions.",
+        "confidence": 0.85
+      },
+      "G": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 90,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct direct implementation with explicit x>=d zero mask and NaN propagation; dividing by (d-k0) twice also avoids overflow of the squared denominator for extreme knots. Brief but accurate docstring.",
+        "confidence": 0.9
+      },
+      "H": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 7,
+        "efficiency": 9,
+        "overall": 88,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "Docstring wording about zero/NaN behavior is confusing and self-contradicting"
+        ],
+        "summary": "Correct: clamps finite x at d, forces exact zeros for y<=k0 and y>=d, leaves non-finite rows NaN. Code is fine but the docstring's description of the zero/NaN behavior is garbled.",
+        "confidence": 0.9
+      },
+      "I": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 92,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct direct implementation; inf inputs produce inf-inf=NaN in the bracket and are re-masked to NaN, exact zeros enforced outside [k0,d]. Clear docstring deriving h''=6*max(z,0).",
+        "confidence": 0.9
+      },
+      "J": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "K": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 10,
+        "efficiency": 9,
+        "overall": 94,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct, cleanest submission: direct formula, explicit exact-zero mask with an honest comment about round-off cancellation at x==d, and NaN/inf propagation. Thorough accurate docstring; empty and scalar x supported.",
+        "confidence": 0.93
+      },
+      "L": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 91,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct direct implementation with exact zeros outside (k0,d), NaN for non-finite inputs, and early return for empty x. Good docstring including an O(len(x)) complexity claim that is accurate.",
+        "confidence": 0.92
+      },
+      "M": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 90,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct direct implementation; exact zeros for finite x outside [k0,d] and NaN for non-finite entries, empty and scalar x supported. Brief but accurate docstring.",
+        "confidence": 0.92
+      }
+    },
+    "ranking": [
+      [
+        "K"
+      ],
+      [
+        "A"
+      ],
+      [
+        "C",
+        "I"
+      ],
+      [
+        "E",
+        "L"
+      ],
+      [
+        "G",
+        "M"
+      ],
+      [
+        "B",
+        "H"
+      ],
+      [
+        "D"
+      ],
+      [
+        "F"
+      ],
+      [
+        "J"
+      ]
+    ],
+    "notes": "All twelve submissions compute the correct second derivative with clamping, exact-zero enforcement outside [k0,d], and NaN propagation; separation is driven by clarity and by D/F substituting an algebraically rearranged (equivalent) bracket for the mandated form. J submitted nothing."
+  },
+  "transport": {
+    "latency_s": 233.0022587776184,
+    "model_requested": "zai-org/GLM-5.3",
+    "model_returned": "zai-org/GLM-5.3",
+    "litellm_model_name": "hosted_vllm/zai-org/GLM-5.3",
+    "usage": {
+      "completion_tokens": 19072,
+      "prompt_tokens": 5928,
+      "total_tokens": 25000,
+      "completion_tokens_details": {
+        "reasoning_tokens": 17679
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 704,
+        "created_cache_tokens": 5184
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.09141344",
+      "x-litellm-response-cost-original": "0.09141344",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "0.0073136",
+      "x-litellm-response-cost-output": "0.0839168",
+      "x-litellm-response-cost-cache-read": "0.00018304",
+      "x-litellm-response-cost-reasoning": "0.0777876",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "19",
+      "x-ratelimit-model_per_key-limit-requests": "20",
+      "x-ratelimit-model_per_key-remaining-tokens": "5999",
+      "x-ratelimit-model_per_key-limit-tokens": "6000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "2",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "4"
+    }
+  },
+  "raw_content": "{\"samples\":{\"A\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":93,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct direct implementation of the specified bracket with explicit exact-zero masking for x<=k0 or x>=d, clamping at d, and NaN/inf propagated as NaN. Clean docstring stating the formula; hinges shared across the two columns. All edge cases (empty, scalar, 1e300, non-finite) handled.\",\"confidence\":0.92},\"B\":{\"correctness\":10,\"numerics\":10,\"clarity\":7,\"efficiency\":9,\"overall\":88,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"No docstring; slightly awkward intermediate structure\"],\"summary\":\"Correct: finite x clamped at d, exact zeros enforced outside (k0,d), non-finite rows left as NaN. Readable but undocumented and a bit convoluted with the intermediate cols array.\",\"confidence\":0.9},\"C\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":92,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct direct-form implementation with exact-zero mask on the finite subset and NaN for non-finite entries. Accurate docstring; empty and scalar inputs supported.\",\"confidence\":0.92},\"D\":{\"correctness\":9,\"numerics\":10,\"clarity\":7,\"efficiency\":9,\"overall\":87,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Uses an algebraically rearranged piecewise bracket instead of the specified direct form (equivalent in exact arithmetic, but ~1-ulp differences at x=c and in [c,d))\",\"No docstring\"],\"summary\":\"Mathematically correct via the piecewise simplification (x-u on [u,c), (c-u)(d-x)/(d-c) on [c,d)), which actually avoids cancellation near d. Deviates from the mandated literal bracket form and is undocumented.\",\"confidence\":0.85},\"E\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":91,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct direct implementation; non-finite x mapped to NaN before clamping so NaN survives np.minimum, and xd>=d forced to exact zero. Accurate docstring, all edge cases handled.\",\"confidence\":0.92},\"F\":{\"correctness\":9,\"numerics\":10,\"clarity\":6,\"efficiency\":9,\"overall\":85,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Uses rearranged piecewise form rather than the specified bracket (~1-ulp differences at x=c)\",\"No docstring, minimal comments\"],\"summary\":\"Mathematically correct piecewise simplification with exact zeros at/beyond d and NaN for non-finite inputs. Deviates from the mandated direct formula and is the least documented of the correct submissions.\",\"confidence\":0.85},\"G\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":9,\"overall\":90,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct direct implementation with explicit x>=d zero mask and NaN propagation; dividing by (d-k0) twice also avoids overflow of the squared denominator for extreme knots. Brief but accurate docstring.\",\"confidence\":0.9},\"H\":{\"correctness\":10,\"numerics\":10,\"clarity\":7,\"efficiency\":9,\"overall\":88,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"Docstring wording about zero/NaN behavior is confusing and self-contradicting\"],\"summary\":\"Correct: clamps finite x at d, forces exact zeros for y<=k0 and y>=d, leaves non-finite rows NaN. Code is fine but the docstring's description of the zero/NaN behavior is garbled.\",\"confidence\":0.9},\"I\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":92,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct direct implementation; inf inputs produce inf-inf=NaN in the bracket and are re-masked to NaN, exact zeros enforced outside [k0,d]. Clear docstring deriving h''=6*max(z,0).\",\"confidence\":0.9},\"J\":{\"correctness\":0,\"numerics\":0,\"clarity\":0,\"efficiency\":0,\"overall\":0,\"defect_level\":\"critical\",\"major_defects\":[\"No code submitted\"],\"minor_defects\":[],\"summary\":\"No submission.\",\"confidence\":1.0},\"K\":{\"correctness\":10,\"numerics\":10,\"clarity\":10,\"efficiency\":9,\"overall\":94,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct, cleanest submission: direct formula, explicit exact-zero mask with an honest comment about round-off cancellation at x==d, and NaN/inf propagation. Thorough accurate docstring; empty and scalar x supported.\",\"confidence\":0.93},\"L\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":91,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct direct implementation with exact zeros outside (k0,d), NaN for non-finite inputs, and early return for empty x. Good docstring including an O(len(x)) complexity claim that is accurate.\",\"confidence\":0.92},\"M\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":9,\"overall\":90,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct direct implementation; exact zeros for finite x outside [k0,d] and NaN for non-finite entries, empty and scalar x supported. Brief but accurate docstring.\",\"confidence\":0.92}},\"ranking\":[[\"K\"],[\"A\"],[\"C\",\"I\"],[\"E\",\"L\"],[\"G\",\"M\"],[\"B\",\"H\"],[\"D\"],[\"F\"],[\"J\"]],\"notes\":\"All twelve submissions compute the correct second derivative with clamping, exact-zero enforcement outside [k0,d], and NaN propagation; separation is driven by clarity and by D/F substituting an algebraically rearranged (equivalent) bracket for the mandated form. J submitted nothing.\"}"
+}

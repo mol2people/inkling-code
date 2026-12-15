@@ -1,0 +1,270 @@
+{
+  "judge": "glm",
+  "model": "zai-org/GLM-5.3",
+  "question_key": "testset2/python/10",
+  "repeat": 1,
+  "timestamp_utc": "2026-12-15T12:35:35.430039+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "B": {
+        "correctness": 3,
+        "numerics": 5,
+        "clarity": 7,
+        "efficiency": 8,
+        "overall": 30,
+        "defect_level": "critical",
+        "major_defects": [
+          "np.unique(..., return_inverse=True) on a 2-D starts array returns a flattened 1-D inverse on NumPy <2.0 and >=2.0.1, so inv[r, k] raises IndexError (crash on valid input); only works on NumPy 2.0.0 where the inverse preserved shape",
+          "For block > span the offset loop arange(block) revisits calendar offsets, duplicating observations, contradicting the docstring's claim that block > span is supported"
+        ],
+        "minor_defects": [
+          "Per-unique-start precomputation and offset-map gather are otherwise sound and exact"
+        ],
+        "summary": "Algorithm idea (offset->index map per unique start) is correct for block <= span, but the inverse-indexing bug makes it crash on most NumPy versions, and block > span produces duplicated values.",
+        "confidence": 0.7
+      },
+      "C": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 92,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Fully correct searchsorted-based segmentation that handles gappy calendars, wrapping blocks, block >= span, arbitrary starts via mod span, and early exit once n values are gathered. Exact float64 copies, no input mutation, O(B n + starts log n).",
+        "confidence": 0.9
+      },
+      "D": {
+        "correctness": 9,
+        "numerics": 7,
+        "clarity": 7,
+        "efficiency": 8,
+        "overall": 80,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Dates and starts are converted to float64, so integer calendar arithmetic is exact only for magnitudes below 2^53 (fine for realistic date scales, fragile for huge integers)",
+          "Silently reshapes 1-D starts to (1, s) beyond the stated contract"
+        ],
+        "summary": "Correct selection, stable ordering by rel, and truncation, but integer quantities are handled in floating point rather than integer arithmetic. Early-exit accumulation is present and inputs are preserved.",
+        "confidence": 0.85
+      },
+      "E": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 6,
+        "efficiency": 10,
+        "overall": 88,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "No docstring; the segment-count/cumsum/searchsorted construction is dense and takes effort to verify"
+        ],
+        "summary": "Fully vectorized per-row solution whose segment counts, wrap handling, block >= span case, and (i0 + local) % n indexing are all correct, including empty segments and arbitrary starts. Dense presentation is its only real drawback.",
+        "confidence": 0.85
+      },
+      "F": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "G": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 8,
+        "efficiency": 7,
+        "overall": 86,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "No early exit: every start in a row is processed and sorted even after n values are accumulated (O(B s n log n) always)"
+        ],
+        "summary": "Direct, correct implementation of the spec formula (rel = (pos - s) mod span, sort by rel, concatenate, truncate), valid for gappy calendars, block > span, and arbitrary integer starts. Mildly wasteful by not stopping once n values are collected.",
+        "confidence": 0.9
+      },
+      "H": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 8,
+        "efficiency": 7,
+        "overall": 86,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "No early exit once n values have been accumulated"
+        ],
+        "summary": "Correct spec-faithful implementation with stable sorting of selected offsets and proper truncation; handles wraps, gaps, block > span, and out-of-range starts. Only inefficiency is processing all starts per row.",
+        "confidence": 0.9
+      },
+      "I": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 8,
+        "efficiency": 7,
+        "overall": 86,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "No early exit once n values are gathered; defensive shape checks are dead code for valid inputs"
+        ],
+        "summary": "Correct implementation of the exact spec formula with honest complexity notes and input preservation. Slight inefficiency from processing every start and sorting full selections.",
+        "confidence": 0.9
+      },
+      "J": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "K": {
+        "correctness": 6,
+        "numerics": 9,
+        "clarity": 7,
+        "efficiency": 8,
+        "overall": 62,
+        "defect_level": "major",
+        "major_defects": [
+          "The rotation start is searchsorted(pos, st) on the raw start, so for starts outside [0, span] (negative or >= span, not congruent to 0) the selected values are emitted in raw date order instead of increasing circular offset, giving wrong row content"
+        ],
+        "minor_defects": [
+          "Builds a full rotation index array per start"
+        ],
+        "summary": "Correct for starts within [0, span] (including wraps and block > span), but the spec's rel = (pos - s) mod span permits arbitrary integer starts, for which the output ordering is wrong.",
+        "confidence": 0.75
+      },
+      "L": {
+        "correctness": 3,
+        "numerics": 6,
+        "clarity": 5,
+        "efficiency": 5,
+        "overall": 35,
+        "defect_level": "major",
+        "major_defects": [
+          "Returns shape (B, s*block) instead of the required (B, n) with n = len(e), and truncates rows to s*block rather than n",
+          "Zero-pads short rows instead of relying on the stated guarantee"
+        ],
+        "minor_defects": [
+          "Per-start selection and rel-ordering are themselves correct"
+        ],
+        "summary": "Per-segment logic is right, but the output contract is violated on essentially every input: wrong shape, wrong truncation length, and zero fill.",
+        "confidence": 0.95
+      },
+      "M": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 7,
+        "efficiency": 9,
+        "overall": 88,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "No docstring; unreachable NaN-padding branch for inputs violating the stated guarantee"
+        ],
+        "summary": "Correct spec-faithful implementation with integer arithmetic, stable rel-ordering, early truncation of segments once n values are reached, and input preservation. Only cosmetic/defensive warts.",
+        "confidence": 0.9
+      }
+    },
+    "ranking": [
+      [
+        "C"
+      ],
+      [
+        "E",
+        "M"
+      ],
+      [
+        "G",
+        "H",
+        "I"
+      ],
+      [
+        "D"
+      ],
+      [
+        "K"
+      ],
+      [
+        "L"
+      ],
+      [
+        "B"
+      ],
+      [
+        "A",
+        "F",
+        "J"
+      ]
+    ],
+    "notes": "C, E, M, G, H, I all implement the exact rel=(pos-s) mod span contract correctly, differing in vectorization and early-exit; D is correct but does integer calendar arithmetic in float64; K mishandles starts outside [0, span]; L returns the wrong shape; B likely crashes due to np.unique return_inverse shape on most NumPy versions and also duplicates observations when block > span."
+  },
+  "transport": {
+    "latency_s": 337.66472601890564,
+    "model_requested": "zai-org/GLM-5.3",
+    "model_returned": "zai-org/GLM-5.3",
+    "litellm_model_name": "hosted_vllm/zai-org/GLM-5.3",
+    "usage": {
+      "completion_tokens": 19346,
+      "prompt_tokens": 4510,
+      "total_tokens": 23856,
+      "completion_tokens_details": {
+        "reasoning_tokens": 17430
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 704,
+        "created_cache_tokens": 3776
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.09063384000000002",
+      "x-litellm-response-cost-original": "0.09063384000000002",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "0.0053284",
+      "x-litellm-response-cost-output": "0.08512240000000001",
+      "x-litellm-response-cost-cache-read": "0.00018304",
+      "x-litellm-response-cost-reasoning": "0.07669200000000001",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "19",
+      "x-ratelimit-model_per_key-limit-requests": "20",
+      "x-ratelimit-model_per_key-remaining-tokens": "5999",
+      "x-ratelimit-model_per_key-limit-tokens": "6000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "3",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "4"
+    }
+  },
+  "raw_content": "{\n  \"samples\": {\n    \"A\": {\"correctness\": 0, \"numerics\": 0, \"clarity\": 0, \"efficiency\": 0, \"overall\": 0, \"defect_level\": \"critical\", \"major_defects\": [\"No code submitted\"], \"minor_defects\": [], \"summary\": \"No submission.\", \"confidence\": 1.0},\n    \"B\": {\"correctness\": 3, \"numerics\": 5, \"clarity\": 7, \"efficiency\": 8, \"overall\": 30, \"defect_level\": \"critical\", \"major_defects\": [\"np.unique(..., return_inverse=True) on a 2-D starts array returns a flattened 1-D inverse on NumPy <2.0 and >=2.0.1, so inv[r, k] raises IndexError (crash on valid input); only works on NumPy 2.0.0 where the inverse preserved shape\", \"For block > span the offset loop arange(block) revisits calendar offsets, duplicating observations, contradicting the docstring's claim that block > span is supported\"], \"minor_defects\": [\"Per-unique-start precomputation and offset-map gather are otherwise sound and exact\"], \"summary\": \"Algorithm idea (offset->index map per unique start) is correct for block <= span, but the inverse-indexing bug makes it crash on most NumPy versions, and block > span produces duplicated values.\", \"confidence\": 0.7},\n    \"C\": {\"correctness\": 10, \"numerics\": 10, \"clarity\": 8, \"efficiency\": 9, \"overall\": 92, \"defect_level\": \"none\", \"major_defects\": [], \"minor_defects\": [], \"summary\": \"Fully correct searchsorted-based segmentation that handles gappy calendars, wrapping blocks, block >= span, arbitrary starts via mod span, and early exit once n values are gathered. Exact float64 copies, no input mutation, O(B n + starts log n).\", \"confidence\": 0.9},\n    \"D\": {\"correctness\": 9, \"numerics\": 7, \"clarity\": 7, \"efficiency\": 8, \"overall\": 80, \"defect_level\": \"minor\", \"major_defects\": [], \"minor_defects\": [\"Dates and starts are converted to float64, so integer calendar arithmetic is exact only for magnitudes below 2^53 (fine for realistic date scales, fragile for huge integers)\", \"Silently reshapes 1-D starts to (1, s) beyond the stated contract\"], \"summary\": \"Correct selection, stable ordering by rel, and truncation, but integer quantities are handled in floating point rather than integer arithmetic. Early-exit accumulation is present and inputs are preserved.\", \"confidence\": 0.85},\n    \"E\": {\"correctness\": 10, \"numerics\": 9, \"clarity\": 6, \"efficiency\": 10, \"overall\": 88, \"defect_level\": \"minor\", \"major_defects\": [], \"minor_defects\": [\"No docstring; the segment-count/cumsum/searchsorted construction is dense and takes effort to verify\"], \"summary\": \"Fully vectorized per-row solution whose segment counts, wrap handling, block >= span case, and (i0 + local) % n indexing are all correct, including empty segments and arbitrary starts. Dense presentation is its only real drawback.\", \"confidence\": 0.85},\n    \"F\": {\"correctness\": 0, \"numerics\": 0, \"clarity\": 0, \"efficiency\": 0, \"overall\": 0, \"defect_level\": \"critical\", \"major_defects\": [\"No code submitted\"], \"minor_defects\": [], \"summary\": \"No submission.\", \"confidence\": 1.0},\n    \"G\": {\"correctness\": 10, \"numerics\": 9, \"clarity\": 8, \"efficiency\": 7, \"overall\": 86, \"defect_level\": \"minor\", \"major_defects\": [], \"minor_defects\": [\"No early exit: every start in a row is processed and sorted even after n values are accumulated (O(B s n log n) always)\"], \"summary\": \"Direct, correct implementation of the spec formula (rel = (pos - s) mod span, sort by rel, concatenate, truncate), valid for gappy calendars, block > span, and arbitrary integer starts. Mildly wasteful by not stopping once n values are collected.\", \"confidence\": 0.9},\n    \"H\": {\"correctness\": 10, \"numerics\": 9, \"clarity\": 8, \"efficiency\": 7, \"overall\": 86, \"defect_level\": \"minor\", \"major_defects\": [], \"minor_defects\": [\"No early exit once n values have been accumulated\"], \"summary\": \"Correct spec-faithful implementation with stable sorting of selected offsets and proper truncation; handles wraps, gaps, block > span, and out-of-range starts. Only inefficiency is processing all starts per row.\", \"confidence\": 0.9},\n    \"I\": {\"correctness\": 10, \"numerics\": 9, \"clarity\": 8, \"efficiency\": 7, \"overall\": 86, \"defect_level\": \"minor\", \"major_defects\": [], \"minor_defects\": [\"No early exit once n values are gathered; defensive shape checks are dead code for valid inputs\"], \"summary\": \"Correct implementation of the exact spec formula with honest complexity notes and input preservation. Slight inefficiency from processing every start and sorting full selections.\", \"confidence\": 0.9},\n    \"J\": {\"correctness\": 0, \"numerics\": 0, \"clarity\": 0, \"efficiency\": 0, \"overall\": 0, \"defect_level\": \"critical\", \"major_defects\": [\"No code submitted\"], \"minor_defects\": [], \"summary\": \"No submission.\", \"confidence\": 1.0},\n    \"K\": {\"correctness\": 6, \"numerics\": 9, \"clarity\": 7, \"efficiency\": 8, \"overall\": 62, \"defect_level\": \"major\", \"major_defects\": [\"The rotation start is searchsorted(pos, st) on the raw start, so for starts outside [0, span] (negative or >= span, not congruent to 0) the selected values are emitted in raw date order instead of increasing circular offset, giving wrong row content\"], \"minor_defects\": [\"Builds a full rotation index array per start\"], \"summary\": \"Correct for starts within [0, span] (including wraps and block > span), but the spec's rel = (pos - s) mod span permits arbitrary integer starts, for which the output ordering is wrong.\", \"confidence\": 0.75},\n    \"L\": {\"correctness\": 3, \"numerics\": 6, \"clarity\": 5, \"efficiency\": 5, \"overall\": 35, \"defect_level\": \"major\", \"major_defects\": [\"Returns shape (B, s*block) instead of the required (B, n) with n = len(e), and truncates rows to s*block rather than n\", \"Zero-pads short rows instead of relying on the stated guarantee\"], \"minor_defects\": [\"Per-start selection and rel-ordering are themselves correct\"], \"summary\": \"Per-segment logic is right, but the output contract is violated on essentially every input: wrong shape, wrong truncation length, and zero fill.\", \"confidence\": 0.95},\n    \"M\": {\"correctness\": 10, \"numerics\": 9, \"clarity\": 7, \"efficiency\": 9, \"overall\": 88, \"defect_level\": \"minor\", \"major_defects\": [], \"minor_defects\": [\"No docstring; unreachable NaN-padding branch for inputs violating the stated guarantee\"], \"summary\": \"Correct spec-faithful implementation with integer arithmetic, stable rel-ordering, early truncation of segments once n values are reached, and input preservation. Only cosmetic/defensive warts.\", \"confidence\": 0.9}\n  },\n  \"ranking\": [[\"C\"], [\"E\", \"M\"], [\"G\", \"H\", \"I\"], [\"D\"], [\"K\"], [\"L\"], [\"B\"], [\"A\", \"F\", \"J\"]],\n  \"notes\": \"C, E, M, G, H, I all implement the exact rel=(pos-s) mod span contract correctly, differing in vectorization and early-exit; D is correct but does integer calendar arithmetic in float64; K mishandles starts outside [0, span]; L returns the wrong shape; B likely crashes due to np.unique return_inverse shape on most NumPy versions and also duplicates observations when block > span.\"\n}"
+}

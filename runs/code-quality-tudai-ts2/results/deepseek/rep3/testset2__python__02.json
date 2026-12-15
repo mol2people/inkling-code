@@ -1,0 +1,269 @@
+{
+  "judge": "deepseek",
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+  "question_key": "testset2/python/02",
+  "repeat": 3,
+  "timestamp_utc": "2026-12-15T13:20:10.345382+00:00",
+  "parse_try": 2,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 92,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Direct residual y_i - q*y_{i-1} can lose relative accuracy when q is near 1 and y_i is close to y_{i-1}, though such terms are dominated by y0^2 or the first large residual in S."
+        ],
+        "summary": "Very solid implementation with compensated summation, exact integer gap differencing, and accurate expm1 handling. Direct residual subtraction is a minor numerical wart but does not materially affect S.",
+        "confidence": 0.93
+      },
+      "B": {
+        "correctness": 7,
+        "numerics": 8,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 72,
+        "defect_level": "major",
+        "major_defects": [
+          "Converts t to float64 before differencing, so integer gaps are lost for t values above 2^53 (valid integer days), producing wrong gaps and potentially NaN results."
+        ],
+        "minor_defects": [
+          "Direct residual subtraction near q=1; np.sum rather than compensated summation."
+        ],
+        "summary": "Mostly correct and efficient, but converting t to float64 before differencing breaks valid large integer day inputs. Otherwise numerically sound.",
+        "confidence": 0.9
+      },
+      "C": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 10,
+        "efficiency": 9,
+        "overall": 95,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Excellent implementation: exact power-of-two scaling, accurate log(phi) and 1-q^2 handling, cancellation-safe residuals near q=1, and integer gap differencing. Only minor reliance on np.sum rather than compensated summation.",
+        "confidence": 0.95
+      },
+      "D": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 89,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Direct residual subtraction near q=1; log1p(phi-1) for small phi loses relative accuracy in log(phi), though q is tiny; np.sum."
+        ],
+        "summary": "Solid vectorized log-domain implementation with integer gap differencing and accurate expm1 handling. Direct residual subtraction and small-phi log1p are minor numerical warts.",
+        "confidence": 0.9
+      },
+      "E": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "F": {
+        "correctness": 7,
+        "numerics": 8,
+        "clarity": 8,
+        "efficiency": 6,
+        "overall": 68,
+        "defect_level": "major",
+        "major_defects": [
+          "Converts t to float64 before differencing, losing integer gaps for large t values."
+        ],
+        "minor_defects": [
+          "Naive summation in _logsumexp and sum_log_d; Python loop with Dekker FMA is slower than vectorized alternatives."
+        ],
+        "summary": "Accurate residual computation via Dekker FMA and log-domain accumulation, but converting t to float64 before differencing is a major bug for large integer days. Also slower and uses naive summation.",
+        "confidence": 0.88
+      },
+      "G": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 91,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "log(1-q^2) computed as log(1-q)+log(1+q), which loses relative accuracy for very small q (absolute error is tiny)."
+        ],
+        "summary": "Strong implementation with power-of-two scaling, accurate log(phi), conditional cancellation-safe residuals, and integer gap differencing. The split log-determinant is slightly less accurate for tiny q.",
+        "confidence": 0.92
+      },
+      "H": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 90,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "log(1-q^2) as log(1-q)+log(1+q) loses relative accuracy for small q; residual formula (a-b)+(1-q)b is used for all q and can lose tiny a when b is much larger, though negligible in S."
+        ],
+        "summary": "Strong implementation with power-of-two scaling, conditional log(phi), and integer gap differencing. Unconditional residual formula and split log-determinant are minor numerical warts.",
+        "confidence": 0.9
+      },
+      "I": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 90,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Uses log1p(phi-1) for all phi>0, which loses relative accuracy in log(phi) for small phi, though q is tiny and the effect is negligible."
+        ],
+        "summary": "Strong implementation scaling by max residual, with integer gap differencing and cancellation-safe residuals. Small-phi log1p is a minor accuracy wart.",
+        "confidence": 0.9
+      },
+      "J": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 90,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Direct residual subtraction near q=1; final sum is not compensated."
+        ],
+        "summary": "Solid implementation with compensated sums, integer gap differencing, and accurate expm1 handling. Direct residual subtraction and uncompensated final sum are minor.",
+        "confidence": 0.9
+      },
+      "K": {
+        "correctness": 7,
+        "numerics": 8,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 72,
+        "defect_level": "major",
+        "major_defects": [
+          "Converts t to float64 before differencing, losing integer gaps for large t values."
+        ],
+        "minor_defects": [
+          "log(1-q^2) as log(1-q)+log(1+q) loses relative accuracy for small q; residual formula can lose tiny a when b is much larger."
+        ],
+        "summary": "Mostly correct vectorized log-domain implementation, but converting t to float64 before differencing breaks large integer day inputs. The split log-determinant is also less accurate for tiny q.",
+        "confidence": 0.9
+      },
+      "L": {
+        "correctness": 10,
+        "numerics": 8,
+        "clarity": 9,
+        "efficiency": 7,
+        "overall": 85,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Naive accumulation of sum_log_den; direct residual subtraction near q=1; Python loop is slower than vectorized alternatives."
+        ],
+        "summary": "Correct log-domain implementation with integer gap differencing. Python loop and naive log-determinant accumulation are minor efficiency/numerics warts.",
+        "confidence": 0.88
+      },
+      "M": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 89,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Direct residual subtraction near q=1; np.sum rather than compensated summation."
+        ],
+        "summary": "Solid vectorized log-domain implementation with integer gap differencing and accurate expm1 handling. Direct residual subtraction is a minor numerical wart.",
+        "confidence": 0.9
+      }
+    },
+    "ranking": [
+      [
+        "C"
+      ],
+      [
+        "A"
+      ],
+      [
+        "G"
+      ],
+      [
+        "H",
+        "I",
+        "J"
+      ],
+      [
+        "D",
+        "M"
+      ],
+      [
+        "L"
+      ],
+      [
+        "B",
+        "K"
+      ],
+      [
+        "F"
+      ],
+      [
+        "E"
+      ]
+    ],
+    "notes": "C is the strongest overall. B, F, and K share a major defect: converting integer t to float64 before differencing loses gaps for large t. E has no submission."
+  },
+  "transport": {
+    "latency_s": 411.9494080543518,
+    "model_requested": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "model_returned": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "litellm_model_name": "hosted_vllm/deepseek-ai/DeepSeek-V4.1-Flash",
+    "usage": {
+      "completion_tokens": 55335,
+      "prompt_tokens": 7613,
+      "total_tokens": 62948,
+      "completion_tokens_details": {
+        "reasoning_tokens": 53240
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 7552,
+        "created_cache_tokens": 0
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.033232806000000004",
+      "x-litellm-response-cost-original": "0.033232806000000004",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "9.149999999999999e-06",
+      "x-litellm-response-cost-output": "0.033201",
+      "x-litellm-response-cost-cache-read": "2.2656e-05",
+      "x-litellm-response-cost-reasoning": "0.031944",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "57",
+      "x-ratelimit-model_per_key-limit-requests": "60",
+      "x-ratelimit-model_per_key-remaining-tokens": "1037",
+      "x-ratelimit-model_per_key-limit-tokens": "20000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "3",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "6"
+    }
+  },
+  "raw_content": "{\n  \"samples\": {\n    \"A\": {\n      \"correctness\": 10,\n      \"numerics\": 9,\n      \"clarity\": 9,\n      \"efficiency\": 9,\n      \"overall\": 92,\n      \"defect_level\": \"minor\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"Direct residual y_i - q*y_{i-1} can lose relative accuracy when q is near 1 and y_i is close to y_{i-1}, though such terms are dominated by y0^2 or the first large residual in S.\"\n      ],\n      \"summary\": \"Very solid implementation with compensated summation, exact integer gap differencing, and accurate expm1 handling. Direct residual subtraction is a minor numerical wart but does not materially affect S.\",\n      \"confidence\": 0.93\n    },\n    \"B\": {\n      \"correctness\": 7,\n      \"numerics\": 8,\n      \"clarity\": 9,\n      \"efficiency\": 9,\n      \"overall\": 72,\n      \"defect_level\": \"major\",\n      \"major_defects\": [\n        \"Converts t to float64 before differencing, so integer gaps are lost for t values above 2^53 (valid integer days), producing wrong gaps and potentially NaN results.\"\n      ],\n      \"minor_defects\": [\n        \"Direct residual subtraction near q=1; np.sum rather than compensated summation.\"\n      ],\n      \"summary\": \"Mostly correct and efficient, but converting t to float64 before differencing breaks valid large integer day inputs. Otherwise numerically sound.\",\n      \"confidence\": 0.9\n    },\n    \"C\": {\n      \"correctness\": 10,\n      \"numerics\": 10,\n      \"clarity\": 10,\n      \"efficiency\": 9,\n      \"overall\": 95,\n      \"defect_level\": \"none\",\n      \"major_defects\": [],\n      \"minor_defects\": [],\n      \"summary\": \"Excellent implementation: exact power-of-two scaling, accurate log(phi) and 1-q^2 handling, cancellation-safe residuals near q=1, and integer gap differencing. Only minor reliance on np.sum rather than compensated summation.\",\n      \"confidence\": 0.95\n    },\n    \"D\": {\n      \"correctness\": 10,\n      \"numerics\": 9,\n      \"clarity\": 9,\n      \"efficiency\": 9,\n      \"overall\": 89,\n      \"defect_level\": \"minor\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"Direct residual subtraction near q=1; log1p(phi-1) for small phi loses relative accuracy in log(phi), though q is tiny; np.sum.\"\n      ],\n      \"summary\": \"Solid vectorized log-domain implementation with integer gap differencing and accurate expm1 handling. Direct residual subtraction and small-phi log1p are minor numerical warts.\",\n      \"confidence\": 0.9\n    },\n    \"E\": {\n      \"correctness\": 0,\n      \"numerics\": 0,\n      \"clarity\": 0,\n      \"efficiency\": 0,\n      \"overall\": 0,\n      \"defect_level\": \"critical\",\n      \"major_defects\": [\n        \"No code submitted\"\n      ],\n      \"minor_defects\": [],\n      \"summary\": \"No submission.\",\n      \"confidence\": 1.0\n    },\n    \"F\": {\n      \"correctness\": 7,\n      \"numerics\": 8,\n      \"clarity\": 8,\n      \"efficiency\": 6,\n      \"overall\": 68,\n      \"defect_level\": \"major\",\n      \"major_defects\": [\n        \"Converts t to float64 before differencing, losing integer gaps for large t values.\"\n      ],\n      \"minor_defects\": [\n        \"Naive summation in _logsumexp and sum_log_d; Python loop with Dekker FMA is slower than vectorized alternatives.\"\n      ],\n      \"summary\": \"Accurate residual computation via Dekker FMA and log-domain accumulation, but converting t to float64 before differencing is a major bug for large integer days. Also slower and uses naive summation.\",\n      \"confidence\": 0.88\n    },\n    \"G\": {\n      \"correctness\": 10,\n      \"numerics\": 9,\n      \"clarity\": 9,\n      \"efficiency\": 9,\n      \"overall\": 91,\n      \"defect_level\": \"minor\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"log(1-q^2) computed as log(1-q)+log(1+q), which loses relative accuracy for very small q (absolute error is tiny).\"\n      ],\n      \"summary\": \"Strong implementation with power-of-two scaling, accurate log(phi), conditional cancellation-safe residuals, and integer gap differencing. The split log-determinant is slightly less accurate for tiny q.\",\n      \"confidence\": 0.92\n    },\n    \"H\": {\n      \"correctness\": 10,\n      \"numerics\": 9,\n      \"clarity\": 9,\n      \"efficiency\": 9,\n      \"overall\": 90,\n      \"defect_level\": \"minor\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"log(1-q^2) as log(1-q)+log(1+q) loses relative accuracy for small q; residual formula (a-b)+(1-q)b is used for all q and can lose tiny a when b is much larger, though negligible in S.\"\n      ],\n      \"summary\": \"Strong implementation with power-of-two scaling, conditional log(phi), and integer gap differencing. Unconditional residual formula and split log-determinant are minor numerical warts.\",\n      \"confidence\": 0.9\n    },\n    \"I\": {\n      \"correctness\": 10,\n      \"numerics\": 9,\n      \"clarity\": 9,\n      \"efficiency\": 9,\n      \"overall\": 90,\n      \"defect_level\": \"minor\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"Uses log1p(phi-1) for all phi>0, which loses relative accuracy in log(phi) for small phi, though q is tiny and the effect is negligible.\"\n      ],\n      \"summary\": \"Strong implementation scaling by max residual, with integer gap differencing and cancellation-safe residuals. Small-phi log1p is a minor accuracy wart.\",\n      \"confidence\": 0.9\n    },\n    \"J\": {\n      \"correctness\": 10,\n      \"numerics\": 9,\n      \"clarity\": 9,\n      \"efficiency\": 9,\n      \"overall\": 90,\n      \"defect_level\": \"minor\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"Direct residual subtraction near q=1; final sum is not compensated.\"\n      ],\n      \"summary\": \"Solid implementation with compensated sums, integer gap differencing, and accurate expm1 handling. Direct residual subtraction and uncompensated final sum are minor.\",\n      \"confidence\": 0.9\n    },\n    \"K\": {\n      \"correctness\": 7,\n      \"numerics\": 8,\n      \"clarity\": 9,\n      \"efficiency\": 9,\n      \"overall\": 72,\n      \"defect_level\": \"major\",\n      \"major_defects\": [\n        \"Converts t to float64 before differencing, losing integer gaps for large t values.\"\n      ],\n      \"minor_defects\": [\n        \"log(1-q^2) as log(1-q)+log(1+q) loses relative accuracy for small q; residual formula can lose tiny a when b is much larger.\"\n      ],\n      \"summary\": \"Mostly correct vectorized log-domain implementation, but converting t to float64 before differencing breaks large integer day inputs. The split log-determinant is also less accurate for tiny q.\",\n      \"confidence\": 0.9\n    },\n    \"L\": {\n      \"correctness\": 10,\n      \"numerics\": 8,\n      \"clarity\": 9,\n      \"efficiency\": 7,\n      \"overall\": 85,\n      \"defect_level\": \"minor\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"Naive accumulation of sum_log_den; direct residual subtraction near q=1; Python loop is slower than vectorized alternatives.\"\n      ],\n      \"summary\": \"Correct log-domain implementation with integer gap differencing. Python loop and naive log-determinant accumulation are minor efficiency/numerics warts.\",\n      \"confidence\": 0.88\n    },\n    \"M\": {\n      \"correctness\": 10,\n      \"numerics\": 9,\n      \"clarity\": 9,\n      \"efficiency\": 9,\n      \"overall\": 89,\n      \"defect_level\": \"minor\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"Direct residual subtraction near q=1; np.sum rather than compensated summation.\"\n      ],\n      \"summary\": \"Solid vectorized log-domain implementation with integer gap differencing and accurate expm1 handling. Direct residual subtraction is a minor numerical wart.\",\n      \"confidence\": 0.9\n    }\n  },\n  \"ranking\": [\n    [\"C\"],\n    [\"A\"],\n    [\"G\"],\n    [\"H\", \"I\", \"J\"],\n    [\"D\", \"M\"],\n    [\"L\"],\n    [\"B\", \"K\"],\n    [\"F\"],\n    [\"E\"]\n  ],\n  \"notes\": \"C is the strongest overall. B, F, and K share a major defect: converting integer t to float64 before differencing loses gaps for large t. E has no submission.\"\n}"
+}

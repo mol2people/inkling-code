@@ -1,0 +1,241 @@
+{
+  "judge": "glm",
+  "model": "zai-org/GLM-5.3",
+  "question_key": "testset2/python/07",
+  "repeat": 3,
+  "timestamp_utc": "2026-12-15T13:01:03.662229+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 8,
+        "overall": 90,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct greedy scan with exact integer searchsorted counts; gap check prunes candidates before block checks. Clean and faithful to the spec.",
+        "confidence": 0.95
+      },
+      "B": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 92,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Fully vectorized validity computation plus a correct index-jump greedy that directly finds the next valid candidate at >= s+180. Exact integer arithmetic throughout; efficient and well explained.",
+        "confidence": 0.9
+      },
+      "C": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "D": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 8,
+        "overall": 90,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct per-candidate greedy with exact searchsorted counts and early gap pruning. Straightforward and faithful; no int64 cast but Python-int arithmetic on the array values keeps counts exact for realistic inputs.",
+        "confidence": 0.9
+      },
+      "E": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 8,
+        "overall": 90,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct greedy implementation with int64 cast and exact binary-search counts. Matches the spec including zero as a valid start and empty-tuple return.",
+        "confidence": 0.95
+      },
+      "F": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 8,
+        "overall": 89,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct, concise greedy solution with exact counts and gap pruning. Slightly spartan documentation but behavior matches the spec.",
+        "confidence": 0.9
+      },
+      "G": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 91,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Vectorized per-candidate validity (six block passes plus total) followed by a simple greedy scan over valid candidates, which is equivalent to the spec. Correct and efficient.",
+        "confidence": 0.9
+      },
+      "H": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 8,
+        "overall": 90,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct greedy with exact counts; sensibly upcasts integer inputs to int64, avoiding edge overflow. Faithful to the spec.",
+        "confidence": 0.9
+      },
+      "I": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 89,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "No int64 upcast, so an int32 input with days near INT32_MAX could overflow in days+180 (contrived edge)"
+        ],
+        "summary": "Correct vectorized (n,7) edge-index construction with exact block and total counts, then an equivalent greedy scan over valid candidates. Minimal but adequate comments.",
+        "confidence": 0.85
+      },
+      "J": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 91,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Vectorized cumulative-index validity check (blocks and total) plus a correct greedy that jumps to the first valid candidate with index at or beyond the s+180 position. Exact and efficient.",
+        "confidence": 0.9
+      },
+      "K": {
+        "correctness": 10,
+        "numerics": 8,
+        "clarity": 9,
+        "efficiency": 8,
+        "overall": 85,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Round-trips integer days through float64 (np.rint on float cast), losing exactness for |days| > 2^53 even though inputs are already integers"
+        ],
+        "summary": "Algorithmically correct greedy with exact counts, but the gratuitous float64 conversion of integer inputs is an unnecessary numerical wart. Otherwise clean and spec-faithful.",
+        "confidence": 0.85
+      },
+      "L": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 90,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct vectorized (n,7) edge computation with int64 cast and exact counts, followed by the equivalent greedy scan over valid candidates. Terse but sound.",
+        "confidence": 0.9
+      },
+      "M": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 8,
+        "overall": 89,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "Computes window/block counts before the 180-day gap check, doing wasted binary searches for gap-rejected candidates"
+        ],
+        "summary": "Correct greedy with exact integer counts and int64 cast; checking validity before the gap constraint is equivalent but slightly less efficient. Spec-faithful including empty-tuple return.",
+        "confidence": 0.9
+      }
+    },
+    "ranking": [
+      [
+        "B"
+      ],
+      [
+        "G",
+        "J"
+      ],
+      [
+        "A",
+        "D",
+        "E",
+        "H",
+        "L"
+      ],
+      [
+        "F",
+        "I",
+        "M"
+      ],
+      [
+        "K"
+      ],
+      [
+        "C"
+      ]
+    ],
+    "notes": "All submitted solutions implement the same correct greedy semantics (skipping invalid candidates never changes the previous accepted start, so prefiltering plus greedy scan is equivalent). Differentiators are vectorization (B, G, I, J, L), int64 safety (A, B, E, H, J, L, M), and K's unnecessary float round-trip."
+  },
+  "transport": {
+    "latency_s": 63.94860005378723,
+    "model_requested": "zai-org/GLM-5.3",
+    "model_returned": "zai-org/GLM-5.3",
+    "litellm_model_name": "hosted_vllm/zai-org/GLM-5.3",
+    "usage": {
+      "completion_tokens": 5105,
+      "prompt_tokens": 4494,
+      "total_tokens": 9599,
+      "completion_tokens_details": {
+        "reasoning_tokens": 3844
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 1152,
+        "created_cache_tokens": 3328
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.027440320000000004",
+      "x-litellm-response-cost-original": "0.027440320000000004",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "0.0046787999999999995",
+      "x-litellm-response-cost-output": "0.022462000000000003",
+      "x-litellm-response-cost-cache-read": "0.00029952",
+      "x-litellm-response-cost-reasoning": "0.0169136",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "19",
+      "x-ratelimit-model_per_key-limit-requests": "20",
+      "x-ratelimit-model_per_key-remaining-tokens": "5999",
+      "x-ratelimit-model_per_key-limit-tokens": "6000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "0",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "4"
+    }
+  },
+  "raw_content": "{\"samples\":{\"A\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":8,\"overall\":90,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct greedy scan with exact integer searchsorted counts; gap check prunes candidates before block checks. Clean and faithful to the spec.\",\"confidence\":0.95},\"B\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":92,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Fully vectorized validity computation plus a correct index-jump greedy that directly finds the next valid candidate at >= s+180. Exact integer arithmetic throughout; efficient and well explained.\",\"confidence\":0.9},\"C\":{\"correctness\":0,\"numerics\":0,\"clarity\":0,\"efficiency\":0,\"overall\":0,\"defect_level\":\"critical\",\"major_defects\":[\"No code submitted\"],\"minor_defects\":[],\"summary\":\"No submission.\",\"confidence\":1.0},\"D\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":8,\"overall\":90,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct per-candidate greedy with exact searchsorted counts and early gap pruning. Straightforward and faithful; no int64 cast but Python-int arithmetic on the array values keeps counts exact for realistic inputs.\",\"confidence\":0.9},\"E\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":8,\"overall\":90,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct greedy implementation with int64 cast and exact binary-search counts. Matches the spec including zero as a valid start and empty-tuple return.\",\"confidence\":0.95},\"F\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":8,\"overall\":89,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct, concise greedy solution with exact counts and gap pruning. Slightly spartan documentation but behavior matches the spec.\",\"confidence\":0.9},\"G\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":91,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Vectorized per-candidate validity (six block passes plus total) followed by a simple greedy scan over valid candidates, which is equivalent to the spec. Correct and efficient.\",\"confidence\":0.9},\"H\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":8,\"overall\":90,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct greedy with exact counts; sensibly upcasts integer inputs to int64, avoiding edge overflow. Faithful to the spec.\",\"confidence\":0.9},\"I\":{\"correctness\":10,\"numerics\":9,\"clarity\":8,\"efficiency\":9,\"overall\":89,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"No int64 upcast, so an int32 input with days near INT32_MAX could overflow in days+180 (contrived edge)\"],\"summary\":\"Correct vectorized (n,7) edge-index construction with exact block and total counts, then an equivalent greedy scan over valid candidates. Minimal but adequate comments.\",\"confidence\":0.85},\"J\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":91,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Vectorized cumulative-index validity check (blocks and total) plus a correct greedy that jumps to the first valid candidate with index at or beyond the s+180 position. Exact and efficient.\",\"confidence\":0.9},\"K\":{\"correctness\":10,\"numerics\":8,\"clarity\":9,\"efficiency\":8,\"overall\":85,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Round-trips integer days through float64 (np.rint on float cast), losing exactness for |days| > 2^53 even though inputs are already integers\"],\"summary\":\"Algorithmically correct greedy with exact counts, but the gratuitous float64 conversion of integer inputs is an unnecessary numerical wart. Otherwise clean and spec-faithful.\",\"confidence\":0.85},\"L\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":9,\"overall\":90,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct vectorized (n,7) edge computation with int64 cast and exact counts, followed by the equivalent greedy scan over valid candidates. Terse but sound.\",\"confidence\":0.9},\"M\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":8,\"overall\":89,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"Computes window/block counts before the 180-day gap check, doing wasted binary searches for gap-rejected candidates\"],\"summary\":\"Correct greedy with exact integer counts and int64 cast; checking validity before the gap constraint is equivalent but slightly less efficient. Spec-faithful including empty-tuple return.\",\"confidence\":0.9}},\"ranking\":[[\"B\"],[\"G\",\"J\"],[\"A\",\"D\",\"E\",\"H\",\"L\"],[\"F\",\"I\",\"M\"],[\"K\"],[\"C\"]],\"notes\":\"All submitted solutions implement the same correct greedy semantics (skipping invalid candidates never changes the previous accepted start, so prefiltering plus greedy scan is equivalent). Differentiators are vectorization (B, G, I, J, L), int64 safety (A, B, E, H, J, L, M), and K's unnecessary float round-trip.\"}"
+}

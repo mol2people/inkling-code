@@ -1,0 +1,282 @@
+{
+  "judge": "deepseek",
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+  "question_key": "testset2/python/11",
+  "repeat": 2,
+  "timestamp_utc": "2026-12-15T12:59:21.449777+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 9,
+        "numerics": 9,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 90,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Returns +inf for n=0 even when v0>0 would give a finite result",
+          "Rejects negative phi"
+        ],
+        "summary": "Correct O(n r) recurrence with robust custom Cholesky; minor edge-case restrictions on n=0 and negative phi.",
+        "confidence": 0.9
+      },
+      "B": {
+        "correctness": 9,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 93,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Computes both kernels even when v=0",
+          "Treats phi<0 as 0 and phi=0 with duplicate dates incorrectly",
+          "Solve is outside the try block"
+        ],
+        "summary": "Clean O(n r) recurrence using log1p for accurate weights; correct for standard phi in [0,1] and strictly increasing dates.",
+        "confidence": 0.9
+      },
+      "C": {
+        "correctness": 9,
+        "numerics": 9,
+        "clarity": 8,
+        "efficiency": 5,
+        "overall": 80,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "O(n^2 r) time from blockwise dense kernel evaluation"
+        ],
+        "summary": "Correct and memory-linear blockwise implementation, but uses O(n^2 r) time instead of an O(n r) recurrence.",
+        "confidence": 0.9
+      },
+      "D": {
+        "correctness": 9,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 94,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Computes kernels even when v=0; invalid phi with v=0 can contaminate S"
+        ],
+        "summary": "Concise, correct O(n r) forward/backward recurrence with robust Cholesky handling.",
+        "confidence": 0.9
+      },
+      "E": {
+        "correctness": 5,
+        "numerics": 6,
+        "clarity": 7,
+        "efficiency": 4,
+        "overall": 55,
+        "defect_level": "major",
+        "major_defects": [
+          "Casts dates to int64, truncating non-integer dates and producing wrong results",
+          "Crashes for n=0"
+        ],
+        "minor_defects": [
+          "O(n^2 r) time",
+          "Computes both kernels even when v=0"
+        ],
+        "summary": "Direct row-wise kernel evaluation is accurate for integer dates but the int64 cast breaks valid real-valued dates.",
+        "confidence": 0.9
+      },
+      "F": {
+        "correctness": 9,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 95,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Clean, correct O(n r) recurrence with zero-variance skipping and robust Cholesky/solve handling.",
+        "confidence": 0.9
+      },
+      "G": {
+        "correctness": 9,
+        "numerics": 8,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 89,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Returns +inf for n=0",
+          "phi=0 with duplicate dates produces NaN via log(0)*0",
+          "Broad exception handler"
+        ],
+        "summary": "Correct OU-precision/Thomas O(n r) method for standard phi; more complex and has minor edge-case limitations.",
+        "confidence": 0.85
+      },
+      "H": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "I": {
+        "correctness": 9,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 8,
+        "overall": 92,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Does not skip zero-variance kernels; invalid phi with v=0 can contaminate S"
+        ],
+        "summary": "Correct O(n r^2) per-column recurrence with finite-L and solve checks.",
+        "confidence": 0.9
+      },
+      "J": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "K": {
+        "correctness": 8,
+        "numerics": 8,
+        "clarity": 8,
+        "efficiency": 5,
+        "overall": 77,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "O(n^2 r) time from blockwise dense kernel evaluation",
+          "Computes both kernels even when v=0",
+          "Solve outside try and no explicit finite-L check"
+        ],
+        "summary": "Correct memory-linear blockwise implementation, but inefficient and less robust on non-finite intermediates.",
+        "confidence": 0.9
+      },
+      "L": {
+        "correctness": 8,
+        "numerics": 8,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 87,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Crashes for n=0",
+          "Subtracts float32 dates before casting to float64",
+          "Solve outside try",
+          "Doc says O(n r) time though Q.T@C is O(n r^2)"
+        ],
+        "summary": "Correct O(n r) recurrence with date-offset precision, but has minor edge-case and robustness issues.",
+        "confidence": 0.9
+      },
+      "M": {
+        "correctness": 9,
+        "numerics": 9,
+        "clarity": 8,
+        "efficiency": 5,
+        "overall": 80,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "O(n^2 r) time from blockwise dense kernel evaluation",
+          "Small block size increases Python overhead"
+        ],
+        "summary": "Correct and robust memory-linear blockwise implementation, but uses O(n^2 r) time.",
+        "confidence": 0.9
+      }
+    },
+    "ranking": [
+      [
+        "F"
+      ],
+      [
+        "D"
+      ],
+      [
+        "B"
+      ],
+      [
+        "I"
+      ],
+      [
+        "A"
+      ],
+      [
+        "G"
+      ],
+      [
+        "L"
+      ],
+      [
+        "C",
+        "M"
+      ],
+      [
+        "K"
+      ],
+      [
+        "E"
+      ],
+      [
+        "H",
+        "J"
+      ]
+    ],
+    "notes": "F, D, B, I, A, G, and L use O(n r) recurrences and are correct for standard valid inputs; C, M, and K are correct but O(n^2 r) in time; E has a major int64 date-casting bug; H and J are absent."
+  },
+  "transport": {
+    "latency_s": 338.40675711631775,
+    "model_requested": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "model_returned": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "litellm_model_name": "hosted_vllm/deepseek-ai/DeepSeek-V4.1-Flash",
+    "usage": {
+      "completion_tokens": 51432,
+      "prompt_tokens": 8491,
+      "total_tokens": 59923,
+      "completion_tokens_details": {
+        "reasoning_tokens": 50067
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 1856,
+        "created_cache_tokens": 6592
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.031860018",
+      "x-litellm-response-cost-original": "0.031860018",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "0.00099525",
+      "x-litellm-response-cost-output": "0.0308592",
+      "x-litellm-response-cost-cache-read": "5.568e-06",
+      "x-litellm-response-cost-reasoning": "0.0300402",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "57",
+      "x-ratelimit-model_per_key-limit-requests": "60",
+      "x-ratelimit-model_per_key-remaining-tokens": "188",
+      "x-ratelimit-model_per_key-limit-tokens": "20000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "2",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "6"
+    }
+  },
+  "raw_content": "{\"samples\":{\"A\":{\"correctness\":9,\"numerics\":9,\"clarity\":8,\"efficiency\":9,\"overall\":90,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Returns +inf for n=0 even when v0>0 would give a finite result\",\"Rejects negative phi\"],\"summary\":\"Correct O(n r) recurrence with robust custom Cholesky; minor edge-case restrictions on n=0 and negative phi.\",\"confidence\":0.9},\"B\":{\"correctness\":9,\"numerics\":9,\"clarity\":9,\"efficiency\":9,\"overall\":93,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Computes both kernels even when v=0\",\"Treats phi<0 as 0 and phi=0 with duplicate dates incorrectly\",\"Solve is outside the try block\"],\"summary\":\"Clean O(n r) recurrence using log1p for accurate weights; correct for standard phi in [0,1] and strictly increasing dates.\",\"confidence\":0.9},\"C\":{\"correctness\":9,\"numerics\":9,\"clarity\":8,\"efficiency\":5,\"overall\":80,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"O(n^2 r) time from blockwise dense kernel evaluation\"],\"summary\":\"Correct and memory-linear blockwise implementation, but uses O(n^2 r) time instead of an O(n r) recurrence.\",\"confidence\":0.9},\"D\":{\"correctness\":9,\"numerics\":9,\"clarity\":9,\"efficiency\":9,\"overall\":94,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Computes kernels even when v=0; invalid phi with v=0 can contaminate S\"],\"summary\":\"Concise, correct O(n r) forward/backward recurrence with robust Cholesky handling.\",\"confidence\":0.9},\"E\":{\"correctness\":5,\"numerics\":6,\"clarity\":7,\"efficiency\":4,\"overall\":55,\"defect_level\":\"major\",\"major_defects\":[\"Casts dates to int64, truncating non-integer dates and producing wrong results\",\"Crashes for n=0\"],\"minor_defects\":[\"O(n^2 r) time\",\"Computes both kernels even when v=0\"],\"summary\":\"Direct row-wise kernel evaluation is accurate for integer dates but the int64 cast breaks valid real-valued dates.\",\"confidence\":0.9},\"F\":{\"correctness\":9,\"numerics\":9,\"clarity\":9,\"efficiency\":9,\"overall\":95,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Clean, correct O(n r) recurrence with zero-variance skipping and robust Cholesky/solve handling.\",\"confidence\":0.9},\"G\":{\"correctness\":9,\"numerics\":8,\"clarity\":8,\"efficiency\":9,\"overall\":89,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Returns +inf for n=0\",\"phi=0 with duplicate dates produces NaN via log(0)*0\",\"Broad exception handler\"],\"summary\":\"Correct OU-precision/Thomas O(n r) method for standard phi; more complex and has minor edge-case limitations.\",\"confidence\":0.85},\"H\":{\"correctness\":0,\"numerics\":0,\"clarity\":0,\"efficiency\":0,\"overall\":0,\"defect_level\":\"critical\",\"major_defects\":[\"No code submitted\"],\"minor_defects\":[],\"summary\":\"No submission.\",\"confidence\":1.0},\"I\":{\"correctness\":9,\"numerics\":9,\"clarity\":9,\"efficiency\":8,\"overall\":92,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Does not skip zero-variance kernels; invalid phi with v=0 can contaminate S\"],\"summary\":\"Correct O(n r^2) per-column recurrence with finite-L and solve checks.\",\"confidence\":0.9},\"J\":{\"correctness\":0,\"numerics\":0,\"clarity\":0,\"efficiency\":0,\"overall\":0,\"defect_level\":\"critical\",\"major_defects\":[\"No code submitted\"],\"minor_defects\":[],\"summary\":\"No submission.\",\"confidence\":1.0},\"K\":{\"correctness\":8,\"numerics\":8,\"clarity\":8,\"efficiency\":5,\"overall\":77,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"O(n^2 r) time from blockwise dense kernel evaluation\",\"Computes both kernels even when v=0\",\"Solve outside try and no explicit finite-L check\"],\"summary\":\"Correct memory-linear blockwise implementation, but inefficient and less robust on non-finite intermediates.\",\"confidence\":0.9},\"L\":{\"correctness\":8,\"numerics\":8,\"clarity\":8,\"efficiency\":9,\"overall\":87,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Crashes for n=0\",\"Subtracts float32 dates before casting to float64\",\"Solve outside try\",\"Doc says O(n r) time though Q.T@C is O(n r^2)\"],\"summary\":\"Correct O(n r) recurrence with date-offset precision, but has minor edge-case and robustness issues.\",\"confidence\":0.9},\"M\":{\"correctness\":9,\"numerics\":9,\"clarity\":8,\"efficiency\":5,\"overall\":80,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"O(n^2 r) time from blockwise dense kernel evaluation\",\"Small block size increases Python overhead\"],\"summary\":\"Correct and robust memory-linear blockwise implementation, but uses O(n^2 r) time.\",\"confidence\":0.9}},\"ranking\":[[\"F\"],[\"D\"],[\"B\"],[\"I\"],[\"A\"],[\"G\"],[\"L\"],[\"C\",\"M\"],[\"K\"],[\"E\"],[\"H\",\"J\"]],\"notes\":\"F, D, B, I, A, G, and L use O(n r) recurrences and are correct for standard valid inputs; C, M, and K are correct but O(n^2 r) in time; E has a major int64 date-casting bug; H and J are absent.\"}"
+}

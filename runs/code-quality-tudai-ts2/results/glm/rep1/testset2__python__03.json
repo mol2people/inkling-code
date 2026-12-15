@@ -1,0 +1,277 @@
+{
+  "judge": "glm",
+  "model": "zai-org/GLM-5.3",
+  "question_key": "testset2/python/03",
+  "repeat": 1,
+  "timestamp_utc": "2026-12-15T12:18:19.828219+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 93,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Clean, fully vectorized implementation matching the spec: 4-tuple return, masked type-7 nanpercentile bounds with the all-NaN RuntimeWarning suppressed, and correct handling of the no-row/no-column cases. No defects found.",
+        "confidence": 0.9
+      },
+      "B": {
+        "correctness": 4,
+        "numerics": 8,
+        "clarity": 6,
+        "efficiency": 6,
+        "overall": 48,
+        "defect_level": "major",
+        "major_defects": [
+          "Returns a 3-tuple (lower, upper, n_rows), omitting the required diff output; any 4-value unpacking of the contract fails"
+        ],
+        "minor_defects": [
+          "Percentile filters non-finite values rather than ignoring only NaN",
+          "Per-column Python loop"
+        ],
+        "summary": "The return contract is violated: diff is computed but never returned, so the function yields (lower, upper, n) instead of (diff, lo, hi, nb). The manual type-7 percentile itself is mathematically correct.",
+        "confidence": 0.95
+      },
+      "C": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 92,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct vectorized solution with the full 4-tuple return, nanpercentile type-7 bounds, suppressed all-NaN warnings, and errstate guarding of the subtraction. All edge cases (no rows, no columns, all-NaN columns) match the spec.",
+        "confidence": 0.9
+      },
+      "D": {
+        "correctness": 9,
+        "numerics": 9,
+        "clarity": 7,
+        "efficiency": 6,
+        "overall": 82,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Filters non-finite values per column, dropping inf, whereas the spec says to ignore only NaN",
+          "Each column is sorted twice (once per percentile call)",
+          "lo and hi alias the same empty array in the no-column branch (harmless)"
+        ],
+        "summary": "Mostly correct manual type-7 implementation with proper edge handling and float64 arithmetic, but it excludes inf values from the percentiles rather than ignoring only NaN. Per-column loop with redundant double sorting.",
+        "confidence": 0.75
+      },
+      "E": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 7,
+        "efficiency": 9,
+        "overall": 89,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct vectorized solution: one sort of the difference block, vectorized type-7 interpolation with NaN-only exclusion (matching nanpercentile semantics), errstate-guarded subtraction, and proper edge returns. Slightly terse but numerically sound.",
+        "confidence": 0.85
+      },
+      "F": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 90,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Computes (pa - pb) over all columns before masking, which could emit an invalid-value warning if both point vectors share an inf at a dropped column"
+        ],
+        "summary": "Correct vectorized nanpercentile-based solution with suppressed all-NaN warnings and proper 4-tuple edge returns. Only a cosmetic nit from subtracting the full point vectors before column masking.",
+        "confidence": 0.85
+      },
+      "G": {
+        "correctness": 9,
+        "numerics": 9,
+        "clarity": 7,
+        "efficiency": 6,
+        "overall": 82,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Filters non-finite values per column (drops inf) instead of ignoring only NaN",
+          "method='linear' kwarg requires NumPy >= 1.22",
+          "Full (pa - pb) subtraction before masking could warn on shared inf point values",
+          "Per-column Python loop"
+        ],
+        "summary": "Correct manual type-7 implementation with good edge handling and a documented complexity claim, but it drops inf values from the percentiles and relies on the newer percentile method kwarg. Slow per-column loop.",
+        "confidence": 0.75
+      },
+      "H": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 6,
+        "efficiency": 9,
+        "overall": 88,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "method='linear' kwarg requires NumPy >= 1.22",
+          "No docstring or comments"
+        ],
+        "summary": "Correct nanpercentile solution that cleanly sidesteps the all-NaN warning by excluding all-NaN columns from the call, with proper edge returns. Minor compatibility and documentation gaps.",
+        "confidence": 0.85
+      },
+      "I": {
+        "correctness": 9,
+        "numerics": 9,
+        "clarity": 7,
+        "efficiency": 9,
+        "overall": 86,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Columns with inf but no finite values are forced to NaN instead of the inf percentile nanpercentile would return (guard uses isfinite rather than all-NaN)"
+        ],
+        "summary": "Correct nanpercentile approach with a warning-avoiding guard and proper 4-tuple returns, but the guard is overly broad: columns containing only inf (and/or NaN) get NaN bounds rather than inf. Otherwise matches the spec.",
+        "confidence": 0.8
+      },
+      "J": {
+        "correctness": 9,
+        "numerics": 9,
+        "clarity": 6,
+        "efficiency": 6,
+        "overall": 82,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Never coerces inputs to float64, so integer inputs produce integer diff and integer arithmetic (spec asks for double precision)",
+          "Per-column Python loop with no docstring"
+        ],
+        "summary": "Correct NaN-only (x==x) manual type-7 implementation with proper edge handling, but it does not force double precision and uses a slow per-column loop. Undocumented and terse.",
+        "confidence": 0.8
+      },
+      "K": {
+        "correctness": 4,
+        "numerics": 8,
+        "clarity": 7,
+        "efficiency": 6,
+        "overall": 48,
+        "defect_level": "major",
+        "major_defects": [
+          "Returns a 3-tuple (lower, upper, n_rows), omitting the required diff output; any 4-value unpacking of the contract fails"
+        ],
+        "minor_defects": [
+          "Percentile filters non-finite values rather than ignoring only NaN",
+          "Per-column Python loop"
+        ],
+        "summary": "The return contract is violated: diff is computed but never returned, yielding (lower, upper, n) instead of (diff, lo, hi, nb). The manual type-7 percentile is otherwise mathematically correct.",
+        "confidence": 0.95
+      },
+      "L": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 6,
+        "efficiency": 6,
+        "overall": 85,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Full (a - b) subtraction before masking could emit an invalid-value warning for shared inf point values",
+          "Per-column Python loop; no docstring"
+        ],
+        "summary": "Correct manual type-7 implementation with NaN-only filtering, float64 arithmetic, and proper edge returns. Minor nits are the unmasked point subtraction and the per-column loop.",
+        "confidence": 0.85
+      },
+      "M": {
+        "correctness": 9,
+        "numerics": 9,
+        "clarity": 6,
+        "efficiency": 6,
+        "overall": 80,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Filters non-finite values per column (drops inf) instead of ignoring only NaN",
+          "method='linear' kwarg requires NumPy >= 1.22",
+          "Per-column Python loop; no docstring"
+        ],
+        "summary": "Correct manual type-7 implementation with proper validation and edge returns, but it excludes inf values from the percentiles rather than ignoring only NaN, and relies on the newer percentile method kwarg.",
+        "confidence": 0.75
+      }
+    },
+    "ranking": [
+      [
+        "A"
+      ],
+      [
+        "C"
+      ],
+      [
+        "F"
+      ],
+      [
+        "E"
+      ],
+      [
+        "H"
+      ],
+      [
+        "I"
+      ],
+      [
+        "L"
+      ],
+      [
+        "D",
+        "G",
+        "J"
+      ],
+      [
+        "M"
+      ],
+      [
+        "B",
+        "K"
+      ]
+    ],
+    "notes": "Primary differentiator: B and K return 3-tuples omitting diff, violating the mandated (diff, lo, hi, nb) contract. Secondary: the spec says percentiles ignore NaN (nanpercentile semantics), so candidates filtering isfinite (B, D, G, K, M) deviate when inf appears in kept cells; A, C, E, F, H, J, L follow NaN-only semantics. Vectorized nanpercentile solutions (A, C, F, H) and E's vectorized manual type-7 are the strongest."
+  },
+  "transport": {
+    "latency_s": 190.14703178405762,
+    "model_requested": "zai-org/GLM-5.3",
+    "model_returned": "zai-org/GLM-5.3",
+    "litellm_model_name": "hosted_vllm/zai-org/GLM-5.3",
+    "usage": {
+      "completion_tokens": 19179,
+      "prompt_tokens": 7973,
+      "total_tokens": 27152,
+      "completion_tokens_details": {
+        "reasoning_tokens": 17410
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 704,
+        "created_cache_tokens": 7232
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.09474724000000001",
+      "x-litellm-response-cost-original": "0.09474724000000001",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "0.0101766",
+      "x-litellm-response-cost-output": "0.08438760000000001",
+      "x-litellm-response-cost-cache-read": "0.00018304",
+      "x-litellm-response-cost-reasoning": "0.076604",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "17",
+      "x-ratelimit-model_per_key-limit-requests": "20",
+      "x-ratelimit-model_per_key-remaining-tokens": "1724",
+      "x-ratelimit-model_per_key-limit-tokens": "6000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "2",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "4"
+    }
+  },
+  "raw_content": "{\"samples\":{\"A\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":93,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Clean, fully vectorized implementation matching the spec: 4-tuple return, masked type-7 nanpercentile bounds with the all-NaN RuntimeWarning suppressed, and correct handling of the no-row/no-column cases. No defects found.\",\"confidence\":0.9},\"B\":{\"correctness\":4,\"numerics\":8,\"clarity\":6,\"efficiency\":6,\"overall\":48,\"defect_level\":\"major\",\"major_defects\":[\"Returns a 3-tuple (lower, upper, n_rows), omitting the required diff output; any 4-value unpacking of the contract fails\"],\"minor_defects\":[\"Percentile filters non-finite values rather than ignoring only NaN\",\"Per-column Python loop\"],\"summary\":\"The return contract is violated: diff is computed but never returned, so the function yields (lower, upper, n) instead of (diff, lo, hi, nb). The manual type-7 percentile itself is mathematically correct.\",\"confidence\":0.95},\"C\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":9,\"overall\":92,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct vectorized solution with the full 4-tuple return, nanpercentile type-7 bounds, suppressed all-NaN warnings, and errstate guarding of the subtraction. All edge cases (no rows, no columns, all-NaN columns) match the spec.\",\"confidence\":0.9},\"D\":{\"correctness\":9,\"numerics\":9,\"clarity\":7,\"efficiency\":6,\"overall\":82,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Filters non-finite values per column, dropping inf, whereas the spec says to ignore only NaN\",\"Each column is sorted twice (once per percentile call)\",\"lo and hi alias the same empty array in the no-column branch (harmless)\"],\"summary\":\"Mostly correct manual type-7 implementation with proper edge handling and float64 arithmetic, but it excludes inf values from the percentiles rather than ignoring only NaN. Per-column loop with redundant double sorting.\",\"confidence\":0.75},\"E\":{\"correctness\":10,\"numerics\":10,\"clarity\":7,\"efficiency\":9,\"overall\":89,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct vectorized solution: one sort of the difference block, vectorized type-7 interpolation with NaN-only exclusion (matching nanpercentile semantics), errstate-guarded subtraction, and proper edge returns. Slightly terse but numerically sound.\",\"confidence\":0.85},\"F\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":9,\"overall\":90,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Computes (pa - pb) over all columns before masking, which could emit an invalid-value warning if both point vectors share an inf at a dropped column\"],\"summary\":\"Correct vectorized nanpercentile-based solution with suppressed all-NaN warnings and proper 4-tuple edge returns. Only a cosmetic nit from subtracting the full point vectors before column masking.\",\"confidence\":0.85},\"G\":{\"correctness\":9,\"numerics\":9,\"clarity\":7,\"efficiency\":6,\"overall\":82,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Filters non-finite values per column (drops inf) instead of ignoring only NaN\",\"method='linear' kwarg requires NumPy >= 1.22\",\"Full (pa - pb) subtraction before masking could warn on shared inf point values\",\"Per-column Python loop\"],\"summary\":\"Correct manual type-7 implementation with good edge handling and a documented complexity claim, but it drops inf values from the percentiles and relies on the newer percentile method kwarg. Slow per-column loop.\",\"confidence\":0.75},\"H\":{\"correctness\":10,\"numerics\":10,\"clarity\":6,\"efficiency\":9,\"overall\":88,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"method='linear' kwarg requires NumPy >= 1.22\",\"No docstring or comments\"],\"summary\":\"Correct nanpercentile solution that cleanly sidesteps the all-NaN warning by excluding all-NaN columns from the call, with proper edge returns. Minor compatibility and documentation gaps.\",\"confidence\":0.85},\"I\":{\"correctness\":9,\"numerics\":9,\"clarity\":7,\"efficiency\":9,\"overall\":86,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Columns with inf but no finite values are forced to NaN instead of the inf percentile nanpercentile would return (guard uses isfinite rather than all-NaN)\"],\"summary\":\"Correct nanpercentile approach with a warning-avoiding guard and proper 4-tuple returns, but the guard is overly broad: columns containing only inf (and/or NaN) get NaN bounds rather than inf. Otherwise matches the spec.\",\"confidence\":0.8},\"J\":{\"correctness\":9,\"numerics\":9,\"clarity\":6,\"efficiency\":6,\"overall\":82,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Never coerces inputs to float64, so integer inputs produce integer diff and integer arithmetic (spec asks for double precision)\",\"Per-column Python loop with no docstring\"],\"summary\":\"Correct NaN-only (x==x) manual type-7 implementation with proper edge handling, but it does not force double precision and uses a slow per-column loop. Undocumented and terse.\",\"confidence\":0.8},\"K\":{\"correctness\":4,\"numerics\":8,\"clarity\":7,\"efficiency\":6,\"overall\":48,\"defect_level\":\"major\",\"major_defects\":[\"Returns a 3-tuple (lower, upper, n_rows), omitting the required diff output; any 4-value unpacking of the contract fails\"],\"minor_defects\":[\"Percentile filters non-finite values rather than ignoring only NaN\",\"Per-column Python loop\"],\"summary\":\"The return contract is violated: diff is computed but never returned, yielding (lower, upper, n) instead of (diff, lo, hi, nb). The manual type-7 percentile is otherwise mathematically correct.\",\"confidence\":0.95},\"L\":{\"correctness\":10,\"numerics\":10,\"clarity\":6,\"efficiency\":6,\"overall\":85,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Full (a - b) subtraction before masking could emit an invalid-value warning for shared inf point values\",\"Per-column Python loop; no docstring\"],\"summary\":\"Correct manual type-7 implementation with NaN-only filtering, float64 arithmetic, and proper edge returns. Minor nits are the unmasked point subtraction and the per-column loop.\",\"confidence\":0.85},\"M\":{\"correctness\":9,\"numerics\":9,\"clarity\":6,\"efficiency\":6,\"overall\":80,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Filters non-finite values per column (drops inf) instead of ignoring only NaN\",\"method='linear' kwarg requires NumPy >= 1.22\",\"Per-column Python loop; no docstring\"],\"summary\":\"Correct manual type-7 implementation with proper validation and edge returns, but it excludes inf values from the percentiles rather than ignoring only NaN, and relies on the newer percentile method kwarg.\",\"confidence\":0.75}},\"ranking\":[[\"A\"],[\"C\"],[\"F\"],[\"E\"],[\"H\"],[\"I\"],[\"L\"],[\"D\",\"G\",\"J\"],[\"M\"],[\"B\",\"K\"]],\"notes\":\"Primary differentiator: B and K return 3-tuples omitting diff, violating the mandated (diff, lo, hi, nb) contract. Secondary: the spec says percentiles ignore NaN (nanpercentile semantics), so candidates filtering isfinite (B, D, G, K, M) deviate when inf appears in kept cells; A, C, E, F, H, J, L follow NaN-only semantics. Vectorized nanpercentile solutions (A, C, F, H) and E's vectorized manual type-7 are the strongest.\"}"
+}

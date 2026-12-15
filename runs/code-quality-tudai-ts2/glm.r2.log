@@ -1,0 +1,104 @@
+glm rep1: 8 questions to run, parallel=4
+[2/15] glm r1 testset2/python/02: calling zai-org/GLM-5.3
+[9/15] glm r1 testset2/python/09: calling zai-org/GLM-5.3
+[10/15] glm r1 testset2/python/10: calling zai-org/GLM-5.3
+[11/15] glm r1 testset2/python/11: calling zai-org/GLM-5.3
+[11/15] glm r1 testset2/python/11: parse/validate failed (try 1): JSONDecodeError: Expecting ',' delimiter: line 1 column 6779 (char 6778)
+  [glm] attempt 1 HTTP 429; waiting 6.0s
+[9/15] glm r1 testset2/python/09: ok in 244.7s; ranking=[['G'], ['D', 'H'], ['M'], ['L'], ['F'], ['K', 'J'], ['E'], ['B'], ['A', 'C', 'I']]; scores={'A': 0, 'B': 38, 'C': 0, 'D': 92, 'E': 42, 'F': 66, 'G': 93, 'H': 92, 'I': 0, 'J': 64, 'K': 65, 'L': 90, 'M': 91}
+[12/15] glm r1 testset2/python/12: calling zai-org/GLM-5.3
+  [glm] attempt 1 HTTP 429; waiting 61.4s
+  [glm] attempt 2 HTTP 429; waiting 5.9s
+[10/15] glm r1 testset2/python/10: ok in 337.7s; ranking=[['C'], ['E', 'M'], ['G', 'H', 'I'], ['D'], ['K'], ['L'], ['B'], ['A', 'F', 'J']]; scores={'A': 0, 'B': 30, 'C': 92, 'D': 80, 'E': 88, 'F': 0, 'G': 86, 'H': 86, 'I': 86, 'J': 0, 'K': 62, 'L': 35, 'M': 88}
+[13/15] glm r1 testset2/python/13: calling zai-org/GLM-5.3
+  [glm] attempt 1 HTTP 429; waiting 60.4s
+[12/15] glm r1 testset2/python/12: ok in 82.8s; ranking=[['A', 'C'], ['H', 'K'], ['F', 'L'], ['B'], ['D', 'E'], ['M'], ['I'], ['G', 'J']]; scores={'A': 91, 'B': 74, 'C': 91, 'D': 74, 'E': 74, 'F': 88, 'G': 0, 'H': 90, 'I': 72, 'J': 0, 'K': 90, 'L': 88, 'M': 73}
+[14/15] glm r1 testset2/python/14: calling zai-org/GLM-5.3
+[13/15] glm r1 testset2/python/13: ok in 54.4s; ranking=[['A', 'B'], ['F', 'H', 'I', 'L'], ['C'], ['D', 'M'], ['J'], ['K'], ['E', 'G']]; scores={'A': 93, 'B': 93, 'C': 90, 'D': 88, 'E': 0, 'F': 91, 'G': 0, 'H': 91, 'I': 91, 'J': 86, 'K': 85, 'L': 91, 'M': 88}
+[15/15] glm r1 testset2/python/15: calling zai-org/GLM-5.3
+  [glm] attempt 1 HTTP 429; waiting 5.7s
+[11/15] glm r1 testset2/python/11: ok in 291.3s; ranking=[['G'], ['M'], ['A', 'I'], ['D'], ['H'], ['C', 'L'], ['B'], ['E'], ['F'], ['J', 'K']]; scores={'A': 89, 'B': 83, 'C': 84, 'D': 87, 'E': 78, 'F': 40, 'G': 91, 'H': 86, 'I': 89, 'J': 0, 'K': 0, 'L': 84, 'M': 90}
+[15/15] glm r1 testset2/python/15: ok in 114.2s; ranking=[['L', 'G', 'M', 'A'], ['B', 'D'], ['E', 'I'], ['C', 'J'], ['F'], ['H', 'K']]; scores={'A': 90, 'B': 85, 'C': 82, 'D': 84, 'E': 83, 'F': 78, 'G': 90, 'H': 0, 'I': 83, 'J': 82, 'K': 0, 'L': 91, 'M': 90}
+[14/15] glm r1 testset2/python/14: ok in 211.7s; ranking=[['I'], ['D'], ['H'], ['J'], ['M'], ['E', 'F'], ['B'], ['L'], ['A', 'C', 'G', 'K']]; scores={'A': 0, 'B': 79, 'C': 0, 'D': 90, 'E': 84, 'F': 84, 'G': 0, 'H': 88, 'I': 91, 'J': 87, 'K': 0, 'L': 52, 'M': 85}
+[2/15] glm r1 testset2/python/02: ok in 695.6s; ranking=[['D'], ['F'], ['H', 'L', 'M'], ['J'], ['A', 'C', 'G', 'I'], ['E'], ['K'], ['B']]; scores={'A': 78, 'B': 0, 'C': 78, 'D': 92, 'E': 76, 'F': 91, 'G': 78, 'H': 88, 'I': 78, 'J': 84, 'K': 73, 'L': 88, 'M': 88}
+done glm rep1
+glm rep2: 15 questions to run, parallel=4
+[1/15] glm r2 testset2/python/01: calling zai-org/GLM-5.3
+[2/15] glm r2 testset2/python/02: calling zai-org/GLM-5.3
+[4/15] glm r2 testset2/python/04: calling zai-org/GLM-5.3
+[3/15] glm r2 testset2/python/03: calling zai-org/GLM-5.3
+[1/15] glm r2 testset2/python/01: ok in 95.4s; ranking=[['A'], ['B'], ['E', 'L'], ['J', 'F'], ['K', 'M', 'C'], ['H', 'D'], ['I'], ['G']]; scores={'A': 92, 'B': 91, 'C': 88, 'D': 87, 'E': 90, 'F': 89, 'G': 10, 'H': 87, 'I': 45, 'J': 89, 'K': 88, 'L': 90, 'M': 88}
+[5/15] glm r2 testset2/python/05: calling zai-org/GLM-5.3
+[3/15] glm r2 testset2/python/03: ok in 151.2s; ranking=[['B'], ['E', 'J', 'K'], ['L'], ['C'], ['A', 'G', 'H'], ['D'], ['F'], ['I', 'M']]; scores={'A': 89, 'B': 93, 'C': 90, 'D': 88, 'E': 92, 'F': 87, 'G': 89, 'H': 89, 'I': 42, 'J': 92, 'K': 92, 'L': 91, 'M': 42}
+[6/15] glm r2 testset2/python/06: calling zai-org/GLM-5.3
+  [glm] attempt 1 HTTP 429; waiting 61.3s
+[4/15] glm r2 testset2/python/04: ok in 194.4s; ranking=[['D'], ['J'], ['B'], ['G'], ['A', 'E', 'L'], ['H'], ['F'], ['I', 'M'], ['C'], ['K']]; scores={'A': 89, 'B': 91, 'C': 85, 'D': 93, 'E': 89, 'F': 87, 'G': 90, 'H': 88, 'I': 86, 'J': 92, 'K': 0, 'L': 89, 'M': 86}
+[7/15] glm r2 testset2/python/07: calling zai-org/GLM-5.3
+  [glm] attempt 1 HTTP 429; waiting 6.0s
+[5/15] glm r2 testset2/python/05: ok in 158.3s; ranking=[['B'], ['E', 'L', 'M'], ['G'], ['A'], ['C'], ['H', 'I', 'K'], ['D', 'J'], ['F']]; scores={'A': 89, 'B': 92, 'C': 87, 'D': 85, 'E': 91, 'F': 83, 'G': 90, 'H': 86, 'I': 86, 'J': 85, 'K': 86, 'L': 91, 'M': 91}
+[8/15] glm r2 testset2/python/08: calling zai-org/GLM-5.3
+[7/15] glm r2 testset2/python/07: ok in 62.1s; ranking=[['M'], ['A', 'D', 'F', 'H', 'I', 'J'], ['E', 'K', 'L', 'G'], ['C'], ['B']]; scores={'A': 90, 'B': 0, 'C': 85, 'D': 90, 'E': 88, 'F': 90, 'G': 88, 'H': 90, 'I': 90, 'J': 90, 'K': 88, 'L': 88, 'M': 92}
+[9/15] glm r2 testset2/python/09: calling zai-org/GLM-5.3
+  [glm] attempt 1 HTTP 429; waiting 5.6s
+[8/15] glm r2 testset2/python/08: ok in 74.2s; ranking=[['A', 'E'], ['L', 'M'], ['B', 'C', 'J', 'K'], ['D', 'F', 'G'], ['I'], ['H']]; scores={'A': 95, 'B': 92, 'C': 92, 'D': 90, 'E': 94, 'F': 90, 'G': 90, 'H': 0, 'I': 35, 'J': 92, 'K': 92, 'L': 93, 'M': 93}
+[10/15] glm r2 testset2/python/10: calling zai-org/GLM-5.3
+[6/15] glm r2 testset2/python/06: ok in 105.3s; ranking=[['A'], ['E', 'H', 'J', 'L'], ['B', 'F', 'K'], ['C', 'G'], ['D', 'I'], ['M']]; scores={'A': 93, 'B': 90, 'C': 89, 'D': 87, 'E': 92, 'F': 90, 'G': 89, 'H': 92, 'I': 87, 'J': 92, 'K': 90, 'L': 92, 'M': 0}
+[11/15] glm r2 testset2/python/11: calling zai-org/GLM-5.3
+[11/15] glm r2 testset2/python/11: ok in 249.8s; ranking=[['F'], ['L'], ['A'], ['B', 'D', 'I'], ['G', 'C'], ['K'], ['M'], ['E'], ['H', 'J']]; scores={'A': 88, 'B': 87, 'C': 86, 'D': 87, 'E': 58, 'F': 90, 'G': 86, 'H': 0, 'I': 87, 'J': 0, 'K': 85, 'L': 89, 'M': 84}
+[12/15] glm r2 testset2/python/12: calling zai-org/GLM-5.3
+[10/15] glm r2 testset2/python/10: ok in 304.6s; ranking=[['L'], ['M'], ['B'], ['K', 'C'], ['J'], ['G'], ['H'], ['A'], ['I'], ['D', 'E', 'F']]; scores={'A': 66, 'B': 88, 'C': 87, 'D': 0, 'E': 0, 'F': 0, 'G': 84, 'H': 70, 'I': 38, 'J': 86, 'K': 87, 'L': 92, 'M': 90}
+[13/15] glm r2 testset2/python/13: calling zai-org/GLM-5.3
+  [glm] attempt 1 HTTP 429; waiting 61.1s
+[12/15] glm r2 testset2/python/12: ok in 70.7s; ranking=[['C', 'E', 'F', 'I', 'L'], ['B', 'G'], ['J'], ['D', 'M'], ['A'], ['H', 'K']]; scores={'A': 87, 'B': 92, 'C': 93, 'D': 90, 'E': 93, 'F': 93, 'G': 92, 'H': 0, 'I': 93, 'J': 91, 'K': 0, 'L': 93, 'M': 90}
+[14/15] glm r2 testset2/python/14: calling zai-org/GLM-5.3
+  [glm] attempt 2 HTTP 429; waiting 6.1s
+[13/15] glm r2 testset2/python/13: ok in 45.0s; ranking=[['M'], ['G', 'L'], ['H'], ['D', 'I'], ['A', 'C', 'E'], ['F', 'K'], ['B', 'J']]; scores={'A': 89, 'B': 0, 'C': 89, 'D': 90, 'E': 89, 'F': 87, 'G': 92, 'H': 91, 'I': 90, 'J': 0, 'K': 87, 'L': 92, 'M': 93}
+[15/15] glm r2 testset2/python/15: calling zai-org/GLM-5.3
+[2/15] glm r2 testset2/python/02: ok in 749.5s; ranking=[['G'], ['B', 'E'], ['H', 'L'], ['A'], ['C', 'F', 'J', 'M'], ['D'], ['I'], ['K']]; scores={'A': 68, 'B': 90, 'C': 66, 'D': 63, 'E': 90, 'F': 66, 'G': 92, 'H': 88, 'I': 55, 'J': 66, 'K': 0, 'L': 88, 'M': 66}
+[9/15] glm r2 testset2/python/09: ok in 494.1s; ranking=[['G'], ['C'], ['H'], ['L'], ['E'], ['D'], ['B'], ['K'], ['F'], ['A'], ['I', 'J', 'M']]; scores={'A': 36, 'B': 60, 'C': 91, 'D': 66, 'E': 87, 'F': 45, 'G': 92, 'H': 90, 'I': 0, 'J': 0, 'K': 56, 'L': 89, 'M': 0}
+[14/15] glm r2 testset2/python/14: ok in 147.9s; ranking=[['A'], ['E', 'K'], ['L'], ['M'], ['H'], ['I'], ['C'], ['D'], ['B', 'F', 'G', 'J']]; scores={'A': 95, 'B': 0, 'C': 85, 'D': 58, 'E': 92, 'F': 0, 'G': 0, 'H': 87, 'I': 86, 'J': 0, 'K': 92, 'L': 91, 'M': 90}
+[15/15] glm r2 testset2/python/15: ok in 78.4s; ranking=[['D'], ['M'], ['B'], ['I', 'J'], ['A'], ['K'], ['C', 'E'], ['G'], ['F'], ['H', 'L']]; scores={'A': 87, 'B': 90, 'C': 85, 'D': 92, 'E': 85, 'F': 82, 'G': 83, 'H': 0, 'I': 89, 'J': 89, 'K': 86, 'L': 0, 'M': 91}
+done glm rep2
+glm rep3: 15 questions to run, parallel=4
+[1/15] glm r3 testset2/python/01: calling zai-org/GLM-5.3
+[2/15] glm r3 testset2/python/02: calling zai-org/GLM-5.3
+[3/15] glm r3 testset2/python/03: calling zai-org/GLM-5.3
+[4/15] glm r3 testset2/python/04: calling zai-org/GLM-5.3
+[1/15] glm r3 testset2/python/01: ok in 72.8s; ranking=[['B'], ['H', 'M'], ['A', 'F', 'L'], ['E', 'G', 'I'], ['D', 'J'], ['C'], ['K']]; scores={'A': 90, 'B': 92, 'C': 50, 'D': 88, 'E': 89, 'F': 90, 'G': 89, 'H': 91, 'I': 89, 'J': 88, 'K': 8, 'L': 90, 'M': 91}
+[5/15] glm r3 testset2/python/05: calling zai-org/GLM-5.3
+[3/15] glm r3 testset2/python/03: ok in 143.0s; ranking=[['A'], ['F', 'I', 'M'], ['G'], ['H'], ['B', 'K'], ['C', 'E', 'J'], ['D', 'L']]; scores={'A': 93, 'B': 86, 'C': 83, 'D': 40, 'E': 83, 'F': 92, 'G': 88, 'H': 87, 'I': 92, 'J': 83, 'K': 86, 'L': 40, 'M': 92}
+[6/15] glm r3 testset2/python/06: calling zai-org/GLM-5.3
+[6/15] glm r3 testset2/python/06: ok in 135.9s; ranking=[['A', 'H', 'J'], ['C', 'K'], ['D', 'F'], ['G', 'L', 'M'], ['E', 'I'], ['B']]; scores={'A': 92, 'B': 0, 'C': 91, 'D': 90, 'E': 82, 'F': 90, 'G': 89, 'H': 92, 'I': 82, 'J': 92, 'K': 91, 'L': 89, 'M': 89}
+[7/15] glm r3 testset2/python/07: calling zai-org/GLM-5.3
+[4/15] glm r3 testset2/python/04: ok in 280.6s; ranking=[['C'], ['H', 'J'], ['A', 'B', 'G', 'K', 'L'], ['M'], ['E', 'F', 'I'], ['D']]; scores={'A': 90, 'B': 90, 'C': 92, 'D': 0, 'E': 88, 'F': 88, 'G': 90, 'H': 91, 'I': 88, 'J': 91, 'K': 90, 'L': 90, 'M': 89}
+[8/15] glm r3 testset2/python/08: calling zai-org/GLM-5.3
+  [glm] attempt 1 HTTP 429; waiting 60.8s
+[7/15] glm r3 testset2/python/07: ok in 63.9s; ranking=[['B'], ['G', 'J'], ['A', 'D', 'E', 'H', 'L'], ['F', 'I', 'M'], ['K'], ['C']]; scores={'A': 90, 'B': 92, 'C': 0, 'D': 90, 'E': 90, 'F': 89, 'G': 91, 'H': 90, 'I': 89, 'J': 91, 'K': 85, 'L': 90, 'M': 89}
+[9/15] glm r3 testset2/python/09: calling zai-org/GLM-5.3
+[8/15] glm r3 testset2/python/08: ok in 62.2s; ranking=[['A', 'G', 'H'], ['B', 'D', 'M'], ['C', 'K'], ['E', 'J'], ['I'], ['L'], ['F']]; scores={'A': 91, 'B': 89, 'C': 88, 'D': 89, 'E': 87, 'F': 0, 'G': 91, 'H': 91, 'I': 86, 'J': 87, 'K': 88, 'L': 35, 'M': 89}
+[10/15] glm r3 testset2/python/10: calling zai-org/GLM-5.3
+[9/15] glm r3 testset2/python/09: ok in 202.4s; ranking=[['B'], ['D', 'H'], ['I', 'L'], ['G'], ['A', 'J'], ['C'], ['K'], ['E', 'F', 'M']]; scores={'A': 70, 'B': 93, 'C': 42, 'D': 92, 'E': 0, 'F': 0, 'G': 71, 'H': 92, 'I': 90, 'J': 70, 'K': 30, 'L': 90, 'M': 0}
+[11/15] glm r3 testset2/python/11: calling zai-org/GLM-5.3
+[10/15] glm r3 testset2/python/10: parse/validate failed (try 1): ValueError: missing minor_defects for sample H
+[11/15] glm r3 testset2/python/11: ok in 185.1s; ranking=[['A'], ['F', 'I'], ['B'], ['K'], ['C'], ['E', 'J'], ['G'], ['D'], ['L'], ['H', 'M']]; scores={'A': 93, 'B': 90, 'C': 87, 'D': 76, 'E': 82, 'F': 92, 'G': 79, 'H': 0, 'I': 92, 'J': 82, 'K': 88, 'L': 52, 'M': 0}
+[12/15] glm r3 testset2/python/12: calling zai-org/GLM-5.3
+  [glm] attempt 1 HTTP 429; waiting 5.2s
+[12/15] glm r3 testset2/python/12: ok in 123.0s; ranking=[['C', 'D'], ['B', 'H'], ['G', 'K'], ['I', 'L'], ['M', 'F'], ['E'], ['A', 'J']]; scores={'A': 0, 'B': 89, 'C': 91, 'D': 91, 'E': 80, 'F': 82, 'G': 87, 'H': 89, 'I': 83, 'J': 0, 'K': 87, 'L': 83, 'M': 82}
+[13/15] glm r3 testset2/python/13: calling zai-org/GLM-5.3
+  [glm] attempt 1 HTTP 429; waiting 6.1s
+[10/15] glm r3 testset2/python/10: ok in 249.3s; ranking=[['J', 'A'], ['M', 'K'], ['B'], ['F'], ['E'], ['C'], ['G'], ['H'], ['D', 'I', 'L']]; scores={'A': 90, 'B': 87, 'C': 70, 'D': 0, 'E': 80, 'F': 85, 'G': 68, 'H': 40, 'I': 0, 'J': 90, 'K': 88, 'L': 0, 'M': 88}
+[14/15] glm r3 testset2/python/14: calling zai-org/GLM-5.3
+  [glm] attempt 1 HTTP 429; waiting 60.3s
+  [glm] attempt 1 error TimeoutError: The read operation timed out; waiting 2.0s
+  [glm] attempt 1 empty content; retrying with max_tokens=120000
+  [glm] attempt 2 HTTP 429; waiting 60.1s
+  [glm] attempt 2 HTTP 429; waiting 60.2s
+[13/15] glm r3 testset2/python/13: ok in 39.1s; ranking=[['M'], ['A'], ['G', 'K'], ['L', 'E'], ['C'], ['J'], ['F'], ['D'], ['H'], ['B', 'I']]; scores={'A': 90, 'B': 0, 'C': 87, 'D': 84, 'E': 88, 'F': 85, 'G': 89, 'H': 82, 'I': 0, 'J': 86, 'K': 89, 'L': 88, 'M': 91}
+[15/15] glm r3 testset2/python/15: calling zai-org/GLM-5.3
+  [glm] attempt 1 HTTP 429; waiting 60.3s
+[15/15] glm r3 testset2/python/15: ok in 67.1s; ranking=[['A'], ['B', 'G', 'K'], ['H'], ['C', 'L'], ['E', 'J', 'M'], ['I'], ['D', 'F']]; scores={'A': 92, 'B': 90, 'C': 88, 'D': 0, 'E': 86, 'F': 0, 'G': 90, 'H': 89, 'I': 85, 'J': 86, 'K': 90, 'L': 88, 'M': 86}
+[14/15] glm r3 testset2/python/14: ok in 135.8s; ranking=[['F'], ['I', 'G'], ['D'], ['A', 'B', 'H'], ['L'], ['E'], ['C', 'J', 'K', 'M']]; scores={'A': 85, 'B': 85, 'C': 0, 'D': 89, 'E': 55, 'F': 92, 'G': 90, 'H': 85, 'I': 90, 'J': 0, 'K': 0, 'L': 72, 'M': 0}
+[5/15] glm r3 testset2/python/05: ok in 282.5s; ranking=[['A', 'D', 'G', 'K'], ['C'], ['F', 'M'], ['B', 'H', 'L'], ['J'], ['E'], ['I']]; scores={'A': 92, 'B': 87, 'C': 91, 'D': 92, 'E': 85, 'F': 88, 'G': 92, 'H': 87, 'I': 84, 'J': 86, 'K': 92, 'L': 87, 'M': 88}
+[2/15] glm r3 testset2/python/02: ok in 459.9s; ranking=[['C'], ['H', 'K'], ['G'], ['I'], ['A', 'J'], ['M'], ['B', 'D'], ['L'], ['F'], ['E']]; scores={'A': 80, 'B': 78, 'C': 92, 'D': 78, 'E': 0, 'F': 70, 'G': 88, 'H': 89, 'I': 86, 'J': 80, 'K': 89, 'L': 74, 'M': 79}
+done glm rep3
+done glm all repeats

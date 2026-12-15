@@ -1,0 +1,251 @@
+{
+  "judge": "deepseek",
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+  "question_key": "testset2/python/13",
+  "repeat": 2,
+  "timestamp_utc": "2026-12-15T12:57:28.264870+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 92,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Uses np.trapezoid directly, so it fails on NumPy < 2.0 without a fallback.",
+          "Docstring calls se a bootstrap SE though it is the standard error of the null-replicate mean."
+        ],
+        "summary": "Correct vectorized implementation with proper band selection, row filtering, and p-value computation; relies on np.trapezoid without a NumPy-version fallback.",
+        "confidence": 0.95
+      },
+      "B": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "C": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 92,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Uses np.trapezoid directly, so it fails on NumPy < 2.0 without a fallback."
+        ],
+        "summary": "Correct vectorized implementation with proper filtering and statistics; same direct np.trapezoid compatibility risk.",
+        "confidence": 0.95
+      },
+      "D": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 8,
+        "overall": 89,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Python loop over null rows and repeated np.diff(f) inside _trapz_row are avoidable inefficiencies."
+        ],
+        "summary": "Correct manual trapezoid implementation; loops over null rows and recomputes frequency differences per row.",
+        "confidence": 0.95
+      },
+      "E": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 94,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct vectorized manual trapezoid implementation with proper filtering and statistics.",
+        "confidence": 0.97
+      },
+      "F": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 94,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct vectorized implementation with NumPy trapezoid fallback; the extra 2-D P_obs branch is harmless for valid inputs.",
+        "confidence": 0.97
+      },
+      "G": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 93,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Docstring first line says 'Band-average power' though q is the band integral divided by delta_f."
+        ],
+        "summary": "Correct vectorized manual trapezoid implementation; only a minor docstring terminology inaccuracy.",
+        "confidence": 0.96
+      },
+      "H": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 94,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct vectorized manual trapezoid implementation with proper filtering and statistics.",
+        "confidence": 0.97
+      },
+      "I": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 94,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct vectorized manual trapezoid implementation with proper filtering and statistics.",
+        "confidence": 0.97
+      },
+      "J": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "K": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 8,
+        "overall": 90,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Python loop over null rows is less efficient than vectorized integration.",
+          "Complexity note says O(b) extra memory while also holding selected-band arrays and temporary row slices."
+        ],
+        "summary": "Correct implementation with NumPy fallback and row-wise loop; memory-efficient but slower than vectorized alternatives.",
+        "confidence": 0.95
+      },
+      "L": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 10,
+        "efficiency": 10,
+        "overall": 95,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct vectorized implementation with NumPy trapezoid fallback and accurate docstring.",
+        "confidence": 0.98
+      },
+      "M": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 10,
+        "efficiency": 10,
+        "overall": 95,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct vectorized manual trapezoid implementation with accurate docstring and no NumPy-version dependency.",
+        "confidence": 0.98
+      }
+    },
+    "ranking": [
+      [
+        "L",
+        "M"
+      ],
+      [
+        "F",
+        "E",
+        "H",
+        "I"
+      ],
+      [
+        "G"
+      ],
+      [
+        "A",
+        "C"
+      ],
+      [
+        "K"
+      ],
+      [
+        "D"
+      ],
+      [
+        "B",
+        "J"
+      ]
+    ],
+    "notes": "All submitted implementations are algorithmically correct; differences are minor compatibility, efficiency, and documentation issues."
+  },
+  "transport": {
+    "latency_s": 71.12936520576477,
+    "model_requested": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "model_returned": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "litellm_model_name": "hosted_vllm/deepseek-ai/DeepSeek-V4.1-Flash",
+    "usage": {
+      "completion_tokens": 13529,
+      "prompt_tokens": 5816,
+      "total_tokens": 19345,
+      "completion_tokens_details": {
+        "reasoning_tokens": 12375
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 960,
+        "created_cache_tokens": 4800
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.008848679999999998",
+      "x-litellm-response-cost-original": "0.008848679999999998",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "0.0007283999999999999",
+      "x-litellm-response-cost-output": "0.008117399999999999",
+      "x-litellm-response-cost-cache-read": "2.88e-06",
+      "x-litellm-response-cost-reasoning": "0.007424999999999999",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "59",
+      "x-ratelimit-model_per_key-limit-requests": "60",
+      "x-ratelimit-model_per_key-remaining-tokens": "19999",
+      "x-ratelimit-model_per_key-limit-tokens": "20000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "2",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "6"
+    }
+  },
+  "raw_content": "{\"samples\":{\"A\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":10,\"overall\":92,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Uses np.trapezoid directly, so it fails on NumPy < 2.0 without a fallback.\",\"Docstring calls se a bootstrap SE though it is the standard error of the null-replicate mean.\"],\"summary\":\"Correct vectorized implementation with proper band selection, row filtering, and p-value computation; relies on np.trapezoid without a NumPy-version fallback.\",\"confidence\":0.95},\"B\":{\"correctness\":0,\"numerics\":0,\"clarity\":0,\"efficiency\":0,\"overall\":0,\"defect_level\":\"critical\",\"major_defects\":[\"No code submitted\"],\"minor_defects\":[],\"summary\":\"No submission.\",\"confidence\":1.0},\"C\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":10,\"overall\":92,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Uses np.trapezoid directly, so it fails on NumPy < 2.0 without a fallback.\"],\"summary\":\"Correct vectorized implementation with proper filtering and statistics; same direct np.trapezoid compatibility risk.\",\"confidence\":0.95},\"D\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":8,\"overall\":89,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Python loop over null rows and repeated np.diff(f) inside _trapz_row are avoidable inefficiencies.\"],\"summary\":\"Correct manual trapezoid implementation; loops over null rows and recomputes frequency differences per row.\",\"confidence\":0.95},\"E\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":10,\"overall\":94,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct vectorized manual trapezoid implementation with proper filtering and statistics.\",\"confidence\":0.97},\"F\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":10,\"overall\":94,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct vectorized implementation with NumPy trapezoid fallback; the extra 2-D P_obs branch is harmless for valid inputs.\",\"confidence\":0.97},\"G\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":10,\"overall\":93,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Docstring first line says 'Band-average power' though q is the band integral divided by delta_f.\"],\"summary\":\"Correct vectorized manual trapezoid implementation; only a minor docstring terminology inaccuracy.\",\"confidence\":0.96},\"H\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":10,\"overall\":94,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct vectorized manual trapezoid implementation with proper filtering and statistics.\",\"confidence\":0.97},\"I\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":10,\"overall\":94,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct vectorized manual trapezoid implementation with proper filtering and statistics.\",\"confidence\":0.97},\"J\":{\"correctness\":0,\"numerics\":0,\"clarity\":0,\"efficiency\":0,\"overall\":0,\"defect_level\":\"critical\",\"major_defects\":[\"No code submitted\"],\"minor_defects\":[],\"summary\":\"No submission.\",\"confidence\":1.0},\"K\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":8,\"overall\":90,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Python loop over null rows is less efficient than vectorized integration.\",\"Complexity note says O(b) extra memory while also holding selected-band arrays and temporary row slices.\"],\"summary\":\"Correct implementation with NumPy fallback and row-wise loop; memory-efficient but slower than vectorized alternatives.\",\"confidence\":0.95},\"L\":{\"correctness\":10,\"numerics\":10,\"clarity\":10,\"efficiency\":10,\"overall\":95,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct vectorized implementation with NumPy trapezoid fallback and accurate docstring.\",\"confidence\":0.98},\"M\":{\"correctness\":10,\"numerics\":10,\"clarity\":10,\"efficiency\":10,\"overall\":95,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct vectorized manual trapezoid implementation with accurate docstring and no NumPy-version dependency.\",\"confidence\":0.98}},\"ranking\":[[\"L\",\"M\"],[\"F\",\"E\",\"H\",\"I\"],[\"G\"],[\"A\",\"C\"],[\"K\"],[\"D\"],[\"B\",\"J\"]],\"notes\":\"All submitted implementations are algorithmically correct; differences are minor compatibility, efficiency, and documentation issues.\"}"
+}

@@ -1,0 +1,253 @@
+{
+  "judge": "glm",
+  "model": "zai-org/GLM-5.3",
+  "question_key": "testset2/python/15",
+  "repeat": 3,
+  "timestamp_utc": "2026-12-15T13:12:32.807283+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 92,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Fully correct HC3 implementation: Cholesky-based triangular solves for theta, leverage, and sandwich; cov symmetrized; shapes and df all match spec. Clean and vectorized.",
+        "confidence": 0.95
+      },
+      "B": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 90,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct HC3 via lstsq for theta and Cholesky solves for leverage and sandwich; leverage computed as ||L^-1 x_i||^2 is algebraically exact. No docstring, but code is clear.",
+        "confidence": 0.93
+      },
+      "C": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 7,
+        "efficiency": 9,
+        "overall": 88,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Docstring invents a bogus expansion 'Hawkins-Cunefin 3' for HC3"
+        ],
+        "summary": "Correct HC3 with inverse formed as S S^T from Cholesky solves (acceptable per spec wording) and exact leverage/sandwich formulas. Only blemish is the fabricated HC3 name expansion in the docstring.",
+        "confidence": 0.9
+      },
+      "E": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 7,
+        "overall": 86,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Hand-rolled row-wise triangular substitution loops instead of vectorized solves (constant-factor inefficiency)"
+        ],
+        "summary": "Correct HC3 with hand-written forward/back substitution; all formulas (theta, leverage via ||L^-1 x_i||^2, sandwich, symmetry) check out. Python-loop substitution is slower than BLAS triangular solves but asymptotically fine.",
+        "confidence": 0.9
+      },
+      "G": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 90,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct HC3: Cholesky-derived inverse (via solves), exact leverage einsum, correct meat and symmetrized sandwich. Straightforward and vectorized.",
+        "confidence": 0.93
+      },
+      "H": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 89,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Docstring mislabels HC3 as 'degrees-of-freedom-corrected' (that describes HC1, not HC3)"
+        ],
+        "summary": "Correct HC3 computation with Cholesky-solve inverse, exact leverage, and proper symmetrized sandwich. The docstring's 'degrees-of-freedom-corrected' description is factually wrong for HC3.",
+        "confidence": 0.92
+      },
+      "I": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 7,
+        "efficiency": 7,
+        "overall": 85,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Python-loop triangular solves; awkward 1-D/2-D reshape handling in helpers"
+        ],
+        "summary": "Correct HC3 with all formulas verified (leverage as ||L^-1 x_i||^2, sandwich via B and C factors). Loop-based substitution and slightly clumsy helper interfaces cost efficiency and clarity.",
+        "confidence": 0.9
+      },
+      "J": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 7,
+        "overall": 86,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "_chol_inverse docstring says inverse of 'L^T L' but computes (L L^T)^-1; p separate solve pairs instead of one batched solve"
+        ],
+        "summary": "Correct HC3 with Cholesky-built inverse, exact leverage einsum, and correct sandwich. Minor doc error in the helper and a per-column loop for the inverse are the only warts.",
+        "confidence": 0.9
+      },
+      "K": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 90,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct HC3: lstsq theta, leverage as ||L^-1 x_i||^2, sandwich via (X^T X)^-1 X^T rows, symmetrized. Vectorized and clean with an honest complexity note.",
+        "confidence": 0.93
+      },
+      "L": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 88,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Unrequested jitter fallback modifies X^T X on Cholesky failure (never triggers for valid full-rank input); p==0 branch outside spec"
+        ],
+        "summary": "Correct HC3 with all formulas verified, including a clever two-solve sandwich avoiding the explicit inverse. The defensive diagonal-jitter fallback and p==0 branch are unrequested deviations but harmless for valid inputs.",
+        "confidence": 0.9
+      },
+      "M": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 7,
+        "overall": 86,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Explicit inverse of Cholesky factor built with a double Python loop (O(p^3) but slow constant factor)"
+        ],
+        "summary": "Correct HC3: Linv built by forward substitution, XtXinv = Linv^T Linv, exact leverage and sandwich, symmetrized. The loop-built factor inverse is the main inefficiency.",
+        "confidence": 0.9
+      },
+      "D": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      },
+      "F": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 0,
+        "efficiency": 0,
+        "overall": 0,
+        "defect_level": "critical",
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "summary": "No submission.",
+        "confidence": 1.0
+      }
+    },
+    "ranking": [
+      [
+        "A"
+      ],
+      [
+        "B",
+        "G",
+        "K"
+      ],
+      [
+        "H"
+      ],
+      [
+        "C",
+        "L"
+      ],
+      [
+        "E",
+        "J",
+        "M"
+      ],
+      [
+        "I"
+      ],
+      [
+        "D",
+        "F"
+      ]
+    ],
+    "notes": "All eleven submitted candidates implement HC3 correctly (Cholesky-derived inverse, clipped leverage, symmetrized sandwich, correct shapes/df); differences are documentation accuracy and vectorization vs. Python-loop triangular solves. D and F are no-submissions."
+  },
+  "transport": {
+    "latency_s": 67.05457472801208,
+    "model_requested": "zai-org/GLM-5.3",
+    "model_returned": "zai-org/GLM-5.3",
+    "litellm_model_name": "hosted_vllm/zai-org/GLM-5.3",
+    "usage": {
+      "completion_tokens": 4713,
+      "prompt_tokens": 5830,
+      "total_tokens": 10543,
+      "completion_tokens_details": {
+        "reasoning_tokens": 3291
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 960,
+        "created_cache_tokens": 4864
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.0278048",
+      "x-litellm-response-cost-original": "0.0278048",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "0.006817999999999999",
+      "x-litellm-response-cost-output": "0.0207372",
+      "x-litellm-response-cost-cache-read": "0.0002496",
+      "x-litellm-response-cost-reasoning": "0.014480400000000001",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "16",
+      "x-ratelimit-model_per_key-limit-requests": "20",
+      "x-ratelimit-model_per_key-remaining-tokens": "5996",
+      "x-ratelimit-model_per_key-limit-tokens": "6000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "0",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "4"
+    }
+  },
+  "raw_content": "{\"samples\":{\"A\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":92,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Fully correct HC3 implementation: Cholesky-based triangular solves for theta, leverage, and sandwich; cov symmetrized; shapes and df all match spec. Clean and vectorized.\",\"confidence\":0.95},\"B\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":9,\"overall\":90,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct HC3 via lstsq for theta and Cholesky solves for leverage and sandwich; leverage computed as ||L^-1 x_i||^2 is algebraically exact. No docstring, but code is clear.\",\"confidence\":0.93},\"C\":{\"correctness\":10,\"numerics\":10,\"clarity\":7,\"efficiency\":9,\"overall\":88,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Docstring invents a bogus expansion 'Hawkins-Cunefin 3' for HC3\"],\"summary\":\"Correct HC3 with inverse formed as S S^T from Cholesky solves (acceptable per spec wording) and exact leverage/sandwich formulas. Only blemish is the fabricated HC3 name expansion in the docstring.\",\"confidence\":0.9},\"E\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":7,\"overall\":86,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Hand-rolled row-wise triangular substitution loops instead of vectorized solves (constant-factor inefficiency)\"],\"summary\":\"Correct HC3 with hand-written forward/back substitution; all formulas (theta, leverage via ||L^-1 x_i||^2, sandwich, symmetry) check out. Python-loop substitution is slower than BLAS triangular solves but asymptotically fine.\",\"confidence\":0.9},\"G\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":9,\"overall\":90,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct HC3: Cholesky-derived inverse (via solves), exact leverage einsum, correct meat and symmetrized sandwich. Straightforward and vectorized.\",\"confidence\":0.93},\"H\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":9,\"overall\":89,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Docstring mislabels HC3 as 'degrees-of-freedom-corrected' (that describes HC1, not HC3)\"],\"summary\":\"Correct HC3 computation with Cholesky-solve inverse, exact leverage, and proper symmetrized sandwich. The docstring's 'degrees-of-freedom-corrected' description is factually wrong for HC3.\",\"confidence\":0.92},\"I\":{\"correctness\":10,\"numerics\":10,\"clarity\":7,\"efficiency\":7,\"overall\":85,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Python-loop triangular solves; awkward 1-D/2-D reshape handling in helpers\"],\"summary\":\"Correct HC3 with all formulas verified (leverage as ||L^-1 x_i||^2, sandwich via B and C factors). Loop-based substitution and slightly clumsy helper interfaces cost efficiency and clarity.\",\"confidence\":0.9},\"J\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":7,\"overall\":86,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"_chol_inverse docstring says inverse of 'L^T L' but computes (L L^T)^-1; p separate solve pairs instead of one batched solve\"],\"summary\":\"Correct HC3 with Cholesky-built inverse, exact leverage einsum, and correct sandwich. Minor doc error in the helper and a per-column loop for the inverse are the only warts.\",\"confidence\":0.9},\"K\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":9,\"overall\":90,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct HC3: lstsq theta, leverage as ||L^-1 x_i||^2, sandwich via (X^T X)^-1 X^T rows, symmetrized. Vectorized and clean with an honest complexity note.\",\"confidence\":0.93},\"L\":{\"correctness\":10,\"numerics\":9,\"clarity\":8,\"efficiency\":9,\"overall\":88,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Unrequested jitter fallback modifies X^T X on Cholesky failure (never triggers for valid full-rank input); p==0 branch outside spec\"],\"summary\":\"Correct HC3 with all formulas verified, including a clever two-solve sandwich avoiding the explicit inverse. The defensive diagonal-jitter fallback and p==0 branch are unrequested deviations but harmless for valid inputs.\",\"confidence\":0.9},\"M\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":7,\"overall\":86,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Explicit inverse of Cholesky factor built with a double Python loop (O(p^3) but slow constant factor)\"],\"summary\":\"Correct HC3: Linv built by forward substitution, XtXinv = Linv^T Linv, exact leverage and sandwich, symmetrized. The loop-built factor inverse is the main inefficiency.\",\"confidence\":0.9},\"D\":{\"correctness\":0,\"numerics\":0,\"clarity\":0,\"efficiency\":0,\"overall\":0,\"defect_level\":\"critical\",\"major_defects\":[\"No code submitted\"],\"minor_defects\":[],\"summary\":\"No submission.\",\"confidence\":1.0},\"F\":{\"correctness\":0,\"numerics\":0,\"clarity\":0,\"efficiency\":0,\"overall\":0,\"defect_level\":\"critical\",\"major_defects\":[\"No code submitted\"],\"minor_defects\":[],\"summary\":\"No submission.\",\"confidence\":1.0}},\"ranking\":[[\"A\"],[\"B\",\"G\",\"K\"],[\"H\"],[\"C\",\"L\"],[\"E\",\"J\",\"M\"],[\"I\"],[\"D\",\"F\"]],\"notes\":\"All eleven submitted candidates implement HC3 correctly (Cholesky-derived inverse, clipped leverage, symmetrized sandwich, correct shapes/df); differences are documentation accuracy and vectorization vs. Python-loop triangular solves. D and F are no-submissions.\"}"
+}

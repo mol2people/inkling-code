@@ -1,0 +1,253 @@
+{
+  "judge": "deepseek",
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+  "question_key": "testset2/python/05",
+  "repeat": 2,
+  "timestamp_utc": "2026-12-15T12:49:38.785383+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 90,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "No docstring/complexity note; output is flattened if freqs is multi-dimensional."
+        ],
+        "summary": "Correct vectorized searchsorted implementation with proper n=0/n=1 handling and no n-by-n allocation. Minor clarity/documentation omissions only.",
+        "confidence": 0.95
+      },
+      "B": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 92,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct, clean implementation using reverse-lag searchsorted, with accurate complexity note and proper edge-case handling. No substantive defects found.",
+        "confidence": 0.97
+      },
+      "C": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 89,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "No docstring/complexity note; phase is reduced with np.mod before cos, which is mathematically equivalent but less direct."
+        ],
+        "summary": "Correct vectorized implementation with proper edge cases and no n-by-n allocation. The phase-mod reduction is valid but slightly less transparent numerically.",
+        "confidence": 0.94
+      },
+      "D": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 8,
+        "overall": 91,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct dictionary-lookup implementation with accurate complexity statement and shape-preserving output. Python loops are acceptable for the stated n=6000, L=20 scale.",
+        "confidence": 0.95
+      },
+      "E": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 91,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Docstring complexity omits the O(F*L) frequency term."
+        ],
+        "summary": "Correct vectorized searchsorted implementation with proper edge-case handling and no n-by-n allocation. Only a minor complexity-documentation omission.",
+        "confidence": 0.95
+      },
+      "F": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 8,
+        "overall": 89,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Docstring first complexity claim O(n*L) omits the O(m*L) frequency term; Python loops over n per lag."
+        ],
+        "summary": "Correct dictionary-lookup implementation with shape-preserving output and proper edge cases. Minor documentation and efficiency warts only.",
+        "confidence": 0.94
+      },
+      "G": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 89,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Dead `(j < n)` check after clipping j to n-1; no explicit L<=0 guard for negative max_lag."
+        ],
+        "summary": "Correct vectorized searchsorted implementation; the clipped-index validity check still works because out-of-range targets fail equality. Minor clarity/guard issues only.",
+        "confidence": 0.94
+      },
+      "H": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 8,
+        "overall": 88,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Docstring complexity O(n*L + n) omits O(F*L) frequency work; Python loops over n per lag."
+        ],
+        "summary": "Correct dictionary-lookup implementation with explicit n=1 handling and shape-preserving output. Minor complexity-documentation and efficiency issues.",
+        "confidence": 0.94
+      },
+      "I": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 89,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "No docstring/complexity note."
+        ],
+        "summary": "Correct vectorized searchsorted implementation with proper edge-case handling and no n-by-n allocation. Only documentation is lacking.",
+        "confidence": 0.95
+      },
+      "J": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 8,
+        "overall": 89,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "No complexity note; Python loops over n per lag."
+        ],
+        "summary": "Correct dictionary-lookup implementation with proper n=0/n=1 and L=0 handling. Minor documentation and efficiency warts only.",
+        "confidence": 0.94
+      },
+      "K": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 8,
+        "overall": 90,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Minimal docstring/no complexity note; Python loops over n per lag."
+        ],
+        "summary": "Correct dictionary-lookup implementation that preserves freqs shape and handles edge cases. Minor documentation and efficiency warts only.",
+        "confidence": 0.94
+      },
+      "L": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 91,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Final return flattens multi-dimensional freqs despite early shape-preserving returns."
+        ],
+        "summary": "Correct vectorized searchsorted implementation with good clarity and no n-by-n allocation. Only a minor shape-consistency issue for multi-dimensional freqs.",
+        "confidence": 0.95
+      },
+      "M": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 90,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Docstring memory claim O(n) per lag omits the K x L cosine matrix; output flattened for multi-dimensional freqs."
+        ],
+        "summary": "Correct vectorized searchsorted implementation with proper edge-case handling. Minor documentation and shape-preservation issues only.",
+        "confidence": 0.94
+      }
+    },
+    "ranking": [
+      [
+        "B"
+      ],
+      [
+        "D",
+        "E",
+        "L"
+      ],
+      [
+        "A",
+        "K",
+        "M"
+      ],
+      [
+        "C",
+        "F",
+        "G",
+        "I",
+        "J"
+      ],
+      [
+        "H"
+      ]
+    ],
+    "notes": "All submissions are functionally correct and avoid n-by-n allocation; differences are minor documentation, shape-preservation, and efficiency details."
+  },
+  "transport": {
+    "latency_s": 116.90855574607849,
+    "model_requested": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "model_returned": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "litellm_model_name": "hosted_vllm/deepseek-ai/DeepSeek-V4.1-Flash",
+    "usage": {
+      "completion_tokens": 17910,
+      "prompt_tokens": 7322,
+      "total_tokens": 25232,
+      "completion_tokens_details": {
+        "reasoning_tokens": 16568
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 1024,
+        "created_cache_tokens": 6272
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.011693772",
+      "x-litellm-response-cost-original": "0.011693772",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "0.0009446999999999999",
+      "x-litellm-response-cost-output": "0.010746",
+      "x-litellm-response-cost-cache-read": "3.072e-06",
+      "x-litellm-response-cost-reasoning": "0.0099408",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "59",
+      "x-ratelimit-model_per_key-limit-requests": "60",
+      "x-ratelimit-model_per_key-remaining-tokens": "19999",
+      "x-ratelimit-model_per_key-limit-tokens": "20000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "2",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "6"
+    }
+  },
+  "raw_content": "{\"samples\":{\"A\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":9,\"overall\":90,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"No docstring/complexity note; output is flattened if freqs is multi-dimensional.\"],\"summary\":\"Correct vectorized searchsorted implementation with proper n=0/n=1 handling and no n-by-n allocation. Minor clarity/documentation omissions only.\",\"confidence\":0.95},\"B\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":92,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct, clean implementation using reverse-lag searchsorted, with accurate complexity note and proper edge-case handling. No substantive defects found.\",\"confidence\":0.97},\"C\":{\"correctness\":10,\"numerics\":9,\"clarity\":8,\"efficiency\":9,\"overall\":89,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"No docstring/complexity note; phase is reduced with np.mod before cos, which is mathematically equivalent but less direct.\"],\"summary\":\"Correct vectorized implementation with proper edge cases and no n-by-n allocation. The phase-mod reduction is valid but slightly less transparent numerically.\",\"confidence\":0.94},\"D\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":8,\"overall\":91,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct dictionary-lookup implementation with accurate complexity statement and shape-preserving output. Python loops are acceptable for the stated n=6000, L=20 scale.\",\"confidence\":0.95},\"E\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":91,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Docstring complexity omits the O(F*L) frequency term.\"],\"summary\":\"Correct vectorized searchsorted implementation with proper edge-case handling and no n-by-n allocation. Only a minor complexity-documentation omission.\",\"confidence\":0.95},\"F\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":8,\"overall\":89,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Docstring first complexity claim O(n*L) omits the O(m*L) frequency term; Python loops over n per lag.\"],\"summary\":\"Correct dictionary-lookup implementation with shape-preserving output and proper edge cases. Minor documentation and efficiency warts only.\",\"confidence\":0.94},\"G\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":9,\"overall\":89,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Dead `(j < n)` check after clipping j to n-1; no explicit L<=0 guard for negative max_lag.\"],\"summary\":\"Correct vectorized searchsorted implementation; the clipped-index validity check still works because out-of-range targets fail equality. Minor clarity/guard issues only.\",\"confidence\":0.94},\"H\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":8,\"overall\":88,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Docstring complexity O(n*L + n) omits O(F*L) frequency work; Python loops over n per lag.\"],\"summary\":\"Correct dictionary-lookup implementation with explicit n=1 handling and shape-preserving output. Minor complexity-documentation and efficiency issues.\",\"confidence\":0.94},\"I\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":9,\"overall\":89,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"No docstring/complexity note.\"],\"summary\":\"Correct vectorized searchsorted implementation with proper edge-case handling and no n-by-n allocation. Only documentation is lacking.\",\"confidence\":0.95},\"J\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":8,\"overall\":89,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"No complexity note; Python loops over n per lag.\"],\"summary\":\"Correct dictionary-lookup implementation with proper n=0/n=1 and L=0 handling. Minor documentation and efficiency warts only.\",\"confidence\":0.94},\"K\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":8,\"overall\":90,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Minimal docstring/no complexity note; Python loops over n per lag.\"],\"summary\":\"Correct dictionary-lookup implementation that preserves freqs shape and handles edge cases. Minor documentation and efficiency warts only.\",\"confidence\":0.94},\"L\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":91,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Final return flattens multi-dimensional freqs despite early shape-preserving returns.\"],\"summary\":\"Correct vectorized searchsorted implementation with good clarity and no n-by-n allocation. Only a minor shape-consistency issue for multi-dimensional freqs.\",\"confidence\":0.95},\"M\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":90,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Docstring memory claim O(n) per lag omits the K x L cosine matrix; output flattened for multi-dimensional freqs.\"],\"summary\":\"Correct vectorized searchsorted implementation with proper edge-case handling. Minor documentation and shape-preservation issues only.\",\"confidence\":0.94}},\"ranking\":[[\"B\"],[\"D\",\"E\",\"L\"],[\"A\",\"K\",\"M\"],[\"C\",\"F\",\"G\",\"I\",\"J\"],[\"H\"]],\"notes\":\"All submissions are functionally correct and avoid n-by-n allocation; differences are minor documentation, shape-preservation, and efficiency details.\"}"
+}

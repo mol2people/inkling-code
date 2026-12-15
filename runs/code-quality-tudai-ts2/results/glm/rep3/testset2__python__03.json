@@ -1,0 +1,261 @@
+{
+  "judge": "glm",
+  "model": "zai-org/GLM-5.3",
+  "question_key": "testset2/python/03",
+  "repeat": 3,
+  "timestamp_utc": "2026-12-15T12:57:43.780757+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 93,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Fully correct: proper validation, NaN-only ignoring via nanpercentile (Inf retained per spec), type-7 default, warning suppression for all-NaN columns, correct 4-tuple and edge-case handling, vectorized. Clean and spec-faithful.",
+        "confidence": 0.95
+      },
+      "B": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 7,
+        "overall": 86,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "Per-column Python loop with per-column sort instead of vectorized percentile",
+          "No-rows case handled only implicitly via empty-column loop (works but fragile)"
+        ],
+        "summary": "Correct hand-rolled type-7 percentiles that drop only NaN (Inf retained) and handle all edge cases including zero kept rows. Slightly inefficient column-wise loop.",
+        "confidence": 0.9
+      },
+      "C": {
+        "correctness": 9,
+        "numerics": 9,
+        "clarity": 8,
+        "efficiency": 7,
+        "overall": 83,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Filters with np.isfinite, silently dropping Inf values from percentiles although the spec says to ignore only NaN"
+        ],
+        "summary": "Correct structure, validation, and type-7 percentiles with proper edge-case returns, but per-column isfinite filtering drops Inf entries contrary to the NaN-only ignoring rule. Loop-based, mildly inefficient.",
+        "confidence": 0.85
+      },
+      "D": {
+        "correctness": 4,
+        "numerics": 8,
+        "clarity": 6,
+        "efficiency": 8,
+        "overall": 40,
+        "defect_level": "major",
+        "major_defects": [
+          "Returns a 3-tuple (lower, upper, nb) and never returns diff, violating the mandated (diff, lo, hi, nb) contract on every path"
+        ],
+        "minor_defects": [
+          "Docstring documents the wrong 3-value return signature",
+          "isfinite filtering drops Inf from percentiles"
+        ],
+        "summary": "Computes diff but discards it, returning (lower, upper, n_rows) instead of the required 4-tuple \u2014 a fundamental API violation. Percentile math itself is otherwise sound.",
+        "confidence": 0.95
+      },
+      "E": {
+        "correctness": 9,
+        "numerics": 9,
+        "clarity": 8,
+        "efficiency": 7,
+        "overall": 83,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "isfinite filtering drops Inf values from column percentiles though spec says ignore NaN only"
+        ],
+        "summary": "Correct validation, edge-case returns, and type-7 percentiles, but per-column isfinite filtering removes Inf entries contrary to the NaN-only rule. Loop-based but acceptable.",
+        "confidence": 0.85
+      },
+      "F": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 92,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Fully correct and vectorized: proper validation, NaN-only ignoring via nanpercentile (Inf kept), RuntimeWarning suppressed for all-NaN columns, correct edge-case 4-tuple returns. Clean and readable.",
+        "confidence": 0.95
+      },
+      "G": {
+        "correctness": 9,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 88,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "all_nan test uses isfinite, so an all-Inf column yields NaN bounds instead of Inf"
+        ],
+        "summary": "Correct and cleverly warning-free (masks all-nonfinite columns before nanpercentile), with proper validation and edge cases. One edge deviation: all-Inf columns are reported as NaN rather than Inf.",
+        "confidence": 0.85
+      },
+      "H": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 87,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Interpolation form xl + f*(xh-xl) yields NaN instead of \u00b1Inf when mixing Inf and finite endpoints with f\u22600 (obscure edge)",
+          "Helper docstring mentions a cnt parameter that does not exist"
+        ],
+        "summary": "Vectorized sort-based type-7 percentiles that ignore only NaN and handle all-NaN columns without warnings; correct validation and edge cases. Minor numerical edge in Inf interpolation and a stale comment.",
+        "confidence": 0.85
+      },
+      "I": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 92,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Fully correct and vectorized: selects only columns with \u22651 non-NaN before nanpercentile so no warning is ever emitted, NaN-only ignoring (Inf kept), proper validation and edge-case returns. Slightly less obvious warning-avoidance trick but well done.",
+        "confidence": 0.93
+      },
+      "J": {
+        "correctness": 9,
+        "numerics": 9,
+        "clarity": 8,
+        "efficiency": 7,
+        "overall": 83,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "isfinite filtering drops Inf values from percentiles though spec says ignore NaN only"
+        ],
+        "summary": "Correct hand-rolled type-7 quantiles with proper validation and implicit zero-row handling, but isfinite filtering drops Inf contrary to the NaN-only rule; per-column loop is mildly inefficient.",
+        "confidence": 0.85
+      },
+      "K": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 7,
+        "overall": 86,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [
+          "Per-column Python loop with per-column sort instead of vectorized percentile"
+        ],
+        "summary": "Correct NaN-only filtering (Inf retained) and exact type-7 interpolation with proper validation and edge-case returns. Column-wise loop is mildly inefficient but adequate.",
+        "confidence": 0.9
+      },
+      "L": {
+        "correctness": 4,
+        "numerics": 8,
+        "clarity": 7,
+        "efficiency": 7,
+        "overall": 40,
+        "defect_level": "major",
+        "major_defects": [
+          "Returns a 3-tuple (lower, upper, n_rows) and never returns diff, violating the mandated (diff, lo, hi, nb) contract on every path"
+        ],
+        "minor_defects": [
+          "Docstring documents the wrong 3-value return",
+          "isfinite filtering drops Inf from percentiles"
+        ],
+        "summary": "Computes diff but never returns it, producing (lower, upper, n_rows) instead of the required 4-tuple \u2014 a fundamental contract violation. Percentile math is otherwise correct type-7.",
+        "confidence": 0.95
+      },
+      "M": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 10,
+        "overall": 92,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Fully correct and vectorized: proper validation, NaN-only ignoring via nanpercentile (Inf kept), warnings suppressed for all-NaN columns, correct edge-case 4-tuple returns. Concise and accurate docstring.",
+        "confidence": 0.95
+      }
+    },
+    "ranking": [
+      [
+        "A"
+      ],
+      [
+        "F",
+        "I",
+        "M"
+      ],
+      [
+        "G"
+      ],
+      [
+        "H"
+      ],
+      [
+        "B",
+        "K"
+      ],
+      [
+        "C",
+        "E",
+        "J"
+      ],
+      [
+        "D",
+        "L"
+      ]
+    ],
+    "notes": "D and L compute diff but return a 3-tuple omitting it \u2014 a fatal contract violation. C, E, and J use isfinite filtering, dropping Inf from percentiles although the spec says to ignore only NaN (treated as minor since it requires Inf entries in kept rows). A, F, I, M are fully spec-faithful vectorized solutions; B and K are correct but loop-based."
+  },
+  "transport": {
+    "latency_s": 143.00449013710022,
+    "model_requested": "zai-org/GLM-5.3",
+    "model_returned": "zai-org/GLM-5.3",
+    "litellm_model_name": "hosted_vllm/zai-org/GLM-5.3",
+    "usage": {
+      "completion_tokens": 9085,
+      "prompt_tokens": 7973,
+      "total_tokens": 17058,
+      "completion_tokens_details": {
+        "reasoning_tokens": 7490
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 960,
+        "created_cache_tokens": 6976
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.0500418",
+      "x-litellm-response-cost-original": "0.0500418",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "0.0098182",
+      "x-litellm-response-cost-output": "0.039973999999999996",
+      "x-litellm-response-cost-cache-read": "0.0002496",
+      "x-litellm-response-cost-reasoning": "0.032956",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "19",
+      "x-ratelimit-model_per_key-limit-requests": "20",
+      "x-ratelimit-model_per_key-remaining-tokens": "5999",
+      "x-ratelimit-model_per_key-limit-tokens": "6000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "3",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "4"
+    }
+  },
+  "raw_content": "{\"samples\":{\"A\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":10,\"overall\":93,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Fully correct: proper validation, NaN-only ignoring via nanpercentile (Inf retained per spec), type-7 default, warning suppression for all-NaN columns, correct 4-tuple and edge-case handling, vectorized. Clean and spec-faithful.\",\"confidence\":0.95},\"B\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":7,\"overall\":86,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"Per-column Python loop with per-column sort instead of vectorized percentile\",\"No-rows case handled only implicitly via empty-column loop (works but fragile)\"],\"summary\":\"Correct hand-rolled type-7 percentiles that drop only NaN (Inf retained) and handle all edge cases including zero kept rows. Slightly inefficient column-wise loop.\",\"confidence\":0.9},\"C\":{\"correctness\":9,\"numerics\":9,\"clarity\":8,\"efficiency\":7,\"overall\":83,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Filters with np.isfinite, silently dropping Inf values from percentiles although the spec says to ignore only NaN\"],\"summary\":\"Correct structure, validation, and type-7 percentiles with proper edge-case returns, but per-column isfinite filtering drops Inf entries contrary to the NaN-only ignoring rule. Loop-based, mildly inefficient.\",\"confidence\":0.85},\"D\":{\"correctness\":4,\"numerics\":8,\"clarity\":6,\"efficiency\":8,\"overall\":40,\"defect_level\":\"major\",\"major_defects\":[\"Returns a 3-tuple (lower, upper, nb) and never returns diff, violating the mandated (diff, lo, hi, nb) contract on every path\"],\"minor_defects\":[\"Docstring documents the wrong 3-value return signature\",\"isfinite filtering drops Inf from percentiles\"],\"summary\":\"Computes diff but discards it, returning (lower, upper, n_rows) instead of the required 4-tuple \u2014 a fundamental API violation. Percentile math itself is otherwise sound.\",\"confidence\":0.95},\"E\":{\"correctness\":9,\"numerics\":9,\"clarity\":8,\"efficiency\":7,\"overall\":83,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"isfinite filtering drops Inf values from column percentiles though spec says ignore NaN only\"],\"summary\":\"Correct validation, edge-case returns, and type-7 percentiles, but per-column isfinite filtering removes Inf entries contrary to the NaN-only rule. Loop-based but acceptable.\",\"confidence\":0.85},\"F\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":10,\"overall\":92,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Fully correct and vectorized: proper validation, NaN-only ignoring via nanpercentile (Inf kept), RuntimeWarning suppressed for all-NaN columns, correct edge-case 4-tuple returns. Clean and readable.\",\"confidence\":0.95},\"G\":{\"correctness\":9,\"numerics\":9,\"clarity\":9,\"efficiency\":10,\"overall\":88,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"all_nan test uses isfinite, so an all-Inf column yields NaN bounds instead of Inf\"],\"summary\":\"Correct and cleverly warning-free (masks all-nonfinite columns before nanpercentile), with proper validation and edge cases. One edge deviation: all-Inf columns are reported as NaN rather than Inf.\",\"confidence\":0.85},\"H\":{\"correctness\":10,\"numerics\":9,\"clarity\":8,\"efficiency\":9,\"overall\":87,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Interpolation form xl + f*(xh-xl) yields NaN instead of \u00b1Inf when mixing Inf and finite endpoints with f\u22600 (obscure edge)\",\"Helper docstring mentions a cnt parameter that does not exist\"],\"summary\":\"Vectorized sort-based type-7 percentiles that ignore only NaN and handle all-NaN columns without warnings; correct validation and edge cases. Minor numerical edge in Inf interpolation and a stale comment.\",\"confidence\":0.85},\"I\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":10,\"overall\":92,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Fully correct and vectorized: selects only columns with \u22651 non-NaN before nanpercentile so no warning is ever emitted, NaN-only ignoring (Inf kept), proper validation and edge-case returns. Slightly less obvious warning-avoidance trick but well done.\",\"confidence\":0.93},\"J\":{\"correctness\":9,\"numerics\":9,\"clarity\":8,\"efficiency\":7,\"overall\":83,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"isfinite filtering drops Inf values from percentiles though spec says ignore NaN only\"],\"summary\":\"Correct hand-rolled type-7 quantiles with proper validation and implicit zero-row handling, but isfinite filtering drops Inf contrary to the NaN-only rule; per-column loop is mildly inefficient.\",\"confidence\":0.85},\"K\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":7,\"overall\":86,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[\"Per-column Python loop with per-column sort instead of vectorized percentile\"],\"summary\":\"Correct NaN-only filtering (Inf retained) and exact type-7 interpolation with proper validation and edge-case returns. Column-wise loop is mildly inefficient but adequate.\",\"confidence\":0.9},\"L\":{\"correctness\":4,\"numerics\":8,\"clarity\":7,\"efficiency\":7,\"overall\":40,\"defect_level\":\"major\",\"major_defects\":[\"Returns a 3-tuple (lower, upper, n_rows) and never returns diff, violating the mandated (diff, lo, hi, nb) contract on every path\"],\"minor_defects\":[\"Docstring documents the wrong 3-value return\",\"isfinite filtering drops Inf from percentiles\"],\"summary\":\"Computes diff but never returns it, producing (lower, upper, n_rows) instead of the required 4-tuple \u2014 a fundamental contract violation. Percentile math is otherwise correct type-7.\",\"confidence\":0.95},\"M\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":10,\"overall\":92,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Fully correct and vectorized: proper validation, NaN-only ignoring via nanpercentile (Inf kept), warnings suppressed for all-NaN columns, correct edge-case 4-tuple returns. Concise and accurate docstring.\",\"confidence\":0.95}},\"ranking\":[[\"A\"],[\"F\",\"I\",\"M\"],[\"G\"],[\"H\"],[\"B\",\"K\"],[\"C\",\"E\",\"J\"],[\"D\",\"L\"]],\"notes\":\"D and L compute diff but return a 3-tuple omitting it \u2014 a fatal contract violation. C, E, and J use isfinite filtering, dropping Inf from percentiles although the spec says to ignore only NaN (treated as minor since it requires Inf entries in kept rows). A, F, I, M are fully spec-faithful vectorized solutions; B and K are correct but loop-based.\"}"
+}

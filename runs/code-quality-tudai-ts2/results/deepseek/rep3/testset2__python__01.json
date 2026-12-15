@@ -1,0 +1,239 @@
+{
+  "judge": "deepseek",
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+  "question_key": "testset2/python/01",
+  "repeat": 3,
+  "timestamp_utc": "2026-12-15T13:07:43.924640+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 92,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correctly groups by tuple keys, visits cells in sorted order, draws one choice per cell, and scatters into the cell's ascending positions; returns int64 (B,n).",
+        "confidence": 0.95
+      },
+      "B": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 92,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct vectorized lexsort grouping; relies on stable lexsort for ascending positions within cells and scatters correctly.",
+        "confidence": 0.95
+      },
+      "C": {
+        "correctness": 2,
+        "numerics": 5,
+        "clarity": 7,
+        "efficiency": 8,
+        "overall": 40,
+        "defect_level": "major",
+        "major_defects": [
+          "Scatters each cell's draws into contiguous columns instead of the cell's own positions, so column j may not correspond to the cell containing position j."
+        ],
+        "minor_defects": [],
+        "summary": "RNG protocol and grouping are mostly right, but the output placement is wrong for interleaved cells.",
+        "confidence": 0.98
+      },
+      "D": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 93,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correctly groups via lexsort, sorts each cell's positions ascending, makes one choice per cell, and scatters correctly.",
+        "confidence": 0.95
+      },
+      "E": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 93,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct tuple-key grouping with normalized scalar keys, sorted cell order, one choice per cell, and correct scattering.",
+        "confidence": 0.95
+      },
+      "F": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 93,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correctly converts to Python scalars, groups by tuple keys, visits cells sorted, and scatters each cell's draws into its positions.",
+        "confidence": 0.95
+      },
+      "G": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 93,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correctly groups by tuple keys, sorts cells, makes one choice per cell, and scatters into ascending positions.",
+        "confidence": 0.95
+      },
+      "H": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 88,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Complexity claim O(n + Bn) omits the O(n log n) sorting of cell keys."
+        ],
+        "summary": "Correct implementation; only the stated time complexity is slightly inaccurate.",
+        "confidence": 0.95
+      },
+      "I": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 88,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Doc says draw cost is 'in double precision' though indices are int64 and no real arithmetic is involved."
+        ],
+        "summary": "Correct implementation with extra validation; documentation has a minor inaccurate numerical phrase.",
+        "confidence": 0.95
+      },
+      "J": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 92,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correctly groups by tuple keys, sorts cells, makes one choice per cell, and scatters into the cell's positions.",
+        "confidence": 0.95
+      },
+      "K": {
+        "correctness": 0,
+        "numerics": 0,
+        "clarity": 2,
+        "efficiency": 0,
+        "overall": 5,
+        "defect_level": "critical",
+        "major_defects": [
+          "Placeholder code and unconditional RuntimeError for nonempty input; no generator or draws are performed."
+        ],
+        "minor_defects": [],
+        "summary": "Crashes on every nonempty valid input and never produces draws.",
+        "confidence": 1.0
+      },
+      "L": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 93,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correctly uses unique codes and lexsort with index tie-breaker, visits cells in order, and scatters correctly.",
+        "confidence": 0.95
+      },
+      "M": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 93,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correctly groups by tuple keys, sorts cells, makes one choice per cell, and scatters into ascending positions; works for arrays/lists.",
+        "confidence": 0.95
+      }
+    },
+    "ranking": [
+      [
+        "D",
+        "E",
+        "F",
+        "G",
+        "L",
+        "M"
+      ],
+      [
+        "A",
+        "B",
+        "J"
+      ],
+      [
+        "H",
+        "I"
+      ],
+      [
+        "C"
+      ],
+      [
+        "K"
+      ]
+    ],
+    "notes": "All correct submissions match the required RNG protocol; C has wrong column placement and K crashes."
+  },
+  "transport": {
+    "latency_s": 119.16968011856079,
+    "model_requested": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "model_returned": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "litellm_model_name": "hosted_vllm/deepseek-ai/DeepSeek-V4.1-Flash",
+    "usage": {
+      "completion_tokens": 23625,
+      "prompt_tokens": 4973,
+      "total_tokens": 28598,
+      "completion_tokens_details": {
+        "reasoning_tokens": 22460
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 1088,
+        "created_cache_tokens": 3840
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.014761014",
+      "x-litellm-response-cost-original": "0.014761014",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "0.0005827499999999999",
+      "x-litellm-response-cost-output": "0.014175",
+      "x-litellm-response-cost-cache-read": "3.264e-06",
+      "x-litellm-response-cost-reasoning": "0.013476",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "59",
+      "x-ratelimit-model_per_key-limit-requests": "60",
+      "x-ratelimit-model_per_key-remaining-tokens": "19999",
+      "x-ratelimit-model_per_key-limit-tokens": "20000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "5",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "6"
+    }
+  },
+  "raw_content": "{\"samples\":{\"A\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":9,\"overall\":92,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correctly groups by tuple keys, visits cells in sorted order, draws one choice per cell, and scatters into the cell's ascending positions; returns int64 (B,n).\",\"confidence\":0.95},\"B\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":9,\"overall\":92,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct vectorized lexsort grouping; relies on stable lexsort for ascending positions within cells and scatters correctly.\",\"confidence\":0.95},\"C\":{\"correctness\":2,\"numerics\":5,\"clarity\":7,\"efficiency\":8,\"overall\":40,\"defect_level\":\"major\",\"major_defects\":[\"Scatters each cell's draws into contiguous columns instead of the cell's own positions, so column j may not correspond to the cell containing position j.\"],\"minor_defects\":[],\"summary\":\"RNG protocol and grouping are mostly right, but the output placement is wrong for interleaved cells.\",\"confidence\":0.98},\"D\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":93,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correctly groups via lexsort, sorts each cell's positions ascending, makes one choice per cell, and scatters correctly.\",\"confidence\":0.95},\"E\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":93,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correct tuple-key grouping with normalized scalar keys, sorted cell order, one choice per cell, and correct scattering.\",\"confidence\":0.95},\"F\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":93,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correctly converts to Python scalars, groups by tuple keys, visits cells sorted, and scatters each cell's draws into its positions.\",\"confidence\":0.95},\"G\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":93,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correctly groups by tuple keys, sorts cells, makes one choice per cell, and scatters into ascending positions.\",\"confidence\":0.95},\"H\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":9,\"overall\":88,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Complexity claim O(n + Bn) omits the O(n log n) sorting of cell keys.\"],\"summary\":\"Correct implementation; only the stated time complexity is slightly inaccurate.\",\"confidence\":0.95},\"I\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":9,\"overall\":88,\"defect_level\":\"minor\",\"major_defects\":[],\"minor_defects\":[\"Doc says draw cost is 'in double precision' though indices are int64 and no real arithmetic is involved.\"],\"summary\":\"Correct implementation with extra validation; documentation has a minor inaccurate numerical phrase.\",\"confidence\":0.95},\"J\":{\"correctness\":10,\"numerics\":10,\"clarity\":8,\"efficiency\":9,\"overall\":92,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correctly groups by tuple keys, sorts cells, makes one choice per cell, and scatters into the cell's positions.\",\"confidence\":0.95},\"K\":{\"correctness\":0,\"numerics\":0,\"clarity\":2,\"efficiency\":0,\"overall\":5,\"defect_level\":\"critical\",\"major_defects\":[\"Placeholder code and unconditional RuntimeError for nonempty input; no generator or draws are performed.\"],\"minor_defects\":[],\"summary\":\"Crashes on every nonempty valid input and never produces draws.\",\"confidence\":1.0},\"L\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":93,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correctly uses unique codes and lexsort with index tie-breaker, visits cells in order, and scatters correctly.\",\"confidence\":0.95},\"M\":{\"correctness\":10,\"numerics\":10,\"clarity\":9,\"efficiency\":9,\"overall\":93,\"defect_level\":\"none\",\"major_defects\":[],\"minor_defects\":[],\"summary\":\"Correctly groups by tuple keys, sorts cells, makes one choice per cell, and scatters into ascending positions; works for arrays/lists.\",\"confidence\":0.95}},\"ranking\":[[\"D\",\"E\",\"F\",\"G\",\"L\",\"M\"],[\"A\",\"B\",\"J\"],[\"H\",\"I\"],[\"C\"],[\"K\"]],\"notes\":\"All correct submissions match the required RNG protocol; C has wrong column placement and K crashes.\"}"
+}

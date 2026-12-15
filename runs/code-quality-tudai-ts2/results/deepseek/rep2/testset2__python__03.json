@@ -1,0 +1,277 @@
+{
+  "judge": "deepseek",
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+  "question_key": "testset2/python/03",
+  "repeat": 2,
+  "timestamp_utc": "2026-12-15T12:49:01.281474+00:00",
+  "parse_try": 1,
+  "parsed": {
+    "samples": {
+      "A": {
+        "correctness": 9,
+        "numerics": 9,
+        "clarity": 8,
+        "efficiency": 8,
+        "overall": 84,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Uses np.isfinite to filter per-column values, so infinite values are ignored even though only NaN should be ignored."
+        ],
+        "summary": "Correct API, validation, masking, type-7 percentiles, and warning-free all-NaN handling. Minor edge-case deviation for infinite values.",
+        "confidence": 0.9
+      },
+      "B": {
+        "correctness": 9,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 85,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Treats columns with no finite values (e.g., all inf/NaN) as all-NaN and returns NaN instead of including infinite values."
+        ],
+        "summary": "Clean vectorized implementation with correct type-7 percentiles and warning suppression. Minor issue only for columns containing infinities but no finite values.",
+        "confidence": 0.9
+      },
+      "C": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 93,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct vectorized type-7 percentile implementation with proper NaN/inf handling, warning suppression, and input preservation. No substantive defects found.",
+        "confidence": 0.95
+      },
+      "D": {
+        "correctness": 9,
+        "numerics": 9,
+        "clarity": 8,
+        "efficiency": 8,
+        "overall": 83,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Uses np.isfinite to filter per-column values, ignoring infinite values.",
+          "When no columns survive, returns the same empty array object for both lo and hi."
+        ],
+        "summary": "Correct manual type-7 percentile implementation with proper validation and warning-free all-NaN handling. Minor edge-case issues with infinities and empty-array aliasing.",
+        "confidence": 0.9
+      },
+      "E": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 90,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Subtraction A-B occurs outside the warning suppression, so inf-inf can emit a RuntimeWarning."
+        ],
+        "summary": "Correct vectorized implementation using np.nanpercentile with all-NaN warnings suppressed. Only a minor warning edge case for inf-inf subtraction.",
+        "confidence": 0.9
+      },
+      "F": {
+        "correctness": 7,
+        "numerics": 5,
+        "clarity": 7,
+        "efficiency": 7,
+        "overall": 60,
+        "defect_level": "major",
+        "major_defects": [
+          "Does not cast inputs to float64, so integer or float32 inputs use non-double arithmetic and diff may not be double precision."
+        ],
+        "minor_defects": [
+          "Manual type-7 interpolation can produce NaN when frac==0 and the next sorted value is infinite (0*inf)."
+        ],
+        "summary": "Implements the required API and masking, but violates the double-precision requirement for non-float64 inputs and has an infinite-value interpolation edge bug.",
+        "confidence": 0.9
+      },
+      "G": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 8,
+        "efficiency": 8,
+        "overall": 88,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Subtraction A-B occurs outside warning suppression, so inf-inf can emit a RuntimeWarning.",
+          "Computes a-b on all point columns before masking, which can warn on dropped inf-inf columns."
+        ],
+        "summary": "Correct manual type-7 percentile implementation with good NaN/inf handling and input preservation. Minor warning edge cases around inf-inf subtraction.",
+        "confidence": 0.9
+      },
+      "H": {
+        "correctness": 9,
+        "numerics": 9,
+        "clarity": 8,
+        "efficiency": 8,
+        "overall": 82,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Uses np.isfinite to filter per-column values, ignoring infinite values.",
+          "Docstring claims O(nb m) time, but per-column percentile sorting is O(nb m log nb)."
+        ],
+        "summary": "Correct API and type-7 percentile behavior for finite/NaN data with warning-free all-NaN handling. Minor infinity-handling and complexity-claim issues.",
+        "confidence": 0.9
+      },
+      "I": {
+        "correctness": 1,
+        "numerics": 7,
+        "clarity": 5,
+        "efficiency": 7,
+        "overall": 24,
+        "defect_level": "critical",
+        "major_defects": [
+          "Returns a 3-tuple (lower, upper, n_rows) instead of the required 4-tuple (diff, lo, hi, nb); diff is never returned."
+        ],
+        "minor_defects": [
+          "Uses np.isfinite to filter per-column values, ignoring infinite values.",
+          "Complexity claim O(nb*m) time is inaccurate because per-column sorting is O(nb*m log nb)."
+        ],
+        "summary": "Fatal return-contract violation: the function omits diff and returns only three values. Percentile logic is otherwise mostly correct for finite/NaN data.",
+        "confidence": 0.95
+      },
+      "J": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 90,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Subtraction A-B occurs outside the warning suppression, so inf-inf can emit a RuntimeWarning."
+        ],
+        "summary": "Correct vectorized implementation with proper type-7 percentiles and all-NaN warning suppression. Only a minor warning edge case for inf-inf subtraction.",
+        "confidence": 0.9
+      },
+      "K": {
+        "correctness": 10,
+        "numerics": 9,
+        "clarity": 8,
+        "efficiency": 9,
+        "overall": 89,
+        "defect_level": "minor",
+        "major_defects": [],
+        "minor_defects": [
+          "Subtraction A-B occurs outside warning suppression, so inf-inf can emit a RuntimeWarning."
+        ],
+        "summary": "Correct vectorized implementation that avoids all-NaN percentile warnings by excluding all-NaN columns. Minor warning edge case for inf-inf subtraction.",
+        "confidence": 0.9
+      },
+      "L": {
+        "correctness": 10,
+        "numerics": 10,
+        "clarity": 9,
+        "efficiency": 9,
+        "overall": 94,
+        "defect_level": "none",
+        "major_defects": [],
+        "minor_defects": [],
+        "summary": "Correct, clean vectorized implementation with proper validation, type-7 percentiles, NaN/inf handling, warning suppression, and input preservation. No substantive defects found.",
+        "confidence": 0.95
+      },
+      "M": {
+        "correctness": 1,
+        "numerics": 7,
+        "clarity": 5,
+        "efficiency": 7,
+        "overall": 25,
+        "defect_level": "critical",
+        "major_defects": [
+          "Returns a 3-tuple (lower, upper, n_rows) instead of the required 4-tuple (diff, lo, hi, nb); diff is never returned."
+        ],
+        "minor_defects": [
+          "Uses np.isfinite to filter per-column values, ignoring infinite values."
+        ],
+        "summary": "Fatal return-contract violation: the function omits diff and returns only three values. Percentile logic is otherwise mostly correct for finite/NaN data.",
+        "confidence": 0.95
+      }
+    },
+    "ranking": [
+      [
+        "L"
+      ],
+      [
+        "C"
+      ],
+      [
+        "E",
+        "J"
+      ],
+      [
+        "K"
+      ],
+      [
+        "G"
+      ],
+      [
+        "B"
+      ],
+      [
+        "A"
+      ],
+      [
+        "D"
+      ],
+      [
+        "H"
+      ],
+      [
+        "F"
+      ],
+      [
+        "M"
+      ],
+      [
+        "I"
+      ]
+    ],
+    "notes": "L and C are the strongest; I and M are critically broken because they omit diff from the return tuple. Minor differences among the remaining correct implementations concern infinite-value handling and warning suppression for inf-inf subtraction."
+  },
+  "transport": {
+    "latency_s": 227.19659280776978,
+    "model_requested": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "model_returned": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "litellm_model_name": "hosted_vllm/deepseek-ai/DeepSeek-V4.1-Flash",
+    "usage": {
+      "completion_tokens": 32422,
+      "prompt_tokens": 8550,
+      "total_tokens": 40972,
+      "completion_tokens_details": {
+        "reasoning_tokens": 30359
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 1024,
+        "created_cache_tokens": 7488
+      }
+    },
+    "headers_subset": {
+      "x-litellm-response-cost": "0.020585172",
+      "x-litellm-response-cost-original": "0.020585172",
+      "x-litellm-response-cost-discount-amount": "0.0",
+      "x-litellm-response-cost-margin-amount": "0.0",
+      "x-litellm-response-cost-margin-percent": "0.0",
+      "x-litellm-response-cost-input": "0.0011289",
+      "x-litellm-response-cost-output": "0.0194532",
+      "x-litellm-response-cost-cache-read": "3.072e-06",
+      "x-litellm-response-cost-reasoning": "0.0182154",
+      "x-litellm-response-cost-tool-usage": "0.0",
+      "x-ratelimit-model_per_key-remaining-requests": "56",
+      "x-ratelimit-model_per_key-limit-requests": "60",
+      "x-ratelimit-model_per_key-remaining-tokens": "19996",
+      "x-ratelimit-model_per_key-limit-tokens": "20000",
+      "x-ratelimit-model_per_key-remaining-max_parallel_requests": "2",
+      "x-ratelimit-model_per_key-limit-max_parallel_requests": "6"
+    }
+  },
+  "raw_content": "{\n  \"samples\": {\n    \"A\": {\n      \"correctness\": 9,\n      \"numerics\": 9,\n      \"clarity\": 8,\n      \"efficiency\": 8,\n      \"overall\": 84,\n      \"defect_level\": \"minor\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"Uses np.isfinite to filter per-column values, so infinite values are ignored even though only NaN should be ignored.\"\n      ],\n      \"summary\": \"Correct API, validation, masking, type-7 percentiles, and warning-free all-NaN handling. Minor edge-case deviation for infinite values.\",\n      \"confidence\": 0.9\n    },\n    \"B\": {\n      \"correctness\": 9,\n      \"numerics\": 9,\n      \"clarity\": 9,\n      \"efficiency\": 9,\n      \"overall\": 85,\n      \"defect_level\": \"minor\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"Treats columns with no finite values (e.g., all inf/NaN) as all-NaN and returns NaN instead of including infinite values.\"\n      ],\n      \"summary\": \"Clean vectorized implementation with correct type-7 percentiles and warning suppression. Minor issue only for columns containing infinities but no finite values.\",\n      \"confidence\": 0.9\n    },\n    \"C\": {\n      \"correctness\": 10,\n      \"numerics\": 10,\n      \"clarity\": 8,\n      \"efficiency\": 9,\n      \"overall\": 93,\n      \"defect_level\": \"none\",\n      \"major_defects\": [],\n      \"minor_defects\": [],\n      \"summary\": \"Correct vectorized type-7 percentile implementation with proper NaN/inf handling, warning suppression, and input preservation. No substantive defects found.\",\n      \"confidence\": 0.95\n    },\n    \"D\": {\n      \"correctness\": 9,\n      \"numerics\": 9,\n      \"clarity\": 8,\n      \"efficiency\": 8,\n      \"overall\": 83,\n      \"defect_level\": \"minor\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"Uses np.isfinite to filter per-column values, ignoring infinite values.\",\n        \"When no columns survive, returns the same empty array object for both lo and hi.\"\n      ],\n      \"summary\": \"Correct manual type-7 percentile implementation with proper validation and warning-free all-NaN handling. Minor edge-case issues with infinities and empty-array aliasing.\",\n      \"confidence\": 0.9\n    },\n    \"E\": {\n      \"correctness\": 10,\n      \"numerics\": 9,\n      \"clarity\": 9,\n      \"efficiency\": 9,\n      \"overall\": 90,\n      \"defect_level\": \"minor\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"Subtraction A-B occurs outside the warning suppression, so inf-inf can emit a RuntimeWarning.\"\n      ],\n      \"summary\": \"Correct vectorized implementation using np.nanpercentile with all-NaN warnings suppressed. Only a minor warning edge case for inf-inf subtraction.\",\n      \"confidence\": 0.9\n    },\n    \"F\": {\n      \"correctness\": 7,\n      \"numerics\": 5,\n      \"clarity\": 7,\n      \"efficiency\": 7,\n      \"overall\": 60,\n      \"defect_level\": \"major\",\n      \"major_defects\": [\n        \"Does not cast inputs to float64, so integer or float32 inputs use non-double arithmetic and diff may not be double precision.\"\n      ],\n      \"minor_defects\": [\n        \"Manual type-7 interpolation can produce NaN when frac==0 and the next sorted value is infinite (0*inf).\"\n      ],\n      \"summary\": \"Implements the required API and masking, but violates the double-precision requirement for non-float64 inputs and has an infinite-value interpolation edge bug.\",\n      \"confidence\": 0.9\n    },\n    \"G\": {\n      \"correctness\": 10,\n      \"numerics\": 9,\n      \"clarity\": 8,\n      \"efficiency\": 8,\n      \"overall\": 88,\n      \"defect_level\": \"minor\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"Subtraction A-B occurs outside warning suppression, so inf-inf can emit a RuntimeWarning.\",\n        \"Computes a-b on all point columns before masking, which can warn on dropped inf-inf columns.\"\n      ],\n      \"summary\": \"Correct manual type-7 percentile implementation with good NaN/inf handling and input preservation. Minor warning edge cases around inf-inf subtraction.\",\n      \"confidence\": 0.9\n    },\n    \"H\": {\n      \"correctness\": 9,\n      \"numerics\": 9,\n      \"clarity\": 8,\n      \"efficiency\": 8,\n      \"overall\": 82,\n      \"defect_level\": \"minor\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"Uses np.isfinite to filter per-column values, ignoring infinite values.\",\n        \"Docstring claims O(nb m) time, but per-column percentile sorting is O(nb m log nb).\"\n      ],\n      \"summary\": \"Correct API and type-7 percentile behavior for finite/NaN data with warning-free all-NaN handling. Minor infinity-handling and complexity-claim issues.\",\n      \"confidence\": 0.9\n    },\n    \"I\": {\n      \"correctness\": 1,\n      \"numerics\": 7,\n      \"clarity\": 5,\n      \"efficiency\": 7,\n      \"overall\": 24,\n      \"defect_level\": \"critical\",\n      \"major_defects\": [\n        \"Returns a 3-tuple (lower, upper, n_rows) instead of the required 4-tuple (diff, lo, hi, nb); diff is never returned.\"\n      ],\n      \"minor_defects\": [\n        \"Uses np.isfinite to filter per-column values, ignoring infinite values.\",\n        \"Complexity claim O(nb*m) time is inaccurate because per-column sorting is O(nb*m log nb).\"\n      ],\n      \"summary\": \"Fatal return-contract violation: the function omits diff and returns only three values. Percentile logic is otherwise mostly correct for finite/NaN data.\",\n      \"confidence\": 0.95\n    },\n    \"J\": {\n      \"correctness\": 10,\n      \"numerics\": 9,\n      \"clarity\": 9,\n      \"efficiency\": 9,\n      \"overall\": 90,\n      \"defect_level\": \"minor\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"Subtraction A-B occurs outside the warning suppression, so inf-inf can emit a RuntimeWarning.\"\n      ],\n      \"summary\": \"Correct vectorized implementation with proper type-7 percentiles and all-NaN warning suppression. Only a minor warning edge case for inf-inf subtraction.\",\n      \"confidence\": 0.9\n    },\n    \"K\": {\n      \"correctness\": 10,\n      \"numerics\": 9,\n      \"clarity\": 8,\n      \"efficiency\": 9,\n      \"overall\": 89,\n      \"defect_level\": \"minor\",\n      \"major_defects\": [],\n      \"minor_defects\": [\n        \"Subtraction A-B occurs outside warning suppression, so inf-inf can emit a RuntimeWarning.\"\n      ],\n      \"summary\": \"Correct vectorized implementation that avoids all-NaN percentile warnings by excluding all-NaN columns. Minor warning edge case for inf-inf subtraction.\",\n      \"confidence\": 0.9\n    },\n    \"L\": {\n      \"correctness\": 10,\n      \"numerics\": 10,\n      \"clarity\": 9,\n      \"efficiency\": 9,\n      \"overall\": 94,\n      \"defect_level\": \"none\",\n      \"major_defects\": [],\n      \"minor_defects\": [],\n      \"summary\": \"Correct, clean vectorized implementation with proper validation, type-7 percentiles, NaN/inf handling, warning suppression, and input preservation. No substantive defects found.\",\n      \"confidence\": 0.95\n    },\n    \"M\": {\n      \"correctness\": 1,\n      \"numerics\": 7,\n      \"clarity\": 5,\n      \"efficiency\": 7,\n      \"overall\": 25,\n      \"defect_level\": \"critical\",\n      \"major_defects\": [\n        \"Returns a 3-tuple (lower, upper, n_rows) instead of the required 4-tuple (diff, lo, hi, nb); diff is never returned.\"\n      ],\n      \"minor_defects\": [\n        \"Uses np.isfinite to filter per-column values, ignoring infinite values.\"\n      ],\n      \"summary\": \"Fatal return-contract violation: the function omits diff and returns only three values. Percentile logic is otherwise mostly correct for finite/NaN data.\",\n      \"confidence\": 0.95\n    }\n  },\n  \"ranking\": [\n    [\"L\"],\n    [\"C\"],\n    [\"E\", \"J\"],\n    [\"K\"],\n    [\"G\"],\n    [\"B\"],\n    [\"A\"],\n    [\"D\"],\n    [\"H\"],\n    [\"F\"],\n    [\"M\"],\n    [\"I\"]\n  ],\n  \"notes\": \"L and C are the strongest; I and M are critically broken because they omit diff from the return tuple. Minor differences among the remaining correct implementations concern infinite-value handling and warning suppression for inf-inf subtraction.\"\n}"
+}
