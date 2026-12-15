@@ -4,6 +4,37 @@ Run Pi against Inkling 2 Mini on the 24 GB M5. Give Pi a stable local endpoint
 throughout a coding session, independent of GemmaChat and individual terminals.
 Switch between heavy local models manually. GemmaChat requires no changes.
 
+## Python coding results, 14–15 December 2026
+
+Both Inkling 2 Mini variants and Qwen4 passed **20 of 21** questions.
+Inkling UD had the shortest median time among the three (104 s).
+Swift Qwen4 was fastest overall (86 s) and passed 19 of 21.
+
+| Local model | Memory budget | coding-20 /6 | testset2 /15 | Total /21 | Median seconds | Failed IDs | Missing IDs |
+|---|---:|---:|---:|---:|---:|---|---|
+| [Inkling 2 Mini UD-IQ3_XXS](runs/ud-14g-ck/) | 14 GiB | 6 | 14 | **20** | 104 | 11 | — |
+| [Inkling 2 Mini APEX-I NanoPlus](runs/apex-14g-ck/) | 14 GiB | 6 | 14 | **20** | 133 | 09 | — |
+| [Qwen4 35B-A3B IQ3_XXS](runs/qwen4-12g-ck/) | 12 GiB | 6 | 14 | **20** | 150 | — | 04 |
+| [Swift Qwen4 35B-A3B IQ3_XXS](runs/swift-qwen4-12g-ck/) | 12 GiB | 6 | 13 | **19** | 86 | 08, 10 | — |
+| [Qwen3.8 27B UD-IQ3_XXS](runs/qwen38-ud-iq3xxs-15g-ck/) | 15 GiB | 6 | 12 | **18** | 494 | 01 | 09, 14 |
+| [Swift 1.5 Qwen3.8 27B NanoPlus](runs/swift-qwen38-nanoplus-17g-ck/) | 17 GiB | 6 | 11 | **17** | 406 | 09 | 02, 10, 14 |
+
+Each local model attempted the same six `coding-20` questions (01, 05, 09,
+12, 15, 19) and all 15 `testset2/python` questions with a Python REPL,
+checker feedback, up to 10 rounds and a soft 900 s budget per question.
+All failed and missing IDs refer to `testset2/python`.
+
+We regraded the 120 saved submissions with the [suite checkers](grade_check.py).
+The six missing submissions count as zero passes. Median wall time includes
+only submitted answers, so it omits time spent on missing submissions.
+Qwen4 passed all 20 answers it submitted. Its [question 04 log](runs/qwen4-12g-ck/testset2/python/04-live.log)
+ends with a context window error. With one attempt per model and question,
+these scores describe this run only.
+
+The [hosted Qwen3.8 27B run](runs/api-arms-protocol.md) also passed 20/21
+(5/6 and 15/15) under a separate protocol. The [blind code review](runs/code-quality-tudai/report.md)
+covers the two Inklings and two Qwen4 variants only.
+
 ## First foreground trial on this Mac
 
 The Pi-adapted NanoPlus GGUF passed its SHA-256 check. Pi 1.10.0 runs via
@@ -224,9 +255,8 @@ Record such cases as ungraded until the saved code is checked separately.
 No new inference is needed. If the message has no fenced block, the runner
 reports failure and writes no answer file.
 
-At the time of inspection, none of the 19 saved answers in
-`runs/apex-14g-ck/` used the fallback marker. This was a file inspection
-of a partial screen. No answers were regraded.
+All 120 saved local answers in the December comparison used the explicit
+submission marker.
 
 ### Agentic instrument stack (14 December 2026)
 
