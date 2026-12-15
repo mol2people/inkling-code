@@ -1,0 +1,127 @@
+model,task,id,passed,seconds
+Inkling UD,python,coding-20/01,1,58.7
+Inkling UD,python,coding-20/05,1,27.3
+Inkling UD,python,coding-20/09,1,201.5
+Inkling UD,python,coding-20/12,1,150.1
+Inkling UD,python,coding-20/15,1,104.5
+Inkling UD,python,coding-20/19,1,43.6
+Inkling UD,python,testset2/python/01,1,110.0
+Inkling UD,python,testset2/python/02,1,303.0
+Inkling UD,python,testset2/python/03,1,127.7
+Inkling UD,python,testset2/python/04,1,100.0
+Inkling UD,python,testset2/python/05,1,79.1
+Inkling UD,python,testset2/python/06,1,54.5
+Inkling UD,python,testset2/python/07,1,36.5
+Inkling UD,python,testset2/python/08,1,205.9
+Inkling UD,python,testset2/python/09,1,389.4
+Inkling UD,python,testset2/python/10,1,269.4
+Inkling UD,python,testset2/python/11,0,55.0
+Inkling UD,python,testset2/python/12,1,59.9
+Inkling UD,python,testset2/python/13,1,106.3
+Inkling UD,python,testset2/python/14,1,104.3
+Inkling UD,python,testset2/python/15,1,68.9
+Inkling APEX,python,coding-20/01,1,111.0
+Inkling APEX,python,coding-20/05,1,25.9
+Inkling APEX,python,coding-20/09,1,226.4
+Inkling APEX,python,coding-20/12,1,199.1
+Inkling APEX,python,coding-20/15,1,186.0
+Inkling APEX,python,coding-20/19,1,94.2
+Inkling APEX,python,testset2/python/01,1,50.6
+Inkling APEX,python,testset2/python/02,1,143.9
+Inkling APEX,python,testset2/python/03,1,223.9
+Inkling APEX,python,testset2/python/04,1,133.1
+Inkling APEX,python,testset2/python/05,1,76.2
+Inkling APEX,python,testset2/python/06,1,91.3
+Inkling APEX,python,testset2/python/07,1,89.4
+Inkling APEX,python,testset2/python/08,1,263.2
+Inkling APEX,python,testset2/python/09,0,908.5
+Inkling APEX,python,testset2/python/10,1,153.1
+Inkling APEX,python,testset2/python/11,1,260.2
+Inkling APEX,python,testset2/python/12,1,64.5
+Inkling APEX,python,testset2/python/13,1,69.3
+Inkling APEX,python,testset2/python/14,1,158.9
+Inkling APEX,python,testset2/python/15,1,59.3
+Qwen4,python,coding-20/01,1,334.3
+Qwen4,python,coding-20/05,1,25.3
+Qwen4,python,coding-20/09,1,122.3
+Qwen4,python,coding-20/12,1,234.6
+Qwen4,python,coding-20/15,1,175.7
+Qwen4,python,coding-20/19,1,107.2
+Qwen4,python,testset2/python/01,1,162.3
+Qwen4,python,testset2/python/02,1,358.9
+Qwen4,python,testset2/python/03,1,201.0
+Qwen4,python,testset2/python/04,0,
+Qwen4,python,testset2/python/05,1,71.4
+Qwen4,python,testset2/python/06,1,33.9
+Qwen4,python,testset2/python/07,1,90.8
+Qwen4,python,testset2/python/08,1,155.0
+Qwen4,python,testset2/python/09,1,144.1
+Qwen4,python,testset2/python/10,1,224.0
+Qwen4,python,testset2/python/11,1,375.2
+Qwen4,python,testset2/python/12,1,39.8
+Qwen4,python,testset2/python/13,1,89.9
+Qwen4,python,testset2/python/14,1,85.8
+Qwen4,python,testset2/python/15,1,169.1
+Swift Qwen4,python,coding-20/01,1,195.9
+Swift Qwen4,python,coding-20/05,1,22.9
+Swift Qwen4,python,coding-20/09,1,60.0
+Swift Qwen4,python,coding-20/12,1,160.0
+Swift Qwen4,python,coding-20/15,1,82.5
+Swift Qwen4,python,coding-20/19,1,76.2
+Swift Qwen4,python,testset2/python/01,1,85.8
+Swift Qwen4,python,testset2/python/02,1,169.3
+Swift Qwen4,python,testset2/python/03,1,183.1
+Swift Qwen4,python,testset2/python/04,1,68.2
+Swift Qwen4,python,testset2/python/05,1,63.1
+Swift Qwen4,python,testset2/python/06,1,161.3
+Swift Qwen4,python,testset2/python/07,1,66.1
+Swift Qwen4,python,testset2/python/08,0,34.1
+Swift Qwen4,python,testset2/python/09,1,211.0
+Swift Qwen4,python,testset2/python/10,0,156.3
+Swift Qwen4,python,testset2/python/11,1,90.4
+Swift Qwen4,python,testset2/python/12,1,158.7
+Swift Qwen4,python,testset2/python/13,1,140.0
+Swift Qwen4,python,testset2/python/14,1,80.6
+Swift Qwen4,python,testset2/python/15,1,49.6
+Qwen3.8,python,coding-20/01,1,724.7
+Qwen3.8,python,coding-20/05,1,69.5
+Qwen3.8,python,coding-20/09,1,813.3
+Qwen3.8,python,coding-20/12,1,846.3
+Qwen3.8,python,coding-20/15,1,834.5
+Qwen3.8,python,coding-20/19,1,230.3
+Qwen3.8,python,testset2/python/01,0,271.4
+Qwen3.8,python,testset2/python/02,1,1053.1
+Qwen3.8,python,testset2/python/03,1,846.3
+Qwen3.8,python,testset2/python/04,1,771.5
+Qwen3.8,python,testset2/python/05,1,321.6
+Qwen3.8,python,testset2/python/06,1,494.2
+Qwen3.8,python,testset2/python/07,1,477.6
+Qwen3.8,python,testset2/python/08,1,830.0
+Qwen3.8,python,testset2/python/09,0,
+Qwen3.8,python,testset2/python/10,1,472.2
+Qwen3.8,python,testset2/python/11,1,871.6
+Qwen3.8,python,testset2/python/12,1,223.6
+Qwen3.8,python,testset2/python/13,1,232.5
+Qwen3.8,python,testset2/python/14,0,
+Qwen3.8,python,testset2/python/15,1,316.4
+Swift Qwen3.8,python,coding-20/01,1,235.9
+Swift Qwen3.8,python,coding-20/05,1,48.4
+Swift Qwen3.8,python,coding-20/09,1,366.9
+Swift Qwen3.8,python,coding-20/12,1,523.2
+Swift Qwen3.8,python,coding-20/15,1,505.0
+Swift Qwen3.8,python,coding-20/19,1,284.8
+Swift Qwen3.8,python,testset2/python/01,1,427.1
+Swift Qwen3.8,python,testset2/python/02,0,
+Swift Qwen3.8,python,testset2/python/03,1,803.7
+Swift Qwen3.8,python,testset2/python/04,1,449.1
+Swift Qwen3.8,python,testset2/python/05,1,370.8
+Swift Qwen3.8,python,testset2/python/06,1,338.5
+Swift Qwen3.8,python,testset2/python/07,1,489.8
+Swift Qwen3.8,python,testset2/python/08,1,384.0
+Swift Qwen3.8,python,testset2/python/09,0,802.9
+Swift Qwen3.8,python,testset2/python/10,0,
+Swift Qwen3.8,python,testset2/python/11,1,750.2
+Swift Qwen3.8,python,testset2/python/12,1,349.4
+Swift Qwen3.8,python,testset2/python/13,1,264.5
+Swift Qwen3.8,python,testset2/python/14,0,
+Swift Qwen3.8,python,testset2/python/15,1,469.5

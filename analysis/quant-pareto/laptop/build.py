@@ -378,4 +378,4 @@ for file,title in panels.items():
     img=base64.b64encode((ROOT/f'{file}.png').read_bytes()).decode()
     figures.append(f'<figure id="{file}"><img alt="{title}" src="data:image/png;base64,{img}"></figure>')
 template=(ROOT/'dashboard.html.in').read_text()
-(ROOT/'index.html').write_text(template.replace('LOCAL_DATA',json.dumps(local)).replace('FIGURES','\n'.join(figures)))
+(ROOT/'index.html').write_text(template.replace('LOCAL_DATA',json.dumps(local + read('python-21.csv'))).replace('FIGURES','\n'.join(figures)))

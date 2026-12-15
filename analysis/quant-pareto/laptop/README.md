@@ -1,6 +1,10 @@
 # What to expect from the models on this M5
 
-[Interactive report](index.html) · [Seven-page PDF](laptop.pdf) · 14 December 2026
+[Interactive report](index.html) · Updated 15 December 2026 · [Seven-page PDF](laptop.pdf) from 14 December 2026
+
+The [21-question Python comparison](index.html#python) includes checker feedback. Inkling UD, Inkling APEX and Qwen4 each passed 20 questions. Swift Qwen4 passed 19 with the shortest median submission time (86 s).
+
+## Earlier GemmaChat runs
 
 **Use stock Qwen4 when you are waiting for an answer. Give Inkling UD more time for difficult numerical code.** At 60 seconds, 13 of Qwen4’s 20 programs and 3 of Inkling UD’s had finished correctly. At 240 seconds both had delivered 14. With the full 600 s limit, Inkling UD won 18 to 15. Qwen4 solved Q9 and Q20 alone. Inkling solved Q11, Q12 and Q16–18 alone, including the state-space calculation on Q18. This is a practical choice from one small screen. It does not establish a general ranking.
 
@@ -20,7 +24,7 @@ The [archived per-item data](local.csv) cover one response per model and questio
 - The [code archive](../../../../GemmaChat/docs/coding-2026-12-13/README.md) contains wearable-data problems in Python, R, C and Go. Models could not execute code. The underlying timing files in `~/models/coding-run/` have modification times on 13 December from 08:18 to 10:08 CET, within the reported session. Inkling Q6 took 60.118 s. Using rounded seconds would incorrectly count it at 60 s.
 - The [APEX archive](../../../../GemmaChat/docs/inkling-apex-2026-12-14/README.md) ended after Q15. Its summary disagrees with the individual data. On Q1–15 the archived UD file records a Q9 failure, giving 14/15. APEX missed Q10 and Q15 and had a 133.9 s median in its JSONL. The summary gives UD 15/15 and APEX 176 s. All figures use the individual records. On the same subset Qwen4 passed 13 and Swift passed 11. The subset omits five hard problems.
 - The [paper archive](../../../../GemmaChat/docs/paper-eval-2026-12-12/README.md) uses five papers, 15 questions, PDF tools and a 300 s timeout. For repeated models the report selects the 13 December Splash 1.8.1 runs, plus APEX on 14 December. The selected JSONL modification dates agree with those dates. Earlier Qwen4 runs scored 12 and 14. One question changes a model’s score by 6.7 points. Grading was unblinded and hardware load varied, particularly for Bonsai. Peaks are sampled server footprints in decimal GB.
-- **Separate Pi result.** The [saved grading review](../../../runs/glm-5.3-meta-review.md) reports 6/6 and 14/15 for Pi-adapted APEX with REPL and checker feedback. All 21 answer timestamps match file mtimes within 2 s, from 14:13:10 to 15:11:07 CET on 14 December. The single reported failure is testset2/python Q9. This was a different 21-item Python screen, with different tools and prompts. No regrading or inference was performed. No score was inferred from partial UD output.
+- **Python with checker feedback, 14–15 December.** [Per-question outcomes](python-21.csv) use the [six local runs](../../../README.md) and their saved checker results. Times come from the answer headers. A missing submission has a blank time and scores zero. The dashboard includes this comparison separately from the GemmaChat figures. RAM budgets apply to Splash. The [Inkling allocations](../../../runs/memsweep/quick-14g-20261214.md) come from a separate workload.
 
 ## What compression changed
 

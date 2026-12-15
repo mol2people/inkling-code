@@ -10,25 +10,38 @@ section{padding:1.5rem 0;border-top:1px solid #c8d3d4;margin-top:2rem}select,but
 img{width:100%;display:block}figure{margin:2rem 0;border-top:1px solid #ccd7d7}nav{display:flex;gap:1.4em;flex-wrap:wrap;font-size:15px}
 @media(max-width:640px){.row{grid-template-columns:104px 1fr 49px;gap:6px;font-size:12px}.controls{gap:7px}select{width:100%}nav{gap:.7em}}
 table{border-collapse:collapse;width:100%;font-size:15px;white-space:nowrap}td,th{padding:.35rem .7rem;text-align:right}td:nth-child(-n+2),th:nth-child(-n+2){text-align:left}tbody tr:nth-child(odd){background:#edf1f0}tbody tr:hover{background:#dcece8}</style>
-<header><small>14 DEC 2026 &nbsp; / &nbsp; APPLE M5 &nbsp; / &nbsp; 24 GB</small>
+<header><small>15 DEC 2026 &nbsp; / &nbsp; APPLE M5 &nbsp; / &nbsp; 24 GB</small>
 <h1>How long is a better answer worth waiting for?</h1>
-<p>On 20 wearable-data coding problems, stock Qwen4 solved 15 in 21 minutes total. Inkling UD solved 18 in 57 minutes. The models disagreed on seven questions. Inkling alone solved five and Qwen4 alone solved two.</p>
-<nav><a href="#timing">Change deadline</a><a href="#before_after">Quant losses</a><a href="#size_frontiers">File size</a><a href="#timeline">Release timeline</a><a href="#historical">Dates and scores</a><a href="#agents">Tool estimates</a><a href="#sources">Sources</a></nav></header>
+<p>With Python and checker feedback, both Inkling variants and Qwen4 solved <b>20 of 21</b> problems. Inkling UD had the shortest median time among those three. Swift Qwen4 was fastest at 86 seconds and solved one fewer problem.</p>
+<nav><a href="#python">Python results</a><a href="#timing">Change deadline</a><a href="#before_after">Quant losses</a><a href="#size_frontiers">File size</a><a href="#timeline">Release timeline</a><a href="#historical">Dates and scores</a><a href="#agents">Tool estimates</a><a href="#sources">Sources</a></nav></header>
+<section id="python"><h2>Python with checker feedback</h2>
+<p class="note">14–15 December 2026 · One attempt per problem · Python REPL · 10 rounds · 900 s soft limit</p>
+<div style="overflow:auto"><table aria-label="Local Python results"><thead><tr><th>Model</th><th>Passed</th><th>Median time</th><th>RAM budget</th><th>Failed IDs</th><th>Missing IDs</th></tr></thead>
+<tbody>
+<tr><td>Inkling UD</td><td>20/21</td><td>104 s</td><td>14 GiB</td><td>11</td><td>—</td></tr>
+<tr><td>Inkling APEX</td><td>20/21</td><td>133 s</td><td>14 GiB</td><td>09</td><td>—</td></tr>
+<tr><td>Qwen4</td><td>20/21</td><td>150 s</td><td>12 GiB</td><td>—</td><td>04</td></tr>
+<tr><td>Swift Qwen4</td><td>19/21</td><td>86 s</td><td>12 GiB</td><td>08, 10</td><td>—</td></tr>
+<tr><td>Qwen3.8</td><td>18/21</td><td>494 s</td><td>15 GiB</td><td>01</td><td>09, 14</td></tr>
+<tr><td>Swift Qwen3.8</td><td>17/21</td><td>406 s</td><td>16.8 GiB</td><td>09</td><td>02, 10, 14</td></tr>
+</tbody></table></div>
+<p class="note">All six models passed all six coding-20 problems. IDs refer to the 15 testset2 Python problems. Missing submissions count against the score and are excluded from median time. Qwen4 passed every submitted answer but exceeded its context window on question 04.</p>
+<p class="note"><b>RAM.</b> Splash capped Swift Qwen3.8 at 16.8 GiB of the requested 17 GiB. The coding logs lack peak RAM readings. A <a href="../../../runs/memsweep/quick-14g-20261214.md">separate measurement</a> after generation recorded Splash allocations of <b>11.57 GiB for UD</b> and <b>11.31 GiB for APEX</b>. Comparable Qwen readings are unavailable.</p></section>
 <section id="timing"><h2>Correct answers delivered by the deadline</h2>
-<div class="controls"><select id="suite" aria-label="Task set"><option value="20">Coding · 20 tasks</option><option value="15">Coding · first 15 incl. APEX</option><option value="paper">Papers · 15 questions</option></select>
-<input type="range" min="0" max="600" value="60" id="budget" aria-label="Seconds per question"><output id="seconds"></output></div>
-<div class="controls"><button data-t="60">1 min</button><button data-t="120">2 min</button><button data-t="240">4 min</button><button data-t="600">Full time</button></div>
+<div class="controls"><select id="suite" aria-label="Task set"><option value="python">Python · 21 with checker</option><option value="20">GemmaChat · coding · 20 tasks</option><option value="15">GemmaChat · first 15 incl. APEX</option><option value="paper">GemmaChat · papers · 15 questions</option></select>
+<input type="range" min="0" max="1054" value="0" id="budget" aria-label="Seconds per question"><output id="seconds"></output></div>
+<div class="controls"><button data-t="0">Reset</button><button data-t="60">1 min</button><button data-t="120">2 min</button><button data-t="240">4 min</button><button data-t="full">Full time</button></div>
 <div id="bars" aria-live="polite"></div><p class="note">Each correct answer counts only once it was finished. Every question keeps its original time limit during generation. The slider replays saved answers, so it cannot tell us whether giving a shorter deadline up front would change the model’s strategy.</p></section>
 <script>
 const data=LOCAL_DATA;
-const palette={'Qwen4':'#275db8','Inkling UD':'#00776b','Inkling APEX':'#298d89','Swift Qwen4':'#8457a5'};
+const palette={'Qwen4':'#275db8','Inkling UD':'#00776b','Inkling APEX':'#298d89','Swift Qwen4':'#8457a5','Qwen3.8':'#a05223','Swift Qwen3.8':'#92516b'};
 const slider=document.querySelector('#budget'), suite=document.querySelector('#suite');
 function update(){
- const paper=suite.value==='paper', n=paper?15:Number(suite.value);
- slider.max=paper?300:600;
+ const python=suite.value==='python', paper=suite.value==='paper', n=python?21:paper?15:Number(suite.value);
+ const active=data.filter(d=>python?d.task==='python':paper?d.task==='paper':d.task==='coding'&&Number(d.id)<=n);
+ slider.max=python?Math.ceil(Math.max(...active.map(d=>Number(d.seconds)))):paper?300:600;
  const t=Math.min(Number(slider.value),Number(slider.max));
  document.querySelector('#seconds').textContent=t+' s';
- const active=data.filter(d=>paper?d.task==='paper':d.task==='coding'&&Number(d.id)<=n);
  let html='';
  for(const name of new Set(active.map(d=>d.model))){
    const group=active.filter(d=>d.model===name);
@@ -39,13 +52,20 @@ function update(){
  }
  document.querySelector('#bars').innerHTML=html;
 }
-slider.oninput=update;suite.onchange=update;
-document.querySelectorAll('button').forEach(b=>b.onclick=()=>{slider.value=b.dataset.t;update()});
+slider.oninput=update;suite.onchange=()=>{
+ const full=slider.value===slider.max;
+ update();
+ if(full){slider.value=slider.max;update()}
+};
+document.querySelectorAll('button').forEach(b=>b.onclick=()=>{slider.value=b.dataset.t==='full'?slider.max:b.dataset.t;update()});
 update();
 </script>
+<section><h2>Earlier GemmaChat runs</h2>
+<p>On 20 wearable-data coding problems, stock Qwen4 solved 15 in 21 minutes total. Inkling UD solved 18 in 57 minutes. The models disagreed on seven questions. Inkling alone solved five and Qwen4 alone solved two.</p>
+<p class="note">The following Mac plots use the earlier tasks and unadapted Inkling models. The Python comparison above uses Pi-adapted Inkling weights and different tools.</p></section>
 FIGURES
 <section id="sources"><h2>Reading the evidence</h2>
-<p>GemmaChat’s archived Mac results use the unadapted Inkling models. A separate Pi-adapted APEX run with Python and checker feedback scored <b>20/21</b> in the saved grading report. Its task set and available tools differ. Comparing that result with 18/20 cannot isolate a quantization or checker effect.</p>
+<p>The <a href="python-21.csv">Python results by question</a> combine saved answer times with <a href="../../../README.md">checker outcomes</a>. A blank time means no submission. A round already in progress could finish after 900 seconds, so Full time includes those late submissions.</p>
 <p>The strongest evidence for stock Qwen4 comes from <a href="https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF#results">ISTA’s exact build</a>. A single additional solve explains each apparent gain on the two agent benchmarks. <a href="https://huggingface.co/oracomputing/Qwen4-35B-A3B-Ora-GGUF">Ora’s multi-turn result</a> shows why the small average loss can be misleading.</p>
 <p>Size interpolation uses the nearest <a href="https://huggingface.co/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF">Qwen3.8 UD variants</a> and, more speculatively, a different <a href="https://huggingface.co/ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF">Inkling GSQ</a> recipe for APEX. HumanEval and GSM8K come from <a href="https://geekbyte.com/post/inkling-2-mini-low-bit-gguf-accuracy/">GeekByte</a>. The estimated changes can be smaller than the variation across evaluation setups. The same Qwen3.8 GSQ IQ3_XXS lost 1.14 points on LiveCodeBench in ISTA’s tests and 9 in <a href="https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF">Prism’s</a>.</p>
 <p>Historical references use <a href="https://huggingface.co/XiaomiMiMo/MiMo-V2-Flash">MiMo</a>, <a href="https://huggingface.co/Qwen/Qwen3.5-4B">Qwen</a>, <a href="https://huggingface.co/Qwen/Qwen3.5-397B-A17B-FP8">Qwen’s flagship comparison</a>, <a href="https://www-cdn.anthropic.com/bf10f64990cfda0ba858290be7b8cc6317685f47.pdf#page=19">Anthropic</a> and <a href="https://www.tbench.ai/?version=2.1">Terminal-Bench 2.1</a>. Agent baselines include <a href="https://huggingface.co/harness-hub/Inkling-2-Mini-pi-adapted">Pi</a>, <a href="https://thinkingmachines.ai/model-card/inkling-2-mini/">Thinking Machines</a>, <a href="https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B">Swift Qwen4</a> and <a href="https://huggingface.co/ukisai/Swift-1.5-Qwen3.8-27B-GGUF">Swift 1.5</a>. See the accompanying README for assumptions and data provenance.</p></section></html>

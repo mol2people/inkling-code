@@ -19,6 +19,13 @@ Swift Qwen4 was fastest overall (86 s) and passed 19 of 21.
 | [Qwen3.8 27B UD-IQ3_XXS](runs/qwen38-ud-iq3xxs-15g-ck/) | 15 | 6 | 12 | **18** | 494 | 01 | 09, 14 |
 | [Swift 1.5 Qwen3.8 27B NanoPlus](runs/swift-qwen38-nanoplus-17g-ck/) | 16.8 | 6 | 11 | **17** | 406 | 09 | 02, 10, 14 |
 
+[![Correct Python answers by deadline for six models. Open the interactive slider.](analysis/quant-pareto/laptop/deadline-preview.svg)](https://mol2people.github.io/inkling-code/)
+
+[**Adjust the deadline per question**](https://mol2people.github.io/inkling-code/) · [View the underlying results](analysis/quant-pareto/laptop/python-21.csv)
+
+The slider counts correct answers submitted by the selected time. It replays
+the saved runs. Setting a shorter limit during generation could change the answers.
+
 **RAM usage.** The coding logs do not establish peak RAM for any model.
 The table gives Splash's effective budget. Splash capped Swift Qwen3.8
 at 16.8 GiB on this Mac despite the 17 GiB request.

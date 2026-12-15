@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 388">
+<title>Correct Python answers by deadline, from 0 seconds to full time</title>
+<style>
+text{font-family:system-ui,sans-serif;font-weight:650;font-size:17px}
+.frame{opacity:0;animation:show 18s steps(1,end) infinite}
+@keyframes show{0%{opacity:1}16.666667%,100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.frame{animation:none}.first{opacity:1}}
+</style>
+<rect width="960" height="388" rx="14" fill="#fafaf7"/>
+<g fill="#142d40">
+<text x="28" y="46" style="font-size:27px">Correct answers delivered by the deadline</text>
+<text x="28" y="78" style="font-size:15px;fill:#51636e">Python · 21 questions with checker feedback</text>
+<text x="932" y="78" text-anchor="end" fill="#00776b" style="font-size:15px">Open interactive slider ↗</text>
+<text x="28" y="122" fill="#00776b">Inkling UD</text><rect x="198" y="106" width="630" height="20" rx="3" fill="#e6eceb"/>
+<text x="28" y="168" fill="#298d89">Inkling APEX</text><rect x="198" y="152" width="630" height="20" rx="3" fill="#e6eceb"/>
+<text x="28" y="214" fill="#275db8">Qwen4</text><rect x="198" y="198" width="630" height="20" rx="3" fill="#e6eceb"/>
+<text x="28" y="260" fill="#8457a5">Swift Qwen4</text><rect x="198" y="244" width="630" height="20" rx="3" fill="#e6eceb"/>
+<text x="28" y="306" fill="#a05223">Qwen3.8</text><rect x="198" y="290" width="630" height="20" rx="3" fill="#e6eceb"/>
+<text x="28" y="352" fill="#92516b">Swift Qwen3.8</text><rect x="198" y="336" width="630" height="20" rx="3" fill="#e6eceb"/>
+<g class="frame first" style="animation-delay:-18s"><text x="932" y="46" text-anchor="end" style="font-size:25px">0 s</text>
+<rect x="198" y="106" width="0" height="20" rx="3" fill="#00776b"/><text x="932" y="122" text-anchor="end">0 / 21</text>
+<rect x="198" y="152" width="0" height="20" rx="3" fill="#298d89"/><text x="932" y="168" text-anchor="end">0 / 21</text>
+<rect x="198" y="198" width="0" height="20" rx="3" fill="#275db8"/><text x="932" y="214" text-anchor="end">0 / 21</text>
+<rect x="198" y="244" width="0" height="20" rx="3" fill="#8457a5"/><text x="932" y="260" text-anchor="end">0 / 21</text>
+<rect x="198" y="290" width="0" height="20" rx="3" fill="#a05223"/><text x="932" y="306" text-anchor="end">0 / 21</text>
+<rect x="198" y="336" width="0" height="20" rx="3" fill="#92516b"/><text x="932" y="352" text-anchor="end">0 / 21</text>
+</g>
+<g class="frame" style="animation-delay:-15s"><text x="932" y="46" text-anchor="end" style="font-size:25px">60 s</text>
+<rect x="198" y="106" width="180" height="20" rx="3" fill="#00776b"/><text x="932" y="122" text-anchor="end">6 / 21</text>
+<rect x="198" y="152" width="90" height="20" rx="3" fill="#298d89"/><text x="932" y="168" text-anchor="end">3 / 21</text>
+<rect x="198" y="198" width="90" height="20" rx="3" fill="#275db8"/><text x="932" y="214" text-anchor="end">3 / 21</text>
+<rect x="198" y="244" width="90" height="20" rx="3" fill="#8457a5"/><text x="932" y="260" text-anchor="end">3 / 21</text>
+<rect x="198" y="290" width="0" height="20" rx="3" fill="#a05223"/><text x="932" y="306" text-anchor="end">0 / 21</text>
+<rect x="198" y="336" width="30" height="20" rx="3" fill="#92516b"/><text x="932" y="352" text-anchor="end">1 / 21</text>
+</g>
+<g class="frame" style="animation-delay:-12s"><text x="932" y="46" text-anchor="end" style="font-size:25px">120 s</text>
+<rect x="198" y="106" width="390" height="20" rx="3" fill="#00776b"/><text x="932" y="122" text-anchor="end">13 / 21</text>
+<rect x="198" y="152" width="300" height="20" rx="3" fill="#298d89"/><text x="932" y="168" text-anchor="end">10 / 21</text>
+<rect x="198" y="198" width="240" height="20" rx="3" fill="#275db8"/><text x="932" y="214" text-anchor="end">8 / 21</text>
+<rect x="198" y="244" width="330" height="20" rx="3" fill="#8457a5"/><text x="932" y="260" text-anchor="end">11 / 21</text>
+<rect x="198" y="290" width="30" height="20" rx="3" fill="#a05223"/><text x="932" y="306" text-anchor="end">1 / 21</text>
+<rect x="198" y="336" width="30" height="20" rx="3" fill="#92516b"/><text x="932" y="352" text-anchor="end">1 / 21</text>
+</g>
+<g class="frame" style="animation-delay:-9s"><text x="932" y="46" text-anchor="end" style="font-size:25px">240 s</text>
+<rect x="198" y="106" width="510" height="20" rx="3" fill="#00776b"/><text x="932" y="122" text-anchor="end">17 / 21</text>
+<rect x="198" y="152" width="540" height="20" rx="3" fill="#298d89"/><text x="932" y="168" text-anchor="end">18 / 21</text>
+<rect x="198" y="198" width="510" height="20" rx="3" fill="#275db8"/><text x="932" y="214" text-anchor="end">17 / 21</text>
+<rect x="198" y="244" width="570" height="20" rx="3" fill="#8457a5"/><text x="932" y="260" text-anchor="end">19 / 21</text>
+<rect x="198" y="290" width="120" height="20" rx="3" fill="#a05223"/><text x="932" y="306" text-anchor="end">4 / 21</text>
+<rect x="198" y="336" width="60" height="20" rx="3" fill="#92516b"/><text x="932" y="352" text-anchor="end">2 / 21</text>
+</g>
+<g class="frame" style="animation-delay:-6s"><text x="932" y="46" text-anchor="end" style="font-size:25px">600 s</text>
+<rect x="198" y="106" width="600" height="20" rx="3" fill="#00776b"/><text x="932" y="122" text-anchor="end">20 / 21</text>
+<rect x="198" y="152" width="600" height="20" rx="3" fill="#298d89"/><text x="932" y="168" text-anchor="end">20 / 21</text>
+<rect x="198" y="198" width="600" height="20" rx="3" fill="#275db8"/><text x="932" y="214" text-anchor="end">20 / 21</text>
+<rect x="198" y="244" width="570" height="20" rx="3" fill="#8457a5"/><text x="932" y="260" text-anchor="end">19 / 21</text>
+<rect x="198" y="290" width="270" height="20" rx="3" fill="#a05223"/><text x="932" y="306" text-anchor="end">9 / 21</text>
+<rect x="198" y="336" width="450" height="20" rx="3" fill="#92516b"/><text x="932" y="352" text-anchor="end">15 / 21</text>
+</g>
+<g class="frame" style="animation-delay:-3s"><text x="932" y="46" text-anchor="end" style="font-size:25px">Full time</text>
+<rect x="198" y="106" width="600" height="20" rx="3" fill="#00776b"/><text x="932" y="122" text-anchor="end">20 / 21</text>
+<rect x="198" y="152" width="600" height="20" rx="3" fill="#298d89"/><text x="932" y="168" text-anchor="end">20 / 21</text>
+<rect x="198" y="198" width="600" height="20" rx="3" fill="#275db8"/><text x="932" y="214" text-anchor="end">20 / 21</text>
+<rect x="198" y="244" width="570" height="20" rx="3" fill="#8457a5"/><text x="932" y="260" text-anchor="end">19 / 21</text>
+<rect x="198" y="290" width="540" height="20" rx="3" fill="#a05223"/><text x="932" y="306" text-anchor="end">18 / 21</text>
+<rect x="198" y="336" width="510" height="20" rx="3" fill="#92516b"/><text x="932" y="352" text-anchor="end">17 / 21</text>
+</g>
+</g></svg>
