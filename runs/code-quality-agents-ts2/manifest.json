@@ -1,0 +1,48 @@
+{
+  "suite": "testset2/python",
+  "arms": [
+    "apex-14g",
+    "apex-14g-ck",
+    "dsv41-flash-ck",
+    "gemma4-26b-a4b-ck",
+    "glm53-flash-ck",
+    "gpt-6-luna-low-ck",
+    "gpt-oss-120b-ck",
+    "llama33-70b-ck",
+    "minimax-m31-flash-ck",
+    "opus55-medium",
+    "qwen38-27b-ck",
+    "qwen38-ud-iq3xxs-15g-ck",
+    "qwen4-12g-ck",
+    "sonnet55_low",
+    "swift-qwen38-nanoplus-17g-ck",
+    "swift-qwen4-12g-ck",
+    "ud-14g",
+    "ud-14g-ck"
+  ],
+  "labels": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "J",
+    "K",
+    "L",
+    "M",
+    "N",
+    "O",
+    "P",
+    "Q",
+    "R"
+  ],
+  "repeats": [
+    1,
+    2,
+    3
+  ]
+}

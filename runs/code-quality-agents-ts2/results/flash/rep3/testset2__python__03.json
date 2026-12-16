@@ -1,0 +1,339 @@
+{
+  "judge": "flash",
+  "model": "flash",
+  "question_key": "testset2/python/03",
+  "repeat": 3,
+  "timestamp_utc": "2026-12-16T00:06:04.422229+00:00",
+  "parse_try": 1,
+  "latency_s": 96.38,
+  "conversation_id": "0c4acda8-f9a3-4491-bd58-4cbb7e15b473",
+  "parsed": {
+    "notes": "Evaluated all 18 candidates (A-R) on exact spec compliance (4-tuple return (diff, lo, hi, nb), 1-D/2-D ValueError validation, float64 precision, input preservation, finite point/row filtering, type-7 percentiles ignoring NaN, 0 kept rows / NaN bounds edge case, and zero warnings on all-NaN columns). C and I fail fatally on return signature (returning 3-tuples without diff). K emits RuntimeWarning on all-NaN columns. B, G, and J fail to enforce double precision (and B fails to coerce array-like inputs). Q and M are the strongest vectorized, edge-case-clean implementations.",
+    "ranking": [
+      [
+        "Q"
+      ],
+      [
+        "M"
+      ],
+      [
+        "A",
+        "P"
+      ],
+      [
+        "D",
+        "F"
+      ],
+      [
+        "E",
+        "O"
+      ],
+      [
+        "L"
+      ],
+      [
+        "N"
+      ],
+      [
+        "H",
+        "R"
+      ],
+      [
+        "K"
+      ],
+      [
+        "G"
+      ],
+      [
+        "J"
+      ],
+      [
+        "B"
+      ],
+      [
+        "C",
+        "I"
+      ]
+    ],
+    "samples": {
+      "A": {
+        "clarity": 10,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "none",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [
+          "Slices kept rows before columns (AA[row_keep][:, col_keep]), copying dropped columns temporarily.",
+          "Calls np.nanpercentile twice instead of passing [2.5, 97.5] and relies on default linear method without specifying it."
+        ],
+        "numerics": 9,
+        "overall": 92,
+        "summary": "Clean, accurate float64 implementation with proper validation, edge-case handling, and RuntimeWarning suppression for all-NaN columns."
+      },
+      "B": {
+        "clarity": 7,
+        "confidence": 0.95,
+        "correctness": 5,
+        "defect_level": "major",
+        "efficiency": 7,
+        "major_defects": [
+          "Does not call np.asarray on inputs, raising AttributeError on Python lists or non-ndarray sequences.",
+          "Does not cast inputs to float64, violating the double-precision requirement for float32 or integer inputs."
+        ],
+        "minor_defects": [
+          "Uses np.isfinite(col) instead of ~np.isnan(col), dropping Inf values from bootstrap differences.",
+          "Loops over columns in Python calling np.percentile twice per column."
+        ],
+        "numerics": 5,
+        "overall": 48,
+        "summary": "Computes percentiles per column without warnings, but lacks np.asarray coercion and float64 casting, breaking non-ndarray and non-float64 inputs."
+      },
+      "C": {
+        "clarity": 8,
+        "confidence": 0.98,
+        "correctness": 3,
+        "defect_level": "critical",
+        "efficiency": 7,
+        "major_defects": [
+          "Wrong return signature: returns a 3-tuple (lower, upper, n_rows) omitting diff instead of the required 4-tuple (diff, lo, hi, nb)."
+        ],
+        "minor_defects": [
+          "Uses np.isfinite(v) instead of ~np.isnan(v), dropping Inf values rather than ignoring only NaN.",
+          "Loops over columns in Python rather than vectorizing and slices kept rows before columns."
+        ],
+        "numerics": 8,
+        "overall": 35,
+        "summary": "Validation, float64 conversion, and type-7 quantile math are sound, but the function violates the contract by omitting diff and returning a 3-tuple."
+      },
+      "D": {
+        "clarity": 9,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "minor",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [
+          "Uses overly broad warnings.simplefilter('ignore') and np.errstate suppression rather than scoping to RuntimeWarning/all-NaN slices.",
+          "Copies dropped columns temporarily via MA[row_keep][:, col_keep] and omits explicit method='linear'."
+        ],
+        "numerics": 9,
+        "overall": 91,
+        "summary": "Correct, vectorized float64 implementation using a single np.nanpercentile call, with only minor over-broad warning/errstate suppression and intermediate slice copy."
+      },
+      "E": {
+        "clarity": 9,
+        "confidence": 0.95,
+        "correctness": 9,
+        "defect_level": "minor",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [
+          "Computes (pa - pb)[cols] on unkept columns first, which can trigger RuntimeWarning on inf - inf in dropped columns.",
+          "Uses broad warnings.simplefilter('ignore') and makes two separate np.nanpercentile calls without explicit method='linear'."
+        ],
+        "numerics": 9,
+        "overall": 87,
+        "summary": "Clean vectorized float64 implementation using np.ix_, with minor issues from subtracting dropped point columns and broad warning suppression."
+      },
+      "F": {
+        "clarity": 9,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "none",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [
+          "Calls np.asarray twice on all four inputs (once without dtype, then with float64).",
+          "Slices kept rows before columns and makes two separate np.nanpercentile calls."
+        ],
+        "numerics": 9,
+        "overall": 91,
+        "summary": "Correct, vectorized float64 implementation with explicit method='linear' and scoped RuntimeWarning suppression, aside from redundant np.asarray calls."
+      },
+      "G": {
+        "clarity": 8,
+        "confidence": 0.95,
+        "correctness": 6,
+        "defect_level": "major",
+        "efficiency": 7,
+        "major_defects": [
+          "Does not cast inputs to float64, so float32 or integer inputs violate the double-precision arithmetic requirement (and diff retains input dtype)."
+        ],
+        "minor_defects": [
+          "Manual interpolation vals[i] * (1.0 - frac) + vals[j2] * frac produces NaN if frac == 0 and vals[j2] is Inf.",
+          "Uses a Python loop per column and slices kept rows before columns."
+        ],
+        "numerics": 6,
+        "overall": 60,
+        "summary": "Correctly validates shapes, avoids warnings, and preserves ~np.isnan filtering, but fails to cast inputs to float64."
+      },
+      "H": {
+        "clarity": 8,
+        "confidence": 0.95,
+        "correctness": 9,
+        "defect_level": "minor",
+        "efficiency": 7,
+        "major_defects": [],
+        "minor_defects": [
+          "Uses np.isfinite(v) instead of ~np.isnan(v), dropping Inf values from column percentiles.",
+          "Loops over columns in Python calling _q7 twice per column (sorting each column twice) and copies dropped columns via Am[row][:, col].",
+          "When ncol == 0, returns the same empty array object for both lo and hi."
+        ],
+        "numerics": 8,
+        "overall": 81,
+        "summary": "Correct float64 implementation with manual type-7 quantiles and no warnings, slowed by per-column double sorting and filtering Inf as well as NaN."
+      },
+      "I": {
+        "clarity": 8,
+        "confidence": 0.98,
+        "correctness": 3,
+        "defect_level": "critical",
+        "efficiency": 7,
+        "major_defects": [
+          "Wrong return signature: returns a 3-tuple (lower, upper, n_kept_rows) omitting diff instead of the required 4-tuple (diff, lo, hi, nb)."
+        ],
+        "minor_defects": [
+          "Uses np.isfinite(v) instead of ~np.isnan(v), dropping Inf values rather than ignoring only NaN.",
+          "Loops over columns in Python with an inner closure pct(q) and per-column np.sort."
+        ],
+        "numerics": 8,
+        "overall": 35,
+        "summary": "Validation, float64 casting, and quantile logic are sound, but the function omits diff from its return value and returns a 3-tuple."
+      },
+      "J": {
+        "clarity": 8,
+        "confidence": 0.95,
+        "correctness": 6,
+        "defect_level": "major",
+        "efficiency": 7,
+        "major_defects": [
+          "Does not cast inputs to float64, violating the double-precision requirement on float32 or integer inputs (integer subtraction can also overflow)."
+        ],
+        "minor_defects": [
+          "Uses np.isfinite(values) instead of ~np.isnan(values), dropping Inf values from bootstrap differences.",
+          "Loops over columns in Python calling np.quantile and slices kept rows before columns."
+        ],
+        "numerics": 6,
+        "overall": 58,
+        "summary": "Handles edge cases and avoids warnings cleanly via np.quantile, but fails to cast inputs to float64 and drops Inf values."
+      },
+      "K": {
+        "clarity": 8,
+        "confidence": 0.97,
+        "correctness": 6,
+        "defect_level": "major",
+        "efficiency": 9,
+        "major_defects": [
+          "Calls np.nanpercentile on diff_mat without suppressing RuntimeWarning or filtering out all-NaN columns, violating the no-warning requirement."
+        ],
+        "minor_defects": [
+          "Returns kept_rows as np.int64 rather than Python int.",
+          "Slices kept rows before columns and calls np.nanpercentile twice."
+        ],
+        "numerics": 8,
+        "overall": 64,
+        "summary": "Vectorized float64 implementation with proper shape/edge-case handling, but fails the explicit requirement never to emit warnings on all-NaN columns."
+      },
+      "L": {
+        "clarity": 8,
+        "confidence": 0.95,
+        "correctness": 9,
+        "defect_level": "minor",
+        "efficiency": 7,
+        "major_defects": [],
+        "minor_defects": [
+          "Computes (a - b)[cols] before column masking, risking RuntimeWarning on inf - inf in dropped columns.",
+          "Loops over columns in Python sorting each column instead of vectorizing, and sv[iu] - sv[i] yields NaN if both endpoints are equal Inf with i != iu."
+        ],
+        "numerics": 9,
+        "overall": 84,
+        "summary": "Accurate float64 implementation using ~np.isnan and exact manual type-7 quantiles without warnings, with minor inefficiencies from column looping and pre-mask point subtraction."
+      },
+      "M": {
+        "clarity": 9,
+        "confidence": 0.97,
+        "correctness": 10,
+        "defect_level": "none",
+        "efficiency": 10,
+        "major_defects": [],
+        "minor_defects": [],
+        "numerics": 10,
+        "overall": 94,
+        "summary": "Fully vectorized, double-precision implementation that sorts once along axis=0, faithfully ignores only NaN, handles Inf edge cases cleanly, and emits no warnings."
+      },
+      "N": {
+        "clarity": 9,
+        "confidence": 0.95,
+        "correctness": 9,
+        "defect_level": "minor",
+        "efficiency": 7,
+        "major_defects": [],
+        "minor_defects": [
+          "Computes (pa - pb)[keep] before column masking, risking RuntimeWarning on inf - inf in dropped columns.",
+          "Uses np.isfinite(col) instead of ~np.isnan(col), dropping Inf values from column percentiles.",
+          "Loops over columns in Python calling np.percentile twice per column (sorting twice)."
+        ],
+        "numerics": 8,
+        "overall": 82,
+        "summary": "Clear, valid float64 implementation with concise complexity documentation, held back slightly by per-column Python loops, Inf filtering, and pre-mask point subtraction."
+      },
+      "O": {
+        "clarity": 9,
+        "confidence": 0.95,
+        "correctness": 9,
+        "defect_level": "minor",
+        "efficiency": 8,
+        "major_defects": [],
+        "minor_defects": [
+          "Uses ~np.isfinite(D).any(axis=0) to detect all-NaN columns, forcing Inf-only columns to NaN rather than ignoring only NaN.",
+          "Allocates a full Dsafe copy via np.where instead of indexing D[:, ~all_nan], slices rows before columns, and calls np.nanpercentile twice."
+        ],
+        "numerics": 9,
+        "overall": 87,
+        "summary": "Well-documented, vectorized float64 implementation that avoids warning suppression by masking invalid columns, with minor extra copying and Inf-only column coercion."
+      },
+      "P": {
+        "clarity": 10,
+        "confidence": 0.96,
+        "correctness": 10,
+        "defect_level": "minor",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [
+          "Uses broad warnings.simplefilter('ignore') rather than restricting suppression to RuntimeWarning."
+        ],
+        "numerics": 9,
+        "overall": 92,
+        "summary": "Clean, well-documented, vectorized float64 implementation using np.ix_ and a single np.nanpercentile(..., method='linear') call, with only overly broad warning suppression."
+      },
+      "Q": {
+        "clarity": 9,
+        "confidence": 0.97,
+        "correctness": 10,
+        "defect_level": "none",
+        "efficiency": 10,
+        "major_defects": [],
+        "minor_defects": [],
+        "numerics": 10,
+        "overall": 95,
+        "summary": "Optimal vectorized float64 implementation: pre-filters all-NaN columns via ~np.isnan(D).all(axis=0) to avoid warnings without suppressing them, uses np.ix_, and calls np.nanpercentile once with method='linear'."
+      },
+      "R": {
+        "clarity": 8,
+        "confidence": 0.95,
+        "correctness": 9,
+        "defect_level": "minor",
+        "efficiency": 7,
+        "major_defects": [],
+        "minor_defects": [
+          "Uses np.isfinite(col) instead of ~np.isnan(col), dropping Inf values from column percentiles.",
+          "Loops over columns in Python calling np.percentile twice per column instead of vectorizing."
+        ],
+        "numerics": 8,
+        "overall": 81,
+        "summary": "Correct float64 implementation using np.ix_ and warning-free percentile calls, with minor issues from per-column Python loops and Inf filtering."
+      }
+    }
+  }
+}

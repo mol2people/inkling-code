@@ -1,0 +1,358 @@
+{
+  "judge": "flash",
+  "model": "flash",
+  "question_key": "testset2/python/02",
+  "repeat": 1,
+  "timestamp_utc": "2026-12-16T00:01:55.436487+00:00",
+  "parse_try": 1,
+  "latency_s": 213.22,
+  "conversation_id": "c387ad58-f8a8-4b00-9a96-fdad2ee142fd",
+  "parsed": {
+    "notes": "Evaluated all 18 candidates (A-R) on exact spec compliance, extreme magnitude scaling (1e-200 to 1e200), accuracy for phi within 1e-13 of 1 (both 1-q^2 and residual y_i - q_i*y_{i-1}), tiny non-zero phi edge cases, and vectorization.",
+    "ranking": [
+      [
+        "R"
+      ],
+      [
+        "O"
+      ],
+      [
+        "J"
+      ],
+      [
+        "F"
+      ],
+      [
+        "A"
+      ],
+      [
+        "C"
+      ],
+      [
+        "B"
+      ],
+      [
+        "I"
+      ],
+      [
+        "D"
+      ],
+      [
+        "P"
+      ],
+      [
+        "Q"
+      ],
+      [
+        "N"
+      ],
+      [
+        "M"
+      ],
+      [
+        "E"
+      ],
+      [
+        "L"
+      ],
+      [
+        "G"
+      ],
+      [
+        "K"
+      ],
+      [
+        "H"
+      ]
+    ],
+    "samples": {
+      "A": {
+        "clarity": 9,
+        "confidence": 0.95,
+        "correctness": 9,
+        "defect_level": "minor",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [
+          "Uses np.log1p(phi - 1.0) without checking phi >= 0.5, which emits a divide-by-zero RuntimeWarning and forces q=0 for 0 < phi <= 1.11e-16",
+          "Unconditionally computes (yr - ym) + (1 - q)*ym even when q is small (losing digits of small y_i following large y_{i-1}, though impact on S is <1e-32)"
+        ],
+        "numerics": 8,
+        "overall": 86,
+        "summary": "Vectorized solution with sound max(|y|, |r|) scaling, expm1 for 1-q and 1-q^2, and cancellation-safe residuals near q=1. Its only flaws are bare log1p(phi - 1.0) underflowing to -inf with a warning for tiny phi and applying the near-1 residual form when q is small."
+      },
+      "B": {
+        "clarity": 8,
+        "confidence": 0.95,
+        "correctness": 8,
+        "defect_level": "major",
+        "efficiency": 9,
+        "major_defects": [
+          "Computes residual as y[1:] - q * y[:-1] instead of (y[1:] - y[:-1]) + (1 - q) * y[:-1], introducing ~0.5 ulp(1) error from q into the residual and causing >1e-12 relative error on stationary AR(1) realizations with phi within 1e-13 of 1"
+        ],
+        "minor_defects": [
+          "Docstring overclaims ~1e-16 relative error for all cases despite the y[1:] - q*y[:-1] cancellation near phi=1"
+        ],
+        "numerics": 7,
+        "overall": 76,
+        "summary": "Vectorized log-domain implementation that handles 1e-200..1e200 magnitudes and 1-q^2 via -expm1(2*x), including small phi and n=1. However, forming y[1:] - q*y[:-1] directly loses accuracy near phi=1 beyond the 1e-12 requirement."
+      },
+      "C": {
+        "clarity": 9,
+        "confidence": 0.95,
+        "correctness": 8,
+        "defect_level": "major",
+        "efficiency": 9,
+        "major_defects": [
+          "Computes residual as z[1:] - q * z[:-1], losing precision from q rounding near 1 and violating the 1e-12 relative error tolerance for stationary AR(1) series with phi within 1e-13 of 1"
+        ],
+        "minor_defects": [
+          "Uses np.diff(t) without casting t to int64 first (harmless for valid gaps <= 1e6 unless t spans near int32 limits)"
+        ],
+        "numerics": 7,
+        "overall": 78,
+        "summary": "Clean vectorized implementation using max|y| rescaling, np.log(phi), and -np.expm1(2*log_q). It fails the 1e-12 accuracy requirement for phi near 1 on correlated series because z[1:] - q*z[:-1] suffers from rounding error in q near 1."
+      },
+      "D": {
+        "clarity": 9,
+        "confidence": 0.95,
+        "correctness": 8,
+        "defect_level": "major",
+        "efficiency": 9,
+        "major_defects": [
+          "Computes residual as ys[1:] - q * ys[:-1], exceeding 1e-12 relative error on stationary AR(1) series when phi is within 1e-13 of 1"
+        ],
+        "minor_defects": [
+          "Uses np.log1p(phi - 1.0) for all phi > 0, giving -inf with a divide-by-zero RuntimeWarning and q=0 when 0 < phi <= 1.11e-16"
+        ],
+        "numerics": 6,
+        "overall": 73,
+        "summary": "Vectorized implementation with max|y| scaling and accurate (-expm1(z))*(1+q) denominator. It suffers from y_i - q_i*y_{i-1} accuracy loss near phi=1 and bare log1p(phi-1.0) underflow warnings for tiny positive phi."
+      },
+      "E": {
+        "clarity": 8,
+        "confidence": 0.95,
+        "correctness": 6,
+        "defect_level": "critical",
+        "efficiency": 9,
+        "major_defects": [
+          "Calls math.log1p(phi - 1.0) for all phi != 0; for valid inputs 0 < phi <= 1.11e-16, phi - 1.0 rounds to -1.0 and raises ValueError: math domain error",
+          "Computes d = y[1:] - q * y[:-1] directly, violating the <=1e-12 relative error requirement when phi is within 1e-13 of 1"
+        ],
+        "minor_defects": [
+          "Docstring exceeds the three-sentence limit and overclaims full relative accuracy near phi=1"
+        ],
+        "numerics": 6,
+        "overall": 57,
+        "summary": "Vectorized log-space implementation with accurate 1-q^2 via expm1, but crashes with ValueError on valid tiny positive phi (<=1.11e-16) due to math.log1p(phi - 1.0) and loses accuracy in y[1:] - q*y[:-1] near phi=1."
+      },
+      "F": {
+        "clarity": 9,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "minor",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [
+          "Computes log(1-q^2) as log(1-q) + log(2-(1-q)), which suffers cancellation when q is tiny (e.g. q ~ 1e-9) and n*log(S/n) is near 0",
+          "Unconditionally uses np.diff(y) + (1 - q)*y[:-1] even when q is small, losing digits in small y_i after large y_{i-1} (impact on S is <1e-32)",
+          "Docstring is slightly longer than three sentences"
+        ],
+        "numerics": 9,
+        "overall": 91,
+        "summary": "Strong vectorized log-sum-exp solution that handles 1e-200..1e200 magnitudes, all 0<=phi<1, -expm1 for 1-q, and the cancellation-free residual form near q=1. Only minor numerical warts appear when q is very small."
+      },
+      "G": {
+        "clarity": 7,
+        "confidence": 0.98,
+        "correctness": 4,
+        "defect_level": "major",
+        "efficiency": 9,
+        "major_defects": [
+          "Squares y directly without scaling or log-space accumulation, overflowing to inf for |y| ~ 1e200 and underflowing to 0 (-inf log) for |y| ~ 1e-200",
+          "Computes 1.0 - q**2 and log1p(-q**2) directly, causing catastrophic cancellation (and division by clipped 1e-30 / log(0)) when phi is within 1e-13 of 1",
+          "Computes y[1:] - q * y[:-1] directly without near-1 stabilization"
+        ],
+        "minor_defects": [],
+        "numerics": 2,
+        "overall": 34,
+        "summary": "Fails both core numerical requirements: direct squaring overflows/underflows across 1e-200..1e200 and 1 - q**2 suffers catastrophic cancellation (or hits the 1e-30 clip) when phi is near 1."
+      },
+      "H": {
+        "clarity": 0,
+        "confidence": 1.0,
+        "correctness": 0,
+        "defect_level": "critical",
+        "efficiency": 0,
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "numerics": 0,
+        "overall": 0,
+        "summary": "No submission."
+      },
+      "I": {
+        "clarity": 8,
+        "confidence": 0.95,
+        "correctness": 8,
+        "defect_level": "major",
+        "efficiency": 8,
+        "major_defects": [
+          "Computes z[1:] - q * z[:-1] directly, introducing q rounding error near 1 and violating <=1e-12 relative error on stationary AR(1) series with phi within 1e-13 of 1"
+        ],
+        "minor_defects": [
+          "Converts NumPy arrays to Python lists for math.fsum, adding overhead while still O(n)",
+          "Docstring exceeds three sentences and overclaims accuracy near phi=1"
+        ],
+        "numerics": 7,
+        "overall": 75,
+        "summary": "Uses max|y| scaling, math.log(phi), -expm1(2*dl), and exact math.fsum summation, handling n=1 and extreme magnitudes well. However, naive z[1:] - q*z[:-1] fails the 1e-12 accuracy bound for correlated series with phi near 1."
+      },
+      "J": {
+        "clarity": 9,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "minor",
+        "efficiency": 10,
+        "major_defects": [],
+        "minor_defects": [
+          "Computes log(1-q^2) as log(om) + log1p(q) unconditionally, which cancels when q is tiny (~1e-9) and n*log(S/n) is near 0",
+          "Unconditionally uses (z[1:] - z[:-1]) + om*z[:-1] even for small q (minor precision loss in small z_i after large z_{i-1}, <1e-32 impact on S)"
+        ],
+        "numerics": 9,
+        "overall": 93,
+        "summary": "Clean, vectorized solution using exact power-of-two scaling (frexp/ldexp), safe piecewise log(phi), -expm1 for 1-q, and cancellation-free residuals near q=1. Has only minor small-q cancellation in log(1-q)+log1p(q) and the unconditional difference residual form."
+      },
+      "K": {
+        "clarity": 7,
+        "confidence": 0.98,
+        "correctness": 3,
+        "defect_level": "critical",
+        "efficiency": 8,
+        "major_defects": [
+          "Crashes with TypeError on Python list inputs because y is not converted with np.asarray",
+          "No scaling or log-space evaluation: overflows for |y| ~ 1e200 and underflows for |y| ~ 1e-200",
+          "Uses np.power(phi, diff) and 1 - q**2 directly, causing catastrophic cancellation, zero-division/log(0) NaNs/infs when phi is within 1e-13 of 1, and y[1:] - q*y[:-1] cancellation"
+        ],
+        "minor_defects": [],
+        "numerics": 2,
+        "overall": 26,
+        "summary": "Naive formula translation that fails on Python list inputs, overflows/underflows on 1e200/1e-200 magnitudes, and suffers catastrophic cancellation and division by zero for phi near 1."
+      },
+      "L": {
+        "clarity": 8,
+        "confidence": 0.95,
+        "correctness": 6,
+        "defect_level": "critical",
+        "efficiency": 8,
+        "major_defects": [
+          "Calls math.log1p(phi - 1.0) for all phi > 0; for valid inputs 0 < phi <= 1.11e-16, phi - 1.0 rounds to -1.0 and raises ValueError: math domain error",
+          "Computes d = ys[1:] - q * ys[:-1] directly, exceeding 1e-12 relative error on correlated series when phi is within 1e-13 of 1"
+        ],
+        "minor_defects": [
+          "Converts arrays to Python lists for math.fsum"
+        ],
+        "numerics": 6,
+        "overall": 56,
+        "summary": "Uses max|y| scaling, -expm1(2*g), and math.fsum, but crashes with ValueError on valid tiny positive phi (<=1.11e-16) due to math.log1p(phi - 1.0) and loses precision in ys[1:] - q*ys[:-1] near phi=1."
+      },
+      "M": {
+        "clarity": 7,
+        "confidence": 0.95,
+        "correctness": 8,
+        "defect_level": "major",
+        "efficiency": 4,
+        "major_defects": [
+          "Uses Dekker TwoProd/TwoSum (_fma_add) on q = math.exp(x) and prev, which cannot undo the ~0.5 ulp rounding error already committed in q near 1, causing >1e-12 relative error on correlated series when phi is within 1e-13 of 1"
+        ],
+        "minor_defects": [
+          "Uses a slow pure-Python loop over n and Python list logsumexp instead of vectorized NumPy",
+          "Comment misidentifies _fma_add(q, prev, -y[i]) as cancellation-safe near q=1"
+        ],
+        "numerics": 7,
+        "overall": 66,
+        "summary": "Log-domain scalar implementation with -expm1(2*x) for 1-q^2, but its Dekker FMA trick is applied after q = exp(x) has already lost precision near 1 and it avoids NumPy vectorization in favor of a pure-Python loop."
+      },
+      "N": {
+        "clarity": 7,
+        "confidence": 0.95,
+        "correctness": 8,
+        "defect_level": "major",
+        "efficiency": 4,
+        "major_defects": [
+          "Computes y[i] - q * y[i-1] directly, violating the <=1e-12 relative error tolerance on correlated series with phi within 1e-13 of 1"
+        ],
+        "minor_defects": [
+          "Uses a pure-Python loop calling NumPy scalar functions on every step instead of vectorized array operations",
+          "Docstring exceeds three sentences and overclaims ~1e-16 relative accuracy"
+        ],
+        "numerics": 7,
+        "overall": 67,
+        "summary": "Handles extreme magnitudes via log-sum-exp and 1-q^2 via -expm1(2*log_q), but loses precision in y[i] - q*y[i-1] near phi=1 and executes a slow elementwise Python loop with NumPy scalar calls."
+      },
+      "O": {
+        "clarity": 9,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "minor",
+        "efficiency": 10,
+        "major_defects": [],
+        "minor_defects": [
+          "Computes logdet as np.log(om) + np.log1p(q) even when q <= 0.5, which suffers minor cancellation for tiny q (e.g. q ~ 1e-9) when n*log(S/n) is near 0",
+          "np.where evaluates both residual branches across all elements without casting t to int64 before diff"
+        ],
+        "numerics": 9,
+        "overall": 94,
+        "summary": "Concise, fully vectorized solution with exact power-of-two scaling (frexp/ldexp), accurate log(phi) and 1-q^2, and regime-split residuals ((a-b)+om*b for q>0.5, a-q*b otherwise). Only a tiny small-q cancellation in log(1-q)+log1p(q) keeps it slightly below optimal."
+      },
+      "P": {
+        "clarity": 8,
+        "confidence": 0.95,
+        "correctness": 8,
+        "defect_level": "major",
+        "efficiency": 9,
+        "major_defects": [
+          "Computes r = y[1:] - q * y[:-1] directly, violating <=1e-12 relative error on correlated series when phi is within 1e-13 of 1"
+        ],
+        "minor_defects": [
+          "Uses np.log1p(phi - 1.0) without checking phi >= 0.5, causing a divide-by-zero RuntimeWarning and q=0 for 0 < phi <= 1.11e-16",
+          "Docstring exceeds three sentences"
+        ],
+        "numerics": 6,
+        "overall": 72,
+        "summary": "Vectorized log-sum-exp implementation with -expm1(2*x) for 1-q^2, but suffers from y[1:] - q*y[:-1] precision loss near phi=1 and bare log1p(phi-1.0) underflow warnings for tiny positive phi."
+      },
+      "Q": {
+        "clarity": 7,
+        "confidence": 0.95,
+        "correctness": 8,
+        "defect_level": "major",
+        "efficiency": 5,
+        "major_defects": [
+          "Computes float(z[i]) - q * float(z[i-1]) directly, losing accuracy near phi=1 when gap >= 2 or via q*z[i-1] rounding, violating <=1e-12 relative error on correlated series"
+        ],
+        "minor_defects": [
+          "Uses a pure-Python for-loop with scalar math calls instead of vectorized NumPy"
+        ],
+        "numerics": 7,
+        "overall": 69,
+        "summary": "Uses max|y| scaling, safe phi>=0.5 log1p branching, thresholded expm1/log1p for 1-q^2, and Neumaier summation, but still computes z[i] - q*z[i-1] directly (losing accuracy near phi=1) and runs in a pure-Python loop."
+      },
+      "R": {
+        "clarity": 9,
+        "confidence": 0.98,
+        "correctness": 10,
+        "defect_level": "none",
+        "efficiency": 10,
+        "major_defects": [],
+        "minor_defects": [
+          "Docstring slightly exceeds three sentences"
+        ],
+        "numerics": 10,
+        "overall": 97,
+        "summary": "Reference-quality vectorized implementation: exact power-of-two scaling (frexp/ldexp), safe piecewise log(phi) for all 0<=phi<1, and explicit regime splitting at q>0.5 so both 1-q^2, log(1-q^2), and residuals stay fully accurate near q=1 and near q=0."
+      }
+    }
+  }
+}

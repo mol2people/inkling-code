@@ -1,0 +1,343 @@
+{
+  "judge": "flash",
+  "model": "flash",
+  "question_key": "testset2/python/11",
+  "repeat": 3,
+  "timestamp_utc": "2026-12-16T00:06:38.375646+00:00",
+  "parse_try": 1,
+  "latency_s": 130.33,
+  "conversation_id": "4ac8a34b-077c-42d2-b067-4e954d288db0",
+  "parsed": {
+    "notes": "Reviewed all 18 candidates (A-R) for Subspace REML. Optimal solutions use O(n r) forward-backward exponential kernel recursions with vectorized gap powers (N, K, P, E, R, J, O, I, Q, F). Blocked O(n^2 r) approaches (C, H) are accurate but slow and allocate n x n blocks when n <= 512. Sample A's OU precision Thomas solve suffers catastrophic cancellation when phi^dt -> 1. Sample D and B truncate float dates to int64, B explicitly forms n x n matrices, G omits phi2 from its signature and crashes with NameError, and L and M have no submission.",
+    "ranking": [
+      [
+        "N"
+      ],
+      [
+        "K"
+      ],
+      [
+        "P"
+      ],
+      [
+        "E",
+        "R"
+      ],
+      [
+        "J"
+      ],
+      [
+        "O"
+      ],
+      [
+        "I",
+        "Q"
+      ],
+      [
+        "F"
+      ],
+      [
+        "C"
+      ],
+      [
+        "H"
+      ],
+      [
+        "A"
+      ],
+      [
+        "D"
+      ],
+      [
+        "B"
+      ],
+      [
+        "G"
+      ],
+      [
+        "L",
+        "M"
+      ]
+    ],
+    "samples": {
+      "A": {
+        "clarity": 8,
+        "confidence": 0.95,
+        "correctness": 6,
+        "defect_level": "major",
+        "efficiency": 8,
+        "major_defects": [
+          "Catastrophic cancellation in unpivoted Thomas solve on OU precision T = K^{-1} when a_k = phi^dt is close to 1 (loses accuracy beyond 1e-10 relative error)",
+          "Divides by 1 - a_k^2, producing inf/NaN and returning +inf when a_k rounds to 1.0 (e.g. phi very close to 1 or tiny dt) even when S is well-conditioned positive definite"
+        ],
+        "minor_defects": [
+          "Emits RuntimeWarning on 1.0 / v when v == 0 outside errstate block"
+        ],
+        "numerics": 4,
+        "overall": 58,
+        "summary": "Computes Q^T K Q in O(n r^2) time and O(n r) memory by inverting K into the tridiagonal OU precision matrix and solving via Thomas algorithm. While exact algebraically for moderate phi, dividing by 1 - a_k^2 and subtracting near-equal terms causes severe cancellation when phi^dt is close to 1."
+      },
+      "B": {
+        "clarity": 5,
+        "confidence": 0.98,
+        "correctness": 3,
+        "defect_level": "critical",
+        "efficiency": 1,
+        "major_defects": [
+          "Violates hard constraint by explicitly forming n x n matrices diff, K1, and K2 (O(n^2) memory)",
+          "Casts dates to np.int64, silently truncating non-integer dates and producing wrong results"
+        ],
+        "minor_defects": [
+          "Missing the requested complexity and numerical guarantee explanation"
+        ],
+        "numerics": 4,
+        "overall": 20,
+        "summary": "Forms full n x n distance and kernel matrices, directly violating the linear-memory requirement, and truncates dates to int64. Missing complexity and numerical accuracy explanation."
+      },
+      "C": {
+        "clarity": 8,
+        "confidence": 0.95,
+        "correctness": 8,
+        "defect_level": "minor",
+        "efficiency": 5,
+        "major_defects": [],
+        "minor_defects": [
+          "Uses O(n^2 r) time row-blocked matmul with block=512 instead of O(n r^2) recursion, and allocates an n x n block whenever n <= 512",
+          "Omits time complexity and numerical accuracy guarantee from the docstring",
+          "Calls np.linalg.solve outside the try/except block and does not skip zero-variance terms (v == 0)"
+        ],
+        "numerics": 9,
+        "overall": 74,
+        "summary": "Accumulates Q^T K Q via row-blocked kernel evaluation (block=512), achieving high numerical accuracy against dense arithmetic. However, it runs in O(n^2 r) time, forms an n x n block when n <= 512, and omits the numerical guarantee explanation."
+      },
+      "D": {
+        "clarity": 7,
+        "confidence": 0.95,
+        "correctness": 4,
+        "defect_level": "major",
+        "efficiency": 3,
+        "major_defects": [
+          "Casts dates to np.int64, silently truncating floating-point dates and producing wrong results"
+        ],
+        "minor_defects": [
+          "Computes K Q row-by-row in an O(n^2 r) Python loop over n rows, which is much slower than O(n r) recurrences",
+          "Calls np.linalg.solve outside the try/except block and does not skip v == 0"
+        ],
+        "numerics": 6,
+        "overall": 45,
+        "summary": "Computes K Q row-by-row in linear memory with accurate dense arithmetic for integer dates, and documents its complexity and ~1e-15 accuracy. However, casting dates to int64 breaks non-integer dates, and the O(n^2 r) Python row loop is inefficient."
+      },
+      "E": {
+        "clarity": 8,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "minor",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [
+          "Comments explain the O(n) per-column recursion and linear memory, but omit the overall O(n r^2) time complexity and <=1e-10 numerical guarantee",
+          "Does not skip kernel evaluation when v1 or v2 is 0"
+        ],
+        "numerics": 9,
+        "overall": 89,
+        "summary": "Correct, accurate O(n r^2) time and O(n) memory implementation using forward-backward exponential kernel recursions per column with precomputed gap weights. Handles edge cases cleanly and preserves inputs, with only minor documentation omissions."
+      },
+      "F": {
+        "clarity": 7,
+        "confidence": 0.93,
+        "correctness": 10,
+        "defect_level": "minor",
+        "efficiency": 7,
+        "major_defects": [],
+        "minor_defects": [
+          "Missing any docstring or explanation of complexity and numerical guarantees",
+          "Calls np.exp scalar-by-scalar inside both n-step Python loops instead of precomputing vectorized gap weights once",
+          "Reimplements Cholesky and forward substitution via Python loops instead of using NumPy LAPACK routines"
+        ],
+        "numerics": 9,
+        "overall": 82,
+        "summary": "Correct O(n r^2) time and O(n r) memory forward-backward recursion with thorough input and edge-case checks (including phi=0 with tied dates). Slightly less efficient due to per-step np.exp calls inside Python loops and manual Cholesky, and lacks the requested explanation."
+      },
+      "G": {
+        "clarity": 4,
+        "confidence": 0.99,
+        "correctness": 0,
+        "defect_level": "critical",
+        "efficiency": 3,
+        "major_defects": [
+          "Wrong function signature: omits phi2 parameter (7 args instead of 8) and raises NameError on phi2 in the loop body on every call"
+        ],
+        "minor_defects": [
+          "Uses O(n^2 r) blocked matmul (block=128) that forms an n x n block when n <= 128",
+          "Does not symmetrize S before Cholesky and reimplements Cholesky in Python loops"
+        ],
+        "numerics": 3,
+        "overall": 10,
+        "summary": "Fails on every call due to omitting phi2 from the function signature while referencing phi2 inside the function. Also uses O(n^2 r) blocked matmul without symmetrizing S."
+      },
+      "H": {
+        "clarity": 6,
+        "confidence": 0.95,
+        "correctness": 8,
+        "defect_level": "minor",
+        "efficiency": 5,
+        "major_defects": [],
+        "minor_defects": [
+          "Uses O(n^2 r) time row-blocked matmul (block=512), forming an n x n block whenever n <= 512, and allocates an extra (n, r) matrix KQ",
+          "Missing any docstring or explanation of complexity and numerical guarantees",
+          "Does not explicitly symmetrize S before Cholesky"
+        ],
+        "numerics": 9,
+        "overall": 70,
+        "summary": "Accurate row-blocked O(n^2 r) implementation that skips zero-variance terms and checks Cholesky/solve failures cleanly. However, it is much slower than O(n r^2) recurrences, forms an n x n block for n <= 512, and omits the requested explanation."
+      },
+      "I": {
+        "clarity": 7,
+        "confidence": 0.94,
+        "correctness": 10,
+        "defect_level": "minor",
+        "efficiency": 7,
+        "major_defects": [],
+        "minor_defects": [
+          "Docstring states wrong signs in equivalent formula ('-0.5 log det S - 0.5 z^T S^{-1} z' instead of '+0.5 log det S + 0.5 z^T S^{-1} z') and omits the numerical accuracy guarantee",
+          "Calls np.exp and np.outer scalar/row-by-row inside n-step Python loops instead of vectorizing gap weights and using Q.T @ U",
+          "Emits RuntimeWarning from np.log(0.0) when phi == 0.0 (and produces NaN if gaps == 0 with phi == 0)"
+        ],
+        "numerics": 9,
+        "overall": 83,
+        "summary": "Correct O(n r^2) time and O(n r) memory forward-backward recursion with symmetric S and clean error handling. Marred by a sign error in the docstring's mathematical identity, unvectorized per-step np.exp/np.outer calls, and missing numerical accuracy guarantee."
+      },
+      "J": {
+        "clarity": 8,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "minor",
+        "efficiency": 8,
+        "major_defects": [],
+        "minor_defects": [
+          "Computes phi ** gap[i] scalar-by-scalar inside both n-step Python loops instead of vectorizing np.power(phi, gap) once before the loops",
+          "Docstring misstates _qkq time complexity as O(n r) instead of O(n r^2) and omits the explicit <=1e-10 numerical error bound in reml_subspace_nll",
+          "Computes Q.T @ C + Q.T @ D (two matmuls) instead of Q.T @ (C + D) and places np.linalg.solve outside try/except"
+        ],
+        "numerics": 9,
+        "overall": 87,
+        "summary": "Correct, well-documented O(n r^2) forward-backward recursion that avoids precision loss on large integer dates by subtracting dates[0] before float64 conversion. Slightly suboptimal due to per-step exponentiation in the Python loops and minor docstring wording issues."
+      },
+      "K": {
+        "clarity": 9,
+        "confidence": 0.96,
+        "correctness": 10,
+        "defect_level": "minor",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [
+          "Docstring clearly states O(n r^2) time and O(n r + r^2) linear memory guarantees, but omits the numerical accuracy guarantee",
+          "Places np.linalg.solve outside the try/except block and does not skip v == 0"
+        ],
+        "numerics": 10,
+        "overall": 93,
+        "summary": "Clean, fast O(n r^2) time and O(n r) memory implementation with vectorized gap weights using log1p(phi - 1.0) for high accuracy near phi=1. Preserves inputs, symmetrizes S, and handles edge cases cleanly, omitting only the numerical accuracy guarantee in its docstring."
+      },
+      "L": {
+        "clarity": 0,
+        "confidence": 1.0,
+        "correctness": 0,
+        "defect_level": "critical",
+        "efficiency": 0,
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "numerics": 0,
+        "overall": 0,
+        "summary": "No submission."
+      },
+      "M": {
+        "clarity": 0,
+        "confidence": 1.0,
+        "correctness": 0,
+        "defect_level": "critical",
+        "efficiency": 0,
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "numerics": 0,
+        "overall": 0,
+        "summary": "No submission."
+      },
+      "N": {
+        "clarity": 9,
+        "confidence": 0.97,
+        "correctness": 10,
+        "defect_level": "none",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [],
+        "numerics": 10,
+        "overall": 94,
+        "summary": "Clean, complete O(n r^2) time and O(n r) memory implementation using vectorized gap powers and stable forward-backward recursions. Handles all edge cases (n=0, n=1, phi=0, non-finite S/L/y) cleanly, preserves inputs, and concisely states both complexity and O(n*eps) numerical error guarantees."
+      },
+      "O": {
+        "clarity": 7,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "minor",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [
+          "Missing any docstring or explanation of complexity and numerical guarantees",
+          "Does not symmetrize S before Cholesky and would fail with ValueError on n == 0 if phi == 0.0"
+        ],
+        "numerics": 9,
+        "overall": 86,
+        "summary": "Fast, accurate O(n r^2) forward-backward recursion with vectorized gap weights, int-safe date differencing, and zero-variance skipping. Lacks the requested complexity/numerical guarantee explanation and explicit S symmetrization."
+      },
+      "P": {
+        "clarity": 9,
+        "confidence": 0.96,
+        "correctness": 10,
+        "defect_level": "minor",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [
+          "Docstring explains linear O(n r) memory and +inf behavior, but omits time complexity O(n r^2) and the numerical accuracy guarantee"
+        ],
+        "numerics": 9,
+        "overall": 92,
+        "summary": "Clean, memory-efficient O(n r^2) implementation that combines the forward running vector directly with the backward array, skips zero-variance terms, symmetrizes S, and handles Cholesky/solve errors cleanly. Only omits time complexity and numerical accuracy statements in the docstring."
+      },
+      "Q": {
+        "clarity": 7,
+        "confidence": 0.94,
+        "correctness": 10,
+        "defect_level": "minor",
+        "efficiency": 8,
+        "major_defects": [],
+        "minor_defects": [
+          "Missing any docstring or explanation of complexity and numerical guarantees",
+          "Computes phi ** gap scalar-by-scalar inside both n-step loops instead of precomputing vectorized gap powers",
+          "Backward pass computes acc = Q[i] + phi**gap * acc followed by U[i] += acc - Q[i], introducing unnecessary add-subtract cancellation relative to Q[i]"
+        ],
+        "numerics": 8,
+        "overall": 83,
+        "summary": "Correct O(n r^2) single-buffer forward-backward recursion with thorough Cholesky and finiteness checks. Lacks the requested explanation, computes scalar powers inside loops, and uses an unnecessary add-subtract step in the backward pass."
+      },
+      "R": {
+        "clarity": 8,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "minor",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [
+          "Lacks a docstring; inline comment mentions O(n r) recursion but omits overall O(n r^2) time, linear memory explanation, and numerical accuracy guarantee",
+          "Does not skip kernel evaluation when v1 or v2 is 0"
+        ],
+        "numerics": 9,
+        "overall": 89,
+        "summary": "Clean, accurate O(n r^2) time and O(n r) memory implementation with vectorized gap weights and strict-past/strict-future recursions. Handles n=1, phi=0, phi=1, and Cholesky/finiteness failures properly, with only minor documentation and v==0 omissions."
+      }
+    }
+  }
+}

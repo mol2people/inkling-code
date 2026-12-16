@@ -1,0 +1,301 @@
+{
+  "judge": "flash",
+  "model": "flash",
+  "question_key": "testset2/python/01",
+  "repeat": 3,
+  "timestamp_utc": "2026-12-16T00:05:38.054481+00:00",
+  "parse_try": 1,
+  "latency_s": 70.01,
+  "conversation_id": "cc43b74f-4f33-496a-9593-afa09dfd44b3",
+  "parsed": {
+    "notes": "Reviewed all 18 candidate submissions (A-R) for stratified bootstrap index draws against exact (label, stratum) grouping, cell visitation order, Generator(PCG64(int(seed))) reproducibility, single rng.choice call per cell, ascending position scattering, and (B, n) int64 return shape including empty input.",
+    "ranking": [
+      [
+        "E"
+      ],
+      [
+        "K"
+      ],
+      [
+        "Q"
+      ],
+      [
+        "B"
+      ],
+      [
+        "A",
+        "C",
+        "I",
+        "O",
+        "P"
+      ],
+      [
+        "J"
+      ],
+      [
+        "D"
+      ],
+      [
+        "M"
+      ],
+      [
+        "N"
+      ],
+      [
+        "H"
+      ],
+      [
+        "G"
+      ],
+      [
+        "R"
+      ],
+      [
+        "L"
+      ],
+      [
+        "F"
+      ]
+    ],
+    "samples": {
+      "A": {
+        "clarity": 9,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "none",
+        "efficiency": 8,
+        "major_defects": [],
+        "minor_defects": [],
+        "numerics": 10,
+        "overall": 90,
+        "summary": "Clean, accurate implementation using Python dict grouping with safe .item() extraction, Generator(PCG64(int(seed))), and vectorized column scattering. Handles empty inputs and all specified array types correctly."
+      },
+      "B": {
+        "clarity": 9,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "minor",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [
+          "Docstring states O(n + B n) time, omitting the O(n log n) cell-sorting step."
+        ],
+        "numerics": 10,
+        "overall": 91,
+        "summary": "Correct and fast dictionary-based implementation that avoids per-element NumPy scalar boxing via .tolist() and handles int(B) and empty inputs cleanly. Has a minor docstring understatement of sorting complexity."
+      },
+      "C": {
+        "clarity": 9,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "none",
+        "efficiency": 8,
+        "major_defects": [],
+        "minor_defects": [],
+        "numerics": 10,
+        "overall": 90,
+        "summary": "Correct implementation with an accurate docstring, safe .item() handling for tuple keys, and exact RNG/scatter semantics. Handles empty inputs properly."
+      },
+      "D": {
+        "clarity": 8,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "minor",
+        "efficiency": 8,
+        "major_defects": [],
+        "minor_defects": [
+          "Docstring states 'O(B * n) in double precision' even though outputs are int64 index draws and cell sorting is O(n log n)."
+        ],
+        "numerics": 10,
+        "overall": 88,
+        "summary": "Correct implementation using dictionary grouping, sorted cell keys, and exact Generator(PCG64(int(seed))) calls. Docstring inaccurately refers to double precision for integer index draws."
+      },
+      "E": {
+        "clarity": 9,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "none",
+        "efficiency": 10,
+        "major_defects": [],
+        "minor_defects": [],
+        "numerics": 10,
+        "overall": 95,
+        "summary": "Fully vectorized grouping via stable np.lexsort((strata, labels)) and np.flatnonzero boundary detection with exact RNG stream and column-scattering semantics. Concise, fast, and correct on empty and non-empty inputs."
+      },
+      "F": {
+        "clarity": 3,
+        "confidence": 1.0,
+        "correctness": 1,
+        "defect_level": "critical",
+        "efficiency": 0,
+        "major_defects": [
+          "Incomplete placeholder implementation that assigns draws = rng_callout = Generator, breaks after the first cell, and raises RuntimeError('unreachable') on any non-empty input."
+        ],
+        "minor_defects": [],
+        "numerics": 0,
+        "overall": 10,
+        "summary": "Unfinished placeholder code that never constructs an RNG or populates the output and crashes with RuntimeError on non-empty inputs."
+      },
+      "G": {
+        "clarity": 8,
+        "confidence": 0.9,
+        "correctness": 8,
+        "defect_level": "minor",
+        "efficiency": 8,
+        "major_defects": [],
+        "minor_defects": [
+          "Calls .item() unconditionally on array elements, which raises AttributeError on object-dtype arrays; needlessly calls .ravel()."
+        ],
+        "numerics": 10,
+        "overall": 78,
+        "summary": "Correct for standard numeric and fixed-width NumPy string arrays and Python lists, following exact RNG and scattering requirements. Fails with AttributeError if given object-dtype string arrays due to unguarded .item()."
+      },
+      "H": {
+        "clarity": 8,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "minor",
+        "efficiency": 6,
+        "major_defects": [],
+        "minor_defects": [
+          "Scatters cell draws column-by-column in a Python loop instead of vectorized out[:, positions] = draws; redundantly sorts cell positions and zero-initializes output with np.zeros."
+        ],
+        "numerics": 10,
+        "overall": 83,
+        "summary": "Functionally correct with exact RNG draws and column placement, including empty inputs. Less efficient than peers due to column-by-column Python loop scattering and unnecessary np.zeros initialization."
+      },
+      "I": {
+        "clarity": 9,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "none",
+        "efficiency": 8,
+        "major_defects": [],
+        "minor_defects": [],
+        "numerics": 10,
+        "overall": 90,
+        "summary": "Clean and correct implementation with an accurate docstring explaining grouping, reproducibility, and O(n log n + B n) complexity. Handles empty inputs and vectorized column scattering properly."
+      },
+      "J": {
+        "clarity": 8,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "minor",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [
+          "Docstring claims O(n log n) time and O(n) space, omitting the O(B * n) time and memory for draws and output."
+        ],
+        "numerics": 10,
+        "overall": 89,
+        "summary": "Correct and efficient dictionary-based implementation using .tolist() for fast tuple keying and exact RNG/scatter behavior. Docstring omits the B * n factor in complexity."
+      },
+      "K": {
+        "clarity": 9,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "none",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [],
+        "numerics": 10,
+        "overall": 93,
+        "summary": "Vectorized grouping using np.unique(..., return_inverse=True), np.lexsort with explicit index tie-breaking, and np.split. Clean, exact RNG and scattering behavior, though slightly more sorting work than single-lexsort approaches."
+      },
+      "L": {
+        "clarity": 7,
+        "confidence": 1.0,
+        "correctness": 3,
+        "defect_level": "major",
+        "efficiency": 8,
+        "major_defects": [
+          "Writes draw blocks into contiguous slice out[:, col:col + width] instead of scattering into out[:, positions], producing wrong column placement whenever inputs are not pre-sorted by (label, stratum)."
+        ],
+        "minor_defects": [],
+        "numerics": 7,
+        "overall": 40,
+        "summary": "Correctly groups and draws from cells with Generator(PCG64(int(seed))), but writes blocks sequentially into contiguous columns rather than scattering to each cell's original positions."
+      },
+      "M": {
+        "clarity": 8,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "minor",
+        "efficiency": 7,
+        "major_defects": [],
+        "minor_defects": [
+          "Uses a Python while-loop comparing scalar elements to find group boundaries after np.lexsort and redundantly re-sorts each cell's indices."
+        ],
+        "numerics": 10,
+        "overall": 86,
+        "summary": "Correct implementation using np.lexsort and exact RNG/scatter semantics. Boundary scanning via a Python while-loop and per-cell np.sort add unnecessary overhead compared to vectorized boundary detection."
+      },
+      "N": {
+        "clarity": 8,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "minor",
+        "efficiency": 7,
+        "major_defects": [],
+        "minor_defects": [
+          "Uses np.zeros instead of np.empty and builds pos with dtype=np.intp rather than np.int64."
+        ],
+        "numerics": 10,
+        "overall": 85,
+        "summary": "Correct implementation matching the RNG, cell ordering, and scattering specification. Minor inefficiency from np.zeros initialization and use of np.intp instead of np.int64 for intermediate position arrays."
+      },
+      "O": {
+        "clarity": 9,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "none",
+        "efficiency": 8,
+        "major_defects": [],
+        "minor_defects": [],
+        "numerics": 10,
+        "overall": 90,
+        "summary": "Clean and correct implementation with explicit int(B) and int(seed) conversions, exact cell ordering, single rng.choice per cell, and vectorized scattering."
+      },
+      "P": {
+        "clarity": 9,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "none",
+        "efficiency": 8,
+        "major_defects": [],
+        "minor_defects": [],
+        "numerics": 10,
+        "overall": 90,
+        "summary": "Clean and correct implementation matching all cell grouping, RNG seeding, draw, and column-scattering requirements."
+      },
+      "Q": {
+        "clarity": 10,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "none",
+        "efficiency": 8,
+        "major_defects": [],
+        "minor_defects": [],
+        "numerics": 10,
+        "overall": 92,
+        "summary": "Clean, well-documented, and completely correct implementation with accurate O(n log n + B n) time and O(B n) output memory explanation and explicit int(B)/int(seed) casting."
+      },
+      "R": {
+        "clarity": 6,
+        "confidence": 0.95,
+        "correctness": 6,
+        "defect_level": "major",
+        "efficiency": 6,
+        "major_defects": [
+          "Builds RNG with np.random.default_rng(np.uint64(seed)) instead of Generator(PCG64(int(seed))), violating the mandated RNG constructor and failing for negative or >64-bit seeds."
+        ],
+        "minor_defects": [
+          "Allocates and populates an unused structured array, creates redundant positions = np.arange(n)[order], and needlessly initializes out[:] = -1."
+        ],
+        "numerics": 6,
+        "overall": 55,
+        "summary": "Correctly groups and scatters cell draws, but violates the mandated Generator(PCG64(int(seed))) construction via default_rng(np.uint64(seed)) and includes dead structured-array allocation."
+      }
+    }
+  }
+}

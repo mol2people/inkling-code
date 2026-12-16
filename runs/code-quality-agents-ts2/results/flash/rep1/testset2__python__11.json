@@ -1,0 +1,353 @@
+{
+  "judge": "flash",
+  "model": "flash",
+  "question_key": "testset2/python/11",
+  "repeat": 1,
+  "timestamp_utc": "2026-12-16T00:00:30.494677+00:00",
+  "parse_try": 1,
+  "latency_s": 128.28,
+  "conversation_id": "b20f0f77-d885-431e-8fba-1eed11def580",
+  "parsed": {
+    "notes": "Reviewed all 18 candidates A-R on Python/NumPy Subspace REML. Top tier (Q, E, B, P, J, O, G, K, A, H) uses O(n r^2) forward-backward exponential recurrences in O(n r) memory without forming an n x n matrix. Middle tier (C, F, I) uses row-blocked O(n^2 r) evaluation that forms n x n matrices for n <= block size. Lower tier includes M (ill-conditioned tridiagonal OU precision solve failing 1e-10 tolerance near phi=1 and failing on tied dates), D (truncates dates to int64, O(n^2 r) loop), and N (forms three n x n matrices and truncates dates to int64). L and R have no submission.",
+    "ranking": [
+      [
+        "Q"
+      ],
+      [
+        "E"
+      ],
+      [
+        "B"
+      ],
+      [
+        "P"
+      ],
+      [
+        "J"
+      ],
+      [
+        "O"
+      ],
+      [
+        "G"
+      ],
+      [
+        "K"
+      ],
+      [
+        "A"
+      ],
+      [
+        "H"
+      ],
+      [
+        "C"
+      ],
+      [
+        "F"
+      ],
+      [
+        "I"
+      ],
+      [
+        "M"
+      ],
+      [
+        "D"
+      ],
+      [
+        "N"
+      ],
+      [
+        "L",
+        "R"
+      ]
+    ],
+    "samples": {
+      "A": {
+        "clarity": 7,
+        "confidence": 0.95,
+        "correctness": 9,
+        "defect_level": "minor",
+        "efficiency": 7,
+        "major_defects": [],
+        "minor_defects": [
+          "Calls np.exp inside Python loops over n instead of precomputing vectorized step decays",
+          "Manual Python-loop Cholesky and triangular solve instead of np.linalg.cholesky/solve",
+          "Rejects negative phi even if dates are integers",
+          "Omits explanation of complexity and numerical guarantee"
+        ],
+        "numerics": 9,
+        "overall": 81,
+        "summary": "Correct O(n r^2) forward-backward recurrence implementation in O(n r) memory that explicitly handles tied dates when phi=0, but has minor efficiency and idiomaticity warts from scalar np.exp and manual Cholesky loops."
+      },
+      "B": {
+        "clarity": 9,
+        "confidence": 0.95,
+        "correctness": 9,
+        "defect_level": "minor",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [
+          "Sets decay q=0 for all phi <= 0, which mishandles phi=0 with tied dates (0**0=1) and negative phi with integer dates",
+          "Docstring explains complexity but omits the numerical guarantee",
+          "Computes _k_times_q even when v1 or v2 is zero"
+        ],
+        "numerics": 10,
+        "overall": 90,
+        "summary": "Clean, fast O(n r^2) forward-backward recurrence with O(n r) memory and log1p(phi - 1) for accuracy near phi=1; only minor edge-case and documentation gaps."
+      },
+      "C": {
+        "clarity": 8,
+        "confidence": 0.95,
+        "correctness": 8,
+        "defect_level": "major",
+        "efficiency": 5,
+        "major_defects": [
+          "Row-blocking with block=512 forms n x n matrices D and W whenever n <= 512, violating the no n x n matrix requirement"
+        ],
+        "minor_defects": [
+          "O(n^2 r) runtime instead of exploiting the O(n r^2) exponential kernel recurrence",
+          "Evaluates qtKQ even when v1 or v2 is zero"
+        ],
+        "numerics": 10,
+        "overall": 62,
+        "summary": "Numerically accurate row-blocked kernel evaluation that keeps memory O(n) for n > 512, but forms n x n matrices for n <= 512 and runs in O(n^2 r) time."
+      },
+      "D": {
+        "clarity": 7,
+        "confidence": 0.95,
+        "correctness": 5,
+        "defect_level": "major",
+        "efficiency": 4,
+        "major_defects": [
+          "Casts dates to np.int64, silently truncating non-integer dates and violating double-precision real arithmetic"
+        ],
+        "minor_defects": [
+          "O(n^2 r) time complexity via an outer Python loop over all n rows"
+        ],
+        "numerics": 7,
+        "overall": 42,
+        "summary": "Row-wise evaluation avoids forming an n x n matrix, but truncating dates to int64 corrupts any real-valued dates and the O(n^2 r) loop is needlessly slow."
+      },
+      "E": {
+        "clarity": 9,
+        "confidence": 0.97,
+        "correctness": 10,
+        "defect_level": "none",
+        "efficiency": 10,
+        "major_defects": [],
+        "minor_defects": [
+          "Docstring states O(n r) memory and no n x n matrix, but omits an explicit numerical accuracy guarantee"
+        ],
+        "numerics": 10,
+        "overall": 93,
+        "summary": "Excellent, memory-minimal O(n r^2) forward-backward recurrence using disjoint past/present/future sums (avoiding +Q/-Q cancellation), vectorized step weights, and zero-variance skipping."
+      },
+      "F": {
+        "clarity": 7,
+        "confidence": 0.95,
+        "correctness": 8,
+        "defect_level": "major",
+        "efficiency": 5,
+        "major_defects": [
+          "Row-blocking with block=512 forms n x n matrices dd and K whenever n <= 512, violating the no n x n matrix requirement"
+        ],
+        "minor_defects": [
+          "O(n^2 r) runtime instead of O(n r^2) recurrence",
+          "Omits explanation of complexity and numerical guarantee"
+        ],
+        "numerics": 10,
+        "overall": 59,
+        "summary": "Numerically sound row-blocked implementation with zero-variance skipping, but forms n x n matrices for n <= 512, runs in O(n^2 r) time, and omits the requested explanation."
+      },
+      "G": {
+        "clarity": 8,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "minor",
+        "efficiency": 8,
+        "major_defects": [],
+        "minor_defects": [
+          "Loops over columns j in range(r) outside the length-n loops, increasing Python loop overhead by r x",
+          "Evaluates qtKq even when v1 or v2 is zero",
+          "Comments explain O(n) recurrence and no n x n matrix, but omit the numerical guarantee"
+        ],
+        "numerics": 9,
+        "overall": 85,
+        "summary": "Correct O(n r^2) forward-backward recurrence using only O(n) extra memory and vectorized step weights, with minor Python loop overhead from iterating columns outside the row sweep."
+      },
+      "H": {
+        "clarity": 7,
+        "confidence": 0.95,
+        "correctness": 9,
+        "defect_level": "minor",
+        "efficiency": 7,
+        "major_defects": [],
+        "minor_defects": [
+          "Adds Q[i] and immediately subtracts Q[i] in U[i] += acc - Q[i], introducing unnecessary floating-point rounding loss when |Q[i]| >> |acc - Q[i]|",
+          "Computes phi ** gap inside Python loops 2n times instead of vectorizing once over np.diff(dates)",
+          "Assumes n >= 1 (Q[0] raises IndexError if n == 0) and omits complexity/numerical explanation"
+        ],
+        "numerics": 8,
+        "overall": 79,
+        "summary": "Correct O(n r^2) forward-backward recurrence in O(n r) memory, slightly marred by scalar powers in Python loops, unnecessary add-then-subtract of Q[i], and missing explanation."
+      },
+      "I": {
+        "clarity": 6,
+        "confidence": 0.95,
+        "correctness": 8,
+        "defect_level": "major",
+        "efficiency": 4,
+        "major_defects": [
+          "Row-blocking with block=128 forms n x n matrices d and K whenever n <= 128, contradicting its docstring and violating the no n x n matrix constraint"
+        ],
+        "minor_defects": [
+          "O(n^2 r) runtime instead of O(n r^2) recurrence",
+          "Manual Python-loop Cholesky and forward solve instead of np.linalg.cholesky/solve"
+        ],
+        "numerics": 9,
+        "overall": 56,
+        "summary": "Accurate for small-block evaluation when n > 128, but violates the no n x n matrix constraint for n <= 128, runs in O(n^2 r) time, and uses manual Cholesky loops."
+      },
+      "J": {
+        "clarity": 9,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "minor",
+        "efficiency": 8,
+        "major_defects": [],
+        "minor_defects": [
+          "Computes phi ** gap[i] inside Python loops rather than precomputing vectorized powers",
+          "Docstring states O(n r) without noting the O(n r^2) matrix product Q.T @ C and omits the numerical error bound",
+          "Evaluates _qkq even when v1 or v2 is zero"
+        ],
+        "numerics": 9,
+        "overall": 88,
+        "summary": "Clean O(n r^2) disjoint lower/upper recurrence in O(n r) memory that carefully preserves precision on large integer dates by subtracting dates[0] before float64 conversion."
+      },
+      "K": {
+        "clarity": 7,
+        "confidence": 0.95,
+        "correctness": 9,
+        "defect_level": "minor",
+        "efficiency": 7,
+        "major_defects": [],
+        "minor_defects": [
+          "Uses np.log(phi) unconditionally, producing NaN on phi=0 with tied dates and RuntimeWarning on phi=0 with positive gaps (even if v=0)",
+          "Docstring incorrectly states the NLL equals -0.5 log det S - 0.5 z^T S^-1 z (wrong sign; code uses the correct positive sign)",
+          "Calls np.exp and np.outer inside Python loops over n instead of vectorized powers and Q.T @ U"
+        ],
+        "numerics": 8,
+        "overall": 82,
+        "summary": "Correct O(n r^2) disjoint past/present/future recurrence in O(n r) memory, with minor issues from np.log(phi) on phi=0, loop-level np.exp/np.outer calls, and a sign error in the docstring."
+      },
+      "L": {
+        "clarity": 0,
+        "confidence": 1.0,
+        "correctness": 0,
+        "defect_level": "critical",
+        "efficiency": 0,
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "numerics": 0,
+        "overall": 0,
+        "summary": "No submission."
+      },
+      "M": {
+        "clarity": 7,
+        "confidence": 0.95,
+        "correctness": 7,
+        "defect_level": "major",
+        "efficiency": 9,
+        "major_defects": [
+          "Inverting the tridiagonal OU precision matrix T = K^-1 via Thomas solve amplifies rounding errors by kappa(T) ~ 1/(1-phi)^2, violating the <= 1e-10 relative error requirement for phi close to 1 (e.g. phi >= 0.9999) and failing on tied dates (1 - a^2 = 0)",
+          "Docstring falsely claims ~1e-12 relative error against dense linear algebra across valid inputs"
+        ],
+        "minor_defects": [
+          "Computes _subspace_kernel_form even when v1 or v2 is zero"
+        ],
+        "numerics": 4,
+        "overall": 50,
+        "summary": "Clever O(n r^2) Thomas solve on the OU precision matrix avoids n x n storage, but is numerically ill-conditioned when phi is near 1 (exceeding the 1e-10 error bound) and breaks on tied dates."
+      },
+      "N": {
+        "clarity": 5,
+        "confidence": 0.98,
+        "correctness": 3,
+        "defect_level": "major",
+        "efficiency": 2,
+        "major_defects": [
+          "Explicitly forms three n x n matrices (diff, K1, K2), directly violating the linear-memory / no n x n matrix constraint",
+          "Casts dates to np.int64, silently corrupting floating-point dates"
+        ],
+        "minor_defects": [
+          "Catches broad Exception and omits complexity/numerical explanation"
+        ],
+        "numerics": 6,
+        "overall": 25,
+        "summary": "Violates the explicit no n x n matrix constraint by forming dense n x n kernels and corrupts non-integer dates by casting dates to int64."
+      },
+      "O": {
+        "clarity": 8,
+        "confidence": 0.95,
+        "correctness": 9,
+        "defect_level": "minor",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [
+          "Branches phi == 0.0 to zero off-diagonal decays, which would mishandle tied dates (0**0=1), and uses np.log(phi) which fails for negative phi",
+          "Omits the requested explanation of complexity and numerical guarantee"
+        ],
+        "numerics": 9,
+        "overall": 87,
+        "summary": "Concise, fast O(n r^2) forward-backward recurrence in O(n r) memory with vectorized decay factors and zero-variance skipping, lacking only an explanation and tied-date handling at phi=0."
+      },
+      "P": {
+        "clarity": 8,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "minor",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [
+          "Runs recurrence even when v1 or v2 is zero",
+          "Inline comment notes O(n r) recurrence, but omits numerical guarantee explanation"
+        ],
+        "numerics": 10,
+        "overall": 89,
+        "summary": "Clean, accurate O(n r^2) disjoint forward/backward recurrence in O(n r) memory using vectorized np.power(phi, gap) and avoiding +Q/-Q cancellation."
+      },
+      "Q": {
+        "clarity": 10,
+        "confidence": 0.97,
+        "correctness": 10,
+        "defect_level": "none",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [
+          "Evaluates _quad_kernel even when v1 or v2 is zero"
+        ],
+        "numerics": 10,
+        "overall": 94,
+        "summary": "Complete, numerically accurate O(n r^2) forward-backward recurrence in O(n r) memory with vectorized powers, thorough finiteness/SPD checks, and concise comments giving both complexity and O(n*eps) accuracy guarantees."
+      },
+      "R": {
+        "clarity": 0,
+        "confidence": 1.0,
+        "correctness": 0,
+        "defect_level": "critical",
+        "efficiency": 0,
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "numerics": 0,
+        "overall": 0,
+        "summary": "No submission."
+      }
+    }
+  }
+}

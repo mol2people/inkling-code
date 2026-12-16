@@ -1,0 +1,321 @@
+{
+  "judge": "flash",
+  "model": "flash",
+  "question_key": "testset2/python/05",
+  "repeat": 2,
+  "timestamp_utc": "2026-12-16T00:03:52.207759+00:00",
+  "parse_try": 1,
+  "latency_s": 116.77,
+  "conversation_id": "cf4fb364-1801-4b66-a4fe-3b274f80cea0",
+  "parsed": {
+    "notes": "All 18 submissions implement the Bartlett spectrum formula and avoid n-by-n allocation. Samples C, I, F, N, A, B, M, Q, R use vectorized lag lookup via searchsorted (or bounded dense table in R) and vectorized trig evaluation; L, J, K, P, E, H, O, G use O(n*L) Python dict-lookup loops for lag pairs; D has major defects due to missing ndarray/float64 coercion and scalar searchsorted inside an O(n*L) Python loop.",
+    "ranking": [
+      [
+        "C"
+      ],
+      [
+        "I"
+      ],
+      [
+        "F",
+        "N"
+      ],
+      [
+        "A"
+      ],
+      [
+        "B",
+        "M"
+      ],
+      [
+        "Q"
+      ],
+      [
+        "R"
+      ],
+      [
+        "L",
+        "J"
+      ],
+      [
+        "K"
+      ],
+      [
+        "P"
+      ],
+      [
+        "E"
+      ],
+      [
+        "H",
+        "O"
+      ],
+      [
+        "G"
+      ],
+      [
+        "D"
+      ]
+    ],
+    "samples": {
+      "A": {
+        "clarity": 8,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "minor",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [
+          "Docstring states O(n L + m L) work for searchsorted instead of O(n L log n + m L).",
+          "Redundant j < n check after np.clip(j, 0, n - 1), and no guard if max_lag < -1."
+        ],
+        "numerics": 10,
+        "overall": 90,
+        "summary": "Correct, fast vectorized searchsorted implementation in float64 with no n-by-n allocation, marred only by a slight Big-O understatement in the docstring."
+      },
+      "B": {
+        "clarity": 8,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "minor",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [
+          "No docstring or brief explanation of complexity/numerical guarantees."
+        ],
+        "numerics": 10,
+        "overall": 89,
+        "summary": "Clean, accurate, and fast vectorized searchsorted implementation in double precision without n-by-n allocation, missing only the requested brief explanation."
+      },
+      "C": {
+        "clarity": 10,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "none",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [],
+        "numerics": 10,
+        "overall": 95,
+        "summary": "Exact, fully vectorized float64 searchsorted implementation handling all edge cases with an accurate, concise complexity and contract docstring."
+      },
+      "D": {
+        "clarity": 6,
+        "confidence": 0.95,
+        "correctness": 5,
+        "defect_level": "major",
+        "efficiency": 2,
+        "major_defects": [
+          "Does not convert e or dates to float64/ndarray: raises TypeError on list e and violates float64 precision (and output dtype for n=1) on float32/int inputs.",
+          "Calls scalar np.searchsorted(dates, target) inside an O(n*L) Python loop, degrading to O(L*n^2) if dates is a Python list and performing very slowly on arrays."
+        ],
+        "minor_defects": [
+          "Uses a pure-Python loop over freqs rather than vectorized NumPy operations.",
+          "No guard if max_lag < -1 and omits complexity/numerical explanation."
+        ],
+        "numerics": 4,
+        "overall": 42,
+        "summary": "Implements the right mathematical formula but fails to coerce inputs to float64 arrays and runs scalar searchsorted in an O(n*L) Python loop."
+      },
+      "E": {
+        "clarity": 8,
+        "confidence": 0.92,
+        "correctness": 9,
+        "defect_level": "minor",
+        "efficiency": 6,
+        "major_defects": [],
+        "minor_defects": [
+          "Pure-Python O(n*L) loop appending products to a list and calling np.mean per lag instead of vectorized searchsorted.",
+          "freqs[:, None] fails for 0D or 2D freqs; no guard if max_lag < 0; omits complexity/numerical explanation."
+        ],
+        "numerics": 10,
+        "overall": 78,
+        "summary": "Mathematically correct double-precision implementation using a dict lookup, though slower due to the Python n*L pair-collection loop and missing complexity explanation."
+      },
+      "F": {
+        "clarity": 9,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "none",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [],
+        "numerics": 10,
+        "overall": 93,
+        "summary": "Clean, accurate vectorized searchsorted implementation in float64 covering all edge cases with a clear docstring explaining the algorithm and O(n) per-lag memory."
+      },
+      "G": {
+        "clarity": 6,
+        "confidence": 0.92,
+        "correctness": 10,
+        "defect_level": "minor",
+        "efficiency": 5,
+        "major_defects": [],
+        "minor_defects": [
+          "Pure-Python O(n*L) loop performing NumPy-scalar dict lookups and additions rather than vectorized searchsorted.",
+          "Docstring contains garbled/inaccurate phrasing ('g0 is returned second term outside the lag loop... cosine is evaluated out-of-loop')."
+        ],
+        "numerics": 10,
+        "overall": 74,
+        "summary": "Produces correct float64 results without n-by-n allocation, but uses slow NumPy-scalar dict lookups in an O(n*L) Python loop and has a garbled docstring."
+      },
+      "H": {
+        "clarity": 7,
+        "confidence": 0.92,
+        "correctness": 9,
+        "defect_level": "minor",
+        "efficiency": 5,
+        "major_defects": [],
+        "minor_defects": [
+          "Pure-Python O(n*L) loop performing NumPy int64-scalar dict lookups and additions instead of vectorized searchsorted.",
+          "np.outer flattens freqs inconsistently with full_like on n=0/1 for non-1D freqs; no guard for max_lag < -1; omits complexity/numerical explanation."
+        ],
+        "numerics": 10,
+        "overall": 76,
+        "summary": "Accurate float64 Bartlett spectrum implementation, slowed by NumPy-scalar dict operations inside an O(n*L) Python loop and lacking a complexity/numerical explanation."
+      },
+      "I": {
+        "clarity": 9,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "none",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [],
+        "numerics": 10,
+        "overall": 94,
+        "summary": "Exact, fully vectorized searchsorted solution in float64 that preserves inputs, handles n=0/1 and L<=0 cleanly, and clearly documents memory and algorithmic bounds."
+      },
+      "J": {
+        "clarity": 8,
+        "confidence": 0.92,
+        "correctness": 10,
+        "defect_level": "minor",
+        "efficiency": 7,
+        "major_defects": [],
+        "minor_defects": [
+          "Uses an O(n*L) Python dict-lookup loop for lag pairs instead of vectorized searchsorted.",
+          "Omits complexity/numerical guarantee explanation; Neumaier compensation can yield NaN if summing infinite values."
+        ],
+        "numerics": 10,
+        "overall": 83,
+        "summary": "Mathematically sound and numerically careful (using math.fsum and Neumaier compensated summation), though slower than vectorized searchsorted due to its Python O(n*L) loop."
+      },
+      "K": {
+        "clarity": 8,
+        "confidence": 0.92,
+        "correctness": 10,
+        "defect_level": "minor",
+        "efficiency": 6,
+        "major_defects": [],
+        "minor_defects": [
+          "Uses an O(n*L) Python loop calling int(days[i]) repeatedly instead of vectorized searchsorted.",
+          "Docstring states O(n*L + n) complexity without mentioning the O(m*L) frequency-evaluation term."
+        ],
+        "numerics": 10,
+        "overall": 81,
+        "summary": "Correct float64 implementation preserving input shapes and avoiding n-by-n allocation, with minor overhead from repeated int() conversions in the O(n*L) Python loop."
+      },
+      "L": {
+        "clarity": 9,
+        "confidence": 0.92,
+        "correctness": 10,
+        "defect_level": "minor",
+        "efficiency": 7,
+        "major_defects": [],
+        "minor_defects": [
+          "Uses an O(n*L) Python dict-lookup loop for lag pairs instead of vectorized searchsorted."
+        ],
+        "numerics": 10,
+        "overall": 83,
+        "summary": "Clean, well-documented float64 solution using Python-int dict lookups and O(n+F) memory, slightly slower than vectorized searchsorted due to the O(n*L) Python loop."
+      },
+      "M": {
+        "clarity": 8,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "minor",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [
+          "Omits docstring/explanation of complexity or numerical guarantees."
+        ],
+        "numerics": 10,
+        "overall": 89,
+        "summary": "Fast, vectorized searchsorted solution in float64 with range reduction mod 1 before 2*pi multiplication, missing only the brief explanatory text."
+      },
+      "N": {
+        "clarity": 9,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "none",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [],
+        "numerics": 10,
+        "overall": 93,
+        "summary": "Clean, vectorized searchsorted implementation in float64 that also avoids allocating an m-by-L cosine matrix (O(n+m) memory) and documents its complexity concisely."
+      },
+      "O": {
+        "clarity": 7,
+        "confidence": 0.92,
+        "correctness": 10,
+        "defect_level": "minor",
+        "efficiency": 5,
+        "major_defects": [],
+        "minor_defects": [
+          "Pure-Python O(n*L) loop using NumPy-scalar dict keys and additions instead of vectorized searchsorted.",
+          "Docstring does not explain complexity or numerical guarantees."
+        ],
+        "numerics": 10,
+        "overall": 76,
+        "summary": "Correct double-precision implementation handling edge cases cleanly, but incurs avoidable overhead from NumPy-scalar dict lookups inside an O(n*L) Python loop."
+      },
+      "P": {
+        "clarity": 8,
+        "confidence": 0.92,
+        "correctness": 10,
+        "defect_level": "minor",
+        "efficiency": 6,
+        "major_defects": [],
+        "minor_defects": [
+          "Pure-Python O(n*L) loop calling int(dates[i]) repeatedly instead of vectorized searchsorted; constructs date_to_idx even when max_lag <= 0.",
+          "Docstring omits complexity/numerical guarantee explanation."
+        ],
+        "numerics": 10,
+        "overall": 79,
+        "summary": "Correct float64 implementation that preserves arbitrary freqs shapes, though slower due to repeated int() casts in an O(n*L) Python loop and missing complexity explanation."
+      },
+      "Q": {
+        "clarity": 8,
+        "confidence": 0.94,
+        "correctness": 9,
+        "defect_level": "minor",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [
+          "Allocates np.zeros(L+1) before checking L==0 (crashes if max_lag < -1), and len(freqs) fails on 0D scalar freqs.",
+          "Omits docstring/explanation of complexity and numerical guarantees."
+        ],
+        "numerics": 10,
+        "overall": 86,
+        "summary": "Correct and fast vectorized searchsorted implementation in float64, with minor edge-case ordering/0D-freq warts and no explanatory docstring."
+      },
+      "R": {
+        "clarity": 7,
+        "confidence": 0.94,
+        "correctness": 9,
+        "defect_level": "minor",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [
+          "Docstring inaccurately claims memory is linear in n and O(L*n + |f|*L) time, whereas the dense lookup table uses O(span) memory (up to 32 MB for small n) and large spans fall back to O(L*n*log n).",
+          "Repeats dates.astype(np.int64) inside the lag loop, and axis-0 block slicing breaks if freqs is >=2D."
+        ],
+        "numerics": 10,
+        "overall": 85,
+        "summary": "Fast vectorized implementation combining a dense day lookup table, searchsorted fallback, and blocked cosine evaluation, though its docstring overstates O(n) memory and O(Ln) time bounds."
+      }
+    }
+  }
+}

@@ -1,0 +1,325 @@
+{
+  "judge": "flash",
+  "model": "flash",
+  "question_key": "testset2/python/07",
+  "repeat": 2,
+  "timestamp_utc": "2026-12-16T00:03:17.675103+00:00",
+  "parse_try": 1,
+  "latency_s": 82.24,
+  "conversation_id": "a1d5127f-9acc-4166-a93b-35e6391739e1",
+  "parsed": {
+    "notes": "Evaluated 18 submissions (A-R) for window_starts(days). Key differentiators: integer overflow safety on narrow dtypes (e.g., int16/uint8), avoiding precision loss through float64, handling negative days properly without bad sentinels, avoiding O(n^2) list conversions in np.searchsorted, and minimizing redundant binary searches via chained vectorized searchsorted passes and binary-search greedy jumping.",
+    "ranking": [
+      [
+        "E"
+      ],
+      [
+        "G"
+      ],
+      [
+        "P"
+      ],
+      [
+        "F"
+      ],
+      [
+        "D"
+      ],
+      [
+        "M",
+        "N",
+        "R"
+      ],
+      [
+        "I",
+        "J"
+      ],
+      [
+        "B",
+        "C"
+      ],
+      [
+        "K"
+      ],
+      [
+        "L"
+      ],
+      [
+        "Q"
+      ],
+      [
+        "H"
+      ],
+      [
+        "O"
+      ],
+      [
+        "A"
+      ]
+    ],
+    "samples": {
+      "A": {
+        "clarity": 0,
+        "confidence": 1.0,
+        "correctness": 0,
+        "defect_level": "critical",
+        "efficiency": 0,
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "numerics": 0,
+        "overall": 0,
+        "summary": "No submission."
+      },
+      "B": {
+        "clarity": 8,
+        "confidence": 0.95,
+        "correctness": 8,
+        "defect_level": "minor",
+        "efficiency": 8,
+        "major_defects": [],
+        "minor_defects": [
+          "Does not cast to int64, risking integer overflow/wraparound on narrow integer dtypes (e.g., int16, uint8) when adding 180 or 30*(b+1)",
+          "Performs 13 vectorized searchsorted passes instead of chaining 6 boundary passes"
+        ],
+        "numerics": 7,
+        "overall": 83,
+        "summary": "Vectorized binary-search implementation that is clean and accurate for standard 64-bit integer inputs. However, keeping narrow input dtypes risks overflow on offset arithmetic and it performs redundant searchsorted passes."
+      },
+      "C": {
+        "clarity": 8,
+        "confidence": 0.95,
+        "correctness": 8,
+        "defect_level": "minor",
+        "efficiency": 8,
+        "major_defects": [],
+        "minor_defects": [
+          "Does not cast to int64, risking integer overflow/wraparound on narrow integer dtypes when computing offsets",
+          "Performs 14 vectorized searchsorted passes instead of chaining 6 boundary passes"
+        ],
+        "numerics": 7,
+        "overall": 83,
+        "summary": "Vectorized binary-search solution that computes block and total counts cleanly and filters valid starts greedily. Lacks an int64 upcast (risking overflow on narrow dtypes) and performs 14 searchsorted calls instead of 6."
+      },
+      "D": {
+        "clarity": 9,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "none",
+        "efficiency": 7,
+        "major_defects": [],
+        "minor_defects": [
+          "Scalar Python loop re-searches both block endpoints independently (12 searches per qualifying candidate) rather than chaining or vectorizing"
+        ],
+        "numerics": 10,
+        "overall": 88,
+        "summary": "Exact O(n log n) scalar loop using Python int arithmetic for offsets (avoiding narrow-dtype overflow), reusing index i for the window start, and short-circuiting early. Slightly slower than vectorized solutions due to per-candidate Python loops and unchained block searches."
+      },
+      "E": {
+        "clarity": 10,
+        "confidence": 0.98,
+        "correctness": 10,
+        "defect_level": "none",
+        "efficiency": 10,
+        "major_defects": [],
+        "minor_defects": [],
+        "numerics": 10,
+        "overall": 96,
+        "summary": "Optimal vectorized O(n log n) solution: upcasts to int64, chains exactly 6 vectorized searchsorted passes reusing prior boundaries and the final bound for the 90-day check, and uses binary search to jump directly to the next qualifying start. Clean, concise, and free of edge-case bugs."
+      },
+      "F": {
+        "clarity": 8,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "none",
+        "efficiency": 8,
+        "major_defects": [],
+        "minor_defects": [
+          "Unconditionally copies already-int64 arrays via .astype(np.int64) and allocates a 7*n boundary/index matrix instead of 6 chained 1D passes"
+        ],
+        "numerics": 9,
+        "overall": 89,
+        "summary": "Concise 2D-broadcasted vectorized solution that computes all 7 block edges in one searchsorted call and checks differences cleanly. Uses 7x working memory and an unconditional copy even on int64 inputs."
+      },
+      "G": {
+        "clarity": 9,
+        "confidence": 0.97,
+        "correctness": 10,
+        "defect_level": "minor",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [
+          "Docstring inaccurately describes the greedy selection loop as 'one O(1) scan' when it takes O(k log n) time for k accepted starts",
+          "Allocates np.arange(n, dtype=np.int64) twice"
+        ],
+        "numerics": 10,
+        "overall": 93,
+        "summary": "Very strong vectorized solution chaining 6 searchsorted passes in int64 and jumping greedily via binary search over qualifying indices. Accurate across all edge cases, with only a minor complexity-wording inaccuracy in the docstring."
+      },
+      "H": {
+        "clarity": 7,
+        "confidence": 0.95,
+        "correctness": 7,
+        "defect_level": "minor",
+        "efficiency": 6,
+        "major_defects": [],
+        "minor_defects": [
+          "Gratuitously converts integer days to float64 and calls np.rint before casting to int64, losing precision for integers > 2^53",
+          "Performs redundant searchsorted calls for s and both block endpoints in a scalar Python loop"
+        ],
+        "numerics": 5,
+        "overall": 72,
+        "summary": "Scalar binary-search implementation that handles standard small day integers correctly, but unnecessarily passes integer inputs through float64 and np.rint, corrupting large 64-bit integers. Also performs redundant binary searches inside a Python loop."
+      },
+      "I": {
+        "clarity": 9,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "none",
+        "efficiency": 7,
+        "major_defects": [],
+        "minor_defects": [
+          "Calls .astype(np.int64) unconditionally on integer arrays (copying even if already int64) and redundantly re-searches s and both endpoints of each block in a scalar loop"
+        ],
+        "numerics": 9,
+        "overall": 86,
+        "summary": "Correct scalar binary-search solution with safe int64 conversion and clear docstring. Pays unnecessary copy and Python-loop searchsorted overhead compared to chained or vectorized approaches."
+      },
+      "J": {
+        "clarity": 9,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "minor",
+        "efficiency": 7,
+        "major_defects": [],
+        "minor_defects": [
+          "Calls np.unique needlessly on an input already guaranteed to be sorted and distinct",
+          "Performs 13 vectorized searchsorted passes instead of chaining 6 passes"
+        ],
+        "numerics": 9,
+        "overall": 86,
+        "summary": "Clean vectorized solution in int64 with an accurate docstring, marred slightly by a redundant np.unique sort/deduplication pass and 13 instead of 6 searchsorted calls."
+      },
+      "K": {
+        "clarity": 8,
+        "confidence": 0.95,
+        "correctness": 9,
+        "defect_level": "minor",
+        "efficiency": 6,
+        "major_defects": [],
+        "minor_defects": [
+          "Checks the 180-day spacing constraint last instead of first, performing up to 13 searchsorted calls on candidates that cannot be accepted",
+          "Docstring claims O(1) extra working space, which does not hold when np.asarray(..., dtype=np.int64) converts non-int64 or list inputs"
+        ],
+        "numerics": 9,
+        "overall": 82,
+        "summary": "Produces exact results in int64 while reusing index i for the window start, but wastes binary searches by checking the 180-day greedy spacing condition after evaluating all window and block counts."
+      },
+      "L": {
+        "clarity": 8,
+        "confidence": 0.95,
+        "correctness": 8,
+        "defect_level": "minor",
+        "efficiency": 6,
+        "major_defects": [],
+        "minor_defects": [
+          "Does not cast input to int64 or scalar s to Python int before offset arithmetic, risking overflow on narrow integer dtypes",
+          "Redundantly re-searches s and both block endpoints in a scalar Python loop"
+        ],
+        "numerics": 7,
+        "overall": 80,
+        "summary": "Correct on standard int64 and list inputs with early short-circuiting, but omits int64/int conversion prior to offset arithmetic (risking narrow-dtype overflow) and repeats redundant scalar binary searches."
+      },
+      "M": {
+        "clarity": 9,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "none",
+        "efficiency": 7,
+        "major_defects": [],
+        "minor_defects": [
+          "Scalar Python loop redundantly re-searches s and both block endpoints instead of using index i and chaining block bounds"
+        ],
+        "numerics": 10,
+        "overall": 87,
+        "summary": "Clean, exact scalar binary-search implementation with int64 casting, Python int conversions, early greedy spacing check, and an accurate docstring. Less efficient than vectorized or chained-search approaches."
+      },
+      "N": {
+        "clarity": 8,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "none",
+        "efficiency": 7,
+        "major_defects": [],
+        "minor_defects": [
+          "Scalar Python loop searches both block endpoints independently (12 searches per qualifying candidate) rather than chaining or vectorizing"
+        ],
+        "numerics": 10,
+        "overall": 87,
+        "summary": "Clean, exact scalar binary-search implementation that avoids extra int64 array copies, converts each element to Python int before arithmetic, and reuses index i for the window start."
+      },
+      "O": {
+        "clarity": 6,
+        "confidence": 0.97,
+        "correctness": 4,
+        "defect_level": "major",
+        "efficiency": 3,
+        "major_defects": [
+          "Initializes last_accepted = -200 and skips candidates with s < last_accepted + 180 for i > 0, wrongly skipping negative days < -20 even when no start has been accepted yet",
+          "Never converts days to a NumPy array, causing every np.searchsorted(days, ...) call on a Python list input to convert the list in O(n) time (O(n^2) total complexity)"
+        ],
+        "minor_defects": [
+          "Returns numpy scalars instead of Python ints when days is an ndarray, and lacks int64 upcasting"
+        ],
+        "numerics": 6,
+        "overall": 40,
+        "summary": "Contains a major correctness bug for negative day inputs due to the -200 sentinel and degrades to O(n^2) time on Python list inputs because days is never converted with np.asarray."
+      },
+      "P": {
+        "clarity": 9,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "none",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [
+          "Allocates a 7*n boundary/index matrix and searches edges[:, 0] == days redundantly instead of using 6 chained 1D passes"
+        ],
+        "numerics": 9,
+        "overall": 91,
+        "summary": "Very clean and concise vectorized implementation using a single 2D searchsorted call over int64 block edges with zero-copy asarray when already int64. Slightly higher memory footprint (7n) than 1D chained passes."
+      },
+      "Q": {
+        "clarity": 8,
+        "confidence": 0.95,
+        "correctness": 9,
+        "defect_level": "minor",
+        "efficiency": 5,
+        "major_defects": [],
+        "minor_defects": [
+          "Checks s >= last_start + 180 after evaluating all window and block searchsorted counts, wasting up to 14 binary searches per skipped candidate",
+          "Uses -np.inf float sentinel and last_start + 180 addition (which mixes float/int64 types and could overflow near int64 max)",
+          "Redundantly re-searches s and both endpoints of each block"
+        ],
+        "numerics": 8,
+        "overall": 79,
+        "summary": "Correct on typical int64 inputs, but checks the greedy spacing constraint only after running all binary searches, uses an awkward -np.inf sentinel with addition, and performs redundant scalar searches."
+      },
+      "R": {
+        "clarity": 9,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "none",
+        "efficiency": 7,
+        "major_defects": [],
+        "minor_defects": [
+          "Scalar Python loop redundantly re-searches s and both block endpoints instead of using index i and chaining block bounds"
+        ],
+        "numerics": 10,
+        "overall": 87,
+        "summary": "Clean, exact scalar binary-search implementation with int64 casting, Python int conversions, early greedy spacing check, and an accurate complexity note. Less efficient than vectorized or chained-search approaches."
+      }
+    }
+  }
+}

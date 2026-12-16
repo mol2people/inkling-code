@@ -1,0 +1,309 @@
+{
+  "judge": "flash",
+  "model": "flash",
+  "question_key": "testset2/python/08",
+  "repeat": 1,
+  "timestamp_utc": "2026-12-15T23:59:47.643233+00:00",
+  "parse_try": 1,
+  "latency_s": 85.42,
+  "conversation_id": "119d9dd2-3a79-43d6-a062-726ec0e244eb",
+  "parsed": {
+    "notes": "15 of 18 submissions (E, F, B, R, C, P, D, L, Q, I, H, K, A, J, M) implement BH and Holm p-value adjustments correctly in float64 with proper non-finite, clipping, tie, empty/all-NaN, 0-D, and non-contiguous handling. Sample O fails to map sorted adjustments back to original positions; Sample N fails on 0-D/2D+ indexing, lacks a float64 cast, and uses an O(m^2) Python loop; Sample G has no submission.",
+    "ranking": [
+      [
+        "E"
+      ],
+      [
+        "F"
+      ],
+      [
+        "B",
+        "R"
+      ],
+      [
+        "C",
+        "P"
+      ],
+      [
+        "D",
+        "L",
+        "Q"
+      ],
+      [
+        "I"
+      ],
+      [
+        "H",
+        "K"
+      ],
+      [
+        "A"
+      ],
+      [
+        "J"
+      ],
+      [
+        "M"
+      ],
+      [
+        "O"
+      ],
+      [
+        "N"
+      ],
+      [
+        "G"
+      ]
+    ],
+    "samples": {
+      "A": {
+        "clarity": 9,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "minor",
+        "efficiency": 8,
+        "major_defects": [],
+        "minor_defects": [
+          "Redundant np.unique re-sort and np.repeat for ties already preserved by monotonic suffix-min/prefix-max"
+        ],
+        "numerics": 10,
+        "overall": 87,
+        "summary": "Correct vectorized float64 implementation covering all edge cases and non-contiguous inputs with an accurate three-sentence complexity note. Uses a redundant np.unique sort and np.repeat pass to enforce tie equality already guaranteed by IEEE-754 monotonic suffix-min and prefix-max."
+      },
+      "B": {
+        "clarity": 9,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "none",
+        "efficiency": 10,
+        "major_defects": [],
+        "minor_defects": [],
+        "numerics": 10,
+        "overall": 93,
+        "summary": "Clean, concise, and fully correct O(m log m) vectorized float64 implementation with a clear specification docstring. Handles non-finite values, clipping, ties, empty/all-NaN, 0-D, and non-contiguous inputs accurately."
+      },
+      "C": {
+        "clarity": 9,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "minor",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [
+          "Computes explicit inverse permutation array instead of direct scatter"
+        ],
+        "numerics": 10,
+        "overall": 92,
+        "summary": "Correct and concise O(m log m) vectorized float64 implementation handling all edge cases and non-contiguous inputs. Slightly extra allocation from building an explicit inverse permutation array rather than direct scatter indexing."
+      },
+      "D": {
+        "clarity": 9,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "minor",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [
+          "Redundant C_CONTIGUOUS check before reshape/ravel"
+        ],
+        "numerics": 10,
+        "overall": 91,
+        "summary": "Correct O(m log m) vectorized float64 implementation with a clear docstring covering specification and complexity. Contains a redundant C_CONTIGUOUS check before calling reshape/ravel."
+      },
+      "E": {
+        "clarity": 10,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "none",
+        "efficiency": 10,
+        "major_defects": [],
+        "minor_defects": [],
+        "numerics": 10,
+        "overall": 95,
+        "summary": "Cleanest implementation: fully vectorized O(m log m) float64 arithmetic with in-place capping, direct scatter, and an accurate three-sentence explanation of complexity, precision, ties, and non-contiguous support. Handles all edge cases cleanly without redundant copies or allocations."
+      },
+      "F": {
+        "clarity": 10,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "none",
+        "efficiency": 10,
+        "major_defects": [],
+        "minor_defects": [],
+        "numerics": 10,
+        "overall": 94,
+        "summary": "Clean, accurate O(m log m) vectorized float64 implementation with a concise docstring covering complexity and edge cases. Uses explicit C-order ravel views/copies so non-contiguous, 0-D, and empty inputs work seamlessly."
+      },
+      "G": {
+        "clarity": 0,
+        "confidence": 1.0,
+        "correctness": 0,
+        "defect_level": "critical",
+        "efficiency": 0,
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "numerics": 0,
+        "overall": 0,
+        "summary": "No submission."
+      },
+      "H": {
+        "clarity": 8,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "minor",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [
+          "Rank vector r uses int64 rather than explicit float64; lacks docstring and uses terse single-letter names"
+        ],
+        "numerics": 10,
+        "overall": 88,
+        "summary": "Correct and compact O(m log m) vectorized implementation handling all edge cases and non-contiguous inputs. Lacks a docstring, uses terse single-letter variable names, and leaves the rank vector as int64 before promotion."
+      },
+      "I": {
+        "clarity": 9,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "minor",
+        "efficiency": 8,
+        "major_defects": [],
+        "minor_defects": [
+          "Rank vectors use int64; computes explicit inverse permutation array instead of direct scatter"
+        ],
+        "numerics": 10,
+        "overall": 89,
+        "summary": "Correct O(m log m) vectorized implementation with a short docstring and clean handling of all edge cases. Builds an explicit inverse permutation array and leaves rank arrays as int64 prior to promotion."
+      },
+      "J": {
+        "clarity": 8,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "minor",
+        "efficiency": 8,
+        "major_defects": [],
+        "minor_defects": [
+          "Allocates full NaN output arrays twice when m > 0"
+        ],
+        "numerics": 10,
+        "overall": 86,
+        "summary": "Correct O(m log m) vectorized float64 implementation covering all edge cases and non-contiguous inputs. Wastes memory by allocating full NaN output arrays upfront and again before reshaping when m > 0, and lacks a docstring."
+      },
+      "K": {
+        "clarity": 8,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "minor",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [
+          "Unconditional np.array copy of p even when already contiguous float64"
+        ],
+        "numerics": 10,
+        "overall": 88,
+        "summary": "Correct O(m log m) vectorized float64 implementation handling all edge cases and non-contiguous inputs. Performs an unconditional np.array copy of the input and lacks a docstring."
+      },
+      "L": {
+        "clarity": 9,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "minor",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [
+          "Calls flat[finite] instead of reusing idx; uses float stop in np.arange(0.0, m)"
+        ],
+        "numerics": 10,
+        "overall": 91,
+        "summary": "Correct O(m log m) vectorized float64 implementation with a concise docstring covering complexity and precision. Minor warts include indexing flat[finite] after computing idx and passing a float stop to np.arange."
+      },
+      "M": {
+        "clarity": 8,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "minor",
+        "efficiency": 7,
+        "major_defects": [],
+        "minor_defects": [
+          "Copies input twice (asarray then array(..., copy=True)) and allocates full NaN output arrays twice when m > 0"
+        ],
+        "numerics": 10,
+        "overall": 85,
+        "summary": "Correct O(m log m) vectorized float64 implementation handling all edge cases and non-contiguous inputs. Redundantly copies the input twice and allocates full NaN output arrays twice when m > 0, with no docstring."
+      },
+      "N": {
+        "clarity": 4,
+        "confidence": 0.98,
+        "correctness": 2,
+        "defect_level": "critical",
+        "efficiency": 2,
+        "major_defects": [
+          "Uses np.where(finite_mask)[0], producing wrong outputs on 2D+ arrays and crashing on 0-D scalar inputs",
+          "Does not cast input to float64 (uses np.asanyarray)",
+          "O(m^2) Python loop for Holm adjustment and O(m) Python loops for BH and scatter"
+        ],
+        "minor_defects": [],
+        "numerics": 4,
+        "overall": 25,
+        "summary": "Severely flawed: np.where(...)[0] breaks 2D+ indexing and crashes on 0-D inputs, input is not cast to float64, and Holm adjustment uses an O(m^2) Python loop."
+      },
+      "O": {
+        "clarity": 6,
+        "confidence": 0.98,
+        "correctness": 3,
+        "defect_level": "major",
+        "efficiency": 8,
+        "major_defects": [
+          "Sorts finite p-values in-place without mapping adjusted values back to original positions"
+        ],
+        "minor_defects": [],
+        "numerics": 7,
+        "overall": 40,
+        "summary": "Sorts finite values in-place with pf.sort() and writes adjusted values back in sorted order rather than original positions. Fails on any non-sorted input."
+      },
+      "P": {
+        "clarity": 9,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "minor",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [
+          "Calls np.isfinite twice (on p and on flat)"
+        ],
+        "numerics": 10,
+        "overall": 92,
+        "summary": "Clean and correct O(m log m) vectorized float64 implementation handling all edge cases and non-contiguous inputs. Minor redundancies include calling np.isfinite twice and omitting a docstring."
+      },
+      "Q": {
+        "clarity": 9,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "minor",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [
+          "Rank vector r uses int64 rather than explicit float64"
+        ],
+        "numerics": 10,
+        "overall": 91,
+        "summary": "Correct O(m log m) vectorized implementation with an accurate specification docstring covering all edge cases and non-contiguous inputs. Leaves the rank vector r as int64 prior to arithmetic promotion."
+      },
+      "R": {
+        "clarity": 10,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "minor",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [
+          "Docstring says 'fancy indexing' where boolean mask indexing is used"
+        ],
+        "numerics": 10,
+        "overall": 93,
+        "summary": "Very clean, well-documented O(m log m) vectorized float64 implementation handling all edge cases and non-contiguous inputs. Minor docstring wording nit referring to boolean mask indexing as fancy indexing."
+      }
+    }
+  }
+}

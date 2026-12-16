@@ -92,3 +92,62 @@ qwen38 OOMs at 12 G (needs 14.3 GB with reserves) and cannot reach 65k context
 at 15 G; 57,329 is ample for this benchmark. Its UD-IQ3_XXS quant matches the
 ud-14g Inkling arms' quant family — clean same-quant base-model comparison.
 Runs in runs/qwen-smoke-*/.
+
+## 2026-12-16: remaining TUD:AI chat models
+
+**Kimi unavailable.** TUD:AI `/v1/models`, the docs model list, and the status
+page exposed no Kimi/Moonshot model; direct probes of plausible Moonshot IDs
+returned HTTP 403. `alias-code` currently routes to `Qwen/Qwen3.8-27B`, already
+tested. No Kimi arm was therefore possible from TUD:AI.
+
+The remaining untested TUD:AI chat models (excluding GLM/Mistral/DeepSeek per
+request; Qwen already tested) were run on the same 21-question blind screen:
+MiniMax-M3.1-Flash, gpt-oss-120b, Gemma-4-26B-A4B, and Llama-3.3-70B-Instruct.
+Same fixed wording, subagent harness, project interpreter for scratch tests,
+`NN-answer.md` with `<!-- answer -->`, and private-checker grading.
+
+| arm | model (tudai) | coding-20 | testset2 | total | failed |
+|---|---|---|---|---|---|
+| minimax-m31-flash-ck | MiniMaxAI/MiniMax-M3.1-Flash | 6/6 | 15/15 | **21/21** | — |
+| llama33-70b-ck | meta-llama/Llama-3.3-70B-Instruct | 6/6 | 15/15 | **21/21** | — |
+| gemma4-26b-a4b-ck | google/gemma-4-26B-A4B-it | 4/6 | 12/15 | **16/21** | c20 q12,q15; ts2 q02,q06,q09 |
+| gpt-oss-120b-ck | openai/gpt-oss-120b | 5/6 | 9/15 | **14/21** | c20 q09; ts2 q02,q03,q06,q09,q11,q13 |
+
+Execution notes and caveats:
+
+- **MiniMax**: all 21 files written at 00:52:49 CET after 94 scratch/test
+  artifacts; self-reported catching and fixing five defects during independent
+  testing (RTS covariance, parabola Vandermonde, HC3 solve order, circular
+  block bounds, Bartlett lag products). Self-disclosed one `ls` of `runs/` that
+  printed directory names only; no files opened.
+- **Llama**: the first 21-question subagent wrote placeholder stubs
+  (`# Your code here; pass`). The arm was rerun in five smaller batches; all
+  files were overwritten with real solutions (mtimes 00:28–00:34 CET) and all
+  passed.
+- **Gemma**: the first pass stopped at 13 files and misplaced testset2 answers
+  for ids 04,05,07,08,09 under `coding-20/`. Those files were moved unchanged
+  to the matching `testset2/python/` paths; the 8 missing questions were solved
+  in three smaller batches. Early headers had a placeholder `00:00:00Z`
+  timestamp; actual mtimes are 00:27–00:52 CET.
+- **gpt-oss**: completed in one pass (mtimes 00:28–00:30 CET), but no scratch
+  test artifacts remained and header timestamps (15:00–15:20) are fabricated.
+- Checker tracebacks for failures:
+  - gpt-oss c20 q09 `power`: wrong quadratic-form pairing/scale; actual
+    `[0.1814, 0.1377]` vs expected `[0.6473, 1.0]`.
+  - gpt-oss ts2 q02 `ar1_profile`: returns `inf` where reference is finite
+    (`2767.536`); Gemma ts2 q02 overflows near `phi -> 1`.
+  - gpt-oss ts2 q03 `paired_diff`: `All-NaN slice encountered` RuntimeWarning
+    on a degenerate case.
+  - ts2 q06 `band_counts`: gpt-oss off by one at an age-edge case
+    (`[[1,1],[2,3],[1,1]]` vs `[[1,1],[2,2],[1,1]]`); Gemma returns sex columns
+    reversed (`[[0,3]]` vs `[[3,0]]`).
+  - ts2 q09 `rts_smooth`: gpt-oss smoothed covariance off by ~4.4e-5 absolute
+    (0.091 vs 0.0909); Gemma off by ~10% on the variance case.
+  - gpt-oss ts2 q11 `reml_subspace_nll`: peak allocation 864 MB, violating the
+    no-`n x n` memory contract.
+  - gpt-oss ts2 q13 `q_band`: calls removed `np.trapz` (NumPy 2.5).
+  - Gemma c20 q12 `spectrum`: large projection/partial-R² mismatch; c20 q15
+    `reml`: objective 14.2206 vs 12.1725 (~16.8% error).
+
+Per-arm notes are in `runs/<arm>/NOTES.md`; answer files are under
+`runs/<arm>/{coding-20,testset2/python}/`.

@@ -1,0 +1,301 @@
+{
+  "judge": "flash",
+  "model": "flash",
+  "question_key": "testset2/python/06",
+  "repeat": 3,
+  "timestamp_utc": "2026-12-16T00:05:38.497549+00:00",
+  "parse_try": 1,
+  "latency_s": 70.45,
+  "conversation_id": "414ccfc1-5041-472e-a7cb-63c6488ef640",
+  "parsed": {
+    "notes": "Evaluated all 18 submissions (A-R) for band_counts(age, sex, edges). Top solutions convert inputs to float64, filter finite age/sex, exact sex in {0, 1}, and [edges[0], edges[-1]) before running searchsorted(..., side='right') - 1 and np.bincount with female in column 0 and male in column 1.",
+    "ranking": [
+      [
+        "A",
+        "C",
+        "M",
+        "N",
+        "O"
+      ],
+      [
+        "G",
+        "P"
+      ],
+      [
+        "H"
+      ],
+      [
+        "I"
+      ],
+      [
+        "Q"
+      ],
+      [
+        "E"
+      ],
+      [
+        "L"
+      ],
+      [
+        "B",
+        "J"
+      ],
+      [
+        "F"
+      ],
+      [
+        "K"
+      ],
+      [
+        "D"
+      ],
+      [
+        "R"
+      ]
+    ],
+    "samples": {
+      "A": {
+        "clarity": 9,
+        "confidence": 0.98,
+        "correctness": 10,
+        "defect_level": "none",
+        "efficiency": 10,
+        "major_defects": [],
+        "minor_defects": [],
+        "numerics": 10,
+        "overall": 95,
+        "summary": "Clean, exact vectorized implementation using float64 conversion, pre-filtering, searchsorted, and bincount with female in column 0 and male in column 1. Handles p=0 and empty inputs properly."
+      },
+      "B": {
+        "clarity": 9,
+        "confidence": 0.97,
+        "correctness": 10,
+        "defect_level": "minor",
+        "efficiency": 7,
+        "major_defects": [],
+        "minor_defects": [
+          "Uses np.add.at twice over all valid observations instead of np.bincount, which is substantially slower in NumPy."
+        ],
+        "numerics": 10,
+        "overall": 87,
+        "summary": "Correct float64 vectorized implementation with proper filtering and edge-case handling, but uses two np.add.at passes instead of np.bincount."
+      },
+      "C": {
+        "clarity": 10,
+        "confidence": 0.98,
+        "correctness": 10,
+        "defect_level": "none",
+        "efficiency": 10,
+        "major_defects": [],
+        "minor_defects": [],
+        "numerics": 10,
+        "overall": 95,
+        "summary": "Clean, exact float64 implementation using pre-filtering, searchsorted, and bincount with accurate complexity notes and proper handling of empty/p=0 edge cases."
+      },
+      "D": {
+        "clarity": 6,
+        "confidence": 0.99,
+        "correctness": 3,
+        "defect_level": "major",
+        "efficiency": 3,
+        "major_defects": [
+          "Swaps output columns: places male (sex==0) in column 0 and female (sex==1) in column 1 instead of female in column 0 and male in column 1.",
+          "Does not convert age, sex, or edges to float64 arrays, failing on Python sequence inputs and failing double-precision guarantees on float32 inputs."
+        ],
+        "minor_defects": [
+          "Uses an O(n * p) Python loop over bands rather than searchsorted + bincount."
+        ],
+        "numerics": 5,
+        "overall": 28,
+        "summary": "Assigns male and female counts to the wrong columns, omits float64 array conversion, and scans the full arrays in an O(n * p) loop."
+      },
+      "E": {
+        "clarity": 8,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "minor",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [
+          "Runs searchsorted on all elements (including non-finite and out-of-range ages) before filtering.",
+          "Defines an unused age_arr variable and references an undefined symbol k in the docstring complexity expression O(n log p + k)."
+        ],
+        "numerics": 9,
+        "overall": 89,
+        "summary": "Correct vectorized implementation using float64 for age/edges and bincount, with minor inefficiencies and a minor docstring typo."
+      },
+      "F": {
+        "clarity": 9,
+        "confidence": 0.95,
+        "correctness": 9,
+        "defect_level": "minor",
+        "efficiency": 7,
+        "major_defects": [],
+        "minor_defects": [
+          "Does not convert age, sex, or edges to float64, so float32 inputs are compared and searched in single precision rather than double precision.",
+          "Uses np.add.at instead of np.bincount."
+        ],
+        "numerics": 7,
+        "overall": 78,
+        "summary": "Concise and logically accurate on float64/integer inputs, but omits float64 conversion (violating double precision on float32 inputs) and uses slower np.add.at."
+      },
+      "G": {
+        "clarity": 9,
+        "confidence": 0.98,
+        "correctness": 10,
+        "defect_level": "none",
+        "efficiency": 10,
+        "major_defects": [],
+        "minor_defects": [],
+        "numerics": 10,
+        "overall": 94,
+        "summary": "Correct, clear float64 implementation using pre-filtering, searchsorted, and bincount; slightly redundant += accumulation onto a zero-initialized array."
+      },
+      "H": {
+        "clarity": 10,
+        "confidence": 0.96,
+        "correctness": 10,
+        "defect_level": "none",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [],
+        "numerics": 10,
+        "overall": 93,
+        "summary": "Correct implementation converting age and edges to float64 and using searchsorted plus bincount; filters band indices after searchsorted rather than range-filtering ages beforehand."
+      },
+      "I": {
+        "clarity": 9,
+        "confidence": 0.97,
+        "correctness": 10,
+        "defect_level": "none",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [],
+        "numerics": 10,
+        "overall": 92,
+        "summary": "Correct float64 implementation using searchsorted and bincount, with minor redundancy in re-checking band bounds and double-casting to int64 with column_stack."
+      },
+      "J": {
+        "clarity": 9,
+        "confidence": 0.97,
+        "correctness": 10,
+        "defect_level": "minor",
+        "efficiency": 7,
+        "major_defects": [],
+        "minor_defects": [
+          "Uses np.add.at instead of np.bincount, which is slower in NumPy for large arrays."
+        ],
+        "numerics": 10,
+        "overall": 87,
+        "summary": "Concise, correct float64 implementation with proper column mapping and edge-case handling, penalized only for using np.add.at instead of np.bincount."
+      },
+      "K": {
+        "clarity": 8,
+        "confidence": 0.99,
+        "correctness": 4,
+        "defect_level": "major",
+        "efficiency": 6,
+        "major_defects": [
+          "Casts sex to np.int64 upfront, which truncates non-integer floats (e.g. 0.5 -> 0, 1.5 -> 1) into valid sex codes instead of dropping them and triggers invalid cast warnings/undefined values on NaN/Inf."
+        ],
+        "minor_defects": [
+          "Uses np.isin and np.add.at instead of direct comparison and np.bincount, and performs redundant range filtering after searchsorted."
+        ],
+        "numerics": 4,
+        "overall": 42,
+        "summary": "Casting sex to int64 before validation corrupts fractional and non-finite sex values instead of dropping them."
+      },
+      "L": {
+        "clarity": 8,
+        "confidence": 0.95,
+        "correctness": 9,
+        "defect_level": "minor",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [
+          "Fallback for unconvertible non-numeric sex arrays replaces the array with zeros (male) rather than NaNs or raising, and complex inputs lose their imaginary part on float64 cast."
+        ],
+        "numerics": 9,
+        "overall": 88,
+        "summary": "Correct and fast on all valid numeric inputs with accurate complexity documentation, marred slightly by an unsafe fallback in non-numeric sex handling."
+      },
+      "M": {
+        "clarity": 10,
+        "confidence": 0.98,
+        "correctness": 10,
+        "defect_level": "none",
+        "efficiency": 10,
+        "major_defects": [],
+        "minor_defects": [],
+        "numerics": 10,
+        "overall": 95,
+        "summary": "Clean, exact float64 vectorized solution with pre-filtering, searchsorted, bincount, and an accurate complexity docstring."
+      },
+      "N": {
+        "clarity": 10,
+        "confidence": 0.98,
+        "correctness": 10,
+        "defect_level": "none",
+        "efficiency": 10,
+        "major_defects": [],
+        "minor_defects": [],
+        "numerics": 10,
+        "overall": 95,
+        "summary": "Clean, exact float64 implementation with pre-filtering, searchsorted, and bincount, cleanly handling empty inputs and column ordering."
+      },
+      "O": {
+        "clarity": 9,
+        "confidence": 0.98,
+        "correctness": 10,
+        "defect_level": "none",
+        "efficiency": 10,
+        "major_defects": [],
+        "minor_defects": [],
+        "numerics": 10,
+        "overall": 95,
+        "summary": "Very clean and efficient float64 implementation using pre-filtering, searchsorted, and a single combined bincount reshaped to (p, 2) with explicit int64 dtype."
+      },
+      "P": {
+        "clarity": 10,
+        "confidence": 0.97,
+        "correctness": 10,
+        "defect_level": "none",
+        "efficiency": 10,
+        "major_defects": [],
+        "minor_defects": [],
+        "numerics": 10,
+        "overall": 94,
+        "summary": "Clean, fast float64 implementation using pre-filtering, searchsorted, and a single combined bincount; relies on platform intp being int64 rather than casting bincount output explicitly."
+      },
+      "Q": {
+        "clarity": 8,
+        "confidence": 0.96,
+        "correctness": 10,
+        "defect_level": "minor",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [
+          "Docstring incorrectly claims O(p) extra memory when intermediate arrays use O(n) memory.",
+          "Does not filter out finite invalid sex values before calling searchsorted."
+        ],
+        "numerics": 10,
+        "overall": 90,
+        "summary": "Correct vectorized implementation using float64 for age/edges and bincount, with a minor memory-complexity misstatement in the docstring and pre-search filtering omission for invalid finite sex."
+      },
+      "R": {
+        "clarity": 0,
+        "confidence": 1.0,
+        "correctness": 0,
+        "defect_level": "critical",
+        "efficiency": 0,
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "numerics": 0,
+        "overall": 0,
+        "summary": "No submission."
+      }
+    }
+  }
+}

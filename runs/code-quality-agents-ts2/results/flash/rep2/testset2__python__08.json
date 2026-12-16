@@ -1,0 +1,301 @@
+{
+  "judge": "flash",
+  "model": "flash",
+  "question_key": "testset2/python/08",
+  "repeat": 2,
+  "timestamp_utc": "2026-12-16T00:03:16.808832+00:00",
+  "parse_try": 1,
+  "latency_s": 81.37,
+  "conversation_id": "8bf7b16a-1075-4e80-bb0f-0df7a70d0dcd",
+  "parsed": {
+    "notes": "Evaluated all 18 candidates (A-R) for adjust_pvalues(p) against exact BH/Holm formulas, NaN/Inf/clipping/tie handling, float64 precision, input preservation, non-contiguous/ND/0D/empty inputs, and O(m log m) vectorized efficiency. Fifteen submissions (A, B, C, D, E, G, H, I, J, K, L, M, P, Q, R) are fully correct and differ only in minor allocation/clarity details. Sample F sorts in-place without restoring original positions (major bug), Sample N fails on non-1D inputs, drops float64 coercion, and uses an O(m^2) Python loop for Holm (critical bugs), and Sample O has no submission.",
+    "ranking": [
+      [
+        "A",
+        "C",
+        "E",
+        "L",
+        "M"
+      ],
+      [
+        "H"
+      ],
+      [
+        "G"
+      ],
+      [
+        "B",
+        "I"
+      ],
+      [
+        "Q"
+      ],
+      [
+        "D",
+        "J"
+      ],
+      [
+        "P",
+        "R"
+      ],
+      [
+        "K"
+      ],
+      [
+        "F"
+      ],
+      [
+        "N"
+      ],
+      [
+        "O"
+      ]
+    ],
+    "samples": {
+      "A": {
+        "clarity": 10,
+        "confidence": 0.98,
+        "correctness": 10,
+        "defect_level": "none",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [],
+        "numerics": 10,
+        "overall": 94,
+        "summary": "Clean, exact vectorized float64 implementation handling non-finite entries, clipping, ties, empty, 0D, and non-contiguous inputs with a concise three-sentence complexity docstring."
+      },
+      "B": {
+        "clarity": 9,
+        "confidence": 0.98,
+        "correctness": 10,
+        "defect_level": "none",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [],
+        "numerics": 10,
+        "overall": 90,
+        "summary": "Correct and concise vectorized implementation in double precision; omits complexity/numerical explanation and uses integer rank array that promotes to float64 during arithmetic."
+      },
+      "C": {
+        "clarity": 9,
+        "confidence": 0.98,
+        "correctness": 10,
+        "defect_level": "minor",
+        "efficiency": 10,
+        "major_defects": [],
+        "minor_defects": [
+          "Docstring refers to 'the scan over the sorted values' as O(m log m) rather than attributing O(m log m) to the sort and O(m) to the scans",
+          "Redundant contiguous check before ravel()"
+        ],
+        "numerics": 10,
+        "overall": 94,
+        "summary": "Optimal vectorized float64 implementation scattering directly into flat output indices without intermediate inverse-permutation arrays; minor wording imprecision in the docstring."
+      },
+      "D": {
+        "clarity": 9,
+        "confidence": 0.97,
+        "correctness": 10,
+        "defect_level": "minor",
+        "efficiency": 8,
+        "major_defects": [],
+        "minor_defects": [
+          "Builds an explicit inverse permutation array for gathering instead of scattering directly via order",
+          "Uses np.full_like preserving non-C memory order in outputs when input is non-contiguous (still functionally valid)"
+        ],
+        "numerics": 10,
+        "overall": 88,
+        "summary": "Fully correct float64 implementation handling all edge cases including non-contiguous inputs and ties, with minor extra work from inverse-permutation gathering and full_like layout preservation."
+      },
+      "E": {
+        "clarity": 9,
+        "confidence": 0.98,
+        "correctness": 10,
+        "defect_level": "none",
+        "efficiency": 10,
+        "major_defects": [],
+        "minor_defects": [],
+        "numerics": 10,
+        "overall": 94,
+        "summary": "Optimal vectorized float64 implementation with direct index scattering, in-place capping, and delayed output allocation until after the m == 0 check; minor duplication of np.isfinite call."
+      },
+      "F": {
+        "clarity": 8,
+        "confidence": 0.99,
+        "correctness": 3,
+        "defect_level": "major",
+        "efficiency": 8,
+        "major_defects": [
+          "Calls pf.sort() in-place without tracking sort order and writes sorted adjusted p-values directly into finite positions without permuting back to original positions"
+        ],
+        "minor_defects": [],
+        "numerics": 7,
+        "overall": 40,
+        "summary": "Computes the BH and Holm cumulative formulas in float64, but sorts the finite values in-place without inverting the permutation, returning mispositioned results for unsorted inputs."
+      },
+      "G": {
+        "clarity": 9,
+        "confidence": 0.98,
+        "correctness": 10,
+        "defect_level": "none",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [],
+        "numerics": 10,
+        "overall": 92,
+        "summary": "Correct, concise vectorized float64 implementation with direct index scattering and an accurate summary docstring."
+      },
+      "H": {
+        "clarity": 9,
+        "confidence": 0.98,
+        "correctness": 10,
+        "defect_level": "none",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [],
+        "numerics": 10,
+        "overall": 93,
+        "summary": "Clean, accurate vectorized float64 implementation with direct index scattering and a concise docstring stating O(m log m) complexity and double precision."
+      },
+      "I": {
+        "clarity": 9,
+        "confidence": 0.98,
+        "correctness": 10,
+        "defect_level": "none",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [],
+        "numerics": 10,
+        "overall": 90,
+        "summary": "Correct vectorized float64 implementation handling empty, all-NaN, non-contiguous, and tied inputs with a clear docstring."
+      },
+      "J": {
+        "clarity": 9,
+        "confidence": 0.98,
+        "correctness": 10,
+        "defect_level": "minor",
+        "efficiency": 8,
+        "major_defects": [],
+        "minor_defects": [
+          "Uses np.array(p, dtype=np.float64) instead of np.asarray, making an unnecessary full copy even when p is already a contiguous float64 array"
+        ],
+        "numerics": 10,
+        "overall": 88,
+        "summary": "Correct vectorized float64 implementation with direct index scattering, slightly penalized for unconditionally copying the input array via np.array."
+      },
+      "K": {
+        "clarity": 9,
+        "confidence": 0.97,
+        "correctness": 10,
+        "defect_level": "minor",
+        "efficiency": 7,
+        "major_defects": [],
+        "minor_defects": [
+          "Runs redundant np.unique, np.cumsum, and np.repeat pass to equalize ties even though suffix-min and prefix-max over sorted p-values already produce identical values for ties"
+        ],
+        "numerics": 10,
+        "overall": 84,
+        "summary": "Correct vectorized float64 implementation with concise complexity comments, doing redundant tie-grouping work via np.unique and np.repeat."
+      },
+      "L": {
+        "clarity": 10,
+        "confidence": 0.98,
+        "correctness": 10,
+        "defect_level": "none",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [],
+        "numerics": 10,
+        "overall": 94,
+        "summary": "Clean, well-documented vectorized float64 implementation accurately explaining O(m log m) complexity, O(m) auxiliary memory, tie invariance, and non-contiguous support."
+      },
+      "M": {
+        "clarity": 10,
+        "confidence": 0.98,
+        "correctness": 10,
+        "defect_level": "none",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [],
+        "numerics": 10,
+        "overall": 94,
+        "summary": "Clean, well-commented vectorized float64 implementation handling all edge cases accurately with clear complexity and precision guarantees."
+      },
+      "N": {
+        "clarity": 6,
+        "confidence": 0.99,
+        "correctness": 2,
+        "defect_level": "critical",
+        "efficiency": 2,
+        "major_defects": [
+          "original_indices = np.where(finite_mask)[0] drops dimensions beyond axis 0, causing wrong results or crashes on >=2D and 0D inputs",
+          "Uses np.asanyarray(p) without float64 coercion, failing double-precision arithmetic on float32 inputs and preserving array subclasses",
+          "Computes Holm adjustment via an O(m^2) Python loop with list comprehensions and np.max calls"
+        ],
+        "minor_defects": [
+          "Uses Python loop instead of vectorized cumulative operations for BH and final scatter"
+        ],
+        "numerics": 4,
+        "overall": 25,
+        "summary": "Broken for multi-dimensional and 0D inputs due to 1D np.where(...)[0] indexing, lacks float64 conversion, and computes Holm in O(m^2) time using nested Python loops."
+      },
+      "O": {
+        "clarity": 0,
+        "confidence": 1.0,
+        "correctness": 0,
+        "defect_level": "critical",
+        "efficiency": 0,
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "numerics": 0,
+        "overall": 0,
+        "summary": "No submission."
+      },
+      "P": {
+        "clarity": 9,
+        "confidence": 0.98,
+        "correctness": 10,
+        "defect_level": "minor",
+        "efficiency": 7,
+        "major_defects": [],
+        "minor_defects": [
+          "Unconditionally copies the entire input array via np.array(..., copy=True) after np.asarray",
+          "Allocates bh_out and holm_out upfront and then allocates separate bh_flat and holm_flat arrays when m > 0"
+        ],
+        "numerics": 10,
+        "overall": 85,
+        "summary": "Correct vectorized float64 implementation with direct index scattering, but performs an unnecessary full input copy and duplicate output array allocations."
+      },
+      "Q": {
+        "clarity": 9,
+        "confidence": 0.98,
+        "correctness": 10,
+        "defect_level": "minor",
+        "efficiency": 8,
+        "major_defects": [],
+        "minor_defects": [
+          "Constructs an inverse permutation array to gather results instead of scattering directly via order"
+        ],
+        "numerics": 10,
+        "overall": 89,
+        "summary": "Correct vectorized float64 implementation handling all edge cases, with minor extra work from building and indexing an inverse permutation array."
+      },
+      "R": {
+        "clarity": 8,
+        "confidence": 0.98,
+        "correctness": 10,
+        "defect_level": "minor",
+        "efficiency": 8,
+        "major_defects": [],
+        "minor_defects": [
+          "Allocates bh and holm upfront and then allocates new bf and hf output arrays when m > 0",
+          "Terse single-letter variable names reduce readability"
+        ],
+        "numerics": 10,
+        "overall": 85,
+        "summary": "Correct vectorized float64 implementation with direct index scattering, slightly hindered by duplicate output allocations and terse single-letter variable names."
+      }
+    }
+  }
+}

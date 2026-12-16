@@ -1,0 +1,333 @@
+{
+  "judge": "flash",
+  "model": "flash",
+  "question_key": "testset2/python/09",
+  "repeat": 3,
+  "timestamp_utc": "2026-12-16T00:06:39.819286+00:00",
+  "parse_try": 1,
+  "latency_s": 131.78,
+  "conversation_id": "393dbcfd-dcf8-4b21-89fd-25486134c14c",
+  "parsed": {
+    "notes": "Reviewed all 18 submissions (A-R) for rts_smooth(y, t, var, phi, noise) against the exact AR(1) state-space model, Kalman filter with Joseph-form update, RTS backward smoother, clipping, input preservation, double precision, and extreme-parameter numerical stability (var/noise >= 1e-12, phi within 1e-13 of 1, rel err <= 1e-6). Three submissions (F, K, R) were empty.",
+    "ranking": [
+      [
+        "A"
+      ],
+      [
+        "D",
+        "G",
+        "O"
+      ],
+      [
+        "J"
+      ],
+      [
+        "B",
+        "N"
+      ],
+      [
+        "Q"
+      ],
+      [
+        "M"
+      ],
+      [
+        "I"
+      ],
+      [
+        "E"
+      ],
+      [
+        "H"
+      ],
+      [
+        "C"
+      ],
+      [
+        "P"
+      ],
+      [
+        "L"
+      ],
+      [
+        "F",
+        "K",
+        "R"
+      ]
+    ],
+    "samples": {
+      "A": {
+        "clarity": 9,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "none",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [],
+        "numerics": 10,
+        "overall": 96,
+        "summary": "Exemplary Kalman filter + RTS smoother in float64 using log1p/log branching, expm1 for 1-q^2, noise/s for (1-K) in the Joseph update, and a cancellation-free positive-sum RTS variance update."
+      },
+      "B": {
+        "clarity": 9,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "minor",
+        "efficiency": 8,
+        "major_defects": [],
+        "minor_defects": [
+          "Unconditional log1p(phi - 1.0) loses precision if phi is tiny (< 1e-10)",
+          "Recomputes exp((t[k+1]-t[k])*logphi) in the backward pass instead of reusing q"
+        ],
+        "numerics": 9,
+        "overall": 90,
+        "summary": "Clean, accurate O(n) implementation with expm1 stability near phi=1, noise/S in Joseph form, and a concise docstring; only minor precision loss for tiny phi and redundant backward exp."
+      },
+      "C": {
+        "clarity": 5,
+        "confidence": 0.98,
+        "correctness": 3,
+        "defect_level": "major",
+        "efficiency": 1,
+        "major_defects": [
+          "Violates mandated RTS algorithm by overwriting the RTS mean and computing variances via dense Gaussian Schur conditioning",
+          "Builds dense n x n covariance Sigma in an O(n^3) triple Python loop plus O(n^3) solve",
+          "Severe catastrophic cancellation in Sigma - Sigma @ solve(Sigmayy, Sigma) when noise << var and phi is near 1"
+        ],
+        "minor_defects": [
+          "Docstring inaccurately implies RTS is used for the returned posterior means"
+        ],
+        "numerics": 2,
+        "overall": 30,
+        "summary": "Computes RTS mean then discards it in favor of O(n^3) dense Gaussian conditioning, which both violates the algorithm constraint and suffers catastrophic cancellation when noise << var and phi ~ 1."
+      },
+      "D": {
+        "clarity": 9,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "minor",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [
+          "Unconditional log1p(phi - 1.0) loses precision if phi is tiny (< 1e-10)",
+          "Does not explicitly cast scalar parameters var, phi, noise to float"
+        ],
+        "numerics": 9,
+        "overall": 92,
+        "summary": "Clean O(n) vectorized-precomputation Kalman filter (Joseph form) and RTS smoother using -expm1 and (1-q)*(2-(1-q)) for cancellation-free 1-q^2 near phi=1, with an accurate concise docstring."
+      },
+      "E": {
+        "clarity": 7,
+        "confidence": 0.95,
+        "correctness": 6,
+        "defect_level": "major",
+        "efficiency": 8,
+        "major_defects": [
+          "Uses var * (1.0 - q_next * q_next), causing catastrophic cancellation near phi=1 (relative error > 1e-6 when phi is within 1e-13 of 1 and noise << var)"
+        ],
+        "minor_defects": [
+          "No docstring or explanation"
+        ],
+        "numerics": 5,
+        "overall": 62,
+        "summary": "Implements the Kalman filter (Joseph form) and RTS smoother cleanly in O(n), but computes process variance as var*(1 - q^2) directly, failing accuracy requirements when phi is within 1e-13 of 1."
+      },
+      "F": {
+        "clarity": 0,
+        "confidence": 1.0,
+        "correctness": 0,
+        "defect_level": "critical",
+        "efficiency": 0,
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "numerics": 0,
+        "overall": 0,
+        "summary": "No submission."
+      },
+      "G": {
+        "clarity": 9,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "minor",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [
+          "Unconditional np.log1p(phi - 1.0) loses precision if phi is tiny (< 1e-10)",
+          "Redundant initial assignment mf[0] = 0.0, Pf[0] = var before the k=0 loop step overwrites them"
+        ],
+        "numerics": 9,
+        "overall": 92,
+        "summary": "Solid O(n) implementation with vectorized q and expm1-based 1-q^2, Joseph-form covariance update, RTS backward pass, zero-clipping, and a clear docstring."
+      },
+      "H": {
+        "clarity": 7,
+        "confidence": 0.98,
+        "correctness": 4,
+        "defect_level": "major",
+        "efficiency": 7,
+        "major_defects": [
+          "Violates mandated Joseph-form covariance update by using (1.0 - K) * var_pred[i], causing precision loss when noise << var",
+          "Computes Q = var * (1.0 - q**2) directly, causing catastrophic cancellation when phi is within 1e-13 of 1"
+        ],
+        "minor_defects": [
+          "Casts t to np.int64, truncating non-integer day timestamps if passed",
+          "Recomputes phi**dt in the backward pass"
+        ],
+        "numerics": 3,
+        "overall": 40,
+        "summary": "Violates the mandated Joseph-form covariance update and suffers catastrophic cancellation in both (1 - K)*P (when noise << var) and 1 - q^2 (when phi ~ 1)."
+      },
+      "I": {
+        "clarity": 8,
+        "confidence": 0.95,
+        "correctness": 6,
+        "defect_level": "major",
+        "efficiency": 7,
+        "major_defects": [
+          "Uses var * (1.0 - q * q), causing catastrophic cancellation when phi is within 1e-13 of 1 (relative error > 1e-6)"
+        ],
+        "minor_defects": [
+          "Recomputes phi**(t[k]-t[k-1]) in the backward pass instead of reusing q"
+        ],
+        "numerics": 5,
+        "overall": 63,
+        "summary": "Correct O(n) Kalman filter (Joseph form) and RTS smoother with a clear docstring, but 1.0 - q*q suffers catastrophic cancellation when phi is within 1e-13 of 1."
+      },
+      "J": {
+        "clarity": 8,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "minor",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [
+          "No docstring explaining complexity or numerical properties"
+        ],
+        "numerics": 9,
+        "overall": 91,
+        "summary": "Clean, accurate O(n) implementation using log/log1p branching, vectorized expm1 for 1-q^2, Joseph-form update, RTS smoother, and zero-clipping."
+      },
+      "K": {
+        "clarity": 0,
+        "confidence": 1.0,
+        "correctness": 0,
+        "defect_level": "critical",
+        "efficiency": 0,
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "numerics": 0,
+        "overall": 0,
+        "summary": "No submission."
+      },
+      "L": {
+        "clarity": 5,
+        "confidence": 0.98,
+        "correctness": 2,
+        "defect_level": "major",
+        "efficiency": 6,
+        "major_defects": [
+          "Uses noise**2 instead of noise as the observation variance, producing wrong results whenever noise != 1",
+          "Uses 1 - q_k**2 directly, causing catastrophic cancellation when phi is within 1e-13 of 1"
+        ],
+        "minor_defects": [
+          "Does not normalize y and t with np.asarray(..., dtype=float64)",
+          "Redundantly recomputes q_next, var_e_next, and p_pred_next in the backward pass"
+        ],
+        "numerics": 3,
+        "overall": 22,
+        "summary": "Treats observation variance noise as a standard deviation by squaring it (noise**2), yielding wrong posterior means and variances whenever noise != 1, alongside 1 - q^2 cancellation near phi=1."
+      },
+      "M": {
+        "clarity": 7,
+        "confidence": 0.95,
+        "correctness": 6,
+        "defect_level": "major",
+        "efficiency": 8,
+        "major_defects": [
+          "Uses qk = phi**(t[k]-t[k-1]) and (1.0 - qk)*(1.0 + qk), which still suffers catastrophic cancellation in 1 - qk for step gaps >= 2 when phi is within 1e-13 of 1",
+          "Docstring falsely guarantees relative error far below 1e-6 for phi within 1e-13 of 1"
+        ],
+        "minor_defects": [],
+        "numerics": 5,
+        "overall": 64,
+        "summary": "Correct O(n) Kalman filter (Joseph form) and RTS smoother that avoids cancellation for gap=1 via (1-qk)*(1+qk), but still cancels in 1-phi**dt for gaps >= 2 near phi=1 while falsely claiming full stability."
+      },
+      "N": {
+        "clarity": 9,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "minor",
+        "efficiency": 8,
+        "major_defects": [],
+        "minor_defects": [
+          "Precomputes q, q2, e_var in a scalar Python loop rather than vectorized NumPy operations"
+        ],
+        "numerics": 9,
+        "overall": 90,
+        "summary": "Accurate O(n) implementation using math.log and -math.expm1(2*a) for stability across all 0 < phi < 1, Joseph-form updates, RTS backward pass, and step-wise zero-clipping."
+      },
+      "O": {
+        "clarity": 9,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "minor",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [
+          "Unconditional math.log1p(phi - 1.0) loses precision if phi is tiny (< 1e-10)"
+        ],
+        "numerics": 9,
+        "overall": 92,
+        "summary": "Well-documented O(n) implementation with vectorized exp/expm1 transition precomputation, Joseph-form filter update, RTS smoother, and zero-clipping."
+      },
+      "P": {
+        "clarity": 7,
+        "confidence": 0.98,
+        "correctness": 2,
+        "defect_level": "major",
+        "efficiency": 8,
+        "major_defects": [
+          "Broken RTS backward smoother: smoothing gain divides by innovation variance S[k+1] instead of P_p[k+1], mean update uses y[k+1] instead of m_s[k+1], and variance update adds +L^2*P_p[k+1] instead of L^2*(P_s[k+1] - P_p[k+1])"
+        ],
+        "minor_defects": [],
+        "numerics": 4,
+        "overall": 26,
+        "summary": "Has a numerically sound forward Kalman filter, but all three lines of the RTS backward pass are mathematically wrong, producing incorrect means and inflated variances for any n >= 2."
+      },
+      "Q": {
+        "clarity": 7,
+        "confidence": 0.95,
+        "correctness": 9,
+        "defect_level": "minor",
+        "efficiency": 8,
+        "major_defects": [],
+        "minor_defects": [
+          "Casts timestamps with int(t[k]), which silently truncates non-integer day values",
+          "Recomputes logq and exp(logq) in the backward loop instead of storing q",
+          "No docstring"
+        ],
+        "numerics": 9,
+        "overall": 81,
+        "summary": "Numerically stable Kalman filter (Joseph form) and RTS smoother using np.log and -np.expm1(2*logq), marred by casting t with int() and redundant backward exp(log) computation."
+      },
+      "R": {
+        "clarity": 0,
+        "confidence": 1.0,
+        "correctness": 0,
+        "defect_level": "critical",
+        "efficiency": 0,
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "numerics": 0,
+        "overall": 0,
+        "summary": "No submission."
+      }
+    }
+  }
+}

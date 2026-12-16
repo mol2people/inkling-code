@@ -1,0 +1,330 @@
+{
+  "judge": "flash",
+  "model": "flash",
+  "question_key": "testset2/python/14",
+  "repeat": 1,
+  "timestamp_utc": "2026-12-16T00:00:16.356692+00:00",
+  "parse_try": 1,
+  "latency_s": 114.14,
+  "conversation_id": "28ef595e-9c0e-4ae4-aa0a-6be2c3bce2ee",
+  "parsed": {
+    "notes": "Top solutions (P, R, G, L) center both frequency and power differences at the peak index, avoiding cancellation for narrow-band high-frequency grids and large DC baselines, while properly handling monotone decreasing frequencies and endpoint/flat cases. Mid-tier solutions either center only frequency via 3x3 linear solves (H, C) or compute divided differences with uncentered linear coefficients (K, E, O). Lower-tier submissions suffer from uncentered Lagrange/Vandermonde ill-conditioning (A, F, N, D) or fail outright on monotone decreasing frequency grids (B). I, J, M, and Q had no submission.",
+    "ranking": [
+      [
+        "P",
+        "R"
+      ],
+      [
+        "G"
+      ],
+      [
+        "L"
+      ],
+      [
+        "H"
+      ],
+      [
+        "C"
+      ],
+      [
+        "K"
+      ],
+      [
+        "E"
+      ],
+      [
+        "O"
+      ],
+      [
+        "A"
+      ],
+      [
+        "F"
+      ],
+      [
+        "N"
+      ],
+      [
+        "D"
+      ],
+      [
+        "B"
+      ],
+      [
+        "I",
+        "J",
+        "M",
+        "Q"
+      ]
+    ],
+    "samples": {
+      "A": {
+        "clarity": 9,
+        "confidence": 0.95,
+        "correctness": 9,
+        "defect_level": "minor",
+        "efficiency": 10,
+        "major_defects": [],
+        "minor_defects": [
+          "Uncentered Lagrange formula suffers cancellation when P has a large baseline or frequencies are large relative to grid spacing",
+          "Python float division raises ZeroDivisionError if adjacent frequencies are equal or vertex is 0.0"
+        ],
+        "numerics": 6,
+        "overall": 74,
+        "summary": "Implements the full spec cleanly via 3-point Lagrange interpolation and handles decreasing frequencies, but the uncentered formula is prone to cancellation and lacks zero-division guards."
+      },
+      "B": {
+        "clarity": 8,
+        "confidence": 0.98,
+        "correctness": 4,
+        "defect_level": "major",
+        "efficiency": 10,
+        "major_defects": [
+          "Bounds check (vertex < x0 or vertex > x2) assumes increasing frequencies and always rejects refined vertices when freqs is monotone decreasing"
+        ],
+        "minor_defects": [
+          "Uncentered linear coefficient b = m01 - a * (x0 + x1) loses precision when frequency offset is large relative to spacing",
+          "Lacks explicit guard against zero frequency spacing or zero vertex"
+        ],
+        "numerics": 7,
+        "overall": 48,
+        "summary": "Uses divided differences for the quadratic coefficient, but the interval check assumes x0 <= x2 and completely breaks parabolic refinement for monotone decreasing frequency arrays."
+      },
+      "C": {
+        "clarity": 8,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "minor",
+        "efficiency": 8,
+        "major_defects": [],
+        "minor_defects": [
+          "Calls np.linalg.solve on a 3x3 system instead of O(1) closed-form arithmetic",
+          "Squaring centered frequencies (x * x) underflows/overflows at extreme scales (< 1e-162 or > 1e154) and power values are not shifted"
+        ],
+        "numerics": 8,
+        "overall": 88,
+        "summary": "Correctly implements the specification using frequency-centered 3x3 linear solves with LinAlgError and finiteness guards, at slightly higher linear-algebra overhead and narrower dynamic range than closed-form centered formulas."
+      },
+      "D": {
+        "clarity": 8,
+        "confidence": 0.95,
+        "correctness": 7,
+        "defect_level": "major",
+        "efficiency": 7,
+        "major_defects": [
+          "Uncentered Vandermonde solve [x^2, x, 1] has O((f/df)^2) condition number, losing precision catastrophically for narrow-band high-frequency grids",
+          "Missing try/except LinAlgError causes crashes on duplicate frequencies or numerically singular Vandermonde matrices"
+        ],
+        "minor_defects": [
+          "Unnecessary 3x3 np.linalg.solve overhead"
+        ],
+        "numerics": 5,
+        "overall": 55,
+        "summary": "Solves an uncentered 3x3 Vandermonde system without LinAlgError handling, leading to severe ill-conditioning on large-offset grids and crashes on singular or duplicate-frequency triples."
+      },
+      "E": {
+        "clarity": 9,
+        "confidence": 0.95,
+        "correctness": 9,
+        "defect_level": "minor",
+        "efficiency": 10,
+        "major_defects": [],
+        "minor_defects": [
+          "Returns periods[i] instead of inf if vertex == 0.0 lies inside the frequency interval",
+          "Uncentered b = s01 - a * (x0 + x1) loses precision in s01 when frequency is large relative to grid spacing"
+        ],
+        "numerics": 8,
+        "overall": 85,
+        "summary": "Clean divided-difference implementation with explicit duplicate-frequency guards and decreasing-grid support, with minor precision loss in uncentered b and a non-standard fallback when vertex == 0.0."
+      },
+      "F": {
+        "clarity": 8,
+        "confidence": 0.95,
+        "correctness": 9,
+        "defect_level": "major",
+        "efficiency": 7,
+        "major_defects": [
+          "Uncentered Vandermonde system [x^2, x, 1] has O((f/df)^2) condition number and loses precision severely when frequency magnitude is much larger than spacing"
+        ],
+        "minor_defects": [
+          "Unnecessary 3x3 np.linalg.solve overhead"
+        ],
+        "numerics": 5,
+        "overall": 64,
+        "summary": "Handles endpoints, decreasing frequencies, and LinAlgError properly, but solving an uncentered Vandermonde matrix causes severe numerical ill-conditioning on narrow-band high-frequency spectra."
+      },
+      "G": {
+        "clarity": 9,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "none",
+        "efficiency": 10,
+        "major_defects": [],
+        "minor_defects": [],
+        "numerics": 9,
+        "overall": 94,
+        "summary": "Closed-form solution centered in both frequency and power with clean bounds, finiteness, and errstate guards, handling increasing and decreasing grids accurately."
+      },
+      "H": {
+        "clarity": 9,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "minor",
+        "efficiency": 8,
+        "major_defects": [],
+        "minor_defects": [
+          "Calls np.linalg.solve on a 3x3 system instead of closed-form arithmetic",
+          "Squaring centered frequencies (xs * xs) can underflow/overflow at extreme scales (< 1e-162 or > 1e154) and power values are not shifted"
+        ],
+        "numerics": 8,
+        "overall": 89,
+        "summary": "Accurate, well-documented implementation that centers frequencies before solving the 3x3 Vandermonde system and handles all edge cases and decreasing grids cleanly."
+      },
+      "I": {
+        "clarity": 0,
+        "confidence": 1.0,
+        "correctness": 0,
+        "defect_level": "critical",
+        "efficiency": 0,
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "numerics": 0,
+        "overall": 0,
+        "summary": "No submission."
+      },
+      "J": {
+        "clarity": 0,
+        "confidence": 1.0,
+        "correctness": 0,
+        "defect_level": "critical",
+        "efficiency": 0,
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "numerics": 0,
+        "overall": 0,
+        "summary": "No submission."
+      },
+      "K": {
+        "clarity": 9,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "minor",
+        "efficiency": 10,
+        "major_defects": [],
+        "minor_defects": [
+          "Uncentered b = slope01 - a * (x1 + x0) loses precision in slope01 when frequency magnitude is much larger than grid spacing"
+        ],
+        "numerics": 8,
+        "overall": 87,
+        "summary": "Clean, concise divided-difference solution with proper guards for degenerate frequencies, decreasing grids, and zero vertex, with only minor uncentered-b cancellation on large-offset grids."
+      },
+      "L": {
+        "clarity": 9,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "minor",
+        "efficiency": 10,
+        "major_defects": [],
+        "minor_defects": [
+          "Computes b via (y0 - y1 - a * dx0 * dx0) / dx0 instead of slope_left - a * dx0, unnecessarily squaring dx0 and emitting RuntimeWarnings on duplicate frequencies"
+        ],
+        "numerics": 9,
+        "overall": 92,
+        "summary": "Well-documented, accurate implementation centered in both frequency and power via divided differences, with only a minor formulation wart in computing the centered linear coefficient."
+      },
+      "M": {
+        "clarity": 0,
+        "confidence": 1.0,
+        "correctness": 0,
+        "defect_level": "critical",
+        "efficiency": 0,
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "numerics": 0,
+        "overall": 0,
+        "summary": "No submission."
+      },
+      "N": {
+        "clarity": 8,
+        "confidence": 0.95,
+        "correctness": 8,
+        "defect_level": "major",
+        "efficiency": 6,
+        "major_defects": [
+          "Uncentered np.polyfit suffers O((f/df)^2) Vandermonde ill-conditioning and RankWarnings for narrow-band high-frequency grids"
+        ],
+        "minor_defects": [
+          "Missing np.isfinite(vertex) check allows a NaN vertex to bypass bounds comparison",
+          "Minimum-norm lstsq fit in polyfit does not reject duplicate-frequency triples as non-unique",
+          "High SVD overhead for a 3-point parabola"
+        ],
+        "numerics": 4,
+        "overall": 58,
+        "summary": "Uses uncentered np.polyfit, introducing severe Vandermonde ill-conditioning, unnecessary SVD overhead, and missing finiteness/degeneracy checks."
+      },
+      "O": {
+        "clarity": 8,
+        "confidence": 0.95,
+        "correctness": 9,
+        "defect_level": "minor",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [
+          "Missing explicit np.isfinite(vtx) check before interval bounds comparison",
+          "Uncentered b = d01 - a * (f0 + f1) loses precision on large-offset grids",
+          "Inconsistent return scalar type (np.float64 on refined branch vs Python float on fallbacks) and unguarded 1.0 / vtx warning when vtx == 0.0"
+        ],
+        "numerics": 8,
+        "overall": 82,
+        "summary": "Sound divided-difference implementation handling decreasing grids and degenerate slopes, with minor omissions in vertex finiteness checking, centered b, and return type consistency."
+      },
+      "P": {
+        "clarity": 10,
+        "confidence": 0.98,
+        "correctness": 10,
+        "defect_level": "none",
+        "efficiency": 10,
+        "major_defects": [],
+        "minor_defects": [],
+        "numerics": 9,
+        "overall": 95,
+        "summary": "Exemplary closed-form implementation centered in both frequency and power, with full edge-case handling (including decreasing grids, degenerate spacing, NaN vertex, and zero vertex) and a clear docstring."
+      },
+      "Q": {
+        "clarity": 0,
+        "confidence": 1.0,
+        "correctness": 0,
+        "defect_level": "critical",
+        "efficiency": 0,
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "numerics": 0,
+        "overall": 0,
+        "summary": "No submission."
+      },
+      "R": {
+        "clarity": 8,
+        "confidence": 0.98,
+        "correctness": 10,
+        "defect_level": "minor",
+        "efficiency": 10,
+        "major_defects": [],
+        "minor_defects": [
+          "No docstring explaining method or assumptions",
+          "Emits a RuntimeWarning on 1.0 / xv if vertex == 0.0 and returns np.float64 scalar"
+        ],
+        "numerics": 10,
+        "overall": 95,
+        "summary": "Numerically optimal centered divided-difference implementation in both frequency and power without squaring grid spacings, handling decreasing grids and degenerate spacing cleanly."
+      }
+    }
+  }
+}

@@ -1,0 +1,317 @@
+{
+  "judge": "flash",
+  "model": "flash",
+  "question_key": "testset2/python/10",
+  "repeat": 2,
+  "timestamp_utc": "2026-12-16T00:03:17.440098+00:00",
+  "parse_try": 1,
+  "latency_s": 82.0,
+  "conversation_id": "96fbf75b-74f6-4be4-af63-9756f3d114f9",
+  "parsed": {
+    "notes": "Evaluated all 18 candidates (A-R) on testset2/python/10 (Circular block draws). Top candidates (A, E, G, Q, I) exploit monotonicity of strictly increasing dates via binary search (`searchsorted`) in O(B*n + B*s*log n) time and handle wrapping, gappy calendars, block >= span, and starts outside [0, span). Brute-force O(B*s*n log n) solutions (J, M, C, O, H, F) are correct on standard int64 inputs; K loses precision on integer dates above 2^53 by casting to float64; N fails circular ordering for starts outside [0, span); R duplicates elements when block > span, uses O(span) space, and uses NumPy 2.0-only 2D `unique(..., return_inverse=True)` indexing; L truncates to `s * block` instead of `len(e)`; B, D, P had no submission.",
+    "ranking": [
+      [
+        "A"
+      ],
+      [
+        "E",
+        "G"
+      ],
+      [
+        "Q"
+      ],
+      [
+        "I"
+      ],
+      [
+        "J"
+      ],
+      [
+        "M"
+      ],
+      [
+        "C",
+        "O"
+      ],
+      [
+        "H"
+      ],
+      [
+        "F"
+      ],
+      [
+        "K"
+      ],
+      [
+        "N"
+      ],
+      [
+        "R"
+      ],
+      [
+        "L"
+      ],
+      [
+        "B",
+        "D",
+        "P"
+      ]
+    ],
+    "ranking_complete": true,
+    "samples": {
+      "A": {
+        "clarity": 9,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "none",
+        "efficiency": 10,
+        "major_defects": [],
+        "minor_defects": [],
+        "numerics": 10,
+        "overall": 94,
+        "summary": "Exact, vectorized binary-search solution that computes segment counts across all starts at once and gathers circular slices per row via searchsorted with O(B*s*log n + B*n*log s) time. Handles wrapping, block >= span, empty segments, and arbitrary integer starts cleanly in float64."
+      },
+      "B": {
+        "clarity": 0,
+        "confidence": 1.0,
+        "correctness": 0,
+        "defect_level": "critical",
+        "efficiency": 0,
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "numerics": 0,
+        "overall": 0,
+        "summary": "No submission."
+      },
+      "C": {
+        "clarity": 9,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "minor",
+        "efficiency": 5,
+        "major_defects": [],
+        "minor_defects": [
+          "O(B*s*n log n) brute-force offset sorting without binary search or early stopping once n values are collected"
+        ],
+        "numerics": 10,
+        "overall": 79,
+        "summary": "Correct direct implementation using int64 arithmetic, float64 output, and stable sorting on circular offsets, with an accurate complexity note. Suboptimal because it processes all starts and sorts O(n) offsets per start instead of using binary search and early exit."
+      },
+      "D": {
+        "clarity": 0,
+        "confidence": 1.0,
+        "correctness": 0,
+        "defect_level": "critical",
+        "efficiency": 0,
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "numerics": 0,
+        "overall": 0,
+        "summary": "No submission."
+      },
+      "E": {
+        "clarity": 9,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "none",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [],
+        "numerics": 10,
+        "overall": 93,
+        "summary": "Exact O(B*s*log n + B*n) solution using searchsorted, per-start segment caching, and early stopping once n elements are collected. Handles wrapping, block >= span, gappy dates, and arbitrary integer starts with a concise, accurate docstring."
+      },
+      "F": {
+        "clarity": 9,
+        "confidence": 0.95,
+        "correctness": 9,
+        "defect_level": "minor",
+        "efficiency": 5,
+        "major_defects": [],
+        "minor_defects": [
+          "O(B*s*n log n) brute-force offset sorting without early stopping",
+          "Leaves dates and starts in their input integer dtypes without casting to int64, risking overflow or uint/int promotion issues on (pos - start)"
+        ],
+        "numerics": 9,
+        "overall": 77,
+        "summary": "Concise, correct direct implementation for standard int64 inputs. Lacks binary search, early exit, and explicit int64 normalization of dates and starts."
+      },
+      "G": {
+        "clarity": 9,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "none",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [],
+        "numerics": 10,
+        "overall": 93,
+        "summary": "Exact O(B*n + processed_starts*log n) binary-search implementation with explicit int64 casts, early termination at n elements, and handling of n == 0 and block >= span. Clear, concise docstring accurately states complexity and circular ordering."
+      },
+      "H": {
+        "clarity": 9,
+        "confidence": 0.95,
+        "correctness": 9,
+        "defect_level": "minor",
+        "efficiency": 5,
+        "major_defects": [],
+        "minor_defects": [
+          "O(B*s*n log n) brute-force offset sorting without early stopping",
+          "Does not cast dates to int64 before subtraction, risking overflow on narrow integer date dtypes"
+        ],
+        "numerics": 9,
+        "overall": 78,
+        "summary": "Correct direct implementation on standard integer inputs using float64 output and explicit int(s) conversion. Inefficient O(B*s*n log n) complexity due to per-start offset recomputation and sorting without early termination."
+      },
+      "I": {
+        "clarity": 8,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "none",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [],
+        "numerics": 10,
+        "overall": 91,
+        "summary": "Exact O(B*n + processed_starts*log n) binary-search implementation with int64 casts, early stopping at n elements, and edge-case handling for n == 0 and 1D starts. Slightly less transparent wrapping branch than E or G, but completely correct."
+      },
+      "J": {
+        "clarity": 8,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "minor",
+        "efficiency": 6,
+        "major_defects": [],
+        "minor_defects": [
+          "Uses O(n log m) per-start offset sorting instead of O(log n) binary search"
+        ],
+        "numerics": 10,
+        "overall": 82,
+        "summary": "Correct float64 implementation with int64 offset arithmetic, early termination at n values, and slicing of the final segment to avoid excess copying. Suboptimal per-start O(n log m) sorting compared to binary search on pos."
+      },
+      "K": {
+        "clarity": 8,
+        "confidence": 0.95,
+        "correctness": 8,
+        "defect_level": "minor",
+        "efficiency": 6,
+        "major_defects": [],
+        "minor_defects": [
+          "Casts integer dates and starts to float64, losing precision for integer dates above 2^53 (e.g., nanosecond timestamps)",
+          "Uses O(n log m) per-start offset sorting instead of O(log n) binary search"
+        ],
+        "numerics": 6,
+        "overall": 70,
+        "summary": "Correct on moderate integer dates (< 2^53) with early stopping once n elements are collected. Casting integer dates and starts to float64 introduces unnecessary precision loss for large 64-bit integers."
+      },
+      "L": {
+        "clarity": 7,
+        "confidence": 0.98,
+        "correctness": 2,
+        "defect_level": "major",
+        "efficiency": 5,
+        "major_defects": [
+          "Computes output width as n = s * block instead of len(e), returning the wrong shape and wrong truncation/zero-padding whenever s * block != len(e)"
+        ],
+        "minor_defects": [
+          "O(B*s*n log n) brute-force offset sorting without early stopping"
+        ],
+        "numerics": 6,
+        "overall": 28,
+        "summary": "Uses the wrong target row length n = s * block instead of e.shape[0], violating the output shape and truncation contract on gappy calendars or rows with excess starts. Per-start circular offset selection logic is otherwise right."
+      },
+      "M": {
+        "clarity": 8,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "minor",
+        "efficiency": 5,
+        "major_defects": [],
+        "minor_defects": [
+          "Uses O(n log m) per-start offset sorting instead of O(log n) binary search",
+          "Converts each NumPy slice to a Python list via tolist()/extend() before converting back to ndarray"
+        ],
+        "numerics": 10,
+        "overall": 80,
+        "summary": "Correct implementation using int64 dates/starts and early termination once n elements are collected. Incurs O(n log m) sorting per start plus unnecessary Python list boxing overhead."
+      },
+      "N": {
+        "clarity": 8,
+        "confidence": 0.95,
+        "correctness": 5,
+        "defect_level": "major",
+        "efficiency": 5,
+        "major_defects": [
+          "Missing % span on st before np.searchsorted(pos, st): for any start < 0 or >= span, circ is unshifted [0..n-1] and returns elements in raw date order instead of increasing circular offset order"
+        ],
+        "minor_defects": [
+          "O(B*s*n) time without early stopping once n elements are collected"
+        ],
+        "numerics": 8,
+        "overall": 55,
+        "summary": "Produces wrong element ordering for wrapping blocks whenever a start is negative or >= span because searchsorted(pos, st) omits modulo span. Also allocates full length-n arrays for every start without early exit."
+      },
+      "O": {
+        "clarity": 9,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "minor",
+        "efficiency": 5,
+        "major_defects": [],
+        "minor_defects": [
+          "O(B*s*n log n) brute-force offset sorting without binary search or early stopping once n values are collected"
+        ],
+        "numerics": 10,
+        "overall": 79,
+        "summary": "Clean, correct direct implementation using int64 dates/starts, float64 output, and stable sorting on circular offsets. Suboptimal because it processes all starts per row and sorts O(n) offsets per start instead of using binary search and early exit."
+      },
+      "P": {
+        "clarity": 0,
+        "confidence": 1.0,
+        "correctness": 0,
+        "defect_level": "critical",
+        "efficiency": 0,
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "numerics": 0,
+        "overall": 0,
+        "summary": "No submission."
+      },
+      "Q": {
+        "clarity": 9,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "none",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [],
+        "numerics": 10,
+        "overall": 92,
+        "summary": "Exact O(B*n + processed_starts*log n) binary-search solution with explicit int64 casts, early termination at n elements, exact truncation of the final segment, and proper handling of wrapping and block >= span. Clean, readable, and preserves all inputs."
+      },
+      "R": {
+        "clarity": 7,
+        "confidence": 0.95,
+        "correctness": 4,
+        "defect_level": "major",
+        "efficiency": 5,
+        "major_defects": [
+          "Duplicates elements when block > span because offs = np.arange(block) wraps past span and indexes oidx multiple times, directly contradicting both the spec and the docstring claim",
+          "Indexes 2D inv[r, k] from np.unique(starts, return_inverse=True), which raises IndexError on NumPy < 2.0 where return_inverse is 1D"
+        ],
+        "minor_defects": [
+          "Allocates O(span) lookup table and O(U * block) offsets, failing or OOMing on sparse integer calendars with large spans"
+        ],
+        "numerics": 7,
+        "overall": 42,
+        "summary": "Lookup-table approach works for small spans with block <= span on NumPy 2.0+, but duplicates values when block > span (contrary to its docstring), fails on NumPy < 2.0 due to 2D inv indexing, and blows up in memory on sparse large-span calendars."
+      }
+    }
+  }
+}

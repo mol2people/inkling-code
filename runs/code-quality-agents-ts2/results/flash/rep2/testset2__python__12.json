@@ -1,0 +1,339 @@
+{
+  "judge": "flash",
+  "model": "flash",
+  "question_key": "testset2/python/12",
+  "repeat": 2,
+  "timestamp_utc": "2026-12-16T00:03:36.609291+00:00",
+  "parse_try": 1,
+  "latency_s": 101.17,
+  "conversation_id": "6fca978e-95f6-44dc-8174-987ade3989a2",
+  "parsed": {
+    "notes": "Evaluated all 18 candidates (A-R) on exact specification fidelity, alignment handling (unequal lengths and 1D flattening), integer vs. float64 date differencing, ddof=1 variance/covariance stability, overflow/NaN edge cases, input preservation, and docstring accuracy. C and O had no submissions.",
+    "ranking": [
+      [
+        "Q"
+      ],
+      [
+        "A",
+        "B"
+      ],
+      [
+        "E",
+        "R"
+      ],
+      [
+        "I"
+      ],
+      [
+        "M"
+      ],
+      [
+        "G"
+      ],
+      [
+        "N"
+      ],
+      [
+        "K"
+      ],
+      [
+        "P"
+      ],
+      [
+        "L"
+      ],
+      [
+        "J"
+      ],
+      [
+        "D"
+      ],
+      [
+        "F"
+      ],
+      [
+        "H"
+      ],
+      [
+        "C",
+        "O"
+      ]
+    ],
+    "samples": {
+      "A": {
+        "clarity": 10,
+        "confidence": 0.95,
+        "correctness": 9,
+        "defect_level": "minor",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [
+          "Returns NaN if num/denom overflows to non-finite before clipping, whereas the spec clips num/denom whenever denom and num are finite and denom > 1e-10"
+        ],
+        "numerics": 10,
+        "overall": 94,
+        "summary": "Aligns vectors to common length, preserves integer date differencing before casting valid gaps to float64, and computes centered ddof=1 moments cleanly with a clear docstring."
+      },
+      "B": {
+        "clarity": 10,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "none",
+        "efficiency": 10,
+        "major_defects": [],
+        "minor_defects": [
+          "Casts dates to float64 before differencing (loses exact integer precision only if dates exceed 2^53)"
+        ],
+        "numerics": 9,
+        "overall": 94,
+        "summary": "Aligns vectors to common length, filters valid gap indices before computing ds and de to avoid wasted work, and implements all edge-case checks and clipping accurately."
+      },
+      "C": {
+        "clarity": 0,
+        "confidence": 1.0,
+        "correctness": 0,
+        "defect_level": "critical",
+        "efficiency": 0,
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "numerics": 0,
+        "overall": 0,
+        "summary": "No submission."
+      },
+      "D": {
+        "clarity": 8,
+        "confidence": 0.95,
+        "correctness": 8,
+        "defect_level": "minor",
+        "efficiency": 8,
+        "major_defects": [],
+        "minor_defects": [
+          "Does not truncate unequal-length vectors to a common length",
+          "Unconditionally casts dates to int64 (fails on uint64 > 2^63-1)",
+          "Calls np.cov(de, dp, ddof=1)[0, 1], unnecessarily computing the full 2x2 covariance matrix",
+          "Intermediate variables delta_s/delta_e hold already-scaled ds/de values"
+        ],
+        "numerics": 9,
+        "overall": 76,
+        "summary": "Computes the exact formula in float64 with integer date differences, but omits unequal-length alignment and uses np.cov redundantly."
+      },
+      "E": {
+        "clarity": 9,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "none",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [
+          "Casts dates to float64 before differencing (precision loss only for integers > 2^53)",
+          "No docstring or complexity/precision note"
+        ],
+        "numerics": 9,
+        "overall": 92,
+        "summary": "Flattens and truncates vectors to common length, uses centered float64 dot products, and clips correctly including overflowed finite-operand ratios."
+      },
+      "F": {
+        "clarity": 7,
+        "confidence": 0.95,
+        "correctness": 8,
+        "defect_level": "minor",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [
+          "Does not truncate unequal-length vectors to a common length",
+          "Casts dates to float64 before differencing",
+          "Docstring inaccurately claims O(g) memory despite O(n) intermediate arrays (keep, d, sv, ev, dt, ok, np.diff)"
+        ],
+        "numerics": 9,
+        "overall": 75,
+        "summary": "Implements the statistical formula accurately for equal-length vectors, but omits unequal-length alignment and makes an inaccurate O(g) memory claim in its docstring."
+      },
+      "G": {
+        "clarity": 10,
+        "confidence": 0.95,
+        "correctness": 8,
+        "defect_level": "minor",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [
+          "Does not truncate unequal-length vectors to a common length"
+        ],
+        "numerics": 10,
+        "overall": 83,
+        "summary": "Clean, well-documented implementation that preserves integer date differencing and exact float64 arithmetic, lacking only common-length truncation for unequal-length inputs."
+      },
+      "H": {
+        "clarity": 7,
+        "confidence": 0.95,
+        "correctness": 6,
+        "defect_level": "major",
+        "efficiency": 6,
+        "major_defects": [
+          "Uses np.broadcast_arrays for alignment, which raises ValueError on unequal-length 1D vectors and silently expands (n, 1) with (n,) into an O(n^2) 2D grid with wrong results, contradicting its O(n) complexity docstring"
+        ],
+        "minor_defects": [
+          "Makes unnecessary full copies of all three arrays after broadcasting",
+          "Casts dates to float64 before differencing"
+        ],
+        "numerics": 9,
+        "overall": 65,
+        "summary": "Core variance/covariance arithmetic is sound for equal-shape 1D arrays, but using np.broadcast_arrays breaks unequal-length 1D vectors and causes O(n^2) blowup on mismatched 2D/1D shapes."
+      },
+      "I": {
+        "clarity": 9,
+        "confidence": 0.95,
+        "correctness": 9,
+        "defect_level": "minor",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [
+          "Returns NaN if num/denom overflows to non-finite before clipping, slightly diverging from the spec",
+          "Filters non-finite dates when float/complex rather than strictly keeping indices where s and e are finite"
+        ],
+        "numerics": 9,
+        "overall": 91,
+        "summary": "Aligns vectors to common length, avoids float conversion for integer date differences, and computes centered ddof=1 moments cleanly."
+      },
+      "J": {
+        "clarity": 8,
+        "confidence": 0.95,
+        "correctness": 8,
+        "defect_level": "minor",
+        "efficiency": 8,
+        "major_defects": [],
+        "minor_defects": [
+          "Docstring claims to align the three vectors, but code does not truncate unequal-length inputs",
+          "Casts dates to float64 before differencing",
+          "Calls np.cov(de, dp, ddof=1)[0, 1], unnecessarily computing a 2x2 covariance matrix"
+        ],
+        "numerics": 9,
+        "overall": 77,
+        "summary": "Correctly implements the numerical checks with np.errstate suppression on equal-length inputs, but omits the unequal-length alignment claimed in its docstring and uses np.cov redundantly."
+      },
+      "K": {
+        "clarity": 8,
+        "confidence": 0.95,
+        "correctness": 8,
+        "defect_level": "minor",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [
+          "Does not truncate unequal-length vectors to a common length",
+          "Casts dates to float64 before differencing",
+          "No docstring"
+        ],
+        "numerics": 9,
+        "overall": 80,
+        "summary": "Concise and numerically sound implementation using centered ddof=1 moments, lacking only unequal-length alignment and documentation."
+      },
+      "L": {
+        "clarity": 8,
+        "confidence": 0.95,
+        "correctness": 8,
+        "defect_level": "minor",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [
+          "Does not truncate unequal-length vectors to a common length",
+          "Casts dates to float64 before differencing",
+          "Checks isfinite(num/denom) before clipping instead of clipping directly",
+          "Redundant dt.shape[0] < 5 check alongside np.sum(gap_mask) < 5"
+        ],
+        "numerics": 9,
+        "overall": 78,
+        "summary": "Sound centered float64 implementation for equal-length vectors, with minor issues from omitted length alignment, float64 date casting, and pre-clip finiteness check."
+      },
+      "M": {
+        "clarity": 8,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "minor",
+        "efficiency": 8,
+        "major_defects": [],
+        "minor_defects": [
+          "Calls np.cov(de, dp, ddof=1)[0, 1], unnecessarily computing the full 2x2 covariance matrix",
+          "No docstring"
+        ],
+        "numerics": 10,
+        "overall": 89,
+        "summary": "Aligns vectors to common length and preserves integer date differencing, with only minor efficiency/clarity drawbacks from calling np.cov and omitting a docstring."
+      },
+      "N": {
+        "clarity": 9,
+        "confidence": 0.95,
+        "correctness": 8,
+        "defect_level": "minor",
+        "efficiency": 10,
+        "major_defects": [],
+        "minor_defects": [
+          "Does not truncate unequal-length vectors to a common length",
+          "Casts dates to float64 before differencing"
+        ],
+        "numerics": 9,
+        "overall": 82,
+        "summary": "Well-documented and reuses centered dp_c via dot products for both variance and covariance, but assumes equal-length inputs after raveling."
+      },
+      "O": {
+        "clarity": 0,
+        "confidence": 1.0,
+        "correctness": 0,
+        "defect_level": "critical",
+        "efficiency": 0,
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "numerics": 0,
+        "overall": 0,
+        "summary": "No submission."
+      },
+      "P": {
+        "clarity": 8,
+        "confidence": 0.95,
+        "correctness": 8,
+        "defect_level": "minor",
+        "efficiency": 8,
+        "major_defects": [],
+        "minor_defects": [
+          "Does not truncate unequal-length vectors to a common length",
+          "Calls np.cov(de, dp, ddof=1)[0, 1], unnecessarily computing the full 2x2 covariance matrix",
+          "No docstring"
+        ],
+        "numerics": 10,
+        "overall": 79,
+        "summary": "Preserves integer date differencing and exact float64 arithmetic for equal-length vectors, but lacks unequal-length alignment, uses np.cov redundantly, and has no docstring."
+      },
+      "Q": {
+        "clarity": 10,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "none",
+        "efficiency": 10,
+        "major_defects": [],
+        "minor_defects": [
+          "Casts dates to float64 before differencing (loses exact integer precision only if dates exceed 2^53)"
+        ],
+        "numerics": 9,
+        "overall": 95,
+        "summary": "Flattens and truncates vectors to common length, reuses centered dp via @ for both variance and covariance, handles all edge cases accurately, and includes a clear docstring."
+      },
+      "R": {
+        "clarity": 9,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "none",
+        "efficiency": 10,
+        "major_defects": [],
+        "minor_defects": [
+          "Casts dates to float64 before differencing (precision loss only for integers > 2^53)",
+          "No docstring"
+        ],
+        "numerics": 9,
+        "overall": 92,
+        "summary": "Flattens and aligns vectors to common length, reuses centered dp_c with np.dot under np.errstate, and satisfies all numerical and edge-case requirements."
+      }
+    }
+  }
+}

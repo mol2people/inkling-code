@@ -1,0 +1,292 @@
+{
+  "judge": "flash",
+  "model": "flash",
+  "question_key": "testset2/python/04",
+  "repeat": 1,
+  "timestamp_utc": "2026-12-16T00:00:14.055806+00:00",
+  "parse_try": 1,
+  "latency_s": 111.84,
+  "conversation_id": "50c2abaa-0b10-4ccf-bde5-a5b2381b2870",
+  "parsed": {
+    "notes": "Evaluated 17 submitted implementations and 1 missing submission (K) for rcs_d2(x, knots). Key discriminator was guaranteeing exact zero for x >= d: clamping alone (Sample A) leaves ~1e-16 roundoff in (d-u) - ((d-u)/(d-c))*(d-c) for generic float64 knots. Top submissions (M, Q, G, D, B, E, F, etc.) enforce exact zeros via interior/boundary masking or algebraic simplification ((c-u)*(d-x)/(d-c) in Q and F, which also eliminates cancellation near d). Samples D and G additionally avoid (d-k0)^2 overflow for extreme knot spans.",
+    "ranking": [
+      [
+        "M",
+        "Q"
+      ],
+      [
+        "G"
+      ],
+      [
+        "B",
+        "D",
+        "E",
+        "F"
+      ],
+      [
+        "H",
+        "I",
+        "L",
+        "N"
+      ],
+      [
+        "C",
+        "J",
+        "P"
+      ],
+      [
+        "O"
+      ],
+      [
+        "R"
+      ],
+      [
+        "A"
+      ],
+      [
+        "K"
+      ]
+    ],
+    "samples": {
+      "A": {
+        "clarity": 8,
+        "confidence": 0.95,
+        "correctness": 6,
+        "defect_level": "major",
+        "efficiency": 9,
+        "major_defects": [
+          "Fails exact-zero requirement for x >= d: clamps x to d and relies on floating-point cancellation in (d-u) - ((d-u)/(d-c))*(d-c), which leaves ~1e-16 nonzero roundoff for generic float64 knots"
+        ],
+        "minor_defects": [
+          "Raises IndexError on 0-d scalar x (though spec uses len(x))"
+        ],
+        "numerics": 5,
+        "overall": 58,
+        "summary": "Correct formula and NaN/inf propagation, but clamping x to d without explicitly zeroing x >= d leaves floating-point roundoff instead of exact zeros."
+      },
+      "B": {
+        "clarity": 9,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "none",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [],
+        "numerics": 9,
+        "overall": 92,
+        "summary": "Clean, vectorized double-precision implementation that evaluates only on finite inputs, enforces exact zeros outside (knots[0], d), and includes an accurate docstring."
+      },
+      "C": {
+        "clarity": 7,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "none",
+        "efficiency": 10,
+        "major_defects": [],
+        "minor_defects": [
+          "No docstring"
+        ],
+        "numerics": 9,
+        "overall": 89,
+        "summary": "Concise and efficient solution that evaluates the bracket only on active finite points in (knots[0], d), ensuring exact zeros outside and NaN for non-finite inputs."
+      },
+      "D": {
+        "clarity": 8,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "none",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [
+          "Minor contradictory phrasing in docstring (\"Non-finite x and x >= knots[3] evaluate exactly as zero (non-finite x propagates as NaN instead)\")"
+        ],
+        "numerics": 10,
+        "overall": 92,
+        "summary": "Correct double-precision implementation that avoids (d-k0)^2 overflow via sequential division by span and enforces exact zeros for x <= k0 and x >= d."
+      },
+      "E": {
+        "clarity": 10,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "none",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [],
+        "numerics": 9,
+        "overall": 92,
+        "summary": "Thorough, well-documented implementation that replaces non-finite values before clamping, enforces exact zeros outside (knots[0], d), and supports empty and singleton inputs."
+      },
+      "F": {
+        "clarity": 8,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "none",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [
+          "No docstring"
+        ],
+        "numerics": 9,
+        "overall": 92,
+        "summary": "Uses the exact algebraic simplification (c-u)*(d-x)/(d-c) on [c, d) to avoid subtractive cancellation near d, with explicit zeroing for x >= d and NaN propagation for non-finite inputs."
+      },
+      "G": {
+        "clarity": 9,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "none",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [],
+        "numerics": 10,
+        "overall": 93,
+        "summary": "Clean, well-documented implementation that avoids (d-k0)^2 overflow by dividing by (d-k0) twice, enforces exact zeros for x <= k0 and x >= d, and propagates non-finite inputs as NaN."
+      },
+      "H": {
+        "clarity": 9,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "none",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [],
+        "numerics": 9,
+        "overall": 91,
+        "summary": "Clean double-precision implementation that maps non-finite x to NaN upfront so clamping and >= d zeroing preserve NaN naturally."
+      },
+      "I": {
+        "clarity": 9,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "none",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [],
+        "numerics": 9,
+        "overall": 91,
+        "summary": "Readable and well-documented implementation that reuses hinge terms across columns, enforces exact zeros outside (knots[0], d), and handles empty and singleton inputs."
+      },
+      "J": {
+        "clarity": 7,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "none",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [
+          "No docstring"
+        ],
+        "numerics": 9,
+        "overall": 89,
+        "summary": "Correct double-precision implementation evaluating on finite x with interior masking for exact zeros and NaN for non-finite inputs."
+      },
+      "K": {
+        "clarity": 0,
+        "confidence": 1.0,
+        "correctness": 0,
+        "defect_level": "critical",
+        "efficiency": 0,
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "numerics": 0,
+        "overall": 0,
+        "summary": "No submission."
+      },
+      "L": {
+        "clarity": 9,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "none",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [],
+        "numerics": 9,
+        "overall": 91,
+        "summary": "Correct, concisely documented implementation that guards non-finite inputs before clamping, enforces exact zeros outside (knots[0], d), and handles empty and singleton x."
+      },
+      "M": {
+        "clarity": 10,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "none",
+        "efficiency": 10,
+        "major_defects": [],
+        "minor_defects": [],
+        "numerics": 9,
+        "overall": 95,
+        "summary": "Optimal clarity and efficiency: evaluates the spline bracket strictly on finite interior points (knots[0], d), guaranteeing exact zeros elsewhere without wasted work or extreme-x arithmetic, and includes an accurate docstring."
+      },
+      "N": {
+        "clarity": 9,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "none",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [],
+        "numerics": 9,
+        "overall": 91,
+        "summary": "Clean, well-documented implementation that explicitly enforces exact zeros outside [k0, d] (with an accurate comment on roundoff at x == d) and restores NaN for non-finite x."
+      },
+      "O": {
+        "clarity": 9,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "minor",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [
+          "Leaves +inf in xc when computing the bracket before masking with finite, triggering an avoidable RuntimeWarning (invalid value in subtract) on +inf inputs"
+        ],
+        "numerics": 8,
+        "overall": 84,
+        "summary": "Produces correct outputs and exact zeros with a clear docstring, but evaluates inf - inf on +inf inputs before masking them to NaN."
+      },
+      "P": {
+        "clarity": 7,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "none",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [
+          "No docstring"
+        ],
+        "numerics": 9,
+        "overall": 89,
+        "summary": "Correct double-precision implementation that clips finite x to [k0, d] (avoiding large negative subtraction) and explicitly enforces exact zeros and NaN propagation."
+      },
+      "Q": {
+        "clarity": 8,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "none",
+        "efficiency": 10,
+        "major_defects": [],
+        "minor_defects": [
+          "No docstring"
+        ],
+        "numerics": 10,
+        "overall": 95,
+        "summary": "Mathematically and numerically optimal: evaluates only finite x and simplifies [c, d] to (c-u)*((d-xc)/(d-c)), avoiding both subtractive cancellation near d and overflow while naturally yielding exact +0.0 at x >= d."
+      },
+      "R": {
+        "clarity": 7,
+        "confidence": 0.95,
+        "correctness": 9,
+        "defect_level": "minor",
+        "efficiency": 10,
+        "major_defects": [],
+        "minor_defects": [
+          "Does not cast knots to float64, so float32 knots run knot arithmetic in single precision and large int64 knots can overflow in (d-k0)**2",
+          "No docstring"
+        ],
+        "numerics": 7,
+        "overall": 78,
+        "summary": "Efficiently evaluates only interior points in (k0, d) with exact zeros and NaN handling, but omits casting knots to float64."
+      }
+    }
+  }
+}

@@ -1,0 +1,331 @@
+{
+  "judge": "flash",
+  "model": "flash",
+  "question_key": "testset2/python/15",
+  "repeat": 1,
+  "timestamp_utc": "2026-12-16T00:00:08.020266+00:00",
+  "parse_try": 1,
+  "latency_s": 105.8,
+  "conversation_id": "51fc37fe-7e01-4767-a8e2-3ac7548f15c1",
+  "parsed": {
+    "notes": "All 16 submitted candidates (A-K, N-R) implement the exact HC3 sandwich estimator and contract using double-precision NumPy and Cholesky factorization without calling np.linalg.inv. Samples E and O stand out for using SVD-based lstsq for theta (avoiding squaring the condition number), computing leverages via L^-1 X^T, and applying (X^T X)^-1 to X^T via triangular solves without forming the inverse matrix explicitly. Sample A has a major algorithmic efficiency defect: _chol_inverse calls O(p^3) np.linalg.solve inside a loop over p columns, resulting in O(p^4) complexity that contradicts its documented O(np^2 + p^3) claim. Samples L and M had no submission.",
+    "ranking": [
+      [
+        "E"
+      ],
+      [
+        "O"
+      ],
+      [
+        "K"
+      ],
+      [
+        "N"
+      ],
+      [
+        "D",
+        "F"
+      ],
+      [
+        "C"
+      ],
+      [
+        "H",
+        "I"
+      ],
+      [
+        "P"
+      ],
+      [
+        "G"
+      ],
+      [
+        "R"
+      ],
+      [
+        "B"
+      ],
+      [
+        "J"
+      ],
+      [
+        "Q"
+      ],
+      [
+        "A"
+      ],
+      [
+        "L",
+        "M"
+      ]
+    ],
+    "samples": {
+      "A": {
+        "clarity": 6,
+        "confidence": 0.95,
+        "correctness": 9,
+        "defect_level": "major",
+        "efficiency": 3,
+        "major_defects": [
+          "_chol_inverse calls O(p^3) np.linalg.solve inside a loop over j in range(p), yielding O(p^4) time complexity and contradicting the docstring's O(np^2 + p^3) claim"
+        ],
+        "minor_defects": [
+          "Normal-equation Cholesky solve for theta squares the condition number compared to QR/SVD lstsq"
+        ],
+        "numerics": 9,
+        "overall": 64,
+        "summary": "Algebraically correct HC3 implementation, but _chol_inverse solves column-by-column in O(p^4) time while claiming O(np^2 + p^3) complexity."
+      },
+      "B": {
+        "clarity": 8,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "minor",
+        "efficiency": 6,
+        "major_defects": [],
+        "minor_defects": [
+          "Custom Python for-loops for forward/back substitution incur Python loop overhead compared to LAPACK solves via np.linalg.solve",
+          "Forms T and Ainv and recomputes X @ Ainv instead of directly back-substituting M = L^-1 X^T",
+          "Normal-equation solve for theta squares the condition number compared to lstsq"
+        ],
+        "numerics": 9,
+        "overall": 80,
+        "summary": "Correct HC3 implementation using vectorized-row forward/back substitution on the Cholesky factor and non-negative leverage computation, with minor Python loop overhead."
+      },
+      "C": {
+        "clarity": 8,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "minor",
+        "efficiency": 8,
+        "major_defects": [],
+        "minor_defects": [
+          "Docstring overstates memory complexity as O(n p^2 + p^3) instead of O(n p + p^2)",
+          "Computes X_arr @ inv_XtX for leverages and separately forms meat and inv_XtX @ meat @ inv_XtX instead of reusing X_arr @ inv_XtX",
+          "Normal-equation solve for theta squares the condition number compared to lstsq"
+        ],
+        "numerics": 9,
+        "overall": 86,
+        "summary": "Clean, correct implementation forming (X^T X)^-1 via Linv.T @ Linv from a single Cholesky solve, with a minor memory-complexity overestimate in the docstring."
+      },
+      "D": {
+        "clarity": 9,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "none",
+        "efficiency": 8,
+        "major_defects": [],
+        "minor_defects": [
+          "Computes einsum('ik,kj,ij->i', X, A, X) for leverages before forming XA = X @ A instead of reusing XA",
+          "Normal-equation solve for theta squares the condition number compared to lstsq"
+        ],
+        "numerics": 9,
+        "overall": 87,
+        "summary": "Correct and clearly documented HC3 implementation with a symmetric PSD sandwich product XA.T @ (XA * w[:, None])."
+      },
+      "E": {
+        "clarity": 9,
+        "confidence": 0.98,
+        "correctness": 10,
+        "defect_level": "none",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [],
+        "numerics": 10,
+        "overall": 95,
+        "summary": "Exemplary implementation: uses lstsq for optimal conditioning of theta, computes non-negative leverages from L^-1 X^T, applies (X^T X)^-1 via triangular solves without forming an inverse matrix, and accurately documents complexity."
+      },
+      "F": {
+        "clarity": 8,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "none",
+        "efficiency": 8,
+        "major_defects": [],
+        "minor_defects": [
+          "Solves L and L.T on np.eye(p) rather than reusing v = L^-1 X^T via L.T solve",
+          "Normal-equation solve for theta squares the condition number compared to lstsq"
+        ],
+        "numerics": 9,
+        "overall": 87,
+        "summary": "Clean and correct HC3 implementation computing leverages via L^-1 X^T and the sandwich via Cholesky-derived (X^T X)^-1."
+      },
+      "G": {
+        "clarity": 7,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "minor",
+        "efficiency": 7,
+        "major_defects": [],
+        "minor_defects": [
+          "Computes Q = (X^T X)^-1 X^T for leverages, then discards it and performs four additional (p, p) Cholesky solves on C = X^T diag(w) X instead of reusing Q",
+          "Lacks a docstring explaining complexity or numerical properties"
+        ],
+        "numerics": 9,
+        "overall": 83,
+        "summary": "Correct implementation that avoids forming (X^T X)^-1 and adds a tiny roundoff jitter fallback, though it redundantly recomputes the sandwich via extra solves instead of reusing Q."
+      },
+      "H": {
+        "clarity": 8,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "none",
+        "efficiency": 8,
+        "major_defects": [],
+        "minor_defects": [
+          "Computes H = X @ Ainv for leverages then discards it and forms meat and Ainv @ meat @ Ainv instead of reusing H",
+          "Normal-equation solve for theta squares the condition number compared to lstsq"
+        ],
+        "numerics": 9,
+        "overall": 85,
+        "summary": "Correct, concise HC3 implementation with clear documentation, doing slightly redundant work by not reusing H = X @ Ainv for the covariance."
+      },
+      "I": {
+        "clarity": 9,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "minor",
+        "efficiency": 8,
+        "major_defects": [],
+        "minor_defects": [
+          "Squares resid / (1 - h) and immediately takes np.sqrt(omega), risking unnecessary overflow/underflow relative to np.abs(resid) / (1 - h)",
+          "Solves C against X.T for leverages and then runs two more (p, n) triangular solves on W.T instead of reusing Xw"
+        ],
+        "numerics": 8,
+        "overall": 85,
+        "summary": "Well-documented and algebraically sound implementation constructing cov = A @ A.T via Cholesky solves, with minor inefficiencies from squaring-then-sqrt and redundant (p, n) solves."
+      },
+      "J": {
+        "clarity": 7,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "minor",
+        "efficiency": 6,
+        "major_defects": [],
+        "minor_defects": [
+          "Uses pure-Python for-loops in _solve_lower and _solve_upper instead of vectorized LAPACK solves via np.linalg.solve",
+          "Normal-equation solve via W @ y squares conditioning relative to QR/SVD lstsq"
+        ],
+        "numerics": 9,
+        "overall": 79,
+        "summary": "Mathematically sound implementation reusing W = L^-1 X^T for theta, leverages, and the sandwich, slowed for larger p by pure-Python triangular solve loops."
+      },
+      "K": {
+        "clarity": 9,
+        "confidence": 0.96,
+        "correctness": 10,
+        "defect_level": "none",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [
+          "Normal-equation solve for theta squares the condition number compared to lstsq"
+        ],
+        "numerics": 9,
+        "overall": 90,
+        "summary": "Clean, minimal HC3 implementation applying (X^T X)^-1 exclusively through Cholesky triangular solves on X.T @ y and X.T without forming the inverse matrix."
+      },
+      "L": {
+        "clarity": 0,
+        "confidence": 1.0,
+        "correctness": 0,
+        "defect_level": "critical",
+        "efficiency": 0,
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "numerics": 0,
+        "overall": 0,
+        "summary": "No submission."
+      },
+      "M": {
+        "clarity": 0,
+        "confidence": 1.0,
+        "correctness": 0,
+        "defect_level": "critical",
+        "efficiency": 0,
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "numerics": 0,
+        "overall": 0,
+        "summary": "No submission."
+      },
+      "N": {
+        "clarity": 7,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "none",
+        "efficiency": 8,
+        "major_defects": [],
+        "minor_defects": [
+          "Computes einsum for leverages and separate meat/sandwich products instead of reusing X @ inv_xtx",
+          "No docstring explaining numerical method or complexity"
+        ],
+        "numerics": 9,
+        "overall": 88,
+        "summary": "Accurate implementation combining well-conditioned lstsq for theta with Cholesky-derived (X^T X)^-1 for leverages and covariance, lacking documentation."
+      },
+      "O": {
+        "clarity": 8,
+        "confidence": 0.97,
+        "correctness": 10,
+        "defect_level": "none",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [
+          "No docstring explaining complexity or numerical properties"
+        ],
+        "numerics": 10,
+        "overall": 92,
+        "summary": "Optimal and concise implementation using lstsq for theta, L^-1 X^T for non-negative leverages, and Cholesky back-substitution for the PSD sandwich without forming (X^T X)^-1."
+      },
+      "P": {
+        "clarity": 7,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "none",
+        "efficiency": 8,
+        "major_defects": [],
+        "minor_defects": [
+          "Computes einsum('ij,jk,ik->i', X, Ginv, X) separately from B = X @ Ginv instead of reusing B",
+          "Normal-equation solve for theta squares the condition number compared to lstsq, and no docstring"
+        ],
+        "numerics": 9,
+        "overall": 84,
+        "summary": "Correct HC3 implementation symmetrizing both Ginv and cov, with minor redundant matrix work and no docstring."
+      },
+      "Q": {
+        "clarity": 7,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "minor",
+        "efficiency": 5,
+        "major_defects": [],
+        "minor_defects": [
+          "Doubly nested Python loop (O(p^2) iterations) to invert L is slow for moderate or large p",
+          "Computes theta = XtXinv @ (X.T @ y) via formed inverse rather than triangular solves or lstsq"
+        ],
+        "numerics": 8,
+        "overall": 74,
+        "summary": "Algebraically correct HC3 implementation, hampered by a doubly nested Python loop to invert the Cholesky factor and forming theta via the inverse matrix."
+      },
+      "R": {
+        "clarity": 7,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "minor",
+        "efficiency": 8,
+        "major_defects": [],
+        "minor_defects": [
+          "Docstring misnames HC3 as 'Hawkins-Cunefin 3' instead of MacKinnon-White HC3",
+          "Computes theta = G @ (X.T @ y) via formed inverse G rather than triangular solves or lstsq"
+        ],
+        "numerics": 8,
+        "overall": 82,
+        "summary": "Correct implementation using S = L^-T for both symmetric G = S S^T and non-negative leverages, with minor docstring misnaming and inverse multiplication for theta."
+      }
+    }
+  }
+}

@@ -1,0 +1,339 @@
+{
+  "judge": "flash",
+  "model": "flash",
+  "question_key": "testset2/python/14",
+  "repeat": 2,
+  "timestamp_utc": "2026-12-16T00:03:49.536004+00:00",
+  "parse_try": 1,
+  "latency_s": 114.09,
+  "conversation_id": "4e750aa7-52ee-4c56-9538-757d972cb372",
+  "parsed": {
+    "notes": "Evaluated all 18 candidates (A-R) on testset2/python/14. Key differentiators were: (1) handling both increasing and decreasing monotone frequency grids; (2) numerical stability under large frequency offsets (|f| >> df) and large P baselines (centering/shifting abscissa and ordinates vs unshifted Vandermonde, polyfit, Lagrange, or unshifted linear term b); (3) handling degenerate/duplicate frequencies in weakly monotone grids and vertex=0/NaN/Inf edge cases; and (4) conciseness and accuracy of explanation.",
+    "ranking": [
+      [
+        "H",
+        "L"
+      ],
+      [
+        "R"
+      ],
+      [
+        "J"
+      ],
+      [
+        "Q"
+      ],
+      [
+        "K"
+      ],
+      [
+        "A"
+      ],
+      [
+        "O"
+      ],
+      [
+        "G"
+      ],
+      [
+        "E"
+      ],
+      [
+        "C"
+      ],
+      [
+        "B"
+      ],
+      [
+        "N"
+      ],
+      [
+        "I"
+      ],
+      [
+        "D",
+        "F",
+        "M",
+        "P"
+      ]
+    ],
+    "samples": {
+      "A": {
+        "clarity": 9,
+        "confidence": 0.95,
+        "correctness": 9,
+        "defect_level": "minor",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [
+          "Computes linear coefficient b = slope01 - a * (x1 + x0) and vertex = -b / (2.0 * a) in unshifted coordinates, losing precision in the sub-bin offset when |freqs| >> |df|"
+        ],
+        "numerics": 7,
+        "overall": 83,
+        "summary": "Correctly handles increasing/decreasing grids, duplicate frequencies, non-finite checks, and zero-vertex division via errstate with a concise docstring, but computing b in unshifted coordinates causes precision loss for large frequency offsets."
+      },
+      "B": {
+        "clarity": 7,
+        "confidence": 0.98,
+        "correctness": 4,
+        "defect_level": "major",
+        "efficiency": 7,
+        "major_defects": [
+          "Interval check (vertex < x0 or vertex > x2) assumes increasing freqs and fails on all decreasing monotone grids by always returning periods[i]"
+        ],
+        "minor_defects": [
+          "Unshifted b = m01 - a * (x0 + x1) loses precision when |freqs| >> |df|",
+          "Two-pass maximum search (np.max + np.nonzero) instead of np.argmax",
+          "No explanation of complexity or numerical guarantees"
+        ],
+        "numerics": 6,
+        "overall": 50,
+        "summary": "Fails the explicit requirement to support decreasing monotone frequency grids due to assuming x0 <= x2 in the bounds check, and also uses unshifted b with two-pass argmax."
+      },
+      "C": {
+        "clarity": 7,
+        "confidence": 0.95,
+        "correctness": 7,
+        "defect_level": "major",
+        "efficiency": 5,
+        "major_defects": [
+          "Uses uncentered np.polyfit(x, y, 2), which is severely ill-conditioned when |freqs| >> |df| and returns a non-unique minimum-norm fit with RankWarning on duplicate frequencies instead of rejecting them"
+        ],
+        "minor_defects": [
+          "Missing np.isfinite(vertex) check before interval comparisons, allowing NaN to pass through in extreme overflow cases",
+          "No explanation of complexity or numerical guarantees"
+        ],
+        "numerics": 3,
+        "overall": 56,
+        "summary": "Uses uncentered np.polyfit(x, y, 2), causing severe conditioning loss at large frequency offsets, non-unique fits on duplicate frequencies, and a missing finiteness check on vertex."
+      },
+      "D": {
+        "clarity": 0,
+        "confidence": 1.0,
+        "correctness": 0,
+        "defect_level": "critical",
+        "efficiency": 0,
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "numerics": 0,
+        "overall": 0,
+        "summary": "No submission."
+      },
+      "E": {
+        "clarity": 7,
+        "confidence": 0.95,
+        "correctness": 8,
+        "defect_level": "major",
+        "efficiency": 6,
+        "major_defects": [
+          "Solves uncentered Vandermonde system [x^2, x, 1], which has O((f/df)^2) condition number and loses precision or fails with LinAlgError when |freqs| >> |df|"
+        ],
+        "minor_defects": [
+          "No explanation of complexity or numerical guarantees"
+        ],
+        "numerics": 3,
+        "overall": 60,
+        "summary": "Handles decreasing grids, finiteness, and singular matrices via try/except, but solves an uncentered Vandermonde system that suffers catastrophic conditioning loss for large frequency offsets."
+      },
+      "F": {
+        "clarity": 0,
+        "confidence": 1.0,
+        "correctness": 0,
+        "defect_level": "critical",
+        "efficiency": 0,
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "numerics": 0,
+        "overall": 0,
+        "summary": "No submission."
+      },
+      "G": {
+        "clarity": 8,
+        "confidence": 0.95,
+        "correctness": 8,
+        "defect_level": "minor",
+        "efficiency": 8,
+        "major_defects": [],
+        "minor_defects": [
+          "Unshifted b = d01 - a * (f0 + f1) and vtx = -b / (2.0 * a) lose precision when |freqs| >> |df|",
+          "Missing np.isfinite(vtx) check before vtx < flo or vtx > fhi, allowing NaN on extreme overflow",
+          "Inconsistent return scalar type (Python float on fallback vs np.float64 on 1.0 / vtx) and unnecessary .ravel() calls"
+        ],
+        "numerics": 6,
+        "overall": 77,
+        "summary": "Uses Newton divided differences with errstate and handles decreasing grids, but computes b in unshifted coordinates and omits a finiteness check on vtx."
+      },
+      "H": {
+        "clarity": 10,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "none",
+        "efficiency": 10,
+        "major_defects": [],
+        "minor_defects": [
+          "Duplicate adjacent frequencies or x_v == 0.0 emit NumPy RuntimeWarnings without np.errstate (still produce correct fallback or inf)"
+        ],
+        "numerics": 10,
+        "overall": 95,
+        "summary": "Computes curvature via divided differences and shifts the linear term and vertex calculation around x1 to avoid both frequency-offset and power-baseline cancellation, with an accurate 3-sentence docstring."
+      },
+      "I": {
+        "clarity": 7,
+        "confidence": 0.98,
+        "correctness": 5,
+        "defect_level": "major",
+        "efficiency": 6,
+        "major_defects": [
+          "Solves uncentered Vandermonde system [x^2, x, 1] without try/except LinAlgError, crashing on duplicate adjacent frequencies or numerically singular large-frequency grids and suffering catastrophic conditioning loss"
+        ],
+        "minor_defects": [
+          "No explanation of complexity or numerical guarantees"
+        ],
+        "numerics": 2,
+        "overall": 46,
+        "summary": "Solves an uncentered Vandermonde system with no LinAlgError handling, resulting in severe ill-conditioning for large frequency offsets and crashes on singular or duplicate-frequency inputs."
+      },
+      "J": {
+        "clarity": 8,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "minor",
+        "efficiency": 10,
+        "major_defects": [],
+        "minor_defects": [
+          "det = g0 * g2 * (g0 - g2) multiplies three differences and can underflow/overflow prematurely at extreme frequency scales (< ~1e-103 or > ~1e103)",
+          "Bounds computed as f1 + min(g0, g2) and f1 + max(g0, g2) instead of min(f0, f2) and max(f0, f2), which can differ by 1 ULP when |f1| >> |g|",
+          "Docstring uses 6 sentences instead of at most 3"
+        ],
+        "numerics": 9,
+        "overall": 91,
+        "summary": "Uses an exact centered closed-form fit around (f1, y1), handles decreasing grids and fv == 0.0 cleanly, with minor warts from cubic determinant scaling, 1-ULP shifted bounds, and a 6-sentence docstring."
+      },
+      "K": {
+        "clarity": 8,
+        "confidence": 0.95,
+        "correctness": 9,
+        "defect_level": "minor",
+        "efficiency": 8,
+        "major_defects": [],
+        "minor_defects": [
+          "Centers frequencies at f3[1] but does not center P, risking baseline cancellation when P has a large constant offset",
+          "Casts fv to Python float, so fv == 0.0 raises ZeroDivisionError if 0 is within the peak bracket",
+          "Uses 3x3 np.linalg.solve instead of O(1) closed-form arithmetic and omits complexity/numerical explanation"
+        ],
+        "numerics": 8,
+        "overall": 85,
+        "summary": "Centers frequencies at the peak index before solving the 3x3 Vandermonde system with LinAlgError handling, but leaves P uncentered, uses a matrix solve, and can raise ZeroDivisionError if fv == 0.0."
+      },
+      "L": {
+        "clarity": 9,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "none",
+        "efficiency": 10,
+        "major_defects": [],
+        "minor_defects": [
+          "No docstring explaining complexity or numerical guarantees",
+          "1.0 / xv emits a RuntimeWarning if xv == 0.0 (though still returns inf)"
+        ],
+        "numerics": 10,
+        "overall": 95,
+        "summary": "Implements a fully shifted Newton divided-difference formula centered at x1 with explicit zero-spacing guards, avoiding both frequency-offset and baseline cancellation as well as cubic determinant scaling."
+      },
+      "M": {
+        "clarity": 0,
+        "confidence": 1.0,
+        "correctness": 0,
+        "defect_level": "critical",
+        "efficiency": 0,
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "numerics": 0,
+        "overall": 0,
+        "summary": "No submission."
+      },
+      "N": {
+        "clarity": 7,
+        "confidence": 0.98,
+        "correctness": 5,
+        "defect_level": "major",
+        "efficiency": 8,
+        "major_defects": [
+          "Uncentered Lagrange polynomial evaluation suffers catastrophic cancellation from both large frequency offsets and large P baselines",
+          "Casts coordinates to Python float before dividing without zero-spacing or zero-vertex guards, crashing with ZeroDivisionError on duplicate adjacent frequencies or xv == 0.0"
+        ],
+        "minor_defects": [
+          "Docstring is 4 sentences instead of at most 3"
+        ],
+        "numerics": 2,
+        "overall": 48,
+        "summary": "Uses an uncentered Lagrange formula in Python floats that suffers catastrophic cancellation for large frequency or power offsets and crashes with ZeroDivisionError on duplicate frequencies."
+      },
+      "O": {
+        "clarity": 9,
+        "confidence": 0.95,
+        "correctness": 8,
+        "defect_level": "minor",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [
+          "Unshifted b = s01 - a * (x0 + x1) and xv = -b / (2.0 * a) lose precision when |freqs| >> |df|",
+          "Returns periods[i] when xv == 0.0 rather than 1.0 / 0.0 (inf) as specified"
+        ],
+        "numerics": 7,
+        "overall": 81,
+        "summary": "Cleanly guards duplicate frequencies, handles decreasing grids, and includes a concise docstring, but loses precision in unshifted b at large frequency offsets and rejects xv == 0.0."
+      },
+      "P": {
+        "clarity": 0,
+        "confidence": 1.0,
+        "correctness": 0,
+        "defect_level": "critical",
+        "efficiency": 0,
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "numerics": 0,
+        "overall": 0,
+        "summary": "No submission."
+      },
+      "Q": {
+        "clarity": 9,
+        "confidence": 0.95,
+        "correctness": 9,
+        "defect_level": "minor",
+        "efficiency": 8,
+        "major_defects": [],
+        "minor_defects": [
+          "Centers freqs at freqs[i] but leaves ys = P[i-1:i+2] uncentered, allowing baseline cancellation for large constant offsets in P",
+          "Uses 3x3 np.linalg.solve instead of closed-form arithmetic and docstring has 4 sentences"
+        ],
+        "numerics": 8,
+        "overall": 87,
+        "summary": "Centers frequencies at the peak before solving the Vandermonde system with LinAlgError handling and documents the conditioning rationale, though P is uncentered and a matrix solve is heavier than needed."
+      },
+      "R": {
+        "clarity": 9,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "none",
+        "efficiency": 10,
+        "major_defects": [],
+        "minor_defects": [
+          "den = x1 * x2 * (x1 - x2) can underflow/overflow prematurely at extreme frequency scales (< ~1e-103 or > ~1e103)",
+          "No docstring explaining complexity or numerical guarantees"
+        ],
+        "numerics": 9,
+        "overall": 93,
+        "summary": "Centers both frequencies and P values at the peak sample with closed-form Cramer arithmetic and errstate protection, avoiding offset/baseline cancellation and warnings on degenerate cases."
+      }
+    }
+  }
+}

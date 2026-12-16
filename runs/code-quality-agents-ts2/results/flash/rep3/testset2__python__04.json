@@ -1,0 +1,285 @@
+{
+  "judge": "flash",
+  "model": "flash",
+  "question_key": "testset2/python/04",
+  "repeat": 3,
+  "timestamp_utc": "2026-12-16T00:06:00.516462+00:00",
+  "parse_try": 1,
+  "latency_s": 92.47,
+  "conversation_id": "5ef36707-4985-4564-9e6d-3a35af2738c9",
+  "parsed": {
+    "notes": "Most submissions (12/17 submitted) implement the contract cleanly without defects. Samples H and O stand out numerically by simplifying the bracket on [c, d] to (c - u)*(d - xc)/(d - c), eliminating subtraction cancellation near d. Sample F fails to enforce exact zeros for x >= d (leaving ~1e-16 roundoff after clamping) and crashes on 0-D scalars; G and N are accurate on 1-D inputs but fail on 0-D scalars; I emits RuntimeWarnings on +/-inf; K has a contradictory docstring sentence. Sample E is missing.",
+    "ranking": [
+      [
+        "H",
+        "O"
+      ],
+      [
+        "M",
+        "P"
+      ],
+      [
+        "A",
+        "B",
+        "D",
+        "J",
+        "L",
+        "Q"
+      ],
+      [
+        "C",
+        "R"
+      ],
+      [
+        "K"
+      ],
+      [
+        "I"
+      ],
+      [
+        "G"
+      ],
+      [
+        "N"
+      ],
+      [
+        "F"
+      ],
+      [
+        "E"
+      ]
+    ],
+    "samples": {
+      "A": {
+        "clarity": 9,
+        "confidence": 0.98,
+        "correctness": 10,
+        "defect_level": "none",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [],
+        "numerics": 9,
+        "overall": 93,
+        "summary": "Clean, warning-free implementation handling empty, singleton, scalar, non-finite, and large-x inputs with exact zero masking and concise complexity documentation."
+      },
+      "B": {
+        "clarity": 9,
+        "confidence": 0.98,
+        "correctness": 10,
+        "defect_level": "none",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [],
+        "numerics": 9,
+        "overall": 93,
+        "summary": "Correct and well-documented implementation that precomputes shared hinge terms, handles scalar/empty inputs, masks exact zeros outside [k0, d), and propagates NaN/inf as NaN."
+      },
+      "C": {
+        "clarity": 8,
+        "confidence": 0.97,
+        "correctness": 10,
+        "defect_level": "none",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [],
+        "numerics": 9,
+        "overall": 92,
+        "summary": "Correct double-precision implementation using np.clip and explicit masking for exact zeros and non-finite inputs; handles empty and scalar inputs cleanly without docstrings."
+      },
+      "D": {
+        "clarity": 9,
+        "confidence": 0.98,
+        "correctness": 10,
+        "defect_level": "none",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [],
+        "numerics": 9,
+        "overall": 93,
+        "summary": "Clean and accurate implementation evaluating only finite elements, enforcing exact zeros outside (k0, d), and documenting behavior concisely."
+      },
+      "E": {
+        "clarity": 0,
+        "confidence": 1.0,
+        "correctness": 0,
+        "defect_level": "critical",
+        "efficiency": 0,
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "numerics": 0,
+        "overall": 0,
+        "summary": "No submission."
+      },
+      "F": {
+        "clarity": 7,
+        "confidence": 0.98,
+        "correctness": 5,
+        "defect_level": "major",
+        "efficiency": 8,
+        "major_defects": [
+          "Does not enforce exact zero for x >= d: clamping to d still leaves ~1e-16 floating-point cancellation error in (d - u) - ((d - u)/(d - c))*(d - c) for x >= d (including x near 1e300).",
+          "Crashes with IndexError on 0-D scalar x due to x_clamped.shape[0]."
+        ],
+        "minor_defects": [],
+        "numerics": 5,
+        "overall": 58,
+        "summary": "Clamps finite x to d but omits exact-zero masking for x >= d, leaving ~1e-16 roundoff error, and fails on 0-D scalar x."
+      },
+      "G": {
+        "clarity": 8,
+        "confidence": 0.96,
+        "correctness": 8,
+        "defect_level": "minor",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [
+          "Fails on 0-D scalar x (e.g., x = 1.5) with IndexError during out[active, j] because active is a 0-D boolean mask."
+        ],
+        "numerics": 9,
+        "overall": 83,
+        "summary": "Accurate and efficient on all 1-D inputs (including empty, singleton, large-x, and non-finite values), avoiding unnecessary work outside (k0, d), but fails on 0-D scalar x."
+      },
+      "H": {
+        "clarity": 9,
+        "confidence": 0.98,
+        "correctness": 10,
+        "defect_level": "none",
+        "efficiency": 10,
+        "major_defects": [],
+        "minor_defects": [],
+        "numerics": 10,
+        "overall": 95,
+        "summary": "Numerically superior implementation using the exact algebraic identity (c - u)*(d - xc)/(d - c) on [c, d) to avoid cancellation near d, with warning-free non-finite handling and exact zero masking."
+      },
+      "I": {
+        "clarity": 9,
+        "confidence": 0.96,
+        "correctness": 9,
+        "defect_level": "minor",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [
+          "Leaves +/-inf in xc during bracket evaluation, emitting NumPy RuntimeWarning (invalid value encountered in subtract) before masking to NaN."
+        ],
+        "numerics": 8,
+        "overall": 85,
+        "summary": "Produces exact outputs across all inputs including scalars, empty arrays, and infinities, but triggers a RuntimeWarning on +/-inf inputs before masking them to NaN."
+      },
+      "J": {
+        "clarity": 9,
+        "confidence": 0.98,
+        "correctness": 10,
+        "defect_level": "none",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [],
+        "numerics": 9,
+        "overall": 93,
+        "summary": "Correct, warning-free implementation with explicit zero masking (noting cancellation at x == d), scalar/empty support, and clear documentation."
+      },
+      "K": {
+        "clarity": 7,
+        "confidence": 0.97,
+        "correctness": 10,
+        "defect_level": "minor",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [
+          "Docstring contains contradictory phrasing ('Non-finite x and x >= knots[3] evaluate exactly as zero (non-finite x propagates as NaN instead)')."
+        ],
+        "numerics": 10,
+        "overall": 89,
+        "summary": "Correct and warning-free implementation that only evaluates finite elements and avoids span**2 overflow via sequential division, marred only by a self-contradictory docstring sentence."
+      },
+      "L": {
+        "clarity": 9,
+        "confidence": 0.98,
+        "correctness": 10,
+        "defect_level": "none",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [],
+        "numerics": 9,
+        "overall": 93,
+        "summary": "Clean, warning-free implementation mapping +/-inf to NaN prior to clamping and explicitly enforcing exact zero for x >= d (with x <= k0 naturally yielding +0.0)."
+      },
+      "M": {
+        "clarity": 9,
+        "confidence": 0.98,
+        "correctness": 10,
+        "defect_level": "none",
+        "efficiency": 10,
+        "major_defects": [],
+        "minor_defects": [],
+        "numerics": 9,
+        "overall": 94,
+        "summary": "Clean vectorized implementation restricting arithmetic strictly to the active interior (k0, d), giving exact zeros outside, warning-free NaN propagation, and concise complexity notes."
+      },
+      "N": {
+        "clarity": 7,
+        "confidence": 0.96,
+        "correctness": 8,
+        "defect_level": "minor",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [
+          "Fails with TypeError on 0-D scalar x because len(x) is called before array conversion.",
+          "No docstring/explanation and minor repeated indexing of knots inside the loop."
+        ],
+        "numerics": 9,
+        "overall": 81,
+        "summary": "Accurate and efficient on 1-D inputs (including empty, singleton, large-x, and non-finite arrays) via interior masking, but crashes on 0-D scalar x and omits documentation."
+      },
+      "O": {
+        "clarity": 8,
+        "confidence": 0.98,
+        "correctness": 10,
+        "defect_level": "none",
+        "efficiency": 10,
+        "major_defects": [],
+        "minor_defects": [],
+        "numerics": 10,
+        "overall": 95,
+        "summary": "Concise, numerically optimal implementation evaluating only finite x and using the cancellation-free identity (c - u)*(d - xc)/(d - c) on [c, d], yielding exact zeros at both boundaries."
+      },
+      "P": {
+        "clarity": 9,
+        "confidence": 0.98,
+        "correctness": 10,
+        "defect_level": "none",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [],
+        "numerics": 9,
+        "overall": 94,
+        "summary": "Correct, warning-free implementation with explicit clamping, exact zero masking on (k0, d), full support for scalar/empty/non-finite inputs, and a concise docstring covering complexity and overflow safety."
+      },
+      "Q": {
+        "clarity": 9,
+        "confidence": 0.98,
+        "correctness": 10,
+        "defect_level": "none",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [],
+        "numerics": 10,
+        "overall": 93,
+        "summary": "Clean, warning-free implementation supporting scalar/empty/non-finite inputs, enforcing exact zeros at boundaries, and dividing by (d - k0) twice to avoid intermediate square overflow."
+      },
+      "R": {
+        "clarity": 8,
+        "confidence": 0.98,
+        "correctness": 10,
+        "defect_level": "none",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [],
+        "numerics": 9,
+        "overall": 92,
+        "summary": "Correct and warning-free implementation evaluating only finite elements with explicit interior masking for exact zeros and clean handling of empty and scalar inputs."
+      }
+    }
+  }
+}

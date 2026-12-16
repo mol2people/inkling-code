@@ -1,0 +1,313 @@
+{
+  "judge": "flash",
+  "model": "flash",
+  "question_key": "testset2/python/13",
+  "repeat": 1,
+  "timestamp_utc": "2026-12-15T23:59:43.498500+00:00",
+  "parse_try": 1,
+  "latency_s": 81.28,
+  "conversation_id": "fd443500-27bc-433f-b7fb-5d4ce368e32f",
+  "parsed": {
+    "notes": "Reviewed all 18 candidates (A-R) on testset2/python/13 (Band power contrast). Two candidates had no submission (A, F); one had a major boundary-sign bug excluding the upper band endpoint (M: hi - 1e-12 instead of hi + 1e-12); two used unvectorized Python loops over replicates (C, E); several differed on NumPy 1.x/2.x trapezoid portability and redundant full-width array copies.",
+    "ranking": [
+      [
+        "L"
+      ],
+      [
+        "J",
+        "Q",
+        "R"
+      ],
+      [
+        "G",
+        "O"
+      ],
+      [
+        "H",
+        "P"
+      ],
+      [
+        "B",
+        "D"
+      ],
+      [
+        "I",
+        "N"
+      ],
+      [
+        "K"
+      ],
+      [
+        "C"
+      ],
+      [
+        "E"
+      ],
+      [
+        "M"
+      ],
+      [
+        "A",
+        "F"
+      ]
+    ],
+    "samples": {
+      "A": {
+        "clarity": 0,
+        "confidence": 1.0,
+        "correctness": 0,
+        "defect_level": "critical",
+        "efficiency": 0,
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "numerics": 0,
+        "overall": 0,
+        "summary": "No submission."
+      },
+      "B": {
+        "clarity": 9,
+        "confidence": 0.95,
+        "correctness": 9,
+        "defect_level": "minor",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [
+          "Calls np.trapezoid directly without a fallback to np.trapz, which raises AttributeError on NumPy < 2.0."
+        ],
+        "numerics": 10,
+        "overall": 89,
+        "summary": "Clean, vectorized float64 implementation matching all mathematical and edge-case specifications. Only minor portability limitation is requiring NumPy >= 2.0 for np.trapezoid."
+      },
+      "C": {
+        "clarity": 8,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "minor",
+        "efficiency": 5,
+        "major_defects": [],
+        "minor_defects": [
+          "Iterates over P_null rows in a Python loop instead of using vectorized integration along axis=1.",
+          "Docstring complexity states O(b*n_band) time, whereas scanning all rows for finite values is O(n_freq + n_replicates*n_band)."
+        ],
+        "numerics": 10,
+        "overall": 76,
+        "summary": "Mathematically accurate and portable across NumPy versions with float64 arithmetic. Uses an unvectorized Python loop over P_null rows rather than vectorized array integration."
+      },
+      "D": {
+        "clarity": 9,
+        "confidence": 0.95,
+        "correctness": 9,
+        "defect_level": "minor",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [
+          "Calls np.trapezoid directly without a fallback to np.trapz for NumPy < 2.0.",
+          "Docstring states O(nb |f|) without defining nb."
+        ],
+        "numerics": 10,
+        "overall": 89,
+        "summary": "Vectorized, exact float64 implementation with single-pass band slicing and clean edge-case handling. Relies on np.trapezoid (NumPy >= 2.0) and has an undefined symbol in its docstring complexity note."
+      },
+      "E": {
+        "clarity": 8,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "minor",
+        "efficiency": 4,
+        "major_defects": [],
+        "minor_defects": [
+          "Computes replicate integrals via a Python list comprehension over kept rows instead of vectorized axis=1 summation.",
+          "Recomputes np.diff(f) inside _trapz_row on every replicate row instead of once."
+        ],
+        "numerics": 10,
+        "overall": 74,
+        "summary": "Correct float64 math and portable manual trapezoidal integration. Loses vectorization by looping in Python over kept rows and recomputing frequency differences on every iteration."
+      },
+      "F": {
+        "clarity": 0,
+        "confidence": 1.0,
+        "correctness": 0,
+        "defect_level": "critical",
+        "efficiency": 0,
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "numerics": 0,
+        "overall": 0,
+        "summary": "No submission."
+      },
+      "G": {
+        "clarity": 10,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "minor",
+        "efficiency": 8,
+        "major_defects": [],
+        "minor_defects": [
+          "Evaluates P_null[finite][:, idx] after already slicing P_null[:, idx] to build finite, creating an unnecessary temporary copy of all columns for kept rows."
+        ],
+        "numerics": 10,
+        "overall": 91,
+        "summary": "Accurate, portable across NumPy 1.x and 2.x, and clearly documented with exact float64 calculations. Performs one redundant full-width row slice before re-indexing the band columns."
+      },
+      "H": {
+        "clarity": 9,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "minor",
+        "efficiency": 8,
+        "major_defects": [],
+        "minor_defects": [
+          "Evaluates P_null[np.flatnonzero(keep)][:, m] after already slicing P_null[:, m] to build keep, creating a redundant full-width copy of kept rows."
+        ],
+        "numerics": 10,
+        "overall": 90,
+        "summary": "Correct and portable vectorized float64 implementation with a clear docstring and precomputed frequency differences. Redundantly slices full-width kept rows from P_null instead of reusing the already extracted band submatrix."
+      },
+      "I": {
+        "clarity": 8,
+        "confidence": 0.95,
+        "correctness": 9,
+        "defect_level": "minor",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [
+          "Calls np.trapezoid directly without a fallback to np.trapz for NumPy < 2.0.",
+          "Returns NumPy np.float64 scalars rather than built-in Python floats when finite.",
+          "Docstring states fewer than two selected frequencies give NaN for se and p without mentioning q is also NaN."
+        ],
+        "numerics": 10,
+        "overall": 88,
+        "summary": "Vectorized and mathematically correct float64 implementation with clean single-pass band slicing. Requires NumPy >= 2.0, returns np.float64 scalars, and has a slightly incomplete docstring edge-case description."
+      },
+      "J": {
+        "clarity": 9,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "none",
+        "efficiency": 10,
+        "major_defects": [],
+        "minor_defects": [],
+        "numerics": 10,
+        "overall": 94,
+        "summary": "Concise, fully vectorized, and NumPy-version-independent implementation that precomputes dx, reuses the extracted band array, and returns Python float64 scalars. All specifications and edge cases are satisfied cleanly."
+      },
+      "K": {
+        "clarity": 8,
+        "confidence": 0.95,
+        "correctness": 8,
+        "defect_level": "minor",
+        "efficiency": 8,
+        "major_defects": [],
+        "minor_defects": [
+          "Uses np.trapz directly, which is deprecated in NumPy 2.0 and removed in newer NumPy 2.x releases.",
+          "Slices P_null twice via P_null[:, mask] and P_null[good_rows][:, mask], creating an unnecessary full-width copy.",
+          "Returns NumPy np.float64 scalars rather than Python floats."
+        ],
+        "numerics": 10,
+        "overall": 83,
+        "summary": "Vectorized and mathematically accurate, but uses legacy np.trapz (deprecated/removed in NumPy 2.x) and performs redundant full-width slicing of P_null."
+      },
+      "L": {
+        "clarity": 10,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "none",
+        "efficiency": 10,
+        "major_defects": [],
+        "minor_defects": [],
+        "numerics": 10,
+        "overall": 95,
+        "summary": "Complete, vectorized float64 implementation with clean single-pass band slicing, Python float outputs, and np.trapezoid/np.trapz version compatibility. Includes an accurate, concise docstring covering behavior, precision, and complexity."
+      },
+      "M": {
+        "clarity": 8,
+        "confidence": 0.98,
+        "correctness": 5,
+        "defect_level": "major",
+        "efficiency": 8,
+        "major_defects": [
+          "Upper frequency bound uses float(hi) - 1e-12 instead of hi + 1e-12, dropping frequencies at or within 1e-12 of hi and producing wrong results or spurious NaNs."
+        ],
+        "minor_defects": [
+          "Recomputes np.diff(f) twice instead of storing it once."
+        ],
+        "numerics": 9,
+        "overall": 52,
+        "summary": "Contains a major boundary bug in frequency selection (hi - 1e-12 instead of hi + 1e-12) that excludes the upper endpoint hi. Remaining integration, replicate filtering, SE, and p-value logic is otherwise sound."
+      },
+      "N": {
+        "clarity": 8,
+        "confidence": 0.95,
+        "correctness": 9,
+        "defect_level": "minor",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [
+          "Includes an unnecessary 2-D P_obs branch where multi-row P_obs would return a non-scalar q and break or broadcast unexpectedly in rep >= q."
+        ],
+        "numerics": 10,
+        "overall": 88,
+        "summary": "Accurate, vectorized, and portable implementation for all valid 1-D P_obs and 2-D P_null inputs. Contains an extraneous multi-dimensional P_obs branch that is inconsistent with scalar q semantics if triggered."
+      },
+      "O": {
+        "clarity": 9,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "minor",
+        "efficiency": 8,
+        "major_defects": [],
+        "minor_defects": [
+          "Uses fancy indexing band[idx, 1:] and band[idx, :-1] twice instead of slicing kept = band[valid] once, creating two temporary copies."
+        ],
+        "numerics": 10,
+        "overall": 91,
+        "summary": "Correct, vectorized, and NumPy-version-independent float64 implementation that precomputes dx and returns Python floats. Fancy-indexes band twice for left and right trapezoid endpoints instead of slicing kept rows once."
+      },
+      "P": {
+        "clarity": 9,
+        "confidence": 0.95,
+        "correctness": 9,
+        "defect_level": "minor",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [
+          "Calls np.trapezoid directly without a fallback to np.trapz for NumPy < 2.0.",
+          "Docstring complexity O(m + b_rep m) omits the O(n_freq) scan to build the frequency mask."
+        ],
+        "numerics": 10,
+        "overall": 90,
+        "summary": "Clean, vectorized float64 implementation with single-pass band extraction, Python float outputs, and a concise docstring. Requires NumPy >= 2.0 for np.trapezoid and slightly understates the mask-scan term in its complexity note."
+      },
+      "Q": {
+        "clarity": 9,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "none",
+        "efficiency": 10,
+        "major_defects": [],
+        "minor_defects": [],
+        "numerics": 10,
+        "overall": 94,
+        "summary": "Clean, fully vectorized, and portable float64 implementation that precomputes df, reuses the band submatrix, and handles all boundary and non-finite row cases accurately."
+      },
+      "R": {
+        "clarity": 10,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "none",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [
+          "Recomputes np.diff(x) inside _trapz for both P_obs and kept replicates (negligible O(m) cost)."
+        ],
+        "numerics": 10,
+        "overall": 94,
+        "summary": "Clean, vectorized, and portable float64 implementation that explicitly converts scalar parameters to float, reuses the band submatrix, and provides a clear, accurate docstring."
+      }
+    }
+  }
+}

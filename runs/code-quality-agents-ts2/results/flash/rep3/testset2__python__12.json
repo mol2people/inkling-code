@@ -1,0 +1,329 @@
+{
+  "judge": "flash",
+  "model": "flash",
+  "question_key": "testset2/python/12",
+  "repeat": 3,
+  "timestamp_utc": "2026-12-16T00:05:59.621075+00:00",
+  "parse_try": 1,
+  "latency_s": 91.58,
+  "conversation_id": "478ae76e-0952-4305-85b9-a112bddb3a52",
+  "parsed": {
+    "notes": "Reviewed all 18 candidates (A-R) for supplier_weight(dates, s, e). D and E had no submission. All 16 submitted candidates implement the core noise-ratio formula accurately in float64 using two-pass centered variance/covariance and preserve inputs. Differentiation comes from vector alignment (flattening and common-length slicing), preserving integer precision of dates before differencing, avoiding redundant 2x2 np.cov computation, overflow/warning handling, and docstring accuracy.",
+    "ranking": [
+      [
+        "I",
+        "Q"
+      ],
+      [
+        "F",
+        "O"
+      ],
+      [
+        "C",
+        "M",
+        "N"
+      ],
+      [
+        "R"
+      ],
+      [
+        "J"
+      ],
+      [
+        "G",
+        "H",
+        "P"
+      ],
+      [
+        "B",
+        "K"
+      ],
+      [
+        "A"
+      ],
+      [
+        "L"
+      ],
+      [
+        "D",
+        "E"
+      ]
+    ],
+    "samples": {
+      "A": {
+        "clarity": 7,
+        "confidence": 0.95,
+        "correctness": 9,
+        "defect_level": "minor",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [
+          "Docstring inaccurately claims O(g) memory when intermediate kept arrays and diffs allocate O(n) / O(k) memory",
+          "Casts integer dates to float64 before differencing, losing exactness for integers > 2^53",
+          "Does not flatten non-1D inputs or slice to common length if vector lengths differ"
+        ],
+        "numerics": 9,
+        "overall": 85,
+        "summary": "Correctly implements the noise-ratio weight on standard equal-length 1D inputs with clean two-pass variance/covariance, though the docstring understates memory complexity as O(g) instead of O(n)."
+      },
+      "B": {
+        "clarity": 8,
+        "confidence": 0.95,
+        "correctness": 9,
+        "defect_level": "minor",
+        "efficiency": 8,
+        "major_defects": [],
+        "minor_defects": [
+          "Uses np.cov(de, dp, ddof=1)[0, 1], redundantly recomputing Var(de) and Var(dp)",
+          "Does not flatten non-1D inputs or slice to common length if vector lengths differ",
+          "Forces dates to int64, which would overflow for uint64 dates > 2^63-1"
+        ],
+        "numerics": 9,
+        "overall": 86,
+        "summary": "Correct implementation that preserves integer precision when differencing dates, with minor inefficiency from calling full np.cov and lack of length/shape normalization."
+      },
+      "C": {
+        "clarity": 8,
+        "confidence": 0.95,
+        "correctness": 9,
+        "defect_level": "minor",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [
+          "Casts integer dates to float64 before differencing, losing exactness for integers > 2^53",
+          "No docstring or complexity/numerical explanation"
+        ],
+        "numerics": 9,
+        "overall": 90,
+        "summary": "Clean, fast implementation that flattens and truncates vectors to common length and avoids redundant covariance work via np.dot."
+      },
+      "D": {
+        "clarity": 0,
+        "confidence": 1.0,
+        "correctness": 0,
+        "defect_level": "critical",
+        "efficiency": 0,
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "numerics": 0,
+        "overall": 0,
+        "summary": "No submission."
+      },
+      "E": {
+        "clarity": 0,
+        "confidence": 1.0,
+        "correctness": 0,
+        "defect_level": "critical",
+        "efficiency": 0,
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "numerics": 0,
+        "overall": 0,
+        "summary": "No submission."
+      },
+      "F": {
+        "clarity": 9,
+        "confidence": 0.95,
+        "correctness": 9,
+        "defect_level": "minor",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [
+          "Does not flatten non-1D vectors before alignment",
+          "Checks isfinite(num/denom) and returns NaN on overflow instead of clipping inf/-inf to [0, 1] as specified"
+        ],
+        "numerics": 9,
+        "overall": 91,
+        "summary": "Well-structured solution that aligns lengths, preserves integer date precision prior to differencing, and avoids redundant np.cov work."
+      },
+      "G": {
+        "clarity": 8,
+        "confidence": 0.95,
+        "correctness": 9,
+        "defect_level": "minor",
+        "efficiency": 8,
+        "major_defects": [],
+        "minor_defects": [
+          "Uses np.cov(de, dp, ddof=1)[0, 1], redundantly recomputing variances",
+          "Casts integer dates to float before differencing, losing exactness for integers > 2^53",
+          "Does not flatten non-1D inputs or slice to common length if vector lengths differ"
+        ],
+        "numerics": 9,
+        "overall": 87,
+        "summary": "Correct implementation with clean np.errstate suppression on non-finite/overflow cases, though it calls np.cov redundantly and lacks length/shape alignment."
+      },
+      "H": {
+        "clarity": 8,
+        "confidence": 0.95,
+        "correctness": 9,
+        "defect_level": "minor",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [
+          "Casts integer dates to float before differencing, losing exactness for integers > 2^53",
+          "Does not flatten non-1D inputs or slice to common length if vector lengths differ",
+          "No docstring"
+        ],
+        "numerics": 9,
+        "overall": 87,
+        "summary": "Concise, accurate implementation using np.var and centered covariance sum, lacking common-length/shape alignment and integer-safe date differencing."
+      },
+      "I": {
+        "clarity": 9,
+        "confidence": 0.95,
+        "correctness": 9,
+        "defect_level": "minor",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [
+          "Casts integer dates to float64 before differencing, losing exactness for integers > 2^53",
+          "No docstring"
+        ],
+        "numerics": 9,
+        "overall": 92,
+        "summary": "Strong, clean implementation that normalizes shapes and lengths, filters gaps before s/e differencing, suppresses spurious overflow warnings with errstate, and uses BLAS dot products."
+      },
+      "J": {
+        "clarity": 8,
+        "confidence": 0.95,
+        "correctness": 9,
+        "defect_level": "minor",
+        "efficiency": 8,
+        "major_defects": [],
+        "minor_defects": [
+          "Uses np.cov(de, dp, ddof=1)[0, 1], redundantly recomputing variances",
+          "Does not flatten non-1D vectors before slicing to common length",
+          "No docstring"
+        ],
+        "numerics": 9,
+        "overall": 88,
+        "summary": "Correct implementation that truncates to common length and preserves integer date precision before differencing, though it uses redundant np.cov and omits flattening."
+      },
+      "K": {
+        "clarity": 8,
+        "confidence": 0.95,
+        "correctness": 9,
+        "defect_level": "minor",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [
+          "Casts integer dates to float64 before differencing, losing exactness for integers > 2^53",
+          "Does not flatten non-1D inputs or slice to common length if vector lengths differ",
+          "Extra isfinite(ratio) guard returns NaN on finite-num/finite-denom overflow rather than clipping to [0, 1]"
+        ],
+        "numerics": 9,
+        "overall": 86,
+        "summary": "Correct on standard 1D inputs using np.var and np.dot, with minor issues around lack of length/shape alignment, float64 date casting, and an extra overflow NaN check."
+      },
+      "L": {
+        "clarity": 8,
+        "confidence": 0.95,
+        "correctness": 8,
+        "defect_level": "minor",
+        "efficiency": 7,
+        "major_defects": [],
+        "minor_defects": [
+          "Uses np.broadcast_arrays for alignment, which fails on unequal 1D lengths and expands mixed shapes like (n, 1) and (n,) into O(n^2) 2D arrays",
+          "Makes unnecessary full-array copies with np.array(...) after broadcast_arrays",
+          "Casts kept dates to float before differencing, losing precision for integers > 2^53"
+        ],
+        "numerics": 9,
+        "overall": 76,
+        "summary": "Correct on equal-length 1D inputs, but misuses np.broadcast_arrays and redundant copies for vector alignment, risking crashes or O(n^2) blowup on mismatched shapes/lengths."
+      },
+      "M": {
+        "clarity": 9,
+        "confidence": 0.95,
+        "correctness": 9,
+        "defect_level": "minor",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [
+          "Does not truncate to common length if input vectors have unequal lengths",
+          "Casts integer dates to float64 before differencing, losing exactness for integers > 2^53"
+        ],
+        "numerics": 9,
+        "overall": 90,
+        "summary": "Clean, readable implementation with input flattening, matrix-multiply dot products, and an accurate docstring, missing only unequal-length truncation and integer-preserving date diffs."
+      },
+      "N": {
+        "clarity": 9,
+        "confidence": 0.95,
+        "correctness": 9,
+        "defect_level": "minor",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [
+          "Does not flatten non-1D vectors before alignment",
+          "Casts integer dates to float64 before differencing, losing exactness for integers > 2^53"
+        ],
+        "numerics": 9,
+        "overall": 90,
+        "summary": "Clean implementation that truncates to common length, avoids s/e differencing on invalid gaps via index pairs, and has a clear docstring."
+      },
+      "O": {
+        "clarity": 9,
+        "confidence": 0.95,
+        "correctness": 9,
+        "defect_level": "minor",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [
+          "Does not flatten non-1D vectors before alignment",
+          "Checks isfinite(num/denom) and returns NaN on overflow instead of clipping inf/-inf to [0, 1] as specified"
+        ],
+        "numerics": 9,
+        "overall": 91,
+        "summary": "Strong implementation that aligns lengths, preserves integer date precision prior to differencing, computes covariance efficiently via np.dot, and provides a clear docstring."
+      },
+      "P": {
+        "clarity": 8,
+        "confidence": 0.95,
+        "correctness": 9,
+        "defect_level": "minor",
+        "efficiency": 8,
+        "major_defects": [],
+        "minor_defects": [
+          "Uses np.cov(de, dp, ddof=1)[0, 1], redundantly recomputing variances",
+          "Does not flatten non-1D inputs or slice to common length if vector lengths differ",
+          "No docstring"
+        ],
+        "numerics": 9,
+        "overall": 87,
+        "summary": "Concise implementation that preserves integer precision in date differencing, with minor drawbacks from redundant np.cov and lack of length/shape alignment."
+      },
+      "Q": {
+        "clarity": 9,
+        "confidence": 0.95,
+        "correctness": 9,
+        "defect_level": "minor",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [
+          "Casts integer dates to float before differencing, losing exactness for integers > 2^53"
+        ],
+        "numerics": 9,
+        "overall": 92,
+        "summary": "Very clean, concise, and fast implementation that flattens and truncates inputs, computes centered moments once via @ dot products, and documents the method accurately."
+      },
+      "R": {
+        "clarity": 9,
+        "confidence": 0.95,
+        "correctness": 9,
+        "defect_level": "minor",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [
+          "Does not flatten non-1D inputs or slice to common length if vector lengths differ"
+        ],
+        "numerics": 9,
+        "overall": 89,
+        "summary": "Clean and well-documented implementation that preserves integer precision when differencing dates and avoids redundant np.cov computation, missing only length/shape normalization."
+      }
+    }
+  }
+}

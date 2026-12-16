@@ -1,0 +1,315 @@
+{
+  "judge": "flash",
+  "model": "flash",
+  "question_key": "testset2/python/06",
+  "repeat": 1,
+  "timestamp_utc": "2026-12-15T23:59:54.038417+00:00",
+  "parse_try": 1,
+  "latency_s": 91.82,
+  "conversation_id": "e3a0337d-de7c-4cdc-9bac-1a519c8a8cc2",
+  "parsed": {
+    "notes": "All 18 submissions (A-R) evaluated against the Banded sex counts specification: aligned 1-D inputs, half-open bands [edges[b], edges[b+1]), double-precision real arithmetic, dropping non-finite age/sex and sex not exactly 0 or 1, int64 (p, 2) output with female (1) in column 0 and male (0) in column 1, and boolean positivity mask.",
+    "ranking": [
+      [
+        "H",
+        "O"
+      ],
+      [
+        "L",
+        "M"
+      ],
+      [
+        "D",
+        "E",
+        "P"
+      ],
+      [
+        "A"
+      ],
+      [
+        "F"
+      ],
+      [
+        "I"
+      ],
+      [
+        "J"
+      ],
+      [
+        "K",
+        "R"
+      ],
+      [
+        "N"
+      ],
+      [
+        "C"
+      ],
+      [
+        "G"
+      ],
+      [
+        "B"
+      ],
+      [
+        "Q"
+      ]
+    ],
+    "samples": {
+      "A": {
+        "clarity": 9,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "none",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [
+          "Redundant index bounds check after in_range filter and extra astype(np.int64) casts"
+        ],
+        "numerics": 10,
+        "overall": 93,
+        "summary": "Correct, double-precision vectorized implementation using searchsorted and bincount with proper edge-case handling. Contains minor redundant checks and casts and no docstring."
+      },
+      "B": {
+        "clarity": 7,
+        "confidence": 0.98,
+        "correctness": 2,
+        "defect_level": "critical",
+        "efficiency": 3,
+        "major_defects": [
+          "Swaps female and male columns (places sex==0 male in column 0 and sex==1 female in column 1)",
+          "Does not convert inputs via np.asarray(..., dtype=np.float64), crashing on Python sequence inputs and violating double-precision arithmetic on float32 arrays"
+        ],
+        "minor_defects": [
+          "Uses an O(p*n) Python loop over bands recomputing validity masks on every iteration"
+        ],
+        "numerics": 5,
+        "overall": 25,
+        "summary": "Broken implementation that swaps the male and female output columns and omits np.asarray/float64 conversions. Also uses an inefficient O(n*p) loop over bands."
+      },
+      "C": {
+        "clarity": 9,
+        "confidence": 0.95,
+        "correctness": 9,
+        "defect_level": "minor",
+        "efficiency": 7,
+        "major_defects": [],
+        "minor_defects": [
+          "Does not cast age or edges to np.float64, violating the double-precision requirement for float32 inputs",
+          "Uses np.add.at instead of np.bincount, which is materially slower in NumPy for large arrays"
+        ],
+        "numerics": 8,
+        "overall": 78,
+        "summary": "Correct logic and column assignment using searchsorted and np.add.at, handling empty and p=0 cases cleanly. Omits explicit float64 conversion on age/edges and uses slower unbuffered np.add.at."
+      },
+      "D": {
+        "clarity": 9,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "none",
+        "efficiency": 10,
+        "major_defects": [],
+        "minor_defects": [],
+        "numerics": 10,
+        "overall": 94,
+        "summary": "Clean, exact, vectorized implementation using float64 inputs, searchsorted, and bincount with proper handling of p=0 and empty filtered results."
+      },
+      "E": {
+        "clarity": 10,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "none",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [
+          "Runs searchsorted on finite out-of-range ages before filtering band bounds"
+        ],
+        "numerics": 10,
+        "overall": 94,
+        "summary": "Clean, well-documented implementation using float64 for age/edges, safe dtype-aware sex validation, searchsorted, and bincount. Handles all edge cases including p=0 and empty arrays."
+      },
+      "F": {
+        "clarity": 10,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "minor",
+        "efficiency": 10,
+        "major_defects": [],
+        "minor_defects": [
+          "Relies on platform intp being int64 for bincount output without an explicit astype(np.int64) cast"
+        ],
+        "numerics": 10,
+        "overall": 92,
+        "summary": "Very clean single-bincount implementation using flattened 2*idx + (1 - s) indexing in float64 with clear documentation. Only minor portability nit is omitting an explicit int64 cast on the bincount result on 32-bit platforms."
+      },
+      "G": {
+        "clarity": 7,
+        "confidence": 0.98,
+        "correctness": 3,
+        "defect_level": "critical",
+        "efficiency": 7,
+        "major_defects": [
+          "Casts sex to np.int64 before filtering, raising ValueError/IntCastingNaNError on non-finite float sex (NaN/inf)",
+          "Truncates non-integer sex values (e.g., 0.5 -> 0, 1.5 -> 1) instead of dropping values not equal to 0 or 1"
+        ],
+        "minor_defects": [
+          "Uses np.isin and np.add.at instead of direct comparison and np.bincount"
+        ],
+        "numerics": 4,
+        "overall": 34,
+        "summary": "Prematurely casts sex to int64, which crashes on non-finite float sex values and silently truncates fractional values like 0.5 into valid 0/1 counts."
+      },
+      "H": {
+        "clarity": 10,
+        "confidence": 0.96,
+        "correctness": 10,
+        "defect_level": "none",
+        "efficiency": 10,
+        "major_defects": [],
+        "minor_defects": [
+          "Redundant [:p] slice on bincount outputs"
+        ],
+        "numerics": 10,
+        "overall": 96,
+        "summary": "Exact, concise, double-precision vectorized implementation using searchsorted and bincount, with an accurate O(n log p + p) time and O(n + p) memory complexity docstring."
+      },
+      "I": {
+        "clarity": 8,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "minor",
+        "efficiency": 10,
+        "major_defects": [],
+        "minor_defects": [
+          "Docstring inaccurately claims O(p) extra memory while allocating O(n) boolean masks and filtered slices"
+        ],
+        "numerics": 10,
+        "overall": 90,
+        "summary": "Correct and fast vectorized implementation using float64 for age/edges, searchsorted, and bincount. Contains a minor inaccuracy in the docstring claiming O(p) extra memory instead of O(n + p)."
+      },
+      "J": {
+        "clarity": 8,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "minor",
+        "efficiency": 8,
+        "major_defects": [],
+        "minor_defects": [
+          "Dead variable age_arr = np.asarray(age)",
+          "Runs searchsorted on unfiltered arrays including non-finite and out-of-range values",
+          "Docstring mentions undefined symbol k in O(n log p + k)"
+        ],
+        "numerics": 10,
+        "overall": 87,
+        "summary": "Correct vectorized implementation handling edge cases and float64 arithmetic properly. Has minor quality warts: an unused variable, pre-filter searchsorted, and an undefined symbol k in the docstring."
+      },
+      "K": {
+        "clarity": 9,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "minor",
+        "efficiency": 7,
+        "major_defects": [],
+        "minor_defects": [
+          "Uses np.add.at instead of np.bincount, which is materially slower in NumPy for large arrays"
+        ],
+        "numerics": 10,
+        "overall": 85,
+        "summary": "Concise and completely correct double-precision implementation handling p=0 and empty inputs. Uses unbuffered np.add.at rather than np.bincount."
+      },
+      "L": {
+        "clarity": 10,
+        "confidence": 0.96,
+        "correctness": 10,
+        "defect_level": "none",
+        "efficiency": 10,
+        "major_defects": [],
+        "minor_defects": [],
+        "numerics": 10,
+        "overall": 95,
+        "summary": "Clean, accurate, double-precision vectorized implementation using searchsorted and bincount with explicit early exits for p=0 and empty arrays and a clear docstring."
+      },
+      "M": {
+        "clarity": 10,
+        "confidence": 0.96,
+        "correctness": 10,
+        "defect_level": "none",
+        "efficiency": 10,
+        "major_defects": [],
+        "minor_defects": [
+          "Redundant [:p] slice on bincount outputs"
+        ],
+        "numerics": 10,
+        "overall": 95,
+        "summary": "Clean, accurate, double-precision implementation using searchsorted and bincount with a clear docstring. Handles all edge cases cleanly."
+      },
+      "N": {
+        "clarity": 8,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "minor",
+        "efficiency": 6,
+        "major_defects": [],
+        "minor_defects": [
+          "Uses two separate np.add.at calls with dense 0/1 indicator arrays across all valid rows instead of np.bincount"
+        ],
+        "numerics": 10,
+        "overall": 81,
+        "summary": "Correct double-precision implementation that handles edge cases properly, but performs two dense np.add.at scatter-adds instead of bincount."
+      },
+      "O": {
+        "clarity": 10,
+        "confidence": 0.96,
+        "correctness": 10,
+        "defect_level": "none",
+        "efficiency": 10,
+        "major_defects": [],
+        "minor_defects": [],
+        "numerics": 10,
+        "overall": 96,
+        "summary": "Clean, accurate, well-documented double-precision implementation using searchsorted and bincount with guards for empty subsets and p=0."
+      },
+      "P": {
+        "clarity": 9,
+        "confidence": 0.95,
+        "correctness": 10,
+        "defect_level": "none",
+        "efficiency": 10,
+        "major_defects": [],
+        "minor_defects": [],
+        "numerics": 10,
+        "overall": 94,
+        "summary": "Very concise, exact double-precision implementation using a single bincount pass over 2*band + col with explicit int64 cast and clean handling of empty/p=0 cases."
+      },
+      "Q": {
+        "clarity": 0,
+        "confidence": 1.0,
+        "correctness": 0,
+        "defect_level": "critical",
+        "efficiency": 0,
+        "major_defects": [
+          "No code submitted"
+        ],
+        "minor_defects": [],
+        "numerics": 0,
+        "overall": 0,
+        "summary": "No submission."
+      },
+      "R": {
+        "clarity": 8,
+        "confidence": 0.95,
+        "correctness": 9,
+        "defect_level": "minor",
+        "efficiency": 9,
+        "major_defects": [],
+        "minor_defects": [
+          "Exception fallback for non-numeric sex arrays replaces all entries with 0.0 (male) instead of dropping or failing",
+          "Unnecessary np.atleast_1d calls and [:p] bincount slices"
+        ],
+        "numerics": 10,
+        "overall": 85,
+        "summary": "Correct and well-documented for valid numeric 1-D inputs using float64, searchsorted, and bincount. Marred by a flawed fallback that silently turns unconvertible non-numeric sex arrays into all males (0.0)."
+      }
+    }
+  }
+}
